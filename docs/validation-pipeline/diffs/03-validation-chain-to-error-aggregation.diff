@@ -1,0 +1,153 @@
+diff --git a/app/Labs/ValidationPipeline/ValidationPipelineDesign.php b/app/Labs/ValidationPipeline/ValidationPipelineDesign.php
+index f23b027..b4c5370 100644
+--- a/app/Labs/ValidationPipeline/ValidationPipelineDesign.php
++++ b/app/Labs/ValidationPipeline/ValidationPipelineDesign.php
+@@ -2,34 +2,42 @@
+
+ namespace App\Labs\ValidationPipeline;
+
+-interface ValidationPipelineStep
++final readonly class ValidationPipelineDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+
+-final class NormalizeValidationPipelineStep implements ValidationPipelineStep
++interface ValidationPipelinePolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): ValidationPipelineDecision;
++}
++
++final class SafeValidationPipelinePolicy implements ValidationPipelinePolicy
++{
++    public function decide(array $context): ValidationPipelineDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new ValidationPipelineDecision(false, 'empty_context');
++        }
++
++        return new ValidationPipelineDecision(true, 'error-aggregation', [
++            'pattern' => 'Chain of Responsibility, Specification',
++            'feature' => 'validation-pipeline',
++        ]);
+     }
+ }
+
+ final class ValidationPipelineDesign
+ {
+-    /** @param list<ValidationPipelineStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeValidationPipelineStep()]) {}
++    public function __construct(private ValidationPipelinePolicy $policy = new SafeValidationPipelinePolicy()) {}
+
+-    public function execute(array $input): array
++    public function execute(array $input): ValidationPipelineDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'validation-chain';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/validation-pipeline/CHANGELOG.md b/docs/validation-pipeline/CHANGELOG.md
+index 4789fbb..7a2e4ef 100644
+--- a/docs/validation-pipeline/CHANGELOG.md
++++ b/docs/validation-pipeline/CHANGELOG.md
+@@ -41,3 +41,17 @@ Chạy rules theo chain có short-circuit policy.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 4 — `validation-pipeline/error-aggregation`
++
++### Requirement
++
++Aggregate structured violations + severity.
++
++### Decision
++
++Áp dụng **Error Aggregation** để xử lý pressure của phase này mà vẫn giữ invariant: Dữ liệu chỉ được xử lý khi tất cả invariant bắt buộc pass; lỗi phải giữ field/rule/reason rõ.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/validation-pipeline/phases/04-error-aggregation.md b/docs/validation-pipeline/phases/04-error-aggregation.md
+new file mode 100644
+index 0000000..6e70af4
+--- /dev/null
++++ b/docs/validation-pipeline/phases/04-error-aggregation.md
+@@ -0,0 +1,46 @@
++# Phase 4 — Error Aggregation
++
++## Requirement
++
++Aggregate structured violations + severity.
++
++## Context
++
++Bài toán: **Data Validation nhiều bước**.
++
++Invariant xuyên suốt:
++
++> Dữ liệu chỉ được xử lý khi tất cả invariant bắt buộc pass; lỗi phải giữ field/rule/reason rõ.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Error Aggregation**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Error Aggregation]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/ValidationPipeline/ValidationPipelineDesignTest.php b/tests/Unit/Labs/ValidationPipeline/ValidationPipelineDesignTest.php
+index 39ac954..87f565c 100644
+--- a/tests/Unit/Labs/ValidationPipeline/ValidationPipelineDesignTest.php
++++ b/tests/Unit/Labs/ValidationPipeline/ValidationPipelineDesignTest.php
+@@ -10,8 +10,9 @@ final class ValidationPipelineDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new ValidationPipelineDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('validation-chain', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('error-aggregation', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
