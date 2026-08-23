@@ -1,16 +1,16 @@
 # README — Cache & Stampede
 
-> **Curriculum:** `cache` · **Phase hiện tại:** `cache-aside` · **Branch:** `feat/cache/cache-aside`
+> **Curriculum:** `cache` · **Phase hiện tại:** `stampede-lock` · **Branch:** `feat/cache/stampede-lock`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/cache/decorator`.
-- Phase tiếp theo: `feat/cache/stampede-lock`.
+- Phase trước: `feat/cache/cache-aside`.
+- Phase tiếp theo: `feat/cache/stale-while-revalidate`.
 
 ```bash
-git diff feat/cache/decorator..feat/cache/cache-aside -- app tests database
+git diff feat/cache/cache-aside..feat/cache/stampede-lock -- app tests database
 ```
 
 ---
@@ -275,7 +275,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/cache/cache-aside
+git checkout feat/cache/stampede-lock
 composer install
 npm install
 cp .env.example .env

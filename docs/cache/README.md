@@ -1,7 +1,7 @@
 # Cache
 
-Branch: `feat/cache/cache-aside`  
-Phase: `cache-aside`
+Branch: `feat/cache/stampede-lock`  
+Phase: `stampede-lock`
 
 ## Bài toán
 

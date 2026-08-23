@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/cache/cache-aside`
-- Phase: `cache-aside`
+- Branch: `feat/cache/stampede-lock`
+- Phase: `stampede-lock`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

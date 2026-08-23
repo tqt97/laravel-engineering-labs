@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/cache/decorator`
 - **Branch hiện tại:** `feat/cache/cache-aside`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 4. `stampede-lock`
+
+- **Commit:** `feat(cache): prevent cache stampede with single flight lock`
+- **Requirement/Pressure:** Nhiều miss đồng thời không được dội xuống DB.
+- **Branch trước:** `feat/cache/cache-aside`
+- **Branch hiện tại:** `feat/cache/stampede-lock`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
