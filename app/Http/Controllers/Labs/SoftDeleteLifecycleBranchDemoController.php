@@ -9,6 +9,6 @@ final class SoftDeleteLifecycleBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('soft-delete-lifecycle.index', ['title' => 'Soft Delete Lifecycle', 'branch' => 'feat/soft-delete-lifecycle/soft-delete-state', 'phase' => 'soft-delete-state', 'feature' => config('soft-delete-lifecycle')]);
+        return view('soft-delete-lifecycle.index', ['title' => 'Soft Delete Lifecycle', 'branch' => 'feat/soft-delete-lifecycle/restore-conflict', 'phase' => 'restore-conflict', 'feature' => config('soft-delete-lifecycle')]);
     }
 }

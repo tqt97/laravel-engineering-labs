@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/soft-delete-lifecycle/soft-delete-state`
-- Phase: `soft-delete-state`
+- Branch: `feat/soft-delete-lifecycle/restore-conflict`
+- Phase: `restore-conflict`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
