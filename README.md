@@ -1,16 +1,16 @@
 # README — Cache & Stampede
 
-> **Curriculum:** `cache` · **Phase hiện tại:** `stampede-lock` · **Branch:** `feat/cache/stampede-lock`
+> **Curriculum:** `cache` · **Phase hiện tại:** `stale-while-revalidate` · **Branch:** `feat/cache/stale-while-revalidate`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/cache/cache-aside`.
-- Phase tiếp theo: `feat/cache/stale-while-revalidate`.
+- Phase trước: `feat/cache/stampede-lock`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/cache/cache-aside..feat/cache/stampede-lock -- app tests database
+git diff feat/cache/stampede-lock..feat/cache/stale-while-revalidate -- app tests database
 ```
 
 ---
