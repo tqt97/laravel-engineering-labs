@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/bulk-action/loop-baseline`
-- Phase: `loop-baseline`
+- Branch: `feat/bulk-action/batch-command`
+- Phase: `batch-command`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

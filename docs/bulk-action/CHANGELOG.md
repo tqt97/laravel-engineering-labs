@@ -7,3 +7,10 @@
 - Code: `app/Labs/BulkAction`.
 - Test: `tests/Unit/Labs/BulkAction`.
 
+## Phase 2 — `feat/bulk-action/batch-command`
+
+- Requirement: Batch command.
+- Invariant: Mỗi item có status độc lập; retry batch không được lặp side effect của item đã thành công.
+- Code: `app/Labs/BulkAction`.
+- Test: `tests/Unit/Labs/BulkAction`.
+
