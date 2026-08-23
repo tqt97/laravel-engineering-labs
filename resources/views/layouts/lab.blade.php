@@ -1,0 +1,1 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ $title }} · Laravel Engineering Lab</title>@vite(['resources/css/lab-shell.css','resources/js/lab-shell.js', $featureCss, $featureJs])</head><body><main class="lab-shell">@yield('content')</main></body></html>
