@@ -43,3 +43,24 @@ php artisan test --filter=ZeroDowntimeMigration
 
 - `CompatibleCustomerName`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/ZeroDowntimeMigration/CompatibleCustomerNameTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/zero-downtime-migration`.
+
+- Controller: `app/Http/Controllers/Labs/ZeroDowntimeMigrationDemoController.php`
+- View: `resources/views/zero-downtime-migration/index.blade.php`
+- CSS: `resources/css/features/zero-downtime-migration.css`
+- JavaScript: `resources/js/features/zero-downtime-migration.js`
+- Config: `config/zero-downtime-migration.php`
+- ENV prefix: `LAB_ZERO_DOWNTIME_MIGRATION_*`
+- Database: `docs/zero-downtime-migration/database.md`
+- Hướng dẫn triển khai: `docs/zero-downtime-migration/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
