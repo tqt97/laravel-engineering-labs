@@ -1,13 +1,13 @@
 # README — Pricing Engine
 
-> **Curriculum:** `pricing` · **Phase hiện tại:** `baseline` · **Branch:** `feat/pricing/baseline`
+> **Curriculum:** `pricing` · **Phase hiện tại:** `discount-strategy` · **Branch:** `feat/pricing/discount-strategy`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/pricing/discount-strategy`.
+- Phase trước: `feat/pricing/baseline`.
+- Phase tiếp theo: `feat/pricing/specification`.
 
 ```bash
 git diff feat/pricing/baseline..feat/pricing/discount-strategy -- app tests database
