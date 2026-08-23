@@ -181,3 +181,24 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **User Onboarding nhiều bước** không phải thuộc lòng **State, Chain of Responsibility**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/user-onboarding/linear-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/user-onboarding`
+- Docs: `docs/user-onboarding/README.md`
+- Implementation: `docs/user-onboarding/implementation-guide.md`
+- Database: `docs/user-onboarding/database.md`
+- Deployment: `docs/user-onboarding/deployment-guide.md`
+- Review: `docs/user-onboarding/review-checklist.md`
