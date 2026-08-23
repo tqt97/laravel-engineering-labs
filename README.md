@@ -1,6 +1,6 @@
-# Tagging bài viết — baseline
+# Tagging bài viết — invariant-safe
 
-> **Level 1** · branch `feat/tagging-bai-viet/baseline`
+> **Level 1** · branch `feat/tagging-bai-viet/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ many-to-many, unique pivot
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/tagging-bai-viet/invariant-safe`
+- Previous: `feat/tagging-bai-viet/baseline`
+- Next: `feat/tagging-bai-viet/final`
 
 ## Chạy
 
