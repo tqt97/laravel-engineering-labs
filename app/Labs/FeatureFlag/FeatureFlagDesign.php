@@ -2,37 +2,34 @@
 
 namespace App\Labs\FeatureFlag;
 
-interface FeatureFlagRule
+interface FeatureFlagStep
 {
-    public function supports(array $context): bool;
-    public function apply(array $context): array;
+    public function name(): string;
+    public function process(array $context): array;
 }
 
-final class DefaultFeatureFlagRule implements FeatureFlagRule
+final class NormalizeFeatureFlagStep implements FeatureFlagStep
 {
-    public function supports(array $context): bool
+    public function name(): string { return 'normalize'; }
+    public function process(array $context): array
     {
-        return true;
-    }
-
-    public function apply(array $context): array
-    {
-        $context['handled_by'] = self::class;
-        $context['phase'] = 'evaluation-strategy';
+        $context['normalized'] = true;
         return $context;
     }
 }
 
 final class FeatureFlagDesign
 {
-    public function __construct(private FeatureFlagRule $rule = new DefaultFeatureFlagRule()) {}
+    /** @param list<FeatureFlagStep> $steps */
+    public function __construct(private array $steps = [new NormalizeFeatureFlagStep()]) {}
 
     public function execute(array $input): array
     {
-        if (!$this->rule->supports($input)) {
-            throw new \DomainException('Context is not supported by the selected rule.');
+        foreach ($this->steps as $step) {
+            $input = $step->process($input);
         }
-        return $this->rule->apply($input);
+        $input['phase'] = 'target-specifications';
+        return $input;
     }
 
     public function invariant(): string
