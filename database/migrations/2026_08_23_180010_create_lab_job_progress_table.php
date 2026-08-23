@@ -7,19 +7,21 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_job_progress', function (Blueprint $table): void {
+        Schema::create('lab_long_jobs', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
+            $table->uuid('job_key')->unique();
+            $table->string('type')->index();
             $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->unsignedBigInteger('total_units');
+            $table->unsignedBigInteger('processed_units')->default(0);
+            $table->unsignedBigInteger('checkpoint')->default(0);
+            $table->timestamp('finished_at')->nullable();
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_job_progress');
+        Schema::dropIfExists('lab_long_jobs');
     }
 };
