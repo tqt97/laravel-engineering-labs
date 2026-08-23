@@ -1,4 +1,4 @@
 # Changelog — Approval Delegation
 
-## `feat/approval-delegation/baseline`
-- Hoàn thiện runtime/docs/database fixture contract cho phase `baseline`.
+## `feat/approval-delegation/invariant-safe`
+- Hoàn thiện runtime/docs/database fixture contract cho phase `invariant-safe`.

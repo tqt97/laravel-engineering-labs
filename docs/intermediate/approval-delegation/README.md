@@ -1,7 +1,7 @@
 # Approval Delegation
 
-Branch: `feat/approval-delegation/baseline`  
-Phase: `baseline`
+Branch: `feat/approval-delegation/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 

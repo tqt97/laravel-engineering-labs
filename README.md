@@ -1,6 +1,6 @@
 # Approval có delegation
 
-> Curriculum trung cấp · `feat/approval-delegation/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/approval-delegation/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/approval-delegation`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/approval-delegation/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/approval-delegation/invariant-safe`
+- Branch hiện tại: `feat/approval-delegation/invariant-safe`
+- Branch trước: `feat/approval-delegation/baseline`
+- Branch sau: `feat/approval-delegation/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/approval-delegation/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/approval-delegation`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/approval-delegation/baseline
+git checkout feat/approval-delegation/invariant-safe
 composer install
 npm install
 cp .env.example .env
