@@ -194,3 +194,10 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
 
 ### Benefit
 - Runtime evidence trở thành một phần của architecture, không phải logging bổ sung sau cùng.
+
+## feat/notification/final
+
+### Final checkpoint
+- Không thêm pattern mới.
+- Chốt branch map và cách dùng Git history như curriculum.
+- Người học phải tự giải bài cuối: thêm Teams; sau đó thiết kế critical notification `Slack + Chatwork`, chỉ fallback Email khi cả hai primary path không đạt delivery policy.
