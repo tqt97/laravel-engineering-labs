@@ -1,6 +1,6 @@
 # Role/permission inheritance
 
-> Curriculum trung cấp · `feat/permission-inheritance/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/permission-inheritance/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/permission-inheritance`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/permission-inheritance/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/permission-inheritance/invariant-safe`
+- Branch hiện tại: `feat/permission-inheritance/invariant-safe`
+- Branch trước: `feat/permission-inheritance/baseline`
+- Branch sau: `feat/permission-inheritance/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/permission-inheritance/README.md` trên final branch.
 
