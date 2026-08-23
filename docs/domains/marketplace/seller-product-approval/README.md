@@ -1,6 +1,6 @@
 # Seller Product Approval
 
-> **Domain:** Marketplace · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `seller-product-approval`
+> **Domain:** Marketplace · **Mức độ:** Level 1 · **Phase:** `final` · **Lab key:** `seller-product-approval`
 
 ## Bài toán thực tế
 
