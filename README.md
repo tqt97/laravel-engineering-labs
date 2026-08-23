@@ -277,3 +277,24 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 
 - Thiết kế persistence: [`docs/order-events/database.md`](docs/order-events/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/order-events`.
+
+- Controller: `app/Http/Controllers/Labs/OrderEventsDemoController.php`
+- View: `resources/views/order-events/index.blade.php`
+- CSS: `resources/css/features/order-events.css`
+- JavaScript: `resources/js/features/order-events.js`
+- Config: `config/order-events.php`
+- ENV prefix: `LAB_ORDER_EVENTS_*`
+- Database: `docs/order-events/database.md`
+- Hướng dẫn triển khai: `docs/order-events/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
