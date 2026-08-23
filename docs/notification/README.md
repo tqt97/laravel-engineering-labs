@@ -1,7 +1,7 @@
 # Notification
 
-Branch: `feat/notification/queue`  
-Phase: `queue`
+Branch: `feat/notification/partial-failure`  
+Phase: `partial-failure`
 
 ## Bài toán
 

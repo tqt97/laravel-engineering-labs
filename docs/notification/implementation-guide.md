@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/notification/queue`
-- Phase: `queue`
+- Branch: `feat/notification/partial-failure`
+- Phase: `partial-failure`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

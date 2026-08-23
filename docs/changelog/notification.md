@@ -140,3 +140,15 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
 ### Benefit
 - Request path tách khỏi provider I/O.
 - Đây là bước chuyển từ design pattern sang runtime architecture.
+
+## feat/notification/partial-failure
+
+### Pressure
+- Slack có thể thành công trong khi Chatwork thất bại; `bool success` không mô tả đủ trạng thái hệ thống phân tán.
+
+### Decision
+- Persist `Notification` và từng `NotificationDelivery`.
+- Tách overall state (`SUCCESS/PARTIAL_SUCCESS/FAILED`) khỏi per-channel state (`PENDING/PROCESSING/SENT/RETRYING/FAILED`).
+
+### Benefit
+- Có evidence để retry đúng channel, audit và giải thích partial failure.
