@@ -37,3 +37,24 @@ git diff feat/stock-alert/inline-baseline..feat/stock-alert/threshold-event -- a
 ```bash
 php artisan test --filter=StockAlert
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/stock-alert/inline-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/stock-alert`
+- Docs: `docs/stock-alert/README.md`
+- Implementation: `docs/stock-alert/implementation-guide.md`
+- Database: `docs/stock-alert/database.md`
+- Deployment: `docs/stock-alert/deployment-guide.md`
+- Review: `docs/stock-alert/review-checklist.md`
