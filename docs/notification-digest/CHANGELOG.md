@@ -14,3 +14,10 @@
 - Code: `app/Labs/NotificationDigest`.
 - Test: `tests/Unit/Labs/NotificationDigest`.
 
+## Phase 3 — `feat/notification-digest/window-policy`
+
+- Requirement: Window policy.
+- Invariant: Một item thuộc tối đa một digest delivery cho cùng policy/window.
+- Code: `app/Labs/NotificationDigest`.
+- Test: `tests/Unit/Labs/NotificationDigest`.
+
