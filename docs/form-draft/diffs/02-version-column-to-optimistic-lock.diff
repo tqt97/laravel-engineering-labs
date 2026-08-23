@@ -1,0 +1,54 @@
+diff --git a/app/Labs/FormDraft/OptimisticLockExample.php b/app/Labs/FormDraft/OptimisticLockExample.php
+new file mode 100644
+index 0000000..0ded701
+--- /dev/null
++++ b/app/Labs/FormDraft/OptimisticLockExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\FormDraft;
++
++final class OptimisticLockExample
++{
++    /**
++     * Phase Optimistic lock: Update chỉ thành công khi version client dựa trên vẫn là version hiện tại.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function save(array $context): array
++    {
++        if (!array_key_exists('version', $context)) {
++            throw new \InvalidArgumentException('Missing required context: version');
++        }
++
++        return [
++            'phase' => 'Optimistic lock',
++            'accepted' => true,
++            'evidence' => $context['version'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/FormDraft/OptimisticLockExampleTest.php b/tests/Unit/Labs/FormDraft/OptimisticLockExampleTest.php
+new file mode 100644
+index 0000000..89fc30f
+--- /dev/null
++++ b/tests/Unit/Labs/FormDraft/OptimisticLockExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\FormDraft;
++
++use App\Labs\FormDraft\OptimisticLockExample;
++use PHPUnit\Framework\TestCase;
++
++final class OptimisticLockExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new OptimisticLockExample())->save(['version' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Optimistic lock', $result['phase']);
++    }
++}

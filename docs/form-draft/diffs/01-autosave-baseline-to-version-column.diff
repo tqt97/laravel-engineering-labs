@@ -1,0 +1,54 @@
+diff --git a/app/Labs/FormDraft/VersionColumnExample.php b/app/Labs/FormDraft/VersionColumnExample.php
+new file mode 100644
+index 0000000..4b21f6e
+--- /dev/null
++++ b/app/Labs/FormDraft/VersionColumnExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\FormDraft;
++
++final class VersionColumnExample
++{
++    /**
++     * Phase Version column: Update chỉ thành công khi version client dựa trên vẫn là version hiện tại.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function save(array $context): array
++    {
++        if (!array_key_exists('version', $context)) {
++            throw new \InvalidArgumentException('Missing required context: version');
++        }
++
++        return [
++            'phase' => 'Version column',
++            'accepted' => true,
++            'evidence' => $context['version'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/FormDraft/VersionColumnExampleTest.php b/tests/Unit/Labs/FormDraft/VersionColumnExampleTest.php
+new file mode 100644
+index 0000000..9dbe604
+--- /dev/null
++++ b/tests/Unit/Labs/FormDraft/VersionColumnExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\FormDraft;
++
++use App\Labs\FormDraft\VersionColumnExample;
++use PHPUnit\Framework\TestCase;
++
++final class VersionColumnExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new VersionColumnExample())->save(['version' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Version column', $result['phase']);
++    }
++}

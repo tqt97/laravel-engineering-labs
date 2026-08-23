@@ -87,3 +87,14 @@ git diff feat/form-draft/autosave-baseline..feat/form-draft/version-column -- ap
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/form-draft`
+- Blade: `resources/views/form-draft/index.blade.php`
+- CSS: `resources/css/features/form-draft.css`
+- JavaScript: `resources/js/features/form-draft.js`
+- Config: `config/form-draft.php`
+- ENV prefix: `LAB_FORM_DRAFT_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
