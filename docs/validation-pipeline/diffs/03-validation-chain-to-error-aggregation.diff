@@ -1,11 +1,23 @@
+diff --git a/app/Labs/ValidationPipeline/DomainExample.php b/app/Labs/ValidationPipeline/DomainExample.php
+new file mode 100644
+index 0000000..b8c486c
+--- /dev/null
++++ b/app/Labs/ValidationPipeline/DomainExample.php
+@@ -0,0 +1,6 @@
++<?php
++namespace App\Labs\ValidationPipeline;
++final readonly class Violation { public function __construct(public string $field,public string $rule,public string $reason) {} }
++interface Specification { public function violations(array $data): array; }
++final class EmailRequiredSpec implements Specification { public function violations(array $data): array { $email=$data['email']??''; if($email==='')return [new Violation('email','required','missing_email')]; if(!filter_var($email,FILTER_VALIDATE_EMAIL))return [new Violation('email','email','invalid_email')]; return []; } }
++final class ValidationPipeline { public function __construct(private array $specs) {} public function validate(array $data): array { $out=[];foreach($this->specs as $s)$out=[...$out,...$s->violations($data)];return $out;} }
 diff --git a/app/Labs/ValidationPipeline/ValidationPipelineDesign.php b/app/Labs/ValidationPipeline/ValidationPipelineDesign.php
 index f23b027..b4c5370 100644
 --- a/app/Labs/ValidationPipeline/ValidationPipelineDesign.php
 +++ b/app/Labs/ValidationPipeline/ValidationPipelineDesign.php
 @@ -2,34 +2,42 @@
-
+ 
  namespace App\Labs\ValidationPipeline;
-
+ 
 -interface ValidationPipelineStep
 +final readonly class ValidationPipelineDecision
  {
@@ -17,7 +29,7 @@ index f23b027..b4c5370 100644
 +        public array $metadata = [],
 +    ) {}
  }
-
+ 
 -final class NormalizeValidationPipelineStep implements ValidationPipelineStep
 +interface ValidationPipelinePolicy
  {
@@ -42,13 +54,13 @@ index f23b027..b4c5370 100644
 +        ]);
      }
  }
-
+ 
  final class ValidationPipelineDesign
  {
 -    /** @param list<ValidationPipelineStep> $steps */
 -    public function __construct(private array $steps = [new NormalizeValidationPipelineStep()]) {}
 +    public function __construct(private ValidationPipelinePolicy $policy = new SafeValidationPipelinePolicy()) {}
-
+ 
 -    public function execute(array $input): array
 +    public function execute(array $input): ValidationPipelineDecision
      {
@@ -59,82 +71,24 @@ index f23b027..b4c5370 100644
 -        return $input;
 +        return $this->policy->decide($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/validation-pipeline/CHANGELOG.md b/docs/validation-pipeline/CHANGELOG.md
-index 4789fbb..7a2e4ef 100644
---- a/docs/validation-pipeline/CHANGELOG.md
-+++ b/docs/validation-pipeline/CHANGELOG.md
-@@ -41,3 +41,17 @@ Chạy rules theo chain có short-circuit policy.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 4 — `validation-pipeline/error-aggregation`
-+
-+### Requirement
-+
-+Aggregate structured violations + severity.
-+
-+### Decision
-+
-+Áp dụng **Error Aggregation** để xử lý pressure của phase này mà vẫn giữ invariant: Dữ liệu chỉ được xử lý khi tất cả invariant bắt buộc pass; lỗi phải giữ field/rule/reason rõ.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/validation-pipeline/phases/04-error-aggregation.md b/docs/validation-pipeline/phases/04-error-aggregation.md
+diff --git a/tests/Unit/Labs/ValidationPipeline/DomainExampleTest.php b/tests/Unit/Labs/ValidationPipeline/DomainExampleTest.php
 new file mode 100644
-index 0000000..6e70af4
+index 0000000..91b15d5
 --- /dev/null
-+++ b/docs/validation-pipeline/phases/04-error-aggregation.md
-@@ -0,0 +1,46 @@
-+# Phase 4 — Error Aggregation
-+
-+## Requirement
-+
-+Aggregate structured violations + severity.
-+
-+## Context
-+
-+Bài toán: **Data Validation nhiều bước**.
-+
-+Invariant xuyên suốt:
-+
-+> Dữ liệu chỉ được xử lý khi tất cả invariant bắt buộc pass; lỗi phải giữ field/rule/reason rõ.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Error Aggregation**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Error Aggregation]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
++++ b/tests/Unit/Labs/ValidationPipeline/DomainExampleTest.php
+@@ -0,0 +1,10 @@
++<?php
++namespace Tests\Unit\Labs\ValidationPipeline;
++use App\Labs\ValidationPipeline\Violation;
++use App\Labs\ValidationPipeline\Specification;
++use App\Labs\ValidationPipeline\EmailRequiredSpec;
++use App\Labs\ValidationPipeline\ValidationPipeline;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $v=(new ValidationPipeline([new EmailRequiredSpec()]))->validate(['email'=>'bad']); $this->assertCount(1,$v); $this->assertSame('invalid_email',$v[0]->reason); }
++}
 diff --git a/tests/Unit/Labs/ValidationPipeline/ValidationPipelineDesignTest.php b/tests/Unit/Labs/ValidationPipeline/ValidationPipelineDesignTest.php
 index 39ac954..87f565c 100644
 --- a/tests/Unit/Labs/ValidationPipeline/ValidationPipelineDesignTest.php

@@ -3,9 +3,9 @@ index 1dbb775..f58f39c 100644
 --- a/app/Labs/ValidationPipeline/ValidationPipelineDesign.php
 +++ b/app/Labs/ValidationPipeline/ValidationPipelineDesign.php
 @@ -2,17 +2,37 @@
-
+ 
  namespace App\Labs\ValidationPipeline;
-
+ 
 +interface ValidationPipelineRule
 +{
 +    public function supports(array $context): bool;
@@ -45,82 +45,8 @@ index 1dbb775..f58f39c 100644
 +        }
 +        return $this->rule->apply($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/validation-pipeline/CHANGELOG.md b/docs/validation-pipeline/CHANGELOG.md
-index 8dc8450..60e592c 100644
---- a/docs/validation-pipeline/CHANGELOG.md
-+++ b/docs/validation-pipeline/CHANGELOG.md
-@@ -13,3 +13,17 @@ Validation trong một service.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 2 — `validation-pipeline/specifications`
-+
-+### Requirement
-+
-+Mỗi business invariant thành specification.
-+
-+### Decision
-+
-+Áp dụng **Specifications** để xử lý pressure của phase này mà vẫn giữ invariant: Dữ liệu chỉ được xử lý khi tất cả invariant bắt buộc pass; lỗi phải giữ field/rule/reason rõ.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/validation-pipeline/phases/02-specifications.md b/docs/validation-pipeline/phases/02-specifications.md
-new file mode 100644
-index 0000000..8398ed3
---- /dev/null
-+++ b/docs/validation-pipeline/phases/02-specifications.md
-@@ -0,0 +1,46 @@
-+# Phase 2 — Specifications
-+
-+## Requirement
-+
-+Mỗi business invariant thành specification.
-+
-+## Context
-+
-+Bài toán: **Data Validation nhiều bước**.
-+
-+Invariant xuyên suốt:
-+
-+> Dữ liệu chỉ được xử lý khi tất cả invariant bắt buộc pass; lỗi phải giữ field/rule/reason rõ.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Specifications**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Specifications]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
 diff --git a/tests/Unit/Labs/ValidationPipeline/ValidationPipelineDesignTest.php b/tests/Unit/Labs/ValidationPipeline/ValidationPipelineDesignTest.php
 index 342b993..21bd173 100644
 --- a/tests/Unit/Labs/ValidationPipeline/ValidationPipelineDesignTest.php
