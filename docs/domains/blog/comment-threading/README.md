@@ -1,6 +1,6 @@
 # Comment Threading
 
-> **Domain:** Blog · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `comment-threading`
+> **Domain:** Blog · **Mức độ:** Level 1 · **Phase:** `final` · **Lab key:** `comment-threading`
 
 ## Bài toán thực tế
 
