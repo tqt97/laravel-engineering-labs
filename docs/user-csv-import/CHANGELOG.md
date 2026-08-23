@@ -41,3 +41,17 @@ Cho phép CSV/delimiter/parser khác nhau.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 4 — `user-csv-import/row-pipeline`
+
+### Requirement
+
+Validate → normalize → map → persist theo pipeline.
+
+### Decision
+
+Áp dụng **Row Pipeline** để xử lý pressure của phase này mà vẫn giữ invariant: Một row invalid không được âm thầm biến thành user sai; mỗi row phải có result/error xác định.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
