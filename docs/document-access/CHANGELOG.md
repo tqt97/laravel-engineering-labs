@@ -13,3 +13,17 @@ Kiểm tra role trực tiếp.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 2 — `document-access/access-policy`
+
+### Requirement
+
+Đưa authorization vào policy.
+
+### Decision
+
+Áp dụng **Access Policy** để xử lý pressure của phase này mà vẫn giữ invariant: Mọi truy cập tài liệu phải qua cùng authorization boundary; deny rule bắt buộc không được bị rule sau ghi đè.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
