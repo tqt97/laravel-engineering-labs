@@ -1,0 +1,15 @@
+# Changelog — User Onboarding nhiều bước
+
+## Phase 1 — `user-onboarding/linear-baseline`
+
+### Requirement
+
+Chạy các bước tuần tự.
+
+### Decision
+
+Áp dụng **Linear baseline** để xử lý pressure của phase này mà vẫn giữ invariant: Không được đánh dấu completed nếu còn required step; resume phải tiếp tục từ state đã persist.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
