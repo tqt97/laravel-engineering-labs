@@ -1,6 +1,6 @@
 # Data Retention & Purge
 
-> **Curriculum:** `data-retention` · **Phase:** `Hard delete baseline` · **Branch:** `feat/data-retention/hard-delete-baseline`
+> **Curriculum:** `data-retention` · **Phase:** `Retention policy` · **Branch:** `feat/data-retention/retention-policy`
 
 README này chỉ mô tả bài toán **Data Retention & Purge**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Giữ dữ liệu mãi gây compliance/storage cost; hard delete ngay làm mất
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/data-retention/retention-policy`.
+- Phase trước: `feat/data-retention/hard-delete-baseline`.
+- Phase tiếp theo: `feat/data-retention/legal-hold`.
 
 ## Tài liệu
 
@@ -42,7 +42,7 @@ php artisan test --filter=DataRetention
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/data-retention/hard-delete-baseline
+git checkout feat/data-retention/retention-policy
 composer install
 npm install
 cp .env.example .env

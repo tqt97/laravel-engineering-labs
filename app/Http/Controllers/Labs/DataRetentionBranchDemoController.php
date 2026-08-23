@@ -9,6 +9,6 @@ final class DataRetentionBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('data-retention.index', ['title' => 'Data Retention', 'branch' => 'feat/data-retention/hard-delete-baseline', 'phase' => 'hard-delete-baseline', 'feature' => config('data-retention')]);
+        return view('data-retention.index', ['title' => 'Data Retention', 'branch' => 'feat/data-retention/retention-policy', 'phase' => 'retention-policy', 'feature' => config('data-retention')]);
     }
 }

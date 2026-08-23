@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/data-retention/hard-delete-baseline`
-- Phase: `hard-delete-baseline`
+- Branch: `feat/data-retention/retention-policy`
+- Phase: `retention-policy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
