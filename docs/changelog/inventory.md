@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/inventory/repository-boundary`
 - **Branch hiện tại:** `feat/inventory/specification`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 4. `reservation`
+
+- **Commit:** `feat(inventory): separate reservation from final stock deduction`
+- **Requirement/Pressure:** Reservation giảm thời gian giữ transaction và model pending stock.
+- **Branch trước:** `feat/inventory/specification`
+- **Branch hiện tại:** `feat/inventory/reservation`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
