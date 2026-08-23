@@ -1,6 +1,6 @@
-# CDN signed URL rotation — invariant-safe
+# CDN signed URL rotation — final
 
-> **Level 3** · branch `feat/cdn-signed-url-rotation/invariant-safe`
+> **Level 3** · branch `feat/cdn-signed-url-rotation/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ key version/grace period
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/cdn-signed-url-rotation/baseline`
-- Next: `feat/cdn-signed-url-rotation/final`
+- Previous: `feat/cdn-signed-url-rotation/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
