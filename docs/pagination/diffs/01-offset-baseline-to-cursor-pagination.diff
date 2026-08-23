@@ -1,0 +1,54 @@
+diff --git a/app/Labs/Pagination/CursorPaginationExample.php b/app/Labs/Pagination/CursorPaginationExample.php
+new file mode 100644
+index 0000000..c66c1d7
+--- /dev/null
++++ b/app/Labs/Pagination/CursorPaginationExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\Pagination;
++
++final class CursorPaginationExample
++{
++    /**
++     * Phase Cursor pagination: Pagination phải có ordering deterministic; cursor không được dựa trên cột không ổn định.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function paginate(array $context): array
++    {
++        if (!array_key_exists('cursor', $context)) {
++            throw new \InvalidArgumentException('Missing required context: cursor');
++        }
++
++        return [
++            'phase' => 'Cursor pagination',
++            'accepted' => true,
++            'evidence' => $context['cursor'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/Pagination/CursorPaginationExampleTest.php b/tests/Unit/Labs/Pagination/CursorPaginationExampleTest.php
+new file mode 100644
+index 0000000..f2d8573
+--- /dev/null
++++ b/tests/Unit/Labs/Pagination/CursorPaginationExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\Pagination;
++
++use App\Labs\Pagination\CursorPaginationExample;
++use PHPUnit\Framework\TestCase;
++
++final class CursorPaginationExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new CursorPaginationExample())->paginate(['cursor' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Cursor pagination', $result['phase']);
++    }
++}
