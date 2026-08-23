@@ -3,9 +3,9 @@ index 24f6eac..4f5f683 100644
 --- a/app/Labs/UserCsvImport/UserCsvImportDesign.php
 +++ b/app/Labs/UserCsvImport/UserCsvImportDesign.php
 @@ -2,17 +2,37 @@
-
+ 
  namespace App\Labs\UserCsvImport;
-
+ 
 +interface UserCsvImportRule
 +{
 +    public function supports(array $context): bool;
@@ -45,82 +45,8 @@ index 24f6eac..4f5f683 100644
 +        }
 +        return $this->rule->apply($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/user-csv-import/CHANGELOG.md b/docs/user-csv-import/CHANGELOG.md
-index 1b02a61..877bd64 100644
---- a/docs/user-csv-import/CHANGELOG.md
-+++ b/docs/user-csv-import/CHANGELOG.md
-@@ -13,3 +13,17 @@
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 2 — `user-csv-import/template-method`
-+
-+### Requirement
-+
-+Chuẩn hóa lifecycle import.
-+
-+### Decision
-+
-+Áp dụng **Template Method** để xử lý pressure của phase này mà vẫn giữ invariant: Một row invalid không được âm thầm biến thành user sai; mỗi row phải có result/error xác định.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/user-csv-import/phases/02-template-method.md b/docs/user-csv-import/phases/02-template-method.md
-new file mode 100644
-index 0000000..3fb0910
---- /dev/null
-+++ b/docs/user-csv-import/phases/02-template-method.md
-@@ -0,0 +1,46 @@
-+# Phase 2 — Template Method
-+
-+## Requirement
-+
-+Chuẩn hóa lifecycle import.
-+
-+## Context
-+
-+Bài toán: **Import user từ CSV**.
-+
-+Invariant xuyên suốt:
-+
-+> Một row invalid không được âm thầm biến thành user sai; mỗi row phải có result/error xác định.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Template Method**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Template Method]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
 diff --git a/tests/Unit/Labs/UserCsvImport/UserCsvImportDesignTest.php b/tests/Unit/Labs/UserCsvImport/UserCsvImportDesignTest.php
 index 9bec522..472b179 100644
 --- a/tests/Unit/Labs/UserCsvImport/UserCsvImportDesignTest.php

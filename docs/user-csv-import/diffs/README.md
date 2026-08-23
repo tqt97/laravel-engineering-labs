@@ -1,6 +1,6 @@
-# Patch artifacts — Import user từ CSV
+# Patch artifacts — user-csv-import
 
-Các file `.diff` được generate trực tiếp bằng `git diff` giữa hai branch liên tiếp.
+Patch chỉ chứa thay đổi **code + test** (`app/`, `tests/`) giữa hai branch liên tiếp để tránh self-reference từ chính file tài liệu.
 
 - `01-csv-baseline-to-template-method.diff`: `feat/user-csv-import/csv-baseline` → `feat/user-csv-import/template-method`
 - `02-template-method-to-parser-strategy.diff`: `feat/user-csv-import/template-method` → `feat/user-csv-import/parser-strategy`
