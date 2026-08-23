@@ -186,3 +186,24 @@ Mục tiêu của **Import user từ CSV** không phải thuộc lòng **Templat
 
 - Thiết kế persistence: [`docs/user-csv-import/database.md`](docs/user-csv-import/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/user-csv-import`.
+
+- Controller: `app/Http/Controllers/Labs/UserCsvImportDemoController.php`
+- View: `resources/views/user-csv-import/index.blade.php`
+- CSS: `resources/css/features/user-csv-import.css`
+- JavaScript: `resources/js/features/user-csv-import.js`
+- Config: `config/user-csv-import.php`
+- ENV prefix: `LAB_USER_CSV_IMPORT_*`
+- Database: `docs/user-csv-import/database.md`
+- Hướng dẫn triển khai: `docs/user-csv-import/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
