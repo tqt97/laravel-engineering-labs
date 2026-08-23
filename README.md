@@ -1,6 +1,6 @@
 # Search indexing async
 
-> Curriculum trung cấp · `feat/async-search-index/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/async-search-index/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/async-search-index`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/async-search-index/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/async-search-index/invariant-safe`
+- Branch hiện tại: `feat/async-search-index/invariant-safe`
+- Branch trước: `feat/async-search-index/baseline`
+- Branch sau: `feat/async-search-index/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/async-search-index/README.md` trên final branch.
 
