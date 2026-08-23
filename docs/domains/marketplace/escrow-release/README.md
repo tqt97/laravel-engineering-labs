@@ -99,3 +99,8 @@ git diff feat/domain-marketplace/escrow-release/invariant-safe..feat/domain-mark
 3. Retry/concurrency có tạo duplicate side effect không?
 4. Evidence nào chứng minh giải pháp final thực sự giữ invariant?
 5. Khi nào thiết kế này là over-engineering?
+
+
+## Kết hợp trong product journey
+
+Bài này không nên học cô lập. Sau khi hiểu invariant riêng, đọc [`../integration-guide.md`](../integration-guide.md) để biết output/state của `escrow-release` kết hợp với các capability khác trong domain như thế nào, boundary nào nên synchronous, boundary nào nên event/outbox và failure nào cần reconciliation. Xem thêm [`../architecture.md`](../architecture.md) và [`../training-guide.md`](../training-guide.md).

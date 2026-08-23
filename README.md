@@ -530,3 +530,24 @@ Email: `quoctuanit2018@gmail.com`
 ## License
 
 MIT.
+
+## Domain Depth — học cách kết hợp capability
+
+Ngoài các case độc lập, repo có tầng **Domain Depth** để ghép nhiều bài thành product journey thực tế. Mỗi domain có architecture map, integration guide và trainer guide; mục tiêu là học ownership, transaction boundary, event/outbox, idempotency, projection, reconciliation và failure evidence xuyên nhiều capability.
+
+| Domain | Journey guide |
+|---|---|
+| E-commerce | `docs/domains/ecommerce/integration-guide.md` |
+| Blog/CMS | `docs/domains/blog/integration-guide.md` |
+| Realtime | `docs/domains/realtime/integration-guide.md` |
+| Sportsbook | `docs/domains/sportsbook/integration-guide.md` |
+| SaaS | `docs/domains/saas/integration-guide.md` |
+| Marketplace | `docs/domains/marketplace/integration-guide.md` |
+| Logistics | `docs/domains/logistics/integration-guide.md` |
+| Healthcare | `docs/domains/healthcare/integration-guide.md` |
+| Education | `docs/domains/education/integration-guide.md` |
+| Social | `docs/domains/social/integration-guide.md` |
+| Finance | `docs/domains/finance/integration-guide.md` |
+| Media/Streaming | `docs/domains/media/integration-guide.md` |
+
+Bắt đầu tại `docs/domains/domain-depth-guide.md`. Các `DomainDepth/*JourneyLab` trên `main` cung cấp failure injection ở cấp journey để dùng khi thuyết trình; chúng không thay thế integration test thật của từng capability.

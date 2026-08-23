@@ -1,0 +1,36 @@
+# Education / LMS — Architecture Map
+
+## Capability map
+
+```mermaid
+flowchart LR
+ C1[Course Enrollment Capacity]
+ C2[Quiz Attempt State]
+ C3[Assignment Deadline]
+ C4[Grade Publication]
+ C1 --> C2
+ C2 --> C3
+ C3 --> C4
+```
+
+## Boundary rule
+
+- HTTP/UI là adapter, không sở hữu invariant.
+- Application layer điều phối use case.
+- Domain/database giữ deterministic invariant.
+- Queue/external integration có retry + idempotency + evidence.
+- Projection phục vụ read model, không trở thành source of truth ngầm.
+
+## Architecture evolution
+
+```text
+CRUD baseline
+  ↓ pressure
+Explicit invariant
+  ↓ concurrency/retry
+Transactional + idempotent boundary
+  ↓ async/external
+Outbox / queue / reconciliation
+  ↓ scale/ownership pressure
+Module boundary / projection / service split khi thực sự cần
+```

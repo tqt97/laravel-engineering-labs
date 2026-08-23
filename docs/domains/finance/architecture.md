@@ -1,0 +1,36 @@
+# Finance / Accounting — Architecture Map
+
+## Capability map
+
+```mermaid
+flowchart LR
+ C1[Expense Approval]
+ C2[Wallet Ledger]
+ C3[Bank Reconciliation]
+ C4[Monthly Accounting Close]
+ C1 --> C2
+ C2 --> C3
+ C3 --> C4
+```
+
+## Boundary rule
+
+- HTTP/UI là adapter, không sở hữu invariant.
+- Application layer điều phối use case.
+- Domain/database giữ deterministic invariant.
+- Queue/external integration có retry + idempotency + evidence.
+- Projection phục vụ read model, không trở thành source of truth ngầm.
+
+## Architecture evolution
+
+```text
+CRUD baseline
+  ↓ pressure
+Explicit invariant
+  ↓ concurrency/retry
+Transactional + idempotent boundary
+  ↓ async/external
+Outbox / queue / reconciliation
+  ↓ scale/ownership pressure
+Module boundary / projection / service split khi thực sự cần
+```

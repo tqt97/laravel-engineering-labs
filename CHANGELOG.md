@@ -98,3 +98,10 @@ Tất cả thay đổi đáng chú ý của Laravel Engineering Lab được ghi
 ## Domain expansion — 48 case studies
 - Thêm 12 domain phổ biến, mỗi domain 4 case từ cơ bản đến kiến trúc/reliability.
 - Mỗi case có executable lab, UI, config/env, test, docs và database decision.
+
+## 2026-08-23 — Domain Depth Integration
+
+- Thêm Domain Depth cho 12 domain với architecture map, integration guide và trainer guide.
+- Thêm 12 executable journey labs để minh họa duplicate, timeout-after-commit, out-of-order và concurrent command xuyên capability.
+- Chuẩn hóa quy tắc kết hợp: application contract, outbox/queue, idempotent consumer, read projection, reconciliation và correlation evidence.
+- Bổ sung hướng dẫn workshop, transaction/data ownership, merge-to-main và production review cho từng domain.
