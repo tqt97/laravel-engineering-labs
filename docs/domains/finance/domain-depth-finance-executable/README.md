@@ -57,3 +57,10 @@ Mở Lab Portal, tìm **Finance Cross-Capability System** rồi lần lượt ch
 - `tests/Feature/DomainDepth/Executable/FinanceExecutableLabTest.php`
 
 Xem thêm `architecture.md`, `implementation-guide.md`, `database.md`, `failure-playbook.md`, `training-guide.md`.
+
+## Tài liệu vận hành
+
+- `configuration.md` — ENV/config.
+- `queue-and-reconciliation.md` — queue, retry, unknown outcome.
+- `deployment-guide.md` — deploy/rollback/monitoring.
+- `review-checklist.md` — quality gate.
