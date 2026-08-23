@@ -37,3 +37,24 @@ git diff feat/soft-delete-lifecycle/delete-baseline..feat/soft-delete-lifecycle/
 ```bash
 php artisan test --filter=SoftDeleteLifecycle
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/soft-delete-lifecycle/delete-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/soft-delete-lifecycle`
+- Docs: `docs/soft-delete-lifecycle/README.md`
+- Implementation: `docs/soft-delete-lifecycle/implementation-guide.md`
+- Database: `docs/soft-delete-lifecycle/database.md`
+- Deployment: `docs/soft-delete-lifecycle/deployment-guide.md`
+- Review: `docs/soft-delete-lifecycle/review-checklist.md`
