@@ -1,16 +1,16 @@
 # README — Multi-channel Notification
 
-> **Curriculum:** `notification` · **Phase hiện tại:** `registry` · **Branch:** `feat/notification/registry`
+> **Curriculum:** `notification` · **Phase hiện tại:** `multi-channel` · **Branch:** `feat/notification/multi-channel`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/notification/container`.
-- Phase tiếp theo: `feat/notification/multi-channel`.
+- Phase trước: `feat/notification/registry`.
+- Phase tiếp theo: `feat/notification/routing`.
 
 ```bash
-git diff feat/notification/container..feat/notification/registry -- app tests database
+git diff feat/notification/registry..feat/notification/multi-channel -- app tests database
 ```
 
 ---
