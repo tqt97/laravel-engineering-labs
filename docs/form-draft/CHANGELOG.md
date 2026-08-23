@@ -7,3 +7,10 @@
 - Code: `app/Labs/FormDraft`.
 - Test: `tests/Unit/Labs/FormDraft`.
 
+## Phase 2 — `feat/form-draft/version-column`
+
+- Requirement: Version column.
+- Invariant: Update chỉ thành công khi version client dựa trên vẫn là version hiện tại.
+- Code: `app/Labs/FormDraft`.
+- Test: `tests/Unit/Labs/FormDraft`.
+
