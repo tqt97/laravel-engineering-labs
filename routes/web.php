@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\DistributedOrderDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/distributed-order', \App\Http\Controllers\Labs\DistributedOrderBranchDemoController::class)->name('labs.distributed-order.index');
+Route::redirect('/', '/labs/distributed-order');
+Route::get('/labs/distributed-order', DistributedOrderDemoController::class)->name('labs.distributed-order.index');

@@ -1,0 +1,103 @@
+diff --git a/app/Labs/DistributedOrder/ReserveInventoryStep.php b/app/Labs/DistributedOrder/ReserveInventoryStep.php
+new file mode 100644
+index 0000000..d2de379
+--- /dev/null
++++ b/app/Labs/DistributedOrder/ReserveInventoryStep.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\DistributedOrder;
++
++final class ReserveInventoryStep implements SagaStep { public function execute(array &$c): void {$c['inventory']='reserved';} public function compensate(array &$c): void {$c['inventory']='released';} }
+diff --git a/app/Labs/DistributedOrder/SagaStep.php b/app/Labs/DistributedOrder/SagaStep.php
+new file mode 100644
+index 0000000..a0bcb81
+--- /dev/null
++++ b/app/Labs/DistributedOrder/SagaStep.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\DistributedOrder;
++
++interface SagaStep { public function execute(array &$context): void; public function compensate(array &$context): void; }
+diff --git a/docs/changelog/distributed-order.md b/docs/changelog/distributed-order.md
+index e526b83..5b6a37f 100644
+--- a/docs/changelog/distributed-order.md
++++ b/docs/changelog/distributed-order.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/distributed-order/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `saga-steps`
++
++- **Commit:** `refactor(saga): model checkout as explicit saga steps`
++- **Requirement/Pressure:** Mỗi step có forward action và compensation.
++- **Branch trước:** `feat/distributed-order/baseline`
++- **Branch hiện tại:** `feat/distributed-order/saga-steps`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/distributed-order/CHANGELOG.md b/docs/distributed-order/CHANGELOG.md
+index e526b83..5b6a37f 100644
+--- a/docs/distributed-order/CHANGELOG.md
++++ b/docs/distributed-order/CHANGELOG.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/distributed-order/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `saga-steps`
++
++- **Commit:** `refactor(saga): model checkout as explicit saga steps`
++- **Requirement/Pressure:** Mỗi step có forward action và compensation.
++- **Branch trước:** `feat/distributed-order/baseline`
++- **Branch hiện tại:** `feat/distributed-order/saga-steps`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/distributed-order/phases/02-saga-steps.md b/docs/distributed-order/phases/02-saga-steps.md
+new file mode 100644
+index 0000000..b61104b
+--- /dev/null
++++ b/docs/distributed-order/phases/02-saga-steps.md
+@@ -0,0 +1,18 @@
++# Phase 2 — saga-steps
++
++## Requirement / Pressure
++
++Mỗi step có forward action và compensation.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/distributed-order/baseline..feat/distributed-order/saga-steps
++```
+diff --git a/tests/Unit/Labs/DistributedOrder/Phase2Test.php b/tests/Unit/Labs/DistributedOrder/Phase2Test.php
+new file mode 100644
+index 0000000..e797f04
+--- /dev/null
++++ b/tests/Unit/Labs/DistributedOrder/Phase2Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\DistributedOrder;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase2Test extends TestCase
++{
++    public function test_saga_steps_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Mỗi step có forward action và compensation.');
++    }
++}

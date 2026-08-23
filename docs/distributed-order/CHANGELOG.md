@@ -33,3 +33,17 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/distributed-order/compensation`
 - **Branch hiện tại:** `feat/distributed-order/process-manager`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 5. `idempotent-messages`
+
+- **Commit:** `feat(saga): make saga message handling idempotent`
+- **Requirement/Pressure:** Message duplicate/out-of-order không được tạo side effect lặp.
+- **Branch trước:** `feat/distributed-order/process-manager`
+- **Branch hiện tại:** `feat/distributed-order/idempotent-messages`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+
+## Unreleased — Full-stack demo surface
+
+- Bổ sung Blade view, CSS/JS riêng, controller/route, config/env và feature page test.
+- Bổ sung implementation guide từ cấu trúc đến lưu ý production.

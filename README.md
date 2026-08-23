@@ -1,16 +1,16 @@
 # README — Distributed Order / Saga
 
-> **Curriculum:** `distributed-order` · **Phase hiện tại:** `process-manager` · **Branch:** `feat/distributed-order/process-manager`
+> **Curriculum:** `distributed-order` · **Phase hiện tại:** `idempotent-messages` · **Branch:** `feat/distributed-order/idempotent-messages`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/distributed-order/compensation`.
-- Phase tiếp theo: `feat/distributed-order/idempotent-messages`.
+- Phase trước: `feat/distributed-order/process-manager`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/distributed-order/compensation..feat/distributed-order/process-manager -- app tests database
+git diff feat/distributed-order/process-manager..feat/distributed-order/idempotent-messages -- app tests database
 ```
 
 ---
@@ -273,11 +273,37 @@ php artisan test
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/distributed-order/database.md`](docs/distributed-order/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/distributed-order`.
+
+- Controller: `app/Http/Controllers/Labs/DistributedOrderDemoController.php`
+- View: `resources/views/distributed-order/index.blade.php`
+- CSS: `resources/css/features/distributed-order.css`
+- JavaScript: `resources/js/features/distributed-order.js`
+- Config: `config/distributed-order.php`
+- ENV prefix: `LAB_DISTRIBUTED_ORDER_*`
+- Database: `docs/distributed-order/database.md`
+- Hướng dẫn triển khai: `docs/distributed-order/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/distributed-order/process-manager
+git checkout feat/distributed-order/idempotent-messages
 composer install
 npm install
 cp .env.example .env

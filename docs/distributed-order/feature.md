@@ -230,3 +230,15 @@ Mỗi mốc nên trình bày theo 7 câu hỏi:
 Người học không cần nhớ tên pattern. Người học phải có khả năng nhìn requirement/failure và nói được:
 
 > “Axis of change nằm ở đâu, state owner là ai, invariant nào phải được bảo vệ, failure boundary ở đâu, và abstraction nào là nhỏ nhất nhưng đủ để giải quyết nó.”
+
+## 16. Verification trên branch cuối
+
+```bash
+git checkout feat/distributed-order/idempotent-messages
+find app/Labs tests/Unit/Labs -name '*.php' -print0 | xargs -0 -n1 php -l
+composer install
+php artisan test
+./vendor/bin/pint --test
+```
+
+Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
