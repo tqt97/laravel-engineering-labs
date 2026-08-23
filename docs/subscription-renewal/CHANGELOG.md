@@ -21,3 +21,10 @@
 - Code: `app/Labs/SubscriptionRenewal`.
 - Test: `tests/Unit/Labs/SubscriptionRenewal`.
 
+## Phase 4 — `feat/subscription-renewal/dunning-policy`
+
+- Requirement: Dunning policy.
+- Invariant: Một billing period chỉ được charge thành công tối đa một lần; state transition phải monotonic theo renewal attempt.
+- Code: `app/Labs/SubscriptionRenewal`.
+- Test: `tests/Unit/Labs/SubscriptionRenewal`.
+
