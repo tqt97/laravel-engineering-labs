@@ -1,3 +1,3 @@
 # Factory — Email Verification
 
-Phase `token-baseline` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
+Phase `hashed-expiring-token` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.

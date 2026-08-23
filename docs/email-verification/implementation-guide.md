@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/email-verification/token-baseline`
-- Phase: `token-baseline`
+- Branch: `feat/email-verification/hashed-expiring-token`
+- Phase: `hashed-expiring-token`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

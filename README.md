@@ -1,6 +1,6 @@
 # Email Verification Token Lifecycle
 
-> **Curriculum:** `email-verification` · **Phase:** `Token baseline` · **Branch:** `feat/email-verification/token-baseline`
+> **Curriculum:** `email-verification` · **Phase:** `Hashed expiring token` · **Branch:** `feat/email-verification/hashed-expiring-token`
 
 README này chỉ mô tả bài toán **Email Verification Token Lifecycle**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Token plaintext, không expiry hoặc resend vô hạn làm yếu security và U
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/email-verification/hashed-expiring-token`.
+- Phase trước: `feat/email-verification/token-baseline`.
+- Phase tiếp theo: `feat/email-verification/resend-throttle`.
 
 ## Tài liệu
 
@@ -42,7 +42,7 @@ php artisan test --filter=EmailVerification
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/email-verification/token-baseline
+git checkout feat/email-verification/hashed-expiring-token
 composer install
 npm install
 cp .env.example .env

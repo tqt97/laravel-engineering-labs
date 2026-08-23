@@ -1,6 +1,6 @@
 # Review checklist — Email Verification
 
-- [ ] README đúng phase `token-baseline`, không leak solution phase sau.
+- [ ] README đúng phase `hashed-expiring-token`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

@@ -7,3 +7,10 @@
 - Code: `app/Labs/EmailVerification`.
 - Test: `tests/Unit/Labs/EmailVerification`.
 
+## Phase 2 — `feat/email-verification/hashed-expiring-token`
+
+- Requirement: Hashed expiring token.
+- Invariant: Token chỉ dùng một lần, có expiry, lưu hash và resend bị throttle.
+- Code: `app/Labs/EmailVerification`.
+- Test: `tests/Unit/Labs/EmailVerification`.
+
