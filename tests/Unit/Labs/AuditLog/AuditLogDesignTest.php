@@ -11,7 +11,7 @@ final class AuditLogDesignTest extends TestCase
     {
         $design = new AuditLogDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('inline-baseline', $result['phase']);
+        $this->assertSame('domain-observer', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }
