@@ -21,3 +21,10 @@
 - Code: `app/Labs/OrderNumber`.
 - Test: `tests/Unit/Labs/OrderNumber`.
 
+## Phase 4 — `feat/order-number/format-strategy`
+
+- Requirement: Format strategy.
+- Invariant: Sequence allocation phải atomic; format hiển thị không được quyết định uniqueness.
+- Code: `app/Labs/OrderNumber`.
+- Test: `tests/Unit/Labs/OrderNumber`.
+

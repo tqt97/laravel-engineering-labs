@@ -1,6 +1,6 @@
 # Sinh mã đơn hàng an toàn
 
-> **Curriculum:** `order-number` · **Phase:** `Atomic allocation` · **Branch:** `feat/order-number/atomic-allocation`
+> **Curriculum:** `order-number` · **Phase:** `Format strategy` · **Branch:** `feat/order-number/format-strategy`
 
 README này chỉ mô tả bài toán **Sinh mã đơn hàng an toàn**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,18 +18,19 @@ COUNT(*) + 1 hoặc max(id)+1 tạo duplicate dưới concurrency.
 
 ## Điều hướng
 
-- Phase trước: `feat/order-number/sequence-row`.
-- Phase tiếp theo: `feat/order-number/format-strategy`.
+- Phase trước: `feat/order-number/atomic-allocation`.
+- Đây là phase cuối hiện tại.
 
 ## Tài liệu
 
 - Full feature guide: [`docs/order-number/README.md`](docs/order-number/README.md).
 - Changelog: [`docs/order-number/CHANGELOG.md`](docs/order-number/CHANGELOG.md).
+- Database: [`docs/order-number/database.md`](docs/order-number/database.md)
 
 ## Diff
 
 ```bash
-git diff feat/order-number/sequence-row..feat/order-number/atomic-allocation -- app tests database
+git diff feat/order-number/atomic-allocation..feat/order-number/format-strategy -- app tests database
 ```
 
 ## Test
