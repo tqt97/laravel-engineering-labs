@@ -1,6 +1,6 @@
 # Config rollout theo tenant
 
-> Curriculum trung cấp · `feat/tenant-config-rollout/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/tenant-config-rollout/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/tenant-config-rollout`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/tenant-config-rollout/invariant-safe`
-- Branch trước: `feat/tenant-config-rollout/baseline`
-- Branch sau: `feat/tenant-config-rollout/final`
+- Branch hiện tại: `feat/tenant-config-rollout/final`
+- Branch trước: `feat/tenant-config-rollout/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/tenant-config-rollout/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/tenant-config-rollout`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/tenant-config-rollout/invariant-safe
+git checkout feat/tenant-config-rollout/final
 composer install
 npm install
 cp .env.example .env
