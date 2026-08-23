@@ -181,3 +181,24 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Upload & xử lý ảnh / file** không phải thuộc lòng **Strategy, Pipeline, Adapter**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/media-upload/local-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/media-upload`
+- Docs: `docs/media-upload/README.md`
+- Implementation: `docs/media-upload/implementation-guide.md`
+- Database: `docs/media-upload/database.md`
+- Deployment: `docs/media-upload/deployment-guide.md`
+- Review: `docs/media-upload/review-checklist.md`
