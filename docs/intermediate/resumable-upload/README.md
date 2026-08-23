@@ -1,7 +1,7 @@
 # Resumable Upload
 
-Branch: `feat/resumable-upload/baseline`  
-Phase: `baseline`
+Branch: `feat/resumable-upload/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 

@@ -9,6 +9,6 @@ final class ResumableUploadBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('resumable-upload.index', ['title' => 'Resumable Upload', 'branch' => 'feat/resumable-upload/baseline', 'phase' => 'baseline', 'feature' => config('lab-resumable-upload')]);
+        return view('resumable-upload.index', ['title' => 'Resumable Upload', 'branch' => 'feat/resumable-upload/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-resumable-upload')]);
     }
 }

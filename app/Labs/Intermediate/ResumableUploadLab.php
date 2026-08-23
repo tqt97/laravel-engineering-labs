@@ -25,9 +25,8 @@ final class ResumableUploadLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $total=$this->int($input,'total_chunks',5,1,1000);$received=$this->int($input,'received_chunks',3,0,$total);$checksum=$this->str($input,'checksum','ok');$ev=[];
+        if($checksum!=='ok'){$ev[]=LabEvidence::row('checksum','rejected','Chunk checksum sai; không được mark committed.');return LabEvidence::result('checksum_failed',['committed'=>$received,'total'=>$total],$ev);}
+        $ev[]=LabEvidence::row('manifest','success','Server chỉ yêu cầu upload các chunk còn thiếu.',['missing'=>$total-$received]);$complete=$received===$total;$ev[]=LabEvidence::row('finalize',$complete?'success':'pending',$complete?'Đủ chunk, có thể finalize atomically.':'Chưa đủ chunk, giữ upload session để resume.');return LabEvidence::result($complete?'complete':'resumable',['received'=>$received,'missing'=>$total-$received,'progress'=>round($received/$total*100,1).'%'],$ev);
     }
 }
