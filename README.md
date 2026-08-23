@@ -1,6 +1,6 @@
-# GDPR erase vs legal hold — invariant-safe
+# GDPR erase vs legal hold — final
 
-> **Level 3** · branch `feat/gdpr-erase-vs-legal-hold/invariant-safe`
+> **Level 3** · branch `feat/gdpr-erase-vs-legal-hold/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ retention policy, anonymization
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/gdpr-erase-vs-legal-hold/baseline`
-- Next: `feat/gdpr-erase-vs-legal-hold/final`
+- Previous: `feat/gdpr-erase-vs-legal-hold/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
