@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/order-workflow/baseline`
 - **Branch hiện tại:** `feat/order-workflow/state-machine`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 3. `commands`
+
+- **Commit:** `refactor(order-workflow): express order actions as commands`
+- **Requirement/Pressure:** Command tách intent khỏi transport/controller.
+- **Branch trước:** `feat/order-workflow/state-machine`
+- **Branch hiện tại:** `feat/order-workflow/commands`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
