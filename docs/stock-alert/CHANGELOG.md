@@ -14,3 +14,10 @@
 - Code: `app/Labs/StockAlert`.
 - Test: `tests/Unit/Labs/StockAlert`.
 
+## Phase 3 — `feat/stock-alert/debounce-state`
+
+- Requirement: Debounce state.
+- Invariant: Một threshold crossing chỉ tạo một alert cho đến khi stock recovery rồi crossing lại.
+- Code: `app/Labs/StockAlert`.
+- Test: `tests/Unit/Labs/StockAlert`.
+
