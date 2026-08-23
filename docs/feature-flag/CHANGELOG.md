@@ -13,3 +13,17 @@ Flag boolean toàn hệ thống.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 2 — `feature-flag/evaluation-strategy`
+
+### Requirement
+
+Tách cách evaluate.
+
+### Decision
+
+Áp dụng **Evaluation Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: Cùng flag + actor + configuration phải cho quyết định deterministic trong cùng version cấu hình.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.

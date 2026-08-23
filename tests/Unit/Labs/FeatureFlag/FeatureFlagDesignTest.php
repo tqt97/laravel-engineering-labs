@@ -11,7 +11,7 @@ final class FeatureFlagDesignTest extends TestCase
     {
         $design = new FeatureFlagDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('boolean-baseline', $result['phase']);
+        $this->assertSame('evaluation-strategy', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }
