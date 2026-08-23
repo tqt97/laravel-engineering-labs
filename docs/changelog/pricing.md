@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/pricing/baseline`
 - **Branch hiện tại:** `feat/pricing/discount-strategy`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 3. `specification`
+
+- **Commit:** `feat(pricing): add discount eligibility specifications`
+- **Requirement/Pressure:** Eligibility là predicate business cần tái sử dụng/test.
+- **Branch trước:** `feat/pricing/discount-strategy`
+- **Branch hiện tại:** `feat/pricing/specification`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
