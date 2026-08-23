@@ -181,3 +181,8 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Rate Limit theo gói user** không phải thuộc lòng **Strategy, Policy**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/plan-rate-limit/database.md`](docs/plan-rate-limit/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
