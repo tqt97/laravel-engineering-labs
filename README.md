@@ -1,6 +1,6 @@
-# Warehouse allocation — invariant-safe
+# Warehouse allocation — final
 
-> **Level 2** · branch `feat/warehouse-allocation/invariant-safe`
+> **Level 2** · branch `feat/warehouse-allocation/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Strategy, Specification
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/warehouse-allocation/baseline`
-- Next: `feat/warehouse-allocation/final`
+- Previous: `feat/warehouse-allocation/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
