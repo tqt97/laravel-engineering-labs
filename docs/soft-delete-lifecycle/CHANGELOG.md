@@ -21,3 +21,10 @@
 - Code: `app/Labs/SoftDeleteLifecycle`.
 - Test: `tests/Unit/Labs/SoftDeleteLifecycle`.
 
+## Phase 4 — `feat/soft-delete-lifecycle/retention-purge`
+
+- Requirement: Retention purge.
+- Invariant: Record active không được trùng business key; restore chỉ hợp lệ khi invariant active vẫn đúng.
+- Code: `app/Labs/SoftDeleteLifecycle`.
+- Test: `tests/Unit/Labs/SoftDeleteLifecycle`.
+
