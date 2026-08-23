@@ -43,3 +43,24 @@ php artisan test --filter=DataRetention
 
 - `RetentionPolicy`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/DataRetention/RetentionPolicyTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/data-retention`.
+
+- Controller: `app/Http/Controllers/Labs/DataRetentionDemoController.php`
+- View: `resources/views/data-retention/index.blade.php`
+- CSS: `resources/css/features/data-retention.css`
+- JavaScript: `resources/js/features/data-retention.js`
+- Config: `config/data-retention.php`
+- ENV prefix: `LAB_DATA_RETENTION_*`
+- Database: `docs/data-retention/database.md`
+- Hướng dẫn triển khai: `docs/data-retention/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
