@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/high-scale/baseline`
-- Phase: `baseline`
+- Branch: `feat/high-scale/measurement`
+- Phase: `measurement`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

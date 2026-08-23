@@ -1,7 +1,7 @@
 # High Scale
 
-Branch: `feat/high-scale/baseline`  
-Phase: `baseline`
+Branch: `feat/high-scale/measurement`  
+Phase: `measurement`
 
 ## Bài toán
 
