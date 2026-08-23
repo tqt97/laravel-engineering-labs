@@ -37,3 +37,24 @@ git diff feat/unique-slug/exists-check-baseline..feat/unique-slug/unique-constra
 ```bash
 php artisan test --filter=UniqueSlug
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/unique-slug/exists-check-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/unique-slug`
+- Docs: `docs/unique-slug/README.md`
+- Implementation: `docs/unique-slug/implementation-guide.md`
+- Database: `docs/unique-slug/database.md`
+- Deployment: `docs/unique-slug/deployment-guide.md`
+- Review: `docs/unique-slug/review-checklist.md`
