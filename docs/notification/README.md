@@ -1,7 +1,7 @@
 # Notification
 
-Branch: `feat/notification/routing`  
-Phase: `routing`
+Branch: `feat/notification/delivery-policy`  
+Phase: `delivery-policy`
 
 ## Bài toán
 

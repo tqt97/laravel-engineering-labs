@@ -1,4 +1,4 @@
 # Changelog — Notification
 
-## `feat/notification/routing`
-- Hoàn thiện runtime/docs/database fixture contract cho phase `routing`.
+## `feat/notification/delivery-policy`
+- Hoàn thiện runtime/docs/database fixture contract cho phase `delivery-policy`.
