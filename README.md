@@ -43,3 +43,24 @@ php artisan test --filter=MoneyValueObject
 
 - `Money`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/MoneyValueObject/MoneyTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/money-value-object`.
+
+- Controller: `app/Http/Controllers/Labs/MoneyValueObjectDemoController.php`
+- View: `resources/views/money-value-object/index.blade.php`
+- CSS: `resources/css/features/money-value-object.css`
+- JavaScript: `resources/js/features/money-value-object.js`
+- Config: `config/money-value-object.php`
+- ENV prefix: `LAB_MONEY_VALUE_OBJECT_*`
+- Database: `docs/money-value-object/database.md`
+- Hướng dẫn triển khai: `docs/money-value-object/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
