@@ -127,3 +127,16 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
 - Provider Strategy = **HOW provider sends**.
 - Routing Strategy = **WHERE notification goes**.
 - Delivery Strategy = **HOW multiple destinations are coordinated**.
+
+## feat/notification/queue
+
+### Pressure
+- External provider latency không được phép quyết định HTTP request latency.
+
+### Decision
+- Delivery được chuyển sang `SendNotificationJob` (`ShouldQueue`).
+- Retry/backoff/timeout được khai báo rõ để training nhìn thấy runtime semantics.
+
+### Benefit
+- Request path tách khỏi provider I/O.
+- Đây là bước chuyển từ design pattern sang runtime architecture.
