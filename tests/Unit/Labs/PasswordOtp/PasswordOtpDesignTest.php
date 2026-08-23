@@ -10,8 +10,9 @@ final class PasswordOtpDesignTest extends TestCase
     public function test_phase_contract_and_invariant_are_explicit(): void
     {
         $design = new PasswordOtpDesign();
-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('otp-state', $result['phase']);
+        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
+        $this->assertTrue($decision->allowed);
+        $this->assertSame('attempt-rate-limit', $decision->reason);
         $this->assertNotSame('', $design->invariant());
     }
 }

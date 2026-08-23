@@ -1,16 +1,16 @@
 # Password Reset / OTP
 
-> **Curriculum:** `password-otp` · **Phase hiện tại:** `otp-state` · **Branch:** `feat/password-otp/otp-state`
+> **Curriculum:** `password-otp` · **Phase hiện tại:** `attempt-rate-limit` · **Branch:** `feat/password-otp/attempt-rate-limit`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/password-otp/delivery-strategy`.
-- Phase tiếp theo: `feat/password-otp/attempt-rate-limit`.
+- Phase trước: `feat/password-otp/otp-state`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/password-otp/delivery-strategy..feat/password-otp/otp-state -- app tests database
+git diff feat/password-otp/otp-state..feat/password-otp/attempt-rate-limit -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Password Reset / OTP** không phải thuộc lòng **Strategy, State, Rate Limit**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/password-otp/database.md`](docs/password-otp/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/password-otp`.
+
+- Controller: `app/Http/Controllers/Labs/PasswordOtpDemoController.php`
+- View: `resources/views/password-otp/index.blade.php`
+- CSS: `resources/css/features/password-otp.css`
+- JavaScript: `resources/js/features/password-otp.js`
+- Config: `config/password-otp.php`
+- ENV prefix: `LAB_PASSWORD_OTP_*`
+- Database: `docs/password-otp/database.md`
+- Hướng dẫn triển khai: `docs/password-otp/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/password-otp/otp-state
+git checkout feat/password-otp/attempt-rate-limit
 composer install
 npm install
 cp .env.example .env

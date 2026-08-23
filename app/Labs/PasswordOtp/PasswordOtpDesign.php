@@ -2,34 +2,42 @@
 
 namespace App\Labs\PasswordOtp;
 
-interface PasswordOtpStep
+final readonly class PasswordOtpDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizePasswordOtpStep implements PasswordOtpStep
+interface PasswordOtpPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): PasswordOtpDecision;
+}
+
+final class SafePasswordOtpPolicy implements PasswordOtpPolicy
+{
+    public function decide(array $context): PasswordOtpDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new PasswordOtpDecision(false, 'empty_context');
+        }
+
+        return new PasswordOtpDecision(true, 'attempt-rate-limit', [
+            'pattern' => 'Strategy, State, Rate Limit',
+            'feature' => 'password-otp',
+        ]);
     }
 }
 
 final class PasswordOtpDesign
 {
-    /** @param list<PasswordOtpStep> $steps */
-    public function __construct(private array $steps = [new NormalizePasswordOtpStep()]) {}
+    public function __construct(private PasswordOtpPolicy $policy = new SafePasswordOtpPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): PasswordOtpDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'otp-state';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string

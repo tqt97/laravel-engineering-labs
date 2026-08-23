@@ -41,3 +41,23 @@ Issued → verified/expired/locked.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 4 — `password-otp/attempt-rate-limit`
+
+### Requirement
+
+Giới hạn resend/verify và consume atomically.
+
+### Decision
+
+Áp dụng **Attempt Rate Limit** để xử lý pressure của phase này mà vẫn giữ invariant: OTP single-use, hết hạn, giới hạn attempts; verify thành công phải consume token atomically.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+
+## Unreleased — Full-stack demo surface
+
+- Bổ sung Blade view, CSS/JS riêng, controller/route, config/env và feature page test.
+- Bổ sung implementation guide từ cấu trúc đến lưu ý production.

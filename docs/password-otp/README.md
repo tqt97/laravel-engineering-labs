@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Password Reset / OTP** không phải thuộc lòng **Strategy, State, Rate Limit**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/password-otp`
+- Blade: `resources/views/password-otp/index.blade.php`
+- CSS: `resources/css/features/password-otp.css`
+- JavaScript: `resources/js/features/password-otp.js`
+- Config: `config/password-otp.php`
+- ENV prefix: `LAB_PASSWORD_OTP_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`

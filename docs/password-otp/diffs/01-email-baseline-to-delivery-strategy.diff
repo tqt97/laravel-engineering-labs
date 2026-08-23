@@ -1,0 +1,62 @@
+diff --git a/app/Labs/PasswordOtp/PasswordOtpDesign.php b/app/Labs/PasswordOtp/PasswordOtpDesign.php
+index 0b37a6c..49921f4 100644
+--- a/app/Labs/PasswordOtp/PasswordOtpDesign.php
++++ b/app/Labs/PasswordOtp/PasswordOtpDesign.php
+@@ -2,17 +2,37 @@
+ 
+ namespace App\Labs\PasswordOtp;
+ 
++interface PasswordOtpRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultPasswordOtpRule implements PasswordOtpRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'delivery-strategy';
++        return $context;
++    }
++}
++
+ final class PasswordOtpDesign
+ {
++    public function __construct(private PasswordOtpRule $rule = new DefaultPasswordOtpRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'password-otp',
+-            'phase' => 'email-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/PasswordOtp/PasswordOtpDesignTest.php b/tests/Unit/Labs/PasswordOtp/PasswordOtpDesignTest.php
+index dca72d0..e82ebe8 100644
+--- a/tests/Unit/Labs/PasswordOtp/PasswordOtpDesignTest.php
++++ b/tests/Unit/Labs/PasswordOtp/PasswordOtpDesignTest.php
+@@ -11,7 +11,7 @@ final class PasswordOtpDesignTest extends TestCase
+     {
+         $design = new PasswordOtpDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('email-baseline', $result['phase']);
++        $this->assertSame('delivery-strategy', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
