@@ -2,37 +2,34 @@
 
 namespace App\Labs\Checkout;
 
-interface CheckoutRule
+interface CheckoutStep
 {
-    public function supports(array $context): bool;
-    public function apply(array $context): array;
+    public function name(): string;
+    public function process(array $context): array;
 }
 
-final class DefaultCheckoutRule implements CheckoutRule
+final class NormalizeCheckoutStep implements CheckoutStep
 {
-    public function supports(array $context): bool
+    public function name(): string { return 'normalize'; }
+    public function process(array $context): array
     {
-        return true;
-    }
-
-    public function apply(array $context): array
-    {
-        $context['handled_by'] = self::class;
-        $context['phase'] = 'application-service';
+        $context['normalized'] = true;
         return $context;
     }
 }
 
 final class CheckoutDesign
 {
-    public function __construct(private CheckoutRule $rule = new DefaultCheckoutRule()) {}
+    /** @param list<CheckoutStep> $steps */
+    public function __construct(private array $steps = [new NormalizeCheckoutStep()]) {}
 
     public function execute(array $input): array
     {
-        if (!$this->rule->supports($input)) {
-            throw new \DomainException('Context is not supported by the selected rule.');
+        foreach ($this->steps as $step) {
+            $input = $step->process($input);
         }
-        return $this->rule->apply($input);
+        $input['phase'] = 'provider-strategies';
+        return $input;
     }
 
     public function invariant(): string
