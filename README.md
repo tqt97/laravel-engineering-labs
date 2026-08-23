@@ -1,6 +1,6 @@
-# User locale — baseline
+# User locale — invariant-safe
 
-> **Level 1** · branch `feat/user-locale/baseline`
+> **Level 1** · branch `feat/user-locale/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Strategy/config fallback
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/user-locale/invariant-safe`
+- Previous: `feat/user-locale/baseline`
+- Next: `feat/user-locale/final`
 
 ## Chạy
 
