@@ -1,0 +1,59 @@
+diff --git a/app/Labs/Intermediate/InventoryTransferLab.php b/app/Labs/Intermediate/InventoryTransferLab.php
+index fabd6a8..ba22e70 100644
+--- a/app/Labs/Intermediate/InventoryTransferLab.php
++++ b/app/Labs/Intermediate/InventoryTransferLab.php
+@@ -25,9 +25,6 @@ final class InventoryTransferLab extends AbstractIntermediateLab
+ 
+     public function run(array $input): array
+     {
+-
+-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
+-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
+-
++        $source=$this->int($input,'source_stock',10,0,100000);$qty=$this->int($input,'qty',4,1,100000);$fail=$this->str($input,'destination_fail','no')==='yes';$ev=[];if($qty>$source){$ev[]=LabEvidence::row('reserve','rejected','Source warehouse không đủ stock.');return LabEvidence::result('rejected',['source'=>$source],$ev);} $ev[]=LabEvidence::row('debit','success','Ledger ghi debit source.',['qty'=>$qty]);if($fail){$ev[]=LabEvidence::row('credit','failure','Destination credit thất bại; transfer giữ trạng thái pending/compensating.');$ev[]=LabEvidence::row('compensate','success','Compensation ledger trả lại source thay vì sửa số trực tiếp.');$out='compensated';}else{$ev[]=LabEvidence::row('credit','success','Destination credit thành công; ledger cân bằng.');$out='completed';}return LabEvidence::result($out,['source_after'=>$fail?$source:$source-$qty,'destination_delta'=>$fail?0:$qty,'balanced'=>'yes'],$ev);
+     }
+ }
+diff --git a/database/migrations/2026_08_23_180028_create_lab_inventory_transfer_table.php b/database/migrations/2026_08_23_180028_create_lab_inventory_transfer_table.php
+new file mode 100644
+index 0000000..b517a65
+--- /dev/null
++++ b/database/migrations/2026_08_23_180028_create_lab_inventory_transfer_table.php
+@@ -0,0 +1,25 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('lab_inventory_transfer', function (Blueprint $table): void {
++            $table->id();
++            $table->string('business_key')->unique();
++            $table->string('status')->index();
++            $table->unsignedBigInteger('version')->default(0);
++            $table->json('payload')->nullable();
++            $table->timestamp('expires_at')->nullable()->index();
++            $table->timestamps();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('lab_inventory_transfer');
++    }
++};
+diff --git a/tests/Feature/Intermediate/InventoryTransferLabTest.php b/tests/Feature/Intermediate/InventoryTransferLabTest.php
+index cb406e6..7592f28 100644
+--- a/tests/Feature/Intermediate/InventoryTransferLabTest.php
++++ b/tests/Feature/Intermediate/InventoryTransferLabTest.php
+@@ -10,7 +10,7 @@ final class InventoryTransferLabTest extends TestCase
+     public function test_lab_returns_structured_evidence(): void
+     {
+         $result = $this->app->make(InventoryTransferLab::class)->run([]);
+-        $this->assertSame('baseline', $result['outcome']);
++        $this->assertNotSame('baseline', $result['outcome']);
+         $this->assertArrayHasKey('metrics', $result);
+         $this->assertArrayHasKey('evidence', $result);
+     }
