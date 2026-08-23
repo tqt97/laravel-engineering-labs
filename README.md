@@ -1,6 +1,6 @@
-# Bulkhead isolation — invariant-safe
+# Bulkhead isolation — final
 
-> **Level 3** · branch `feat/bulkhead-isolation/invariant-safe`
+> **Level 3** · branch `feat/bulkhead-isolation/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ concurrency pool isolation
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/bulkhead-isolation/baseline`
-- Next: `feat/bulkhead-isolation/final`
+- Previous: `feat/bulkhead-isolation/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
