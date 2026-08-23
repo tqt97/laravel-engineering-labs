@@ -38,3 +38,8 @@ git diff feat/subscription-renewal/idempotent-charge..feat/subscription-renewal/
 ```bash
 php artisan test --filter=SubscriptionRenewal
 ```
+
+## Ví dụ domain ở final phase
+
+- `RenewalAttemptPolicy`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/SubscriptionRenewal/RenewalAttemptPolicyTest.php`.
