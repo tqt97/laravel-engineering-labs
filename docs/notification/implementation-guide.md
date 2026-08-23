@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/notification/idempotency`
-- Phase: `idempotency`
+- Branch: `feat/notification/observability`
+- Phase: `observability`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
