@@ -1,0 +1,11 @@
+# Changelog — File Import Pipeline
+
+Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê file.
+
+## 1. `csv-baseline`
+
+- **Commit:** `feat(import): add synchronous CSV import baseline`
+- **Requirement/Pressure:** Một file nhỏ có thể đọc tuần tự.
+- **Branch trước:** `main`
+- **Branch hiện tại:** `feat/import-pipeline/csv-baseline`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
