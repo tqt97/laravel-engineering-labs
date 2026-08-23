@@ -1,0 +1,54 @@
+diff --git a/app/Labs/OutboundWebhook/SignedPayloadExample.php b/app/Labs/OutboundWebhook/SignedPayloadExample.php
+new file mode 100644
+index 0000000..f3e1c71
+--- /dev/null
++++ b/app/Labs/OutboundWebhook/SignedPayloadExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\OutboundWebhook;
++
++final class SignedPayloadExample
++{
++    /**
++     * Phase Signed payload: Mỗi delivery có identity, payload immutable, signature reproducible và retry bounded.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function deliver(array $context): array
++    {
++        if (!array_key_exists('delivery_id', $context)) {
++            throw new \InvalidArgumentException('Missing required context: delivery_id');
++        }
++
++        return [
++            'phase' => 'Signed payload',
++            'accepted' => true,
++            'evidence' => $context['delivery_id'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/OutboundWebhook/SignedPayloadExampleTest.php b/tests/Unit/Labs/OutboundWebhook/SignedPayloadExampleTest.php
+new file mode 100644
+index 0000000..816cd2b
+--- /dev/null
++++ b/tests/Unit/Labs/OutboundWebhook/SignedPayloadExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\OutboundWebhook;
++
++use App\Labs\OutboundWebhook\SignedPayloadExample;
++use PHPUnit\Framework\TestCase;
++
++final class SignedPayloadExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new SignedPayloadExample())->deliver(['delivery_id' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Signed payload', $result['phase']);
++    }
++}

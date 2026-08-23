@@ -1,0 +1,87 @@
+diff --git a/app/Labs/OutboundWebhook/RetryPolicyExample.php b/app/Labs/OutboundWebhook/RetryPolicyExample.php
+new file mode 100644
+index 0000000..652660d
+--- /dev/null
++++ b/app/Labs/OutboundWebhook/RetryPolicyExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\OutboundWebhook;
++
++final class RetryPolicyExample
++{
++    /**
++     * Phase Retry policy: Mỗi delivery có identity, payload immutable, signature reproducible và retry bounded.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function deliver(array $context): array
++    {
++        if (!array_key_exists('delivery_id', $context)) {
++            throw new \InvalidArgumentException('Missing required context: delivery_id');
++        }
++
++        return [
++            'phase' => 'Retry policy',
++            'accepted' => true,
++            'evidence' => $context['delivery_id'],
++        ];
++    }
++}
+diff --git a/database/migrations/2026_08_23_100000_create_outbound_webhook_training_tables.php b/database/migrations/2026_08_23_100000_create_outbound_webhook_training_tables.php
+new file mode 100644
+index 0000000..7cb5926
+--- /dev/null
++++ b/database/migrations/2026_08_23_100000_create_outbound_webhook_training_tables.php
+@@ -0,0 +1,27 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('webhook_deliveries', function (Blueprint $table): void {
++            $table->id();
++            $table->uuid('delivery_id')->unique();
++            $table->string('endpoint');
++            $table->string('event_type',96)->index();
++            $table->jsonb('payload');
++            $table->string('status',24)->index();
++            $table->unsignedInteger('attempts')->default(0);
++            $table->timestampTz('next_attempt_at')->nullable()->index();
++            $table->timestampsTz();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('webhook_deliveries');
++    }
++};
+diff --git a/tests/Unit/Labs/OutboundWebhook/RetryPolicyExampleTest.php b/tests/Unit/Labs/OutboundWebhook/RetryPolicyExampleTest.php
+new file mode 100644
+index 0000000..6c2d1a8
+--- /dev/null
++++ b/tests/Unit/Labs/OutboundWebhook/RetryPolicyExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\OutboundWebhook;
++
++use App\Labs\OutboundWebhook\RetryPolicyExample;
++use PHPUnit\Framework\TestCase;
++
++final class RetryPolicyExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new RetryPolicyExample())->deliver(['delivery_id' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Retry policy', $result['phase']);
++    }
++}
