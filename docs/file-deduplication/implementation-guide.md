@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/file-deduplication/content-hash`
-- Phase: `content-hash`
+- Branch: `feat/file-deduplication/content-addressed-storage`
+- Phase: `content-addressed-storage`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

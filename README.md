@@ -1,6 +1,6 @@
 # File Deduplication & Content Addressing
 
-> **Curriculum:** `file-deduplication` · **Phase:** `Content hash` · **Branch:** `feat/file-deduplication/content-hash`
+> **Curriculum:** `file-deduplication` · **Phase:** `Content-addressed storage` · **Branch:** `feat/file-deduplication/content-addressed-storage`
 
 README này chỉ mô tả bài toán **File Deduplication & Content Addressing**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ User upload cùng file nhiều lần làm tốn storage và cleanup khó đúng.
 
 ## Điều hướng
 
-- Phase trước: `feat/file-deduplication/upload-baseline`.
-- Phase tiếp theo: `feat/file-deduplication/content-addressed-storage`.
+- Phase trước: `feat/file-deduplication/content-hash`.
+- Phase tiếp theo: `feat/file-deduplication/reference-counting`.
 
 ## Tài liệu
 
@@ -29,7 +29,7 @@ User upload cùng file nhiều lần làm tốn storage và cleanup khó đúng.
 ## Diff
 
 ```bash
-git diff feat/file-deduplication/upload-baseline..feat/file-deduplication/content-hash -- app tests database
+git diff feat/file-deduplication/content-hash..feat/file-deduplication/content-addressed-storage -- app tests database
 ```
 
 ## Test
@@ -42,7 +42,7 @@ php artisan test --filter=FileDeduplication
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/file-deduplication/content-hash
+git checkout feat/file-deduplication/content-addressed-storage
 composer install
 npm install
 cp .env.example .env
