@@ -276,3 +276,24 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 
 - Thiết kế persistence: [`docs/inventory/database.md`](docs/inventory/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/inventory`.
+
+- Controller: `app/Http/Controllers/Labs/InventoryDemoController.php`
+- View: `resources/views/inventory/index.blade.php`
+- CSS: `resources/css/features/inventory.css`
+- JavaScript: `resources/js/features/inventory.js`
+- Config: `config/inventory.php`
+- ENV prefix: `LAB_INVENTORY_*`
+- Database: `docs/inventory/database.md`
+- Hướng dẫn triển khai: `docs/inventory/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
