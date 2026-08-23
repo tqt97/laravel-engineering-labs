@@ -41,3 +41,17 @@ Tách điều kiện đủ tiêu chuẩn.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 4 — `promotion/promotion-chain`
+
+### Requirement
+
+Xác định stacking/exclusive rule và breakdown.
+
+### Decision
+
+Áp dụng **Promotion Chain** để xử lý pressure của phase này mà vẫn giữ invariant: Promotion không bao giờ làm tổng tiền âm; rule eligibility và calculation phải deterministic với cùng input.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.

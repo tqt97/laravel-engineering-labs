@@ -2,34 +2,42 @@
 
 namespace App\Labs\Promotion;
 
-interface PromotionStep
+final readonly class PromotionDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizePromotionStep implements PromotionStep
+interface PromotionPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): PromotionDecision;
+}
+
+final class SafePromotionPolicy implements PromotionPolicy
+{
+    public function decide(array $context): PromotionDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new PromotionDecision(false, 'empty_context');
+        }
+
+        return new PromotionDecision(true, 'promotion-chain', [
+            'pattern' => 'Strategy, Specification, Chain of Responsibility',
+            'feature' => 'promotion',
+        ]);
     }
 }
 
 final class PromotionDesign
 {
-    /** @param list<PromotionStep> $steps */
-    public function __construct(private array $steps = [new NormalizePromotionStep()]) {}
+    public function __construct(private PromotionPolicy $policy = new SafePromotionPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): PromotionDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'eligibility-spec';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string

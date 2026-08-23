@@ -10,8 +10,9 @@ final class PromotionDesignTest extends TestCase
     public function test_phase_contract_and_invariant_are_explicit(): void
     {
         $design = new PromotionDesign();
-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('eligibility-spec', $result['phase']);
+        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
+        $this->assertTrue($decision->allowed);
+        $this->assertSame('promotion-chain', $decision->reason);
         $this->assertNotSame('', $design->invariant());
     }
 }
