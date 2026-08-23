@@ -1,6 +1,6 @@
-# Recovery codes — baseline
+# Recovery codes — invariant-safe
 
-> **Level 2** · branch `feat/recovery-codes/baseline`
+> **Level 2** · branch `feat/recovery-codes/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ hashing, atomic consume
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/recovery-codes/invariant-safe`
+- Previous: `feat/recovery-codes/baseline`
+- Next: `feat/recovery-codes/final`
 
 ## Chạy
 
