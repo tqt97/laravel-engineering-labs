@@ -273,3 +273,8 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/import-pipeline/database.md`](docs/import-pipeline/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
