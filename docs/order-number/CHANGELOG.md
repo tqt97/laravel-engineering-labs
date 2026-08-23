@@ -7,3 +7,10 @@
 - Code: `app/Labs/OrderNumber`.
 - Test: `tests/Unit/Labs/OrderNumber`.
 
+## Phase 2 — `feat/order-number/sequence-row`
+
+- Requirement: Sequence row.
+- Invariant: Sequence allocation phải atomic; format hiển thị không được quyết định uniqueness.
+- Code: `app/Labs/OrderNumber`.
+- Test: `tests/Unit/Labs/OrderNumber`.
+
