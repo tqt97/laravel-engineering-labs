@@ -186,3 +186,24 @@ Mục tiêu của **Shopping Cart Checkout** không phải thuộc lòng **Facad
 
 - Thiết kế persistence: [`docs/checkout/database.md`](docs/checkout/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/checkout`.
+
+- Controller: `app/Http/Controllers/Labs/CheckoutDemoController.php`
+- View: `resources/views/checkout/index.blade.php`
+- CSS: `resources/css/features/checkout.css`
+- JavaScript: `resources/js/features/checkout.js`
+- Config: `config/checkout.php`
+- ENV prefix: `LAB_CHECKOUT_*`
+- Database: `docs/checkout/database.md`
+- Hướng dẫn triển khai: `docs/checkout/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
