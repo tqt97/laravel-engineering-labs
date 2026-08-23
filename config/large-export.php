@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'enabled' => (bool) env('LAB_LARGE_EXPORT_ENABLED', true),
+    'enabled' => filter_var(env('LAB_LARGE_EXPORT_ENABLED', true), FILTER_VALIDATE_BOOL),
     'demo_mode' => env('LAB_LARGE_EXPORT_DEMO_MODE', 'safe'),
     'timeout_seconds' => (int) env('LAB_LARGE_EXPORT_TIMEOUT', 5),
     'title' => 'Export dữ liệu dung lượng lớn',

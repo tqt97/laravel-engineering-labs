@@ -186,3 +186,24 @@ Mục tiêu của **Export dữ liệu dung lượng lớn** không phải thu�
 
 - Thiết kế persistence: [`docs/large-export/database.md`](docs/large-export/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/large-export`.
+
+- Controller: `app/Http/Controllers/Labs/LargeExportDemoController.php`
+- View: `resources/views/large-export/index.blade.php`
+- CSS: `resources/css/features/large-export.css`
+- JavaScript: `resources/js/features/large-export.js`
+- Config: `config/large-export.php`
+- ENV prefix: `LAB_LARGE_EXPORT_*`
+- Database: `docs/large-export/database.md`
+- Hướng dẫn triển khai: `docs/large-export/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
