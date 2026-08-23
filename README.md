@@ -1,6 +1,6 @@
-# User locale — invariant-safe
+# User locale — final
 
-> **Level 1** · branch `feat/user-locale/invariant-safe`
+> **Level 1** · branch `feat/user-locale/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Strategy/config fallback
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/user-locale/baseline`
-- Next: `feat/user-locale/final`
+- Previous: `feat/user-locale/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
