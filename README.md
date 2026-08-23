@@ -38,3 +38,8 @@ git diff feat/form-draft/optimistic-lock..feat/form-draft/conflict-policy -- app
 ```bash
 php artisan test --filter=FormDraft
 ```
+
+## Ví dụ domain ở final phase
+
+- `DraftVersion`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/FormDraft/DraftVersionTest.php`.
