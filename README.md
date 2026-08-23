@@ -181,3 +181,24 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Retry External API** không phải thuộc lòng **Decorator, Retry, Circuit Breaker**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/api-retry/direct-client
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/api-retry`
+- Docs: `docs/api-retry/README.md`
+- Implementation: `docs/api-retry/implementation-guide.md`
+- Database: `docs/api-retry/database.md`
+- Deployment: `docs/api-retry/deployment-guide.md`
+- Review: `docs/api-retry/review-checklist.md`
