@@ -1,6 +1,6 @@
 # Escrow Release
 
-> **Domain:** Marketplace · **Mức độ:** Level 3 · **Phase:** `baseline` · **Lab key:** `escrow-release`
+> **Domain:** Marketplace · **Mức độ:** Level 3 · **Phase:** `invariant-safe` · **Lab key:** `escrow-release`
 
 ## Bài toán thực tế
 
