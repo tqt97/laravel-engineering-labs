@@ -31,7 +31,7 @@ final class MarketplaceExecutableLab implements ExecutableLab
         }
         $failure = (string) ($input['failure'] ?? 'none');
         $correlationId = (string) Str::uuid();
-        $businessKey = 'marketplace-demo';
+        $businessKey = 'marketplace-demo-'.$failure;
         $commandKey = $businessKey.':settle-order';
         $created = false;
         $outboxId = null;
@@ -58,7 +58,8 @@ final class MarketplaceExecutableLab implements ExecutableLab
         });
         $evidence = [LabEvidence::row('transaction', $created ? 'success' : 'info', $created ? 'Aggregate + Outbox commit cùng transaction.' : 'Retry command đọc canonical state; không tạo aggregate thứ hai.', ['correlation_id' => $correlationId, 'business_key' => $businessKey])];
         if ($failure === 'timeout_after_commit') {
-            $evidence[] = LabEvidence::row('http-timeout', 'warning', 'DB đã commit nhưng response bị timeout. Client retry dùng command_key và nhận lại canonical aggregate.', ['command_key' => $commandKey]);
+            $canonicalCount = DB::table('dd_exec_marketplace_orders')->where('command_key', $commandKey)->count();
+            $evidence[] = LabEvidence::row('http-timeout', $canonicalCount === 1 ? 'success' : 'warning', 'DB đã commit nhưng response bị timeout. Retry lookup theo command_key chỉ thấy một canonical aggregate.', ['command_key' => $commandKey, 'canonical_count' => $canonicalCount]);
         }
         $result = $this->processor->process((int) $outboxId, $failure);
         $evidence[] = LabEvidence::row('outbox-consumer', in_array($result['status'] ?? '', ['gap','missing'], true) ? 'warning' : 'success', 'Outbox consumer xử lý projection và external boundary.', $result);
