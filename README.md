@@ -1,6 +1,6 @@
-# SLO/Error budget — invariant-safe
+# SLO/Error budget — final
 
-> **Level 4** · branch `feat/slo-error-budget/invariant-safe`
+> **Level 4** · branch `feat/slo-error-budget/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ SLI, SLO, shedding
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/slo-error-budget/baseline`
-- Next: `feat/slo-error-budget/final`
+- Previous: `feat/slo-error-budget/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
