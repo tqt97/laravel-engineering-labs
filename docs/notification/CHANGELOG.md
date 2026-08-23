@@ -201,3 +201,9 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
 - Không thêm pattern mới.
 - Chốt branch map và cách dùng Git history như curriculum.
 - Người học phải tự giải bài cuối: thêm Teams; sau đó thiết kế critical notification `Slack + Chatwork`, chỉ fallback Email khi cả hai primary path không đạt delivery policy.
+
+
+## Unreleased — Full-stack demo surface
+
+- Bổ sung Blade view, CSS/JS riêng, controller/route, config/env và feature page test.
+- Bổ sung implementation guide từ cấu trúc đến lưu ý production.

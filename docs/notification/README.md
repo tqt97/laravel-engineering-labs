@@ -1229,3 +1229,14 @@ Production Evidence
 ```
 
 Đây là tư duy quan trọng nhất mà tài liệu muốn truyền đạt.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/notification`
+- Blade: `resources/views/notification/index.blade.php`
+- CSS: `resources/css/features/notification.css`
+- JavaScript: `resources/js/features/notification.js`
+- Config: `config/notification.php`
+- ENV prefix: `LAB_NOTIFICATION_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
