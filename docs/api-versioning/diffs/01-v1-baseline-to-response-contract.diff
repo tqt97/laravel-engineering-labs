@@ -1,0 +1,54 @@
+diff --git a/app/Labs/ApiVersioning/ResponseContractExample.php b/app/Labs/ApiVersioning/ResponseContractExample.php
+new file mode 100644
+index 0000000..4cd0f5f
+--- /dev/null
++++ b/app/Labs/ApiVersioning/ResponseContractExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\ApiVersioning;
++
++final class ResponseContractExample
++{
++    /**
++     * Phase Response contract: Contract v1 đã publish không được âm thầm đổi semantic; v2 có adapter/mapping rõ.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function respond(array $context): array
++    {
++        if (!array_key_exists('api_version', $context)) {
++            throw new \InvalidArgumentException('Missing required context: api_version');
++        }
++
++        return [
++            'phase' => 'Response contract',
++            'accepted' => true,
++            'evidence' => $context['api_version'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/ApiVersioning/ResponseContractExampleTest.php b/tests/Unit/Labs/ApiVersioning/ResponseContractExampleTest.php
+new file mode 100644
+index 0000000..9fe4d3f
+--- /dev/null
++++ b/tests/Unit/Labs/ApiVersioning/ResponseContractExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\ApiVersioning;
++
++use App\Labs\ApiVersioning\ResponseContractExample;
++use PHPUnit\Framework\TestCase;
++
++final class ResponseContractExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new ResponseContractExample())->respond(['api_version' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Response contract', $result['phase']);
++    }
++}

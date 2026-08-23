@@ -1,0 +1,54 @@
+diff --git a/app/Labs/ApiVersioning/V2AdapterExample.php b/app/Labs/ApiVersioning/V2AdapterExample.php
+new file mode 100644
+index 0000000..5218908
+--- /dev/null
++++ b/app/Labs/ApiVersioning/V2AdapterExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\ApiVersioning;
++
++final class V2AdapterExample
++{
++    /**
++     * Phase V2 adapter: Contract v1 đã publish không được âm thầm đổi semantic; v2 có adapter/mapping rõ.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function respond(array $context): array
++    {
++        if (!array_key_exists('api_version', $context)) {
++            throw new \InvalidArgumentException('Missing required context: api_version');
++        }
++
++        return [
++            'phase' => 'V2 adapter',
++            'accepted' => true,
++            'evidence' => $context['api_version'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/ApiVersioning/V2AdapterExampleTest.php b/tests/Unit/Labs/ApiVersioning/V2AdapterExampleTest.php
+new file mode 100644
+index 0000000..b47c646
+--- /dev/null
++++ b/tests/Unit/Labs/ApiVersioning/V2AdapterExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\ApiVersioning;
++
++use App\Labs\ApiVersioning\V2AdapterExample;
++use PHPUnit\Framework\TestCase;
++
++final class V2AdapterExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new V2AdapterExample())->respond(['api_version' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('V2 adapter', $result['phase']);
++    }
++}
