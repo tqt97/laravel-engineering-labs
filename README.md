@@ -1,6 +1,6 @@
-# Event-driven reservation — baseline
+# Event-driven reservation — invariant-safe
 
-> **Level 4** · branch `feat/event-driven-reservation/baseline`
+> **Level 4** · branch `feat/event-driven-reservation/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ events, idempotent consumer
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/event-driven-reservation/invariant-safe`
+- Previous: `feat/event-driven-reservation/baseline`
+- Next: `feat/event-driven-reservation/final`
 
 ## Chạy
 
