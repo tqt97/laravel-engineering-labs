@@ -1,6 +1,6 @@
-# Saga timeout — baseline
+# Saga timeout — invariant-safe
 
-> **Level 3** · branch `feat/saga-timeout/baseline`
+> **Level 3** · branch `feat/saga-timeout/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ timeout, compensation
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/saga-timeout/invariant-safe`
+- Previous: `feat/saga-timeout/baseline`
+- Next: `feat/saga-timeout/final`
 
 ## Chạy
 
