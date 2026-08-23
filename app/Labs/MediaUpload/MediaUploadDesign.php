@@ -2,17 +2,37 @@
 
 namespace App\Labs\MediaUpload;
 
+interface MediaUploadRule
+{
+    public function supports(array $context): bool;
+    public function apply(array $context): array;
+}
+
+final class DefaultMediaUploadRule implements MediaUploadRule
+{
+    public function supports(array $context): bool
+    {
+        return true;
+    }
+
+    public function apply(array $context): array
+    {
+        $context['handled_by'] = self::class;
+        $context['phase'] = 'storage-strategy';
+        return $context;
+    }
+}
+
 final class MediaUploadDesign
 {
+    public function __construct(private MediaUploadRule $rule = new DefaultMediaUploadRule()) {}
+
     public function execute(array $input): array
     {
-        // Baseline intentionally keeps the first requirement explicit and small.
-        return [
-            'feature' => 'media-upload',
-            'phase' => 'local-baseline',
-            'accepted' => $input !== [],
-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
-        ];
+        if (!$this->rule->supports($input)) {
+            throw new \DomainException('Context is not supported by the selected rule.');
+        }
+        return $this->rule->apply($input);
     }
 
     public function invariant(): string

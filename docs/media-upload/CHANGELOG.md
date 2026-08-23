@@ -13,3 +13,17 @@ Upload trực tiếp vào local storage.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 2 — `media-upload/storage-strategy`
+
+### Requirement
+
+Tách nơi lưu file khỏi orchestration.
+
+### Decision
+
+Áp dụng **Storage Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: File chỉ được publish sau khi validation và processing bắt buộc hoàn tất; metadata phải tương ứng đúng object đã lưu.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
