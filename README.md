@@ -1,6 +1,6 @@
-# Stale-while-revalidate — invariant-safe
+# Stale-while-revalidate — final
 
-> **Level 3** · branch `feat/stale-while-revalidate/invariant-safe`
+> **Level 3** · branch `feat/stale-while-revalidate/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ stale serving, async refresh
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/stale-while-revalidate/baseline`
-- Next: `feat/stale-while-revalidate/final`
+- Previous: `feat/stale-while-revalidate/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
