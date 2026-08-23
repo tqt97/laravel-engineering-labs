@@ -1,6 +1,6 @@
-# Secret rotation platform — invariant-safe
+# Secret rotation platform — final
 
-> **Level 4** · branch `feat/secret-rotation-platform/invariant-safe`
+> **Level 4** · branch `feat/secret-rotation-platform/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ versioning, distribution
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/secret-rotation-platform/baseline`
-- Next: `feat/secret-rotation-platform/final`
+- Previous: `feat/secret-rotation-platform/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
