@@ -1,6 +1,6 @@
 # Cancel long-running job
 
-> Curriculum trung cấp · `feat/job-cancellation/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/job-cancellation/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/job-cancellation`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/job-cancellation/invariant-safe`
-- Branch trước: `feat/job-cancellation/baseline`
-- Branch sau: `feat/job-cancellation/final`
+- Branch hiện tại: `feat/job-cancellation/final`
+- Branch trước: `feat/job-cancellation/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/job-cancellation/README.md` trên final branch.
 
