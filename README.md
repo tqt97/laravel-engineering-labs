@@ -1,6 +1,6 @@
-# CDN signed URL rotation — baseline
+# CDN signed URL rotation — invariant-safe
 
-> **Level 3** · branch `feat/cdn-signed-url-rotation/baseline`
+> **Level 3** · branch `feat/cdn-signed-url-rotation/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ key version/grace period
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/cdn-signed-url-rotation/invariant-safe`
+- Previous: `feat/cdn-signed-url-rotation/baseline`
+- Next: `feat/cdn-signed-url-rotation/final`
 
 ## Chạy
 
