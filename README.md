@@ -38,3 +38,8 @@ git diff feat/webhook-ingestion/idempotent-inbox..feat/webhook-ingestion/async-p
 ```bash
 php artisan test --filter=WebhookIngestion
 ```
+
+## Ví dụ domain ở final phase
+
+- `WebhookSignature`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/WebhookIngestion/WebhookSignatureTest.php`.
