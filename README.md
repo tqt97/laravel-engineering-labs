@@ -181,3 +181,24 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Xuất báo cáo CSV / Excel / PDF** không phải thuộc lòng **Strategy, Factory, Template Method**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/report-export/csv-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/report-export`
+- Docs: `docs/report-export/README.md`
+- Implementation: `docs/report-export/implementation-guide.md`
+- Database: `docs/report-export/database.md`
+- Deployment: `docs/report-export/deployment-guide.md`
+- Review: `docs/report-export/review-checklist.md`
