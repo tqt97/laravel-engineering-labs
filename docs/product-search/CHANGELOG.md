@@ -27,3 +27,17 @@ Mỗi điều kiện lọc thành specification độc lập.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 3 — `product-search/query-builder`
+
+### Requirement
+
+Builder ghép specification và sort theo một contract.
+
+### Decision
+
+Áp dụng **Query Builder** để xử lý pressure của phase này mà vẫn giữ invariant: Filter nào không được yêu cầu thì không được làm thay đổi tập kết quả; các filter kết hợp theo semantics xác định.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
