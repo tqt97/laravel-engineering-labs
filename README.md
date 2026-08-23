@@ -1,6 +1,6 @@
-# Wishlist — invariant-safe
+# Wishlist — final
 
-> **Level 1** · branch `feat/wishlist/invariant-safe`
+> **Level 1** · branch `feat/wishlist/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ composite unique, toggle command
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/wishlist/baseline`
-- Next: `feat/wishlist/final`
+- Previous: `feat/wishlist/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
