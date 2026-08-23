@@ -24,9 +24,10 @@ final class AppointmentConflictLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $mode=$this->str($input,'mode','safe');$slot=$this->str($input,'slot','2026-08-24T09:00');$s=$this->state->get($this->key,['slots'=>[]]);$exists=in_array($slot,$s['slots'],true);$ev=[];
+        if($mode==='naive'){ $s['slots'][]=$slot;$ev[]=LabEvidence::row('check-then-insert',$exists?'warning':'accepted','Naive flow không có DB guarantee; concurrent request có thể cùng pass check.',['already_existed'=>$exists]); }
+        elseif($exists){$ev[]=LabEvidence::row('constraint','conflict','Slot đã được giữ; unique/exclusion constraint từ chối booking thứ hai.',['slot'=>$slot]);}
+        else{$s['slots'][]=$slot;$ev[]=LabEvidence::row('constraint','success','Booking được ghi dưới constraint bảo vệ slot.',['slot'=>$slot]);}
+        $this->state->put($this->key,$s);return LabEvidence::result($exists&&$mode==='safe'?'conflict':'booked',['bookings'=>count($s['slots']),'duplicates'=>count($s['slots'])-count(array_unique($s['slots']))],$ev,$s);
     }
 }
