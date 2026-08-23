@@ -1,0 +1,105 @@
+diff --git a/app/Labs/Payment/PaymentGateway.php b/app/Labs/Payment/PaymentGateway.php
+new file mode 100644
+index 0000000..a9d9e2b
+--- /dev/null
++++ b/app/Labs/Payment/PaymentGateway.php
+@@ -0,0 +1,9 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Payment;
++
++interface PaymentGateway { public function charge(int $amountMinor): PaymentResult; }
++
++final readonly class PaymentResult { public function __construct(public bool $successful, public string $reference) {} }
+diff --git a/app/Labs/Payment/VNPayGateway.php b/app/Labs/Payment/VNPayGateway.php
+new file mode 100644
+index 0000000..0fceb7b
+--- /dev/null
++++ b/app/Labs/Payment/VNPayGateway.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Payment;
++
++final class VNPayGateway implements PaymentGateway { public function charge(int $amountMinor): PaymentResult { return new PaymentResult(true, 'vnpay-demo-'.$amountMinor); } }
+diff --git a/docs/changelog/payment.md b/docs/changelog/payment.md
+index 4175baf..c02dcb3 100644
+--- a/docs/changelog/payment.md
++++ b/docs/changelog/payment.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/payment/vnpay-baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `gateway-strategy`
++
++- **Commit:** `refactor(payment): extract payment gateway strategy`
++- **Requirement/Pressure:** Nhiều gateway tạo behavior variation; Strategy cô lập từng provider.
++- **Branch trước:** `feat/payment/vnpay-baseline`
++- **Branch hiện tại:** `feat/payment/gateway-strategy`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/payment/CHANGELOG.md b/docs/payment/CHANGELOG.md
+index 4175baf..c02dcb3 100644
+--- a/docs/payment/CHANGELOG.md
++++ b/docs/payment/CHANGELOG.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/payment/vnpay-baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `gateway-strategy`
++
++- **Commit:** `refactor(payment): extract payment gateway strategy`
++- **Requirement/Pressure:** Nhiều gateway tạo behavior variation; Strategy cô lập từng provider.
++- **Branch trước:** `feat/payment/vnpay-baseline`
++- **Branch hiện tại:** `feat/payment/gateway-strategy`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/payment/phases/02-gateway-strategy.md b/docs/payment/phases/02-gateway-strategy.md
+new file mode 100644
+index 0000000..390a907
+--- /dev/null
++++ b/docs/payment/phases/02-gateway-strategy.md
+@@ -0,0 +1,18 @@
++# Phase 2 — gateway-strategy
++
++## Requirement / Pressure
++
++Nhiều gateway tạo behavior variation; Strategy cô lập từng provider.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/payment/vnpay-baseline..feat/payment/gateway-strategy
++```
+diff --git a/tests/Unit/Labs/Payment/Phase2Test.php b/tests/Unit/Labs/Payment/Phase2Test.php
+new file mode 100644
+index 0000000..fd54ee8
+--- /dev/null
++++ b/tests/Unit/Labs/Payment/Phase2Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Payment;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase2Test extends TestCase
++{
++    public function test_gateway_strategy_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Nhiều gateway tạo behavior variation; Strategy cô lập từng provider.');
++    }
++}

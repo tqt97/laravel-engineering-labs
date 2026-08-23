@@ -1,16 +1,16 @@
 # README — Payment Processing
 
-> **Curriculum:** `payment` · **Phase hiện tại:** `idempotent-webhook` · **Branch:** `feat/payment/idempotent-webhook`
+> **Curriculum:** `payment` · **Phase hiện tại:** `reconciliation` · **Branch:** `feat/payment/reconciliation`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/payment/state-machine`.
-- Phase tiếp theo: `feat/payment/reconciliation`.
+- Phase trước: `feat/payment/idempotent-webhook`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/payment/state-machine..feat/payment/idempotent-webhook -- app tests database
+git diff feat/payment/idempotent-webhook..feat/payment/reconciliation -- app tests database
 ```
 
 ---
@@ -273,11 +273,37 @@ php artisan test
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/payment/database.md`](docs/payment/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/payment`.
+
+- Controller: `app/Http/Controllers/Labs/PaymentDemoController.php`
+- View: `resources/views/payment/index.blade.php`
+- CSS: `resources/css/features/payment.css`
+- JavaScript: `resources/js/features/payment.js`
+- Config: `config/payment.php`
+- ENV prefix: `LAB_PAYMENT_*`
+- Database: `docs/payment/database.md`
+- Hướng dẫn triển khai: `docs/payment/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/payment/idempotent-webhook
+git checkout feat/payment/reconciliation
 composer install
 npm install
 cp .env.example .env

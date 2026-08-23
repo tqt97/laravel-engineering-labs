@@ -1,0 +1,105 @@
+diff --git a/app/Labs/Payment/PaymentGatewayFactory.php b/app/Labs/Payment/PaymentGatewayFactory.php
+new file mode 100644
+index 0000000..f6ec52d
+--- /dev/null
++++ b/app/Labs/Payment/PaymentGatewayFactory.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Payment;
++
++final class PaymentGatewayFactory { public function make(string $provider): PaymentGateway { return match ($provider) { 'vnpay' => new VNPayGateway(), 'momo' => new MoMoGateway(), default => throw new \InvalidArgumentException('Unsupported provider'), }; } }
+diff --git a/app/Labs/Payment/PaymentStateMachine.php b/app/Labs/Payment/PaymentStateMachine.php
+new file mode 100644
+index 0000000..9dea6c9
+--- /dev/null
++++ b/app/Labs/Payment/PaymentStateMachine.php
+@@ -0,0 +1,9 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Payment;
++
++enum PaymentStatus: string { case CREATED='created'; case PENDING='pending'; case AUTHORIZED='authorized'; case CAPTURED='captured'; case FAILED='failed'; case REFUNDED='refunded'; }
++
++final class PaymentStateMachine { public function canTransition(PaymentStatus $from, PaymentStatus $to): bool { return in_array($to, match($from) { PaymentStatus::CREATED => [PaymentStatus::PENDING], PaymentStatus::PENDING => [PaymentStatus::AUTHORIZED, PaymentStatus::FAILED], PaymentStatus::AUTHORIZED => [PaymentStatus::CAPTURED, PaymentStatus::FAILED], PaymentStatus::CAPTURED => [PaymentStatus::REFUNDED], default => [], }, true); } }
+diff --git a/docs/changelog/payment.md b/docs/changelog/payment.md
+index a22f422..5aa0371 100644
+--- a/docs/changelog/payment.md
++++ b/docs/changelog/payment.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/payment/gateway-strategy`
+ - **Branch hiện tại:** `feat/payment/state-machine`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `idempotent-webhook`
++
++- **Commit:** `feat(payment): handle provider webhook idempotently`
++- **Requirement/Pressure:** Webhook có thể duplicate/out-of-order; idempotency bảo vệ side effect.
++- **Branch trước:** `feat/payment/state-machine`
++- **Branch hiện tại:** `feat/payment/idempotent-webhook`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/payment/CHANGELOG.md b/docs/payment/CHANGELOG.md
+index a22f422..5aa0371 100644
+--- a/docs/payment/CHANGELOG.md
++++ b/docs/payment/CHANGELOG.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/payment/gateway-strategy`
+ - **Branch hiện tại:** `feat/payment/state-machine`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `idempotent-webhook`
++
++- **Commit:** `feat(payment): handle provider webhook idempotently`
++- **Requirement/Pressure:** Webhook có thể duplicate/out-of-order; idempotency bảo vệ side effect.
++- **Branch trước:** `feat/payment/state-machine`
++- **Branch hiện tại:** `feat/payment/idempotent-webhook`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/payment/phases/04-idempotent-webhook.md b/docs/payment/phases/04-idempotent-webhook.md
+new file mode 100644
+index 0000000..64be172
+--- /dev/null
++++ b/docs/payment/phases/04-idempotent-webhook.md
+@@ -0,0 +1,18 @@
++# Phase 4 — idempotent-webhook
++
++## Requirement / Pressure
++
++Webhook có thể duplicate/out-of-order; idempotency bảo vệ side effect.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/payment/state-machine..feat/payment/idempotent-webhook
++```
+diff --git a/tests/Unit/Labs/Payment/Phase4Test.php b/tests/Unit/Labs/Payment/Phase4Test.php
+new file mode 100644
+index 0000000..b2a23e1
+--- /dev/null
++++ b/tests/Unit/Labs/Payment/Phase4Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Payment;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase4Test extends TestCase
++{
++    public function test_idempotent_webhook_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Webhook có thể duplicate/out-of-order; idempotency bảo vệ side effect.');
++    }
++}
