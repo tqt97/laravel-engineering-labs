@@ -1,16 +1,16 @@
 # README — Approval Workflow
 
-> **Curriculum:** `approval` · **Phase hiện tại:** `audit-trail` · **Branch:** `feat/approval/audit-trail`
+> **Curriculum:** `approval` · **Phase hiện tại:** `escalation` · **Branch:** `feat/approval/escalation`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/approval/state-machine`.
-- Phase tiếp theo: `feat/approval/escalation`.
+- Phase trước: `feat/approval/audit-trail`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/approval/state-machine..feat/approval/audit-trail -- app tests database
+git diff feat/approval/audit-trail..feat/approval/escalation -- app tests database
 ```
 
 ---
@@ -273,11 +273,37 @@ php artisan test
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/approval/database.md`](docs/approval/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/approval`.
+
+- Controller: `app/Http/Controllers/Labs/ApprovalDemoController.php`
+- View: `resources/views/approval/index.blade.php`
+- CSS: `resources/css/features/approval.css`
+- JavaScript: `resources/js/features/approval.js`
+- Config: `config/approval.php`
+- ENV prefix: `LAB_APPROVAL_*`
+- Database: `docs/approval/database.md`
+- Hướng dẫn triển khai: `docs/approval/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/approval/audit-trail
+git checkout feat/approval/escalation
 composer install
 npm install
 cp .env.example .env
