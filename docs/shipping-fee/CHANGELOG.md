@@ -27,3 +27,17 @@ Chuẩn hóa calculator contract.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 3 — `shipping-fee/provider-factory`
+
+### Requirement
+
+Resolve calculator theo provider.
+
+### Decision
+
+Áp dụng **Provider Factory** để xử lý pressure của phase này mà vẫn giữ invariant: Cùng shipment input, mỗi provider quote theo contract thống nhất; lựa chọn provider không làm thay đổi quote gốc.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.

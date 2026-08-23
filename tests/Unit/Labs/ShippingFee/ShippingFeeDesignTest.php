@@ -11,7 +11,7 @@ final class ShippingFeeDesignTest extends TestCase
     {
         $design = new ShippingFeeDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('provider-strategy', $result['phase']);
+        $this->assertSame('provider-factory', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }
