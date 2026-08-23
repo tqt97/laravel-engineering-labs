@@ -1,6 +1,6 @@
 # Review checklist — Scheduler Coordination
 
-- [ ] README đúng phase `single-node-baseline`, không leak solution phase sau.
+- [ ] README đúng phase `without-overlap`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

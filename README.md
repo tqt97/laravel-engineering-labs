@@ -1,6 +1,6 @@
 # Scheduler Coordination & Distributed Lock
 
-> **Curriculum:** `scheduler-coordination` · **Phase:** `Single-node baseline` · **Branch:** `feat/scheduler-coordination/single-node-baseline`
+> **Curriculum:** `scheduler-coordination` · **Phase:** `Without overlap` · **Branch:** `feat/scheduler-coordination/without-overlap`
 
 README này chỉ mô tả bài toán **Scheduler Coordination & Distributed Lock**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Nhiều scheduler instance chạy cùng command gây gửi mail, billing hoặc 
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/scheduler-coordination/without-overlap`.
+- Phase trước: `feat/scheduler-coordination/single-node-baseline`.
+- Phase tiếp theo: `feat/scheduler-coordination/distributed-lease`.
 
 ## Tài liệu
 
@@ -42,7 +42,7 @@ php artisan test --filter=SchedulerCoordination
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/scheduler-coordination/single-node-baseline
+git checkout feat/scheduler-coordination/without-overlap
 composer install
 npm install
 cp .env.example .env

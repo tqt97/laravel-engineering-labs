@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/scheduler-coordination/single-node-baseline`
-- Phase: `single-node-baseline`
+- Branch: `feat/scheduler-coordination/without-overlap`
+- Phase: `without-overlap`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
