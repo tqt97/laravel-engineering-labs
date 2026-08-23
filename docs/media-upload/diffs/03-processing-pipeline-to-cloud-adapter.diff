@@ -1,11 +1,25 @@
+diff --git a/app/Labs/MediaUpload/DomainExample.php b/app/Labs/MediaUpload/DomainExample.php
+new file mode 100644
+index 0000000..5736eff
+--- /dev/null
++++ b/app/Labs/MediaUpload/DomainExample.php
+@@ -0,0 +1,8 @@
++<?php
++namespace App\Labs\MediaUpload;
++interface MediaStorage { public function put(string $path,string $contents): string; }
++final class InMemoryStorage implements MediaStorage { public array $objects=[]; public function put(string $path,string $contents): string { $this->objects[$path]=$contents; return 'memory://'.$path; } }
++interface MediaStep { public function handle(MediaFile $file): MediaFile; }
++final readonly class MediaFile { public function __construct(public string $name,public string $mime,public string $contents) {} }
++final class MimeGuard implements MediaStep { public function handle(MediaFile $file): MediaFile { if (!in_array($file->mime,['image/jpeg','image/png','application/pdf'],true)) throw new \DomainException('mime_not_allowed'); return $file; } }
++final class MediaPipeline { public function __construct(private array $steps,private MediaStorage $storage) {} public function upload(MediaFile $file): string { foreach($this->steps as $step) $file=$step->handle($file); return $this->storage->put('uploads/'.$file->name,$file->contents); } }
 diff --git a/app/Labs/MediaUpload/MediaUploadDesign.php b/app/Labs/MediaUpload/MediaUploadDesign.php
 index 99a2b58..d86ad18 100644
 --- a/app/Labs/MediaUpload/MediaUploadDesign.php
 +++ b/app/Labs/MediaUpload/MediaUploadDesign.php
 @@ -2,34 +2,42 @@
-
+ 
  namespace App\Labs\MediaUpload;
-
+ 
 -interface MediaUploadStep
 +final readonly class MediaUploadDecision
  {
@@ -17,7 +31,7 @@ index 99a2b58..d86ad18 100644
 +        public array $metadata = [],
 +    ) {}
  }
-
+ 
 -final class NormalizeMediaUploadStep implements MediaUploadStep
 +interface MediaUploadPolicy
  {
@@ -42,13 +56,13 @@ index 99a2b58..d86ad18 100644
 +        ]);
      }
  }
-
+ 
  final class MediaUploadDesign
  {
 -    /** @param list<MediaUploadStep> $steps */
 -    public function __construct(private array $steps = [new NormalizeMediaUploadStep()]) {}
 +    public function __construct(private MediaUploadPolicy $policy = new SafeMediaUploadPolicy()) {}
-
+ 
 -    public function execute(array $input): array
 +    public function execute(array $input): MediaUploadDecision
      {
@@ -59,82 +73,26 @@ index 99a2b58..d86ad18 100644
 -        return $input;
 +        return $this->policy->decide($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/media-upload/CHANGELOG.md b/docs/media-upload/CHANGELOG.md
-index 104decd..20e7e3b 100644
---- a/docs/media-upload/CHANGELOG.md
-+++ b/docs/media-upload/CHANGELOG.md
-@@ -41,3 +41,17 @@ Tách validate, normalize, thumbnail thành các bước độc lập.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 4 — `media-upload/cloud-adapter`
-+
-+### Requirement
-+
-+Chuẩn hóa API cloud storage qua adapter.
-+
-+### Decision
-+
-+Áp dụng **Cloud Adapter** để xử lý pressure của phase này mà vẫn giữ invariant: File chỉ được publish sau khi validation và processing bắt buộc hoàn tất; metadata phải tương ứng đúng object đã lưu.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/media-upload/phases/04-cloud-adapter.md b/docs/media-upload/phases/04-cloud-adapter.md
+diff --git a/tests/Unit/Labs/MediaUpload/DomainExampleTest.php b/tests/Unit/Labs/MediaUpload/DomainExampleTest.php
 new file mode 100644
-index 0000000..cb17248
+index 0000000..4cf43a9
 --- /dev/null
-+++ b/docs/media-upload/phases/04-cloud-adapter.md
-@@ -0,0 +1,46 @@
-+# Phase 4 — Cloud Adapter
-+
-+## Requirement
-+
-+Chuẩn hóa API cloud storage qua adapter.
-+
-+## Context
-+
-+Bài toán: **Upload & xử lý ảnh / file**.
-+
-+Invariant xuyên suốt:
-+
-+> File chỉ được publish sau khi validation và processing bắt buộc hoàn tất; metadata phải tương ứng đúng object đã lưu.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Cloud Adapter**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Cloud Adapter]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
++++ b/tests/Unit/Labs/MediaUpload/DomainExampleTest.php
+@@ -0,0 +1,12 @@
++<?php
++namespace Tests\Unit\Labs\MediaUpload;
++use App\Labs\MediaUpload\MediaStorage;
++use App\Labs\MediaUpload\InMemoryStorage;
++use App\Labs\MediaUpload\MediaStep;
++use App\Labs\MediaUpload\MediaFile;
++use App\Labs\MediaUpload\MimeGuard;
++use App\Labs\MediaUpload\MediaPipeline;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $storage=new InMemoryStorage(); $uri=(new MediaPipeline([new MimeGuard()],$storage))->upload(new MediaFile('a.png','image/png','x')); $this->assertSame('memory://uploads/a.png',$uri); }
++}
 diff --git a/tests/Unit/Labs/MediaUpload/MediaUploadDesignTest.php b/tests/Unit/Labs/MediaUpload/MediaUploadDesignTest.php
 index 1eb269d..5cd2702 100644
 --- a/tests/Unit/Labs/MediaUpload/MediaUploadDesignTest.php

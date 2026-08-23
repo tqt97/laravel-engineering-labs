@@ -3,9 +3,9 @@ index dd09f70..ac686fd 100644
 --- a/app/Labs/MediaUpload/MediaUploadDesign.php
 +++ b/app/Labs/MediaUpload/MediaUploadDesign.php
 @@ -2,17 +2,37 @@
-
+ 
  namespace App\Labs\MediaUpload;
-
+ 
 +interface MediaUploadRule
 +{
 +    public function supports(array $context): bool;
@@ -45,82 +45,8 @@ index dd09f70..ac686fd 100644
 +        }
 +        return $this->rule->apply($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/media-upload/CHANGELOG.md b/docs/media-upload/CHANGELOG.md
-index 2afc747..35cefac 100644
---- a/docs/media-upload/CHANGELOG.md
-+++ b/docs/media-upload/CHANGELOG.md
-@@ -13,3 +13,17 @@ Upload trực tiếp vào local storage.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 2 — `media-upload/storage-strategy`
-+
-+### Requirement
-+
-+Tách nơi lưu file khỏi orchestration.
-+
-+### Decision
-+
-+Áp dụng **Storage Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: File chỉ được publish sau khi validation và processing bắt buộc hoàn tất; metadata phải tương ứng đúng object đã lưu.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/media-upload/phases/02-storage-strategy.md b/docs/media-upload/phases/02-storage-strategy.md
-new file mode 100644
-index 0000000..bf84d00
---- /dev/null
-+++ b/docs/media-upload/phases/02-storage-strategy.md
-@@ -0,0 +1,46 @@
-+# Phase 2 — Storage Strategy
-+
-+## Requirement
-+
-+Tách nơi lưu file khỏi orchestration.
-+
-+## Context
-+
-+Bài toán: **Upload & xử lý ảnh / file**.
-+
-+Invariant xuyên suốt:
-+
-+> File chỉ được publish sau khi validation và processing bắt buộc hoàn tất; metadata phải tương ứng đúng object đã lưu.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Storage Strategy**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Storage Strategy]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
 diff --git a/tests/Unit/Labs/MediaUpload/MediaUploadDesignTest.php b/tests/Unit/Labs/MediaUpload/MediaUploadDesignTest.php
 index 9a12889..432677c 100644
 --- a/tests/Unit/Labs/MediaUpload/MediaUploadDesignTest.php

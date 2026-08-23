@@ -1,6 +1,6 @@
-# Patch artifacts — Upload & xử lý ảnh / file
+# Patch artifacts — media-upload
 
-Các file `.diff` được generate trực tiếp bằng `git diff` giữa hai branch liên tiếp.
+Patch chỉ chứa thay đổi **code + test** (`app/`, `tests/`) giữa hai branch liên tiếp để tránh self-reference từ chính file tài liệu.
 
 - `01-local-baseline-to-storage-strategy.diff`: `feat/media-upload/local-baseline` → `feat/media-upload/storage-strategy`
 - `02-storage-strategy-to-processing-pipeline.diff`: `feat/media-upload/storage-strategy` → `feat/media-upload/processing-pipeline`

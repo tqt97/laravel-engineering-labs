@@ -3,9 +3,9 @@ index ac686fd..99a2b58 100644
 --- a/app/Labs/MediaUpload/MediaUploadDesign.php
 +++ b/app/Labs/MediaUpload/MediaUploadDesign.php
 @@ -2,37 +2,34 @@
-
+ 
  namespace App\Labs\MediaUpload;
-
+ 
 -interface MediaUploadRule
 +interface MediaUploadStep
  {
@@ -14,7 +14,7 @@ index ac686fd..99a2b58 100644
 +    public function name(): string;
 +    public function process(array $context): array;
  }
-
+ 
 -final class DefaultMediaUploadRule implements MediaUploadRule
 +final class NormalizeMediaUploadStep implements MediaUploadStep
  {
@@ -33,13 +33,13 @@ index ac686fd..99a2b58 100644
          return $context;
      }
  }
-
+ 
  final class MediaUploadDesign
  {
 -    public function __construct(private MediaUploadRule $rule = new DefaultMediaUploadRule()) {}
 +    /** @param list<MediaUploadStep> $steps */
 +    public function __construct(private array $steps = [new NormalizeMediaUploadStep()]) {}
-
+ 
      public function execute(array $input): array
      {
 -        if (!$this->rule->supports($input)) {
@@ -51,82 +51,8 @@ index ac686fd..99a2b58 100644
 +        $input['phase'] = 'processing-pipeline';
 +        return $input;
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/media-upload/CHANGELOG.md b/docs/media-upload/CHANGELOG.md
-index 35cefac..104decd 100644
---- a/docs/media-upload/CHANGELOG.md
-+++ b/docs/media-upload/CHANGELOG.md
-@@ -27,3 +27,17 @@ Tách nơi lưu file khỏi orchestration.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 3 — `media-upload/processing-pipeline`
-+
-+### Requirement
-+
-+Tách validate, normalize, thumbnail thành các bước độc lập.
-+
-+### Decision
-+
-+Áp dụng **Processing Pipeline** để xử lý pressure của phase này mà vẫn giữ invariant: File chỉ được publish sau khi validation và processing bắt buộc hoàn tất; metadata phải tương ứng đúng object đã lưu.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/media-upload/phases/03-processing-pipeline.md b/docs/media-upload/phases/03-processing-pipeline.md
-new file mode 100644
-index 0000000..4dea89f
---- /dev/null
-+++ b/docs/media-upload/phases/03-processing-pipeline.md
-@@ -0,0 +1,46 @@
-+# Phase 3 — Processing Pipeline
-+
-+## Requirement
-+
-+Tách validate, normalize, thumbnail thành các bước độc lập.
-+
-+## Context
-+
-+Bài toán: **Upload & xử lý ảnh / file**.
-+
-+Invariant xuyên suốt:
-+
-+> File chỉ được publish sau khi validation và processing bắt buộc hoàn tất; metadata phải tương ứng đúng object đã lưu.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Processing Pipeline**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Processing Pipeline]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
 diff --git a/tests/Unit/Labs/MediaUpload/MediaUploadDesignTest.php b/tests/Unit/Labs/MediaUpload/MediaUploadDesignTest.php
 index 432677c..1eb269d 100644
 --- a/tests/Unit/Labs/MediaUpload/MediaUploadDesignTest.php
