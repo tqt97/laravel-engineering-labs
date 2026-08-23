@@ -181,3 +181,8 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Xuất báo cáo CSV / Excel / PDF** không phải thuộc lòng **Strategy, Factory, Template Method**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/report-export/database.md`](docs/report-export/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
