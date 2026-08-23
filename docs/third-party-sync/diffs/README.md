@@ -1,6 +1,6 @@
-# Patch artifacts — Đồng bộ dữ liệu API bên thứ ba
+# Patch artifacts — third-party-sync
 
-Các file `.diff` được generate trực tiếp bằng `git diff` giữa hai branch liên tiếp.
+Patch chỉ chứa thay đổi **code + test** (`app/`, `tests/`) giữa hai branch liên tiếp để tránh self-reference từ chính file tài liệu.
 
 - `01-raw-api-to-vendor-adapter.diff`: `feat/third-party-sync/raw-api` → `feat/third-party-sync/vendor-adapter`
 - `02-vendor-adapter-to-domain-mapper.diff`: `feat/third-party-sync/vendor-adapter` → `feat/third-party-sync/domain-mapper`

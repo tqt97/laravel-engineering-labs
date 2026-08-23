@@ -1,11 +1,23 @@
+diff --git a/app/Labs/ThirdPartySync/DomainExample.php b/app/Labs/ThirdPartySync/DomainExample.php
+new file mode 100644
+index 0000000..3731280
+--- /dev/null
++++ b/app/Labs/ThirdPartySync/DomainExample.php
+@@ -0,0 +1,6 @@
++<?php
++namespace App\Labs\ThirdPartySync;
++final readonly class CustomerProfile { public function __construct(public string $externalId,public string $name,public string $status) {} }
++interface VendorClient { public function fetch(string $id): array; }
++final class VendorCustomerMapper { public function map(array $payload): CustomerProfile { $status=match($payload['state']??'unknown'){'A'=>'active','D'=>'disabled',default=>'unknown'}; return new CustomerProfile((string)$payload['customer_code'],trim((string)$payload['display_name']),$status); } }
++final class CustomerSyncGateway { public function __construct(private VendorClient $client,private VendorCustomerMapper $mapper) {} public function sync(string $id): CustomerProfile { return $this->mapper->map($this->client->fetch($id)); } }
 diff --git a/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php b/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php
 index 2f99a51..3e1f84a 100644
 --- a/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php
 +++ b/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php
 @@ -2,34 +2,42 @@
-
+ 
  namespace App\Labs\ThirdPartySync;
-
+ 
 -interface ThirdPartySyncStep
 +final readonly class ThirdPartySyncDecision
  {
@@ -17,7 +29,7 @@ index 2f99a51..3e1f84a 100644
 +        public array $metadata = [],
 +    ) {}
  }
-
+ 
 -final class NormalizeThirdPartySyncStep implements ThirdPartySyncStep
 +interface ThirdPartySyncPolicy
  {
@@ -42,13 +54,13 @@ index 2f99a51..3e1f84a 100644
 +        ]);
      }
  }
-
+ 
  final class ThirdPartySyncDesign
  {
 -    /** @param list<ThirdPartySyncStep> $steps */
 -    public function __construct(private array $steps = [new NormalizeThirdPartySyncStep()]) {}
 +    public function __construct(private ThirdPartySyncPolicy $policy = new SafeThirdPartySyncPolicy()) {}
-
+ 
 -    public function execute(array $input): array
 +    public function execute(array $input): ThirdPartySyncDecision
      {
@@ -59,82 +71,24 @@ index 2f99a51..3e1f84a 100644
 -        return $input;
 +        return $this->policy->decide($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/third-party-sync/CHANGELOG.md b/docs/third-party-sync/CHANGELOG.md
-index 59ebd59..5a68bc5 100644
---- a/docs/third-party-sync/CHANGELOG.md
-+++ b/docs/third-party-sync/CHANGELOG.md
-@@ -41,3 +41,17 @@ Map vendor DTO sang canonical model.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 4 — `third-party-sync/anti-corruption-layer`
-+
-+### Requirement
-+
-+Cô lập translation, versioning và error vocabulary.
-+
-+### Decision
-+
-+Áp dụng **Anti-Corruption Layer** để xử lý pressure của phase này mà vẫn giữ invariant: Domain model nội bộ không phụ thuộc field name, enum hay lỗi đặc thù của vendor.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/third-party-sync/phases/04-anti-corruption-layer.md b/docs/third-party-sync/phases/04-anti-corruption-layer.md
+diff --git a/tests/Unit/Labs/ThirdPartySync/DomainExampleTest.php b/tests/Unit/Labs/ThirdPartySync/DomainExampleTest.php
 new file mode 100644
-index 0000000..397411f
+index 0000000..b93e3b5
 --- /dev/null
-+++ b/docs/third-party-sync/phases/04-anti-corruption-layer.md
-@@ -0,0 +1,46 @@
-+# Phase 4 — Anti-Corruption Layer
-+
-+## Requirement
-+
-+Cô lập translation, versioning và error vocabulary.
-+
-+## Context
-+
-+Bài toán: **Đồng bộ dữ liệu API bên thứ ba**.
-+
-+Invariant xuyên suốt:
-+
-+> Domain model nội bộ không phụ thuộc field name, enum hay lỗi đặc thù của vendor.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Anti-Corruption Layer**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Anti-Corruption Layer]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
++++ b/tests/Unit/Labs/ThirdPartySync/DomainExampleTest.php
+@@ -0,0 +1,10 @@
++<?php
++namespace Tests\Unit\Labs\ThirdPartySync;
++use App\Labs\ThirdPartySync\CustomerProfile;
++use App\Labs\ThirdPartySync\VendorClient;
++use App\Labs\ThirdPartySync\VendorCustomerMapper;
++use App\Labs\ThirdPartySync\CustomerSyncGateway;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $m=new VendorCustomerMapper(); $c=$m->map(['customer_code'=>7,'display_name'=>' A ','state'=>'A']); $this->assertSame('active',$c->status); $this->assertSame('A',$c->name); }
++}
 diff --git a/tests/Unit/Labs/ThirdPartySync/ThirdPartySyncDesignTest.php b/tests/Unit/Labs/ThirdPartySync/ThirdPartySyncDesignTest.php
 index ab6ef73..ac78dd1 100644
 --- a/tests/Unit/Labs/ThirdPartySync/ThirdPartySyncDesignTest.php
