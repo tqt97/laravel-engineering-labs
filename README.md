@@ -1,6 +1,6 @@
-# TOTP MFA — baseline
+# TOTP MFA — invariant-safe
 
-> **Level 2** · branch `feat/totp-mfa/baseline`
+> **Level 2** · branch `feat/totp-mfa/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Strategy, secret protection
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/totp-mfa/invariant-safe`
+- Previous: `feat/totp-mfa/baseline`
+- Next: `feat/totp-mfa/final`
 
 ## Chạy
 
