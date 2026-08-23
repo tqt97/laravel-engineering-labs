@@ -11,7 +11,7 @@ final class FederatedSearchDesignTest extends TestCase
     {
         $design = new FederatedSearchDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('single-source', $result['phase']);
+        $this->assertSame('source-adapters', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }
