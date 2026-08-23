@@ -37,3 +37,24 @@ git diff feat/pagination/offset-baseline..feat/pagination/cursor-pagination -- a
 ```bash
 php artisan test --filter=Pagination
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/pagination/offset-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/pagination`
+- Docs: `docs/pagination/README.md`
+- Implementation: `docs/pagination/implementation-guide.md`
+- Database: `docs/pagination/database.md`
+- Deployment: `docs/pagination/deployment-guide.md`
+- Review: `docs/pagination/review-checklist.md`
