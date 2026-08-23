@@ -1,6 +1,6 @@
-# Retry storm — baseline
+# Retry storm — invariant-safe
 
-> **Level 3** · branch `feat/retry-storm/baseline`
+> **Level 3** · branch `feat/retry-storm/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ jitter, backoff, circuit breaker
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/retry-storm/invariant-safe`
+- Previous: `feat/retry-storm/baseline`
+- Next: `feat/retry-storm/final`
 
 ## Chạy
 
