@@ -273,3 +273,24 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/import-pipeline/csv-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/import-pipeline`
+- Docs: `docs/import-pipeline/README.md`
+- Implementation: `docs/import-pipeline/implementation-guide.md`
+- Database: `docs/import-pipeline/database.md`
+- Deployment: `docs/import-pipeline/deployment-guide.md`
+- Review: `docs/import-pipeline/review-checklist.md`
