@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/high-scale/baseline`
 - **Branch hiện tại:** `feat/high-scale/measurement`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 3. `partitioning`
+
+- **Commit:** `feat(scale): add deterministic workload partition routing`
+- **Requirement/Pressure:** Partition khi một data/workload boundary thực sự vượt khả năng single node.
+- **Branch trước:** `feat/high-scale/measurement`
+- **Branch hiện tại:** `feat/high-scale/partitioning`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
