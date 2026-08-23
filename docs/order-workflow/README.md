@@ -257,3 +257,14 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/order-workflow`
+- Blade: `resources/views/order-workflow/index.blade.php`
+- CSS: `resources/css/features/order-workflow.css`
+- JavaScript: `resources/js/features/order-workflow.js`
+- Config: `config/order-workflow.php`
+- ENV prefix: `LAB_ORDER_WORKFLOW_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
