@@ -48,3 +48,24 @@ Mở `http://localhost:8000/labs/intermediate/login-lockout`.
 - Nếu cần persistence, database constraint là lớp bảo vệ cuối.
 - Queue/retry phải giả định at-least-once.
 - Mọi failure quan trọng phải trả evidence có thể quan sát trên UI.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/login-lockout/baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/login-lockout`
+- Docs: `docs/intermediate/login-lockout/README.md`
+- Implementation: `docs/intermediate/login-lockout/implementation-guide.md`
+- Database: `docs/intermediate/login-lockout/database.md`
+- Deployment: `docs/intermediate/login-lockout/deployment-guide.md`
+- Review: `docs/intermediate/login-lockout/review-checklist.md`
