@@ -1,16 +1,16 @@
 # Retry External API
 
-> **Curriculum:** `api-retry` · **Phase hiện tại:** `retry-backoff` · **Branch:** `feat/api-retry/retry-backoff`
+> **Curriculum:** `api-retry` · **Phase hiện tại:** `circuit-breaker` · **Branch:** `feat/api-retry/circuit-breaker`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/api-retry/client-decorator`.
-- Phase tiếp theo: `feat/api-retry/circuit-breaker`.
+- Phase trước: `feat/api-retry/retry-backoff`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/api-retry/client-decorator..feat/api-retry/retry-backoff -- app tests database
+git diff feat/api-retry/retry-backoff..feat/api-retry/circuit-breaker -- app tests database
 ```
 
 ---
