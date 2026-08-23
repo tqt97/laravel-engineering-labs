@@ -33,3 +33,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/high-scale/partitioning`
 - **Branch hiện tại:** `feat/high-scale/failure-isolation`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 5. `architecture-decision`
+
+- **Commit:** `docs(scale): add evidence driven scaling decision model`
+- **Requirement/Pressure:** Final architecture là tập trade-off chứ không phải template microservice.
+- **Branch trước:** `feat/high-scale/failure-isolation`
+- **Branch hiện tại:** `feat/high-scale/architecture-decision`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
