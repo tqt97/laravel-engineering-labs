@@ -11,7 +11,7 @@ final class ValidationPipelineDesignTest extends TestCase
     {
         $design = new ValidationPipelineDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('specifications', $result['phase']);
+        $this->assertSame('validation-chain', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }

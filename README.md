@@ -1,16 +1,16 @@
 # Data Validation nhiều bước
 
-> **Curriculum:** `validation-pipeline` · **Phase hiện tại:** `specifications` · **Branch:** `feat/validation-pipeline/specifications`
+> **Curriculum:** `validation-pipeline` · **Phase hiện tại:** `validation-chain` · **Branch:** `feat/validation-pipeline/validation-chain`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/validation-pipeline/validator-baseline`.
-- Phase tiếp theo: `feat/validation-pipeline/validation-chain`.
+- Phase trước: `feat/validation-pipeline/specifications`.
+- Phase tiếp theo: `feat/validation-pipeline/error-aggregation`.
 
 ```bash
-git diff feat/validation-pipeline/validator-baseline..feat/validation-pipeline/specifications -- app tests database
+git diff feat/validation-pipeline/specifications..feat/validation-pipeline/validation-chain -- app tests database
 ```
 
 ---
@@ -186,7 +186,7 @@ Mục tiêu của **Data Validation nhiều bước** không phải thuộc lòn
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/validation-pipeline/specifications
+git checkout feat/validation-pipeline/validation-chain
 composer install
 npm install
 cp .env.example .env
