@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/notification-digest/immediate-baseline`
-- Phase: `immediate-baseline`
+- Branch: `feat/notification-digest/digest-collector`
+- Phase: `digest-collector`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

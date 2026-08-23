@@ -9,6 +9,6 @@ final class NotificationDigestBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('notification-digest.index', ['title' => 'Notification Digest', 'branch' => 'feat/notification-digest/immediate-baseline', 'phase' => 'immediate-baseline', 'feature' => config('notification-digest')]);
+        return view('notification-digest.index', ['title' => 'Notification Digest', 'branch' => 'feat/notification-digest/digest-collector', 'phase' => 'digest-collector', 'feature' => config('notification-digest')]);
     }
 }
