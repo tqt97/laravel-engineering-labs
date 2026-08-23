@@ -3,9 +3,9 @@ index cdce4a5..6eea6a9 100644
 --- a/app/Labs/DocumentAccess/DocumentAccessDesign.php
 +++ b/app/Labs/DocumentAccess/DocumentAccessDesign.php
 @@ -2,17 +2,37 @@
-
+ 
  namespace App\Labs\DocumentAccess;
-
+ 
 +interface DocumentAccessRule
 +{
 +    public function supports(array $context): bool;
@@ -45,82 +45,8 @@ index cdce4a5..6eea6a9 100644
 +        }
 +        return $this->rule->apply($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/document-access/CHANGELOG.md b/docs/document-access/CHANGELOG.md
-index 9bb861e..e0336ee 100644
---- a/docs/document-access/CHANGELOG.md
-+++ b/docs/document-access/CHANGELOG.md
-@@ -13,3 +13,17 @@ Kiểm tra role trực tiếp.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 2 — `document-access/access-policy`
-+
-+### Requirement
-+
-+Đưa authorization vào policy.
-+
-+### Decision
-+
-+Áp dụng **Access Policy** để xử lý pressure của phase này mà vẫn giữ invariant: Mọi truy cập tài liệu phải qua cùng authorization boundary; deny rule bắt buộc không được bị rule sau ghi đè.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/document-access/phases/02-access-policy.md b/docs/document-access/phases/02-access-policy.md
-new file mode 100644
-index 0000000..d5d0707
---- /dev/null
-+++ b/docs/document-access/phases/02-access-policy.md
-@@ -0,0 +1,46 @@
-+# Phase 2 — Access Policy
-+
-+## Requirement
-+
-+Đưa authorization vào policy.
-+
-+## Context
-+
-+Bài toán: **Phân quyền tài liệu**.
-+
-+Invariant xuyên suốt:
-+
-+> Mọi truy cập tài liệu phải qua cùng authorization boundary; deny rule bắt buộc không được bị rule sau ghi đè.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Access Policy**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Access Policy]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
 diff --git a/tests/Unit/Labs/DocumentAccess/DocumentAccessDesignTest.php b/tests/Unit/Labs/DocumentAccess/DocumentAccessDesignTest.php
 index 80bfe5c..4df1eb2 100644
 --- a/tests/Unit/Labs/DocumentAccess/DocumentAccessDesignTest.php
