@@ -25,9 +25,6 @@ final class ApprovalDelegationLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $amount=$this->int($input,'amount',5000000,0,1000000000);$away=$this->str($input,'manager_away','yes')==='yes';$deleg=$this->str($input,'delegation_active','yes')==='yes';$actor=(!$away?'manager':($deleg?'delegate':'none'));$ev=[LabEvidence::row('resolve',$actor==='none'?'blocked':'success',$actor==='none'?'Manager vắng và không có delegation hợp lệ.':'Resolve actor thực thi nhưng giữ principal gốc trong audit.',['principal'=>'manager','actor'=>$actor,'amount'=>$amount])];return LabEvidence::result($actor==='none'?'waiting':'routed',['principal'=>'manager','actor'=>$actor],$ev);
     }
 }
