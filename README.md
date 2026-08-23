@@ -1,6 +1,6 @@
-# Split shipment — invariant-safe
+# Split shipment — final
 
-> **Level 2** · branch `feat/split-shipment/invariant-safe`
+> **Level 2** · branch `feat/split-shipment/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ aggregate decomposition, state
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/split-shipment/baseline`
-- Next: `feat/split-shipment/final`
+- Previous: `feat/split-shipment/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
