@@ -1,13 +1,13 @@
 # Phân quyền tài liệu
 
-> **Curriculum:** `document-access` · **Phase hiện tại:** `role-baseline` · **Branch:** `feat/document-access/role-baseline`
+> **Curriculum:** `document-access` · **Phase hiện tại:** `access-policy` · **Branch:** `feat/document-access/access-policy`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/document-access/access-policy`.
+- Phase trước: `feat/document-access/role-baseline`.
+- Phase tiếp theo: `feat/document-access/access-specifications`.
 
 ```bash
 git diff feat/document-access/role-baseline..feat/document-access/access-policy -- app tests database
