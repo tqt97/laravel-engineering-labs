@@ -186,3 +186,24 @@ Mục tiêu của **Phân quyền tài liệu** không phải thuộc lòng **Po
 
 - Thiết kế persistence: [`docs/document-access/database.md`](docs/document-access/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/document-access`.
+
+- Controller: `app/Http/Controllers/Labs/DocumentAccessDemoController.php`
+- View: `resources/views/document-access/index.blade.php`
+- CSS: `resources/css/features/document-access.css`
+- JavaScript: `resources/js/features/document-access.js`
+- Config: `config/document-access.php`
+- ENV prefix: `LAB_DOCUMENT_ACCESS_*`
+- Database: `docs/document-access/database.md`
+- Hướng dẫn triển khai: `docs/document-access/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
