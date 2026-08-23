@@ -1,6 +1,6 @@
 # Payment reconciliation
 
-> Curriculum trung cấp · `feat/payment-reconciliation/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/payment-reconciliation/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/payment-reconciliation`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/payment-reconciliation/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/payment-reconciliation/invariant-safe`
+- Branch hiện tại: `feat/payment-reconciliation/invariant-safe`
+- Branch trước: `feat/payment-reconciliation/baseline`
+- Branch sau: `feat/payment-reconciliation/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/payment-reconciliation/README.md` trên final branch.
 

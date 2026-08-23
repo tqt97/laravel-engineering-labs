@@ -25,9 +25,6 @@ final class PaymentReconciliationLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $local=$this->int($input,'local_amount',150000,0,1000000000);$provider=$this->int($input,'provider_amount',150000,0,1000000000);$same=$this->str($input,'same_reference','yes')==='yes';$match=$same&&$local===$provider;$ev=[LabEvidence::row('match',$match?'success':'warning',$match?'Reference + amount match; có thể auto-reconcile.':'Không đủ confidence; đưa exception queue để review.',['local'=>$local,'provider'=>$provider,'same_reference'=>$same])];return LabEvidence::result($match?'matched':'exception',['difference'=>$provider-$local,'auto_match'=>$match?'yes':'no'],$ev);
     }
 }
