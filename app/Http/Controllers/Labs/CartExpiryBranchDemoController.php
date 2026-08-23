@@ -9,6 +9,6 @@ final class CartExpiryBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('cart-expiry.index', ['title' => 'Cart Expiry', 'branch' => 'feat/cart-expiry/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-cart-expiry')]);
+        return view('cart-expiry.index', ['title' => 'Cart Expiry', 'branch' => 'feat/cart-expiry/final', 'phase' => 'final', 'feature' => config('lab-cart-expiry')]);
     }
 }
