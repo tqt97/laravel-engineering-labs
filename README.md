@@ -186,3 +186,24 @@ Mục tiêu của **Đồng bộ dữ liệu API bên thứ ba** không phải t
 
 - Thiết kế persistence: [`docs/third-party-sync/database.md`](docs/third-party-sync/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/third-party-sync`.
+
+- Controller: `app/Http/Controllers/Labs/ThirdPartySyncDemoController.php`
+- View: `resources/views/third-party-sync/index.blade.php`
+- CSS: `resources/css/features/third-party-sync.css`
+- JavaScript: `resources/js/features/third-party-sync.js`
+- Config: `config/third-party-sync.php`
+- ENV prefix: `LAB_THIRD_PARTY_SYNC_*`
+- Database: `docs/third-party-sync/database.md`
+- Hướng dẫn triển khai: `docs/third-party-sync/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
