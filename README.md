@@ -1,6 +1,6 @@
-# TOTP MFA — invariant-safe
+# TOTP MFA — final
 
-> **Level 2** · branch `feat/totp-mfa/invariant-safe`
+> **Level 2** · branch `feat/totp-mfa/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Strategy, secret protection
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/totp-mfa/baseline`
-- Next: `feat/totp-mfa/final`
+- Previous: `feat/totp-mfa/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
