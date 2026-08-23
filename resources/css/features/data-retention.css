@@ -1,1 +1,1 @@
-.feature-data-retention{--feature-accent:#0f766e}.feature-data-retention .feature-panel{border-top:3px solid var(--feature-accent)}
+:root{--feature-accent:hsl(170 80% 65%)} .data-retention-hero{border-bottom:1px solid hsl(170 35% 28%);padding-bottom:24px} .data-retention-demo{box-shadow:0 0 0 1px hsl(170 35% 24%) inset} code{overflow-wrap:anywhere}

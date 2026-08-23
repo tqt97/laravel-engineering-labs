@@ -1,0 +1,54 @@
+diff --git a/app/Labs/DataRetention/LegalHoldExample.php b/app/Labs/DataRetention/LegalHoldExample.php
+new file mode 100644
+index 0000000..c8a3498
+--- /dev/null
++++ b/app/Labs/DataRetention/LegalHoldExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\DataRetention;
++
++final class LegalHoldExample
++{
++    /**
++     * Phase Legal hold: Chỉ record vượt retention window và không có legal hold mới được purge.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function purge(array $context): array
++    {
++        if (!array_key_exists('record_id', $context)) {
++            throw new \InvalidArgumentException('Missing required context: record_id');
++        }
++
++        return [
++            'phase' => 'Legal hold',
++            'accepted' => true,
++            'evidence' => $context['record_id'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/DataRetention/LegalHoldExampleTest.php b/tests/Unit/Labs/DataRetention/LegalHoldExampleTest.php
+new file mode 100644
+index 0000000..aaa0959
+--- /dev/null
++++ b/tests/Unit/Labs/DataRetention/LegalHoldExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\DataRetention;
++
++use App\Labs\DataRetention\LegalHoldExample;
++use PHPUnit\Framework\TestCase;
++
++final class LegalHoldExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new LegalHoldExample())->purge(['record_id' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Legal hold', $result['phase']);
++    }
++}

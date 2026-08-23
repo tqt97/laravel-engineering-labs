@@ -1,6 +1,6 @@
 # Data Retention & Purge
 
-> **Curriculum:** `data-retention` · **Phase:** `Legal hold` · **Branch:** `feat/data-retention/legal-hold`
+> **Curriculum:** `data-retention` · **Phase:** `Audited purge` · **Branch:** `feat/data-retention/audited-purge`
 
 README này chỉ mô tả bài toán **Data Retention & Purge**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,18 +18,19 @@ Giữ dữ liệu mãi gây compliance/storage cost; hard delete ngay làm mất
 
 ## Điều hướng
 
-- Phase trước: `feat/data-retention/retention-policy`.
-- Phase tiếp theo: `feat/data-retention/audited-purge`.
+- Phase trước: `feat/data-retention/legal-hold`.
+- Đây là phase cuối hiện tại.
 
 ## Tài liệu
 
 - Full feature guide: [`docs/data-retention/README.md`](docs/data-retention/README.md).
 - Changelog: [`docs/data-retention/CHANGELOG.md`](docs/data-retention/CHANGELOG.md).
+- Database: [`docs/data-retention/database.md`](docs/data-retention/database.md)
 
 ## Diff
 
 ```bash
-git diff feat/data-retention/retention-policy..feat/data-retention/legal-hold -- app tests database
+git diff feat/data-retention/legal-hold..feat/data-retention/audited-purge -- app tests database
 ```
 
 ## Test
@@ -38,11 +39,37 @@ git diff feat/data-retention/retention-policy..feat/data-retention/legal-hold --
 php artisan test --filter=DataRetention
 ```
 
+## Ví dụ domain ở final phase
+
+- `RetentionPolicy`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/DataRetention/RetentionPolicyTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/data-retention`.
+
+- Controller: `app/Http/Controllers/Labs/DataRetentionDemoController.php`
+- View: `resources/views/data-retention/index.blade.php`
+- CSS: `resources/css/features/data-retention.css`
+- JavaScript: `resources/js/features/data-retention.js`
+- Config: `config/data-retention.php`
+- ENV prefix: `LAB_DATA_RETENTION_*`
+- Database: `docs/data-retention/database.md`
+- Hướng dẫn triển khai: `docs/data-retention/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/data-retention/legal-hold
+git checkout feat/data-retention/audited-purge
 composer install
 npm install
 cp .env.example .env

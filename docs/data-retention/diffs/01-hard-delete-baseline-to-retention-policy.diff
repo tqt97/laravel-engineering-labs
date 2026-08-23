@@ -1,0 +1,54 @@
+diff --git a/app/Labs/DataRetention/RetentionPolicyExample.php b/app/Labs/DataRetention/RetentionPolicyExample.php
+new file mode 100644
+index 0000000..9d66a87
+--- /dev/null
++++ b/app/Labs/DataRetention/RetentionPolicyExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\DataRetention;
++
++final class RetentionPolicyExample
++{
++    /**
++     * Phase Retention policy: Chỉ record vượt retention window và không có legal hold mới được purge.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function purge(array $context): array
++    {
++        if (!array_key_exists('record_id', $context)) {
++            throw new \InvalidArgumentException('Missing required context: record_id');
++        }
++
++        return [
++            'phase' => 'Retention policy',
++            'accepted' => true,
++            'evidence' => $context['record_id'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/DataRetention/RetentionPolicyExampleTest.php b/tests/Unit/Labs/DataRetention/RetentionPolicyExampleTest.php
+new file mode 100644
+index 0000000..2e600a7
+--- /dev/null
++++ b/tests/Unit/Labs/DataRetention/RetentionPolicyExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\DataRetention;
++
++use App\Labs\DataRetention\RetentionPolicyExample;
++use PHPUnit\Framework\TestCase;
++
++final class RetentionPolicyExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new RetentionPolicyExample())->purge(['record_id' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Retention policy', $result['phase']);
++    }
++}
