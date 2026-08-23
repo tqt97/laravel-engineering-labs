@@ -3,9 +3,9 @@ index 813fe9b..210bd72 100644
 --- a/app/Labs/Promotion/PromotionDesign.php
 +++ b/app/Labs/Promotion/PromotionDesign.php
 @@ -2,37 +2,34 @@
-
+ 
  namespace App\Labs\Promotion;
-
+ 
 -interface PromotionRule
 +interface PromotionStep
  {
@@ -14,7 +14,7 @@ index 813fe9b..210bd72 100644
 +    public function name(): string;
 +    public function process(array $context): array;
  }
-
+ 
 -final class DefaultPromotionRule implements PromotionRule
 +final class NormalizePromotionStep implements PromotionStep
  {
@@ -33,13 +33,13 @@ index 813fe9b..210bd72 100644
          return $context;
      }
  }
-
+ 
  final class PromotionDesign
  {
 -    public function __construct(private PromotionRule $rule = new DefaultPromotionRule()) {}
 +    /** @param list<PromotionStep> $steps */
 +    public function __construct(private array $steps = [new NormalizePromotionStep()]) {}
-
+ 
      public function execute(array $input): array
      {
 -        if (!$this->rule->supports($input)) {
@@ -51,82 +51,8 @@ index 813fe9b..210bd72 100644
 +        $input['phase'] = 'eligibility-spec';
 +        return $input;
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/promotion/CHANGELOG.md b/docs/promotion/CHANGELOG.md
-index ecd2ff5..44b491f 100644
---- a/docs/promotion/CHANGELOG.md
-+++ b/docs/promotion/CHANGELOG.md
-@@ -27,3 +27,17 @@ Tách cách giảm tiền/phần trăm.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 3 — `promotion/eligibility-spec`
-+
-+### Requirement
-+
-+Tách điều kiện đủ tiêu chuẩn.
-+
-+### Decision
-+
-+Áp dụng **Eligibility Specification** để xử lý pressure của phase này mà vẫn giữ invariant: Promotion không bao giờ làm tổng tiền âm; rule eligibility và calculation phải deterministic với cùng input.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/promotion/phases/03-eligibility-spec.md b/docs/promotion/phases/03-eligibility-spec.md
-new file mode 100644
-index 0000000..9bdea95
---- /dev/null
-+++ b/docs/promotion/phases/03-eligibility-spec.md
-@@ -0,0 +1,46 @@
-+# Phase 3 — Eligibility Specification
-+
-+## Requirement
-+
-+Tách điều kiện đủ tiêu chuẩn.
-+
-+## Context
-+
-+Bài toán: **Coupon / Promotion**.
-+
-+Invariant xuyên suốt:
-+
-+> Promotion không bao giờ làm tổng tiền âm; rule eligibility và calculation phải deterministic với cùng input.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Eligibility Specification**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Eligibility Specification]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
 diff --git a/tests/Unit/Labs/Promotion/PromotionDesignTest.php b/tests/Unit/Labs/Promotion/PromotionDesignTest.php
 index 22caf40..c6aa77f 100644
 --- a/tests/Unit/Labs/Promotion/PromotionDesignTest.php

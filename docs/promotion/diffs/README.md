@@ -1,6 +1,6 @@
-# Patch artifacts — Coupon / Promotion
+# Patch artifacts — promotion
 
-Các file `.diff` được generate trực tiếp bằng `git diff` giữa hai branch liên tiếp.
+Patch chỉ chứa thay đổi **code + test** (`app/`, `tests/`) giữa hai branch liên tiếp để tránh self-reference từ chính file tài liệu.
 
 - `01-coupon-baseline-to-discount-strategy.diff`: `feat/promotion/coupon-baseline` → `feat/promotion/discount-strategy`
 - `02-discount-strategy-to-eligibility-spec.diff`: `feat/promotion/discount-strategy` → `feat/promotion/eligibility-spec`
