@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Shopping Cart Checkout** không phải thuộc lòng **Facade/Application Service, Strategy**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/checkout`
+- Blade: `resources/views/checkout/index.blade.php`
+- CSS: `resources/css/features/checkout.css`
+- JavaScript: `resources/js/features/checkout.js`
+- Config: `config/checkout.php`
+- ENV prefix: `LAB_CHECKOUT_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
