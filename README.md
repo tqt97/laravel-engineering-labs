@@ -186,3 +186,24 @@ Mục tiêu của **Coupon / Promotion** không phải thuộc lòng **Strategy,
 
 - Thiết kế persistence: [`docs/promotion/database.md`](docs/promotion/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/promotion`.
+
+- Controller: `app/Http/Controllers/Labs/PromotionDemoController.php`
+- View: `resources/views/promotion/index.blade.php`
+- CSS: `resources/css/features/promotion.css`
+- JavaScript: `resources/js/features/promotion.js`
+- Config: `config/promotion.php`
+- ENV prefix: `LAB_PROMOTION_*`
+- Database: `docs/promotion/database.md`
+- Hướng dẫn triển khai: `docs/promotion/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
