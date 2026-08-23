@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\MoneyValueObjectDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/money-value-object', \App\Http\Controllers\Labs\MoneyValueObjectBranchDemoController::class)->name('labs.money-value-object.index');
+Route::redirect('/', '/labs/money-value-object');
+Route::get('/labs/money-value-object', MoneyValueObjectDemoController::class)->name('labs.money-value-object.index');

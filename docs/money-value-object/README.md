@@ -87,3 +87,14 @@ git diff feat/money-value-object/float-baseline..feat/money-value-object/money-v
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/money-value-object`
+- Blade: `resources/views/money-value-object/index.blade.php`
+- CSS: `resources/css/features/money-value-object.css`
+- JavaScript: `resources/js/features/money-value-object.js`
+- Config: `config/money-value-object.php`
+- ENV prefix: `LAB_MONEY_VALUE_OBJECT_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`

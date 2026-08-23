@@ -1,0 +1,88 @@
+diff --git a/app/Labs/MoneyValueObject/CurrencyInvariantExample.php b/app/Labs/MoneyValueObject/CurrencyInvariantExample.php
+new file mode 100644
+index 0000000..0719040
+--- /dev/null
++++ b/app/Labs/MoneyValueObject/CurrencyInvariantExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\MoneyValueObject;
++
++final class CurrencyInvariantExample
++{
++    /**
++     * Phase Currency invariant: Tiền luôn có currency rõ ràng và được lưu/tính bằng integer minor units; phép cộng khác currency phải bị từ chối.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function calculate(array $context): array
++    {
++        if (!array_key_exists('amount_minor', $context)) {
++            throw new \InvalidArgumentException('Missing required context: amount_minor');
++        }
++
++        return [
++            'phase' => 'Currency invariant',
++            'accepted' => true,
++            'evidence' => $context['amount_minor'],
++        ];
++    }
++}
+diff --git a/app/Labs/MoneyValueObject/Money.php b/app/Labs/MoneyValueObject/Money.php
+new file mode 100644
+index 0000000..9158d02
+--- /dev/null
++++ b/app/Labs/MoneyValueObject/Money.php
+@@ -0,0 +1,18 @@
++<?php
++namespace App\Labs\MoneyValueObject;
++final readonly class Money
++{
++    public function __construct(public int $minor, public string $currency)
++    {
++        if ($currency === '') throw new \InvalidArgumentException('Currency is required.');
++    }
++    public function add(self $other): self
++    {
++        if ($this->currency !== $other->currency) throw new \DomainException('Currency mismatch.');
++        return new self($this->minor + $other->minor, $this->currency);
++    }
++    public function percentage(int $basisPoints): self
++    {
++        return new self(intdiv($this->minor * $basisPoints + 5000, 10000), $this->currency);
++    }
++}
+diff --git a/tests/Unit/Labs/MoneyValueObject/CurrencyInvariantExampleTest.php b/tests/Unit/Labs/MoneyValueObject/CurrencyInvariantExampleTest.php
+new file mode 100644
+index 0000000..7a4acdf
+--- /dev/null
++++ b/tests/Unit/Labs/MoneyValueObject/CurrencyInvariantExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\MoneyValueObject;
++
++use App\Labs\MoneyValueObject\CurrencyInvariantExample;
++use PHPUnit\Framework\TestCase;
++
++final class CurrencyInvariantExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new CurrencyInvariantExample())->calculate(['amount_minor' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Currency invariant', $result['phase']);
++    }
++}
+diff --git a/tests/Unit/Labs/MoneyValueObject/MoneyTest.php b/tests/Unit/Labs/MoneyValueObject/MoneyTest.php
+new file mode 100644
+index 0000000..296a824
+--- /dev/null
++++ b/tests/Unit/Labs/MoneyValueObject/MoneyTest.php
+@@ -0,0 +1,4 @@
++<?php
++namespace Tests\Unit\Labs\MoneyValueObject;
++use App\Labs\MoneyValueObject\Money; use PHPUnit\Framework\TestCase;
++final class MoneyTest extends TestCase { public function test_currency_is_an_invariant(): void { $this->expectException(\DomainException::class); (new Money(100,'USD'))->add(new Money(100,'VND')); } public function test_rounding_is_deterministic(): void { self::assertSame(333,(new Money(1000,'VND'))->percentage(3333)->minor); } }

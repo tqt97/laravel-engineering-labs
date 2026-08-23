@@ -21,3 +21,16 @@
 - Code: `app/Labs/MoneyValueObject`.
 - Test: `tests/Unit/Labs/MoneyValueObject`.
 
+## Phase 4 — `feat/money-value-object/currency-invariant`
+
+- Requirement: Currency invariant.
+- Invariant: Tiền luôn có currency rõ ràng và được lưu/tính bằng integer minor units; phép cộng khác currency phải bị từ chối.
+- Code: `app/Labs/MoneyValueObject`.
+- Test: `tests/Unit/Labs/MoneyValueObject`.
+
+
+
+## Unreleased — Full-stack demo surface
+
+- Bổ sung Blade view, CSS/JS riêng, controller/route, config/env và feature page test.
+- Bổ sung implementation guide từ cấu trúc đến lưu ý production.
