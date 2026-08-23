@@ -1,4 +1,4 @@
-# Diff guide — Pagination ổn định cho dữ liệu lớn
+# Diff guide — pagination
 
 - `01-offset-baseline-to-cursor-pagination.diff`: `feat/pagination/offset-baseline` → `feat/pagination/cursor-pagination`.
 - `02-cursor-pagination-to-stable-order.diff`: `feat/pagination/cursor-pagination` → `feat/pagination/stable-order`.
