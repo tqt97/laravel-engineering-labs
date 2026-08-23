@@ -1,6 +1,6 @@
-# Credit note — invariant-safe
+# Credit note — final
 
-> **Level 2** · branch `feat/credit-note/invariant-safe`
+> **Level 2** · branch `feat/credit-note/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ immutable accounting document
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/credit-note/baseline`
-- Next: `feat/credit-note/final`
+- Previous: `feat/credit-note/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
