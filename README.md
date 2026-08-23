@@ -1,6 +1,6 @@
-# Draft/Publish bài viết — baseline
+# Draft/Publish bài viết — invariant-safe
 
-> **Level 1** · branch `feat/draft-publish-bai-viet/baseline`
+> **Level 1** · branch `feat/draft-publish-bai-viet/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ State, policy, scheduled publish
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/draft-publish-bai-viet/invariant-safe`
+- Previous: `feat/draft-publish-bai-viet/baseline`
+- Next: `feat/draft-publish-bai-viet/final`
 
 ## Chạy
 
