@@ -1,6 +1,6 @@
-# Gift card balance — invariant-safe
+# Gift card balance — final
 
-> **Level 2** · branch `feat/gift-card-balance/invariant-safe`
+> **Level 2** · branch `feat/gift-card-balance/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ ledger, locking, integer money
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/gift-card-balance/baseline`
-- Next: `feat/gift-card-balance/final`
+- Previous: `feat/gift-card-balance/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
