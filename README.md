@@ -38,3 +38,8 @@ git diff feat/api-versioning/v2-adapter..feat/api-versioning/deprecation-policy 
 ```bash
 php artisan test --filter=ApiVersioning
 ```
+
+## Ví dụ domain ở final phase
+
+- `UserResponseTransformer`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/ApiVersioning/UserResponseTransformerTest.php`.
