@@ -3,9 +3,9 @@ index a07d346..75f694e 100644
 --- a/app/Labs/ShippingFee/ShippingFeeDesign.php
 +++ b/app/Labs/ShippingFee/ShippingFeeDesign.php
 @@ -2,17 +2,37 @@
-
+ 
  namespace App\Labs\ShippingFee;
-
+ 
 +interface ShippingFeeRule
 +{
 +    public function supports(array $context): bool;
@@ -45,82 +45,8 @@ index a07d346..75f694e 100644
 +        }
 +        return $this->rule->apply($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/shipping-fee/CHANGELOG.md b/docs/shipping-fee/CHANGELOG.md
-index 265385f..d6a0e5c 100644
---- a/docs/shipping-fee/CHANGELOG.md
-+++ b/docs/shipping-fee/CHANGELOG.md
-@@ -13,3 +13,17 @@ Tính phí một hãng.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 2 — `shipping-fee/provider-strategy`
-+
-+### Requirement
-+
-+Chuẩn hóa calculator contract.
-+
-+### Decision
-+
-+Áp dụng **Provider Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: Cùng shipment input, mỗi provider quote theo contract thống nhất; lựa chọn provider không làm thay đổi quote gốc.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/shipping-fee/phases/02-provider-strategy.md b/docs/shipping-fee/phases/02-provider-strategy.md
-new file mode 100644
-index 0000000..a37eab2
---- /dev/null
-+++ b/docs/shipping-fee/phases/02-provider-strategy.md
-@@ -0,0 +1,46 @@
-+# Phase 2 — Provider Strategy
-+
-+## Requirement
-+
-+Chuẩn hóa calculator contract.
-+
-+## Context
-+
-+Bài toán: **Shipping Fee Calculator**.
-+
-+Invariant xuyên suốt:
-+
-+> Cùng shipment input, mỗi provider quote theo contract thống nhất; lựa chọn provider không làm thay đổi quote gốc.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Provider Strategy**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Provider Strategy]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
 diff --git a/tests/Unit/Labs/ShippingFee/ShippingFeeDesignTest.php b/tests/Unit/Labs/ShippingFee/ShippingFeeDesignTest.php
 index 4d989c8..12891cd 100644
 --- a/tests/Unit/Labs/ShippingFee/ShippingFeeDesignTest.php
