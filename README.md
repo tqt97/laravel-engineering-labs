@@ -1,6 +1,6 @@
 # Sinh mã đơn hàng an toàn
 
-> **Curriculum:** `order-number` · **Phase:** `Count baseline` · **Branch:** `feat/order-number/count-baseline`
+> **Curriculum:** `order-number` · **Phase:** `Sequence row` · **Branch:** `feat/order-number/sequence-row`
 
 README này chỉ mô tả bài toán **Sinh mã đơn hàng an toàn**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ COUNT(*) + 1 hoặc max(id)+1 tạo duplicate dưới concurrency.
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/order-number/sequence-row`.
+- Phase trước: `feat/order-number/count-baseline`.
+- Phase tiếp theo: `feat/order-number/atomic-allocation`.
 
 ## Tài liệu
 
@@ -42,7 +42,7 @@ php artisan test --filter=OrderNumber
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/order-number/count-baseline
+git checkout feat/order-number/sequence-row
 composer install
 npm install
 cp .env.example .env

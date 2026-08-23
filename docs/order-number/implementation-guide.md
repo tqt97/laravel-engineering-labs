@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/order-number/count-baseline`
-- Phase: `count-baseline`
+- Branch: `feat/order-number/sequence-row`
+- Phase: `sequence-row`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

@@ -9,6 +9,6 @@ final class OrderNumberBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('order-number.index', ['title' => 'Order Number', 'branch' => 'feat/order-number/count-baseline', 'phase' => 'count-baseline', 'feature' => config('order-number')]);
+        return view('order-number.index', ['title' => 'Order Number', 'branch' => 'feat/order-number/sequence-row', 'phase' => 'sequence-row', 'feature' => config('order-number')]);
     }
 }
