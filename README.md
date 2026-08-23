@@ -38,3 +38,8 @@ git diff feat/scheduler-coordination/distributed-lease..feat/scheduler-coordinat
 ```bash
 php artisan test --filter=SchedulerCoordination
 ```
+
+## Ví dụ domain ở final phase
+
+- `Lease`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/SchedulerCoordination/LeaseTest.php`.
