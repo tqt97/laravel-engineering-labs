@@ -1,0 +1,62 @@
+diff --git a/app/Labs/Intermediate/ImportPreviewLab.php b/app/Labs/Intermediate/ImportPreviewLab.php
+index fcbe2a4..83e265b 100644
+--- a/app/Labs/Intermediate/ImportPreviewLab.php
++++ b/app/Labs/Intermediate/ImportPreviewLab.php
+@@ -25,9 +25,9 @@ final class ImportPreviewLab extends AbstractIntermediateLab
+ 
+     public function run(array $input): array
+     {
+-
+-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
+-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
+-
++        $rows=$this->int($input,'rows',100,1,100000);$invalid=$this->int($input,'invalid_rows',3,0,$rows);$action=$this->str($input,'action','preview');$ev=[];$valid=$rows-$invalid;
++        $ev[]=LabEvidence::row('stage','success','Parse vào staging/preflight result, chưa ghi domain table.',['rows'=>$rows]);$ev[]=LabEvidence::row('validate',$invalid===0?'success':'warning','Validation hoàn tất.',['valid'=>$valid,'invalid'=>$invalid]);
++        if($action==='commit'&&$invalid>0){$ev[]=LabEvidence::row('commit','blocked','Commit bị chặn vì preview còn row lỗi.');$out='blocked';}elseif($action==='commit'){$ev[]=LabEvidence::row('commit','success','Commit toàn batch trong transaction.',['committed'=>$valid]);$out='committed';}else{$out='preview';}
++        return LabEvidence::result($out,['rows'=>$rows,'valid'=>$valid,'invalid'=>$invalid],$ev);
+     }
+ }
+diff --git a/database/migrations/2026_08_23_180003_create_lab_import_preview_table.php b/database/migrations/2026_08_23_180003_create_lab_import_preview_table.php
+new file mode 100644
+index 0000000..9a12aa4
+--- /dev/null
++++ b/database/migrations/2026_08_23_180003_create_lab_import_preview_table.php
+@@ -0,0 +1,25 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('lab_import_preview', function (Blueprint $table): void {
++            $table->id();
++            $table->string('business_key')->unique();
++            $table->string('status')->index();
++            $table->unsignedBigInteger('version')->default(0);
++            $table->json('payload')->nullable();
++            $table->timestamp('expires_at')->nullable()->index();
++            $table->timestamps();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('lab_import_preview');
++    }
++};
+diff --git a/tests/Feature/Intermediate/ImportPreviewLabTest.php b/tests/Feature/Intermediate/ImportPreviewLabTest.php
+index 51ac789..dc7d278 100644
+--- a/tests/Feature/Intermediate/ImportPreviewLabTest.php
++++ b/tests/Feature/Intermediate/ImportPreviewLabTest.php
+@@ -10,7 +10,7 @@ final class ImportPreviewLabTest extends TestCase
+     public function test_lab_returns_structured_evidence(): void
+     {
+         $result = $this->app->make(ImportPreviewLab::class)->run([]);
+-        $this->assertSame('baseline', $result['outcome']);
++        $this->assertNotSame('baseline', $result['outcome']);
+         $this->assertArrayHasKey('metrics', $result);
+         $this->assertArrayHasKey('evidence', $result);
+     }
