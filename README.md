@@ -1,6 +1,6 @@
 # Role/permission inheritance
 
-> Curriculum trung cấp · `feat/permission-inheritance/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/permission-inheritance/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/permission-inheritance`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/permission-inheritance/invariant-safe`
-- Branch trước: `feat/permission-inheritance/baseline`
-- Branch sau: `feat/permission-inheritance/final`
+- Branch hiện tại: `feat/permission-inheritance/final`
+- Branch trước: `feat/permission-inheritance/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/permission-inheritance/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/permission-inheritance`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/permission-inheritance/invariant-safe
+git checkout feat/permission-inheritance/final
 composer install
 npm install
 cp .env.example .env

@@ -9,6 +9,6 @@ final class PermissionInheritanceBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('permission-inheritance.index', ['title' => 'Permission Inheritance', 'branch' => 'feat/permission-inheritance/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-permission-inheritance')]);
+        return view('permission-inheritance.index', ['title' => 'Permission Inheritance', 'branch' => 'feat/permission-inheritance/final', 'phase' => 'final', 'feature' => config('lab-permission-inheritance')]);
     }
 }
