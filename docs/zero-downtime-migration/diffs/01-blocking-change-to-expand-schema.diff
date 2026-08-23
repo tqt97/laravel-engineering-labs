@@ -1,0 +1,54 @@
+diff --git a/app/Labs/ZeroDowntimeMigration/ExpandSchemaExample.php b/app/Labs/ZeroDowntimeMigration/ExpandSchemaExample.php
+new file mode 100644
+index 0000000..67fcd19
+--- /dev/null
++++ b/app/Labs/ZeroDowntimeMigration/ExpandSchemaExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\ZeroDowntimeMigration;
++
++final class ExpandSchemaExample
++{
++    /**
++     * Phase Expand schema: Trong rollout window, cả old và new application version đều đọc/ghi được dữ liệu hợp lệ.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function migrate(array $context): array
++    {
++        if (!array_key_exists('record_id', $context)) {
++            throw new \InvalidArgumentException('Missing required context: record_id');
++        }
++
++        return [
++            'phase' => 'Expand schema',
++            'accepted' => true,
++            'evidence' => $context['record_id'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/ZeroDowntimeMigration/ExpandSchemaExampleTest.php b/tests/Unit/Labs/ZeroDowntimeMigration/ExpandSchemaExampleTest.php
+new file mode 100644
+index 0000000..e544908
+--- /dev/null
++++ b/tests/Unit/Labs/ZeroDowntimeMigration/ExpandSchemaExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\ZeroDowntimeMigration;
++
++use App\Labs\ZeroDowntimeMigration\ExpandSchemaExample;
++use PHPUnit\Framework\TestCase;
++
++final class ExpandSchemaExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new ExpandSchemaExample())->migrate(['record_id' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Expand schema', $result['phase']);
++    }
++}

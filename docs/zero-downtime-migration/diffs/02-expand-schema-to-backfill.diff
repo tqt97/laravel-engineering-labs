@@ -1,0 +1,54 @@
+diff --git a/app/Labs/ZeroDowntimeMigration/BackfillExample.php b/app/Labs/ZeroDowntimeMigration/BackfillExample.php
+new file mode 100644
+index 0000000..7ade657
+--- /dev/null
++++ b/app/Labs/ZeroDowntimeMigration/BackfillExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\ZeroDowntimeMigration;
++
++final class BackfillExample
++{
++    /**
++     * Phase Online backfill: Trong rollout window, cả old và new application version đều đọc/ghi được dữ liệu hợp lệ.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function migrate(array $context): array
++    {
++        if (!array_key_exists('record_id', $context)) {
++            throw new \InvalidArgumentException('Missing required context: record_id');
++        }
++
++        return [
++            'phase' => 'Online backfill',
++            'accepted' => true,
++            'evidence' => $context['record_id'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/ZeroDowntimeMigration/BackfillExampleTest.php b/tests/Unit/Labs/ZeroDowntimeMigration/BackfillExampleTest.php
+new file mode 100644
+index 0000000..505d57b
+--- /dev/null
++++ b/tests/Unit/Labs/ZeroDowntimeMigration/BackfillExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\ZeroDowntimeMigration;
++
++use App\Labs\ZeroDowntimeMigration\BackfillExample;
++use PHPUnit\Framework\TestCase;
++
++final class BackfillExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new BackfillExample())->migrate(['record_id' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Online backfill', $result['phase']);
++    }
++}

@@ -1,6 +1,6 @@
 # Zero-downtime Database Migration
 
-> **Curriculum:** `zero-downtime-migration` · **Phase:** `Online backfill` · **Branch:** `feat/zero-downtime-migration/backfill`
+> **Curriculum:** `zero-downtime-migration` · **Phase:** `Contract schema` · **Branch:** `feat/zero-downtime-migration/contract-schema`
 
 README này chỉ mô tả bài toán **Zero-downtime Database Migration**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,18 +18,19 @@ Rename/drop column trực tiếp có thể làm old code và new code chạy đ�
 
 ## Điều hướng
 
-- Phase trước: `feat/zero-downtime-migration/expand-schema`.
-- Phase tiếp theo: `feat/zero-downtime-migration/contract-schema`.
+- Phase trước: `feat/zero-downtime-migration/backfill`.
+- Đây là phase cuối hiện tại.
 
 ## Tài liệu
 
 - Full feature guide: [`docs/zero-downtime-migration/README.md`](docs/zero-downtime-migration/README.md).
 - Changelog: [`docs/zero-downtime-migration/CHANGELOG.md`](docs/zero-downtime-migration/CHANGELOG.md).
+- Database: [`docs/zero-downtime-migration/database.md`](docs/zero-downtime-migration/database.md)
 
 ## Diff
 
 ```bash
-git diff feat/zero-downtime-migration/expand-schema..feat/zero-downtime-migration/backfill -- app tests database
+git diff feat/zero-downtime-migration/backfill..feat/zero-downtime-migration/contract-schema -- app tests database
 ```
 
 ## Test
@@ -38,11 +39,37 @@ git diff feat/zero-downtime-migration/expand-schema..feat/zero-downtime-migratio
 php artisan test --filter=ZeroDowntimeMigration
 ```
 
+## Ví dụ domain ở final phase
+
+- `CompatibleCustomerName`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/ZeroDowntimeMigration/CompatibleCustomerNameTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/zero-downtime-migration`.
+
+- Controller: `app/Http/Controllers/Labs/ZeroDowntimeMigrationDemoController.php`
+- View: `resources/views/zero-downtime-migration/index.blade.php`
+- CSS: `resources/css/features/zero-downtime-migration.css`
+- JavaScript: `resources/js/features/zero-downtime-migration.js`
+- Config: `config/zero-downtime-migration.php`
+- ENV prefix: `LAB_ZERO_DOWNTIME_MIGRATION_*`
+- Database: `docs/zero-downtime-migration/database.md`
+- Hướng dẫn triển khai: `docs/zero-downtime-migration/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/zero-downtime-migration/backfill
+git checkout feat/zero-downtime-migration/contract-schema
 composer install
 npm install
 cp .env.example .env
