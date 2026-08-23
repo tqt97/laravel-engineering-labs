@@ -1,6 +1,6 @@
 # Optimistic edit conflict
 
-> Curriculum trung cấp · `feat/optimistic-edit/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/optimistic-edit/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/optimistic-edit`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/optimistic-edit/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/optimistic-edit/invariant-safe`
+- Branch hiện tại: `feat/optimistic-edit/invariant-safe`
+- Branch trước: `feat/optimistic-edit/baseline`
+- Branch sau: `feat/optimistic-edit/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/optimistic-edit/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/optimistic-edit`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/optimistic-edit/baseline
+git checkout feat/optimistic-edit/invariant-safe
 composer install
 npm install
 cp .env.example .env
