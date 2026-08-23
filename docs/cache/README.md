@@ -256,3 +256,14 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/cache`
+- Blade: `resources/views/cache/index.blade.php`
+- CSS: `resources/css/features/cache.css`
+- JavaScript: `resources/js/features/cache.js`
+- Config: `config/cache.php`
+- ENV prefix: `LAB_CACHE_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
