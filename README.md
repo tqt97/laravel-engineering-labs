@@ -1,16 +1,16 @@
 # Search nhiều nguồn
 
-> **Curriculum:** `federated-search` · **Phase hiện tại:** `composite-search` · **Branch:** `feat/federated-search/composite-search`
+> **Curriculum:** `federated-search` · **Phase hiện tại:** `ranking-strategy` · **Branch:** `feat/federated-search/ranking-strategy`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/federated-search/source-adapters`.
-- Phase tiếp theo: `feat/federated-search/ranking-strategy`.
+- Phase trước: `feat/federated-search/composite-search`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/federated-search/source-adapters..feat/federated-search/composite-search -- app tests database
+git diff feat/federated-search/composite-search..feat/federated-search/ranking-strategy -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Search nhiều nguồn** không phải thuộc lòng **Composite, Strategy, Adapter**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/federated-search/database.md`](docs/federated-search/database.md).
+- Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/federated-search`.
+
+- Controller: `app/Http/Controllers/Labs/FederatedSearchDemoController.php`
+- View: `resources/views/federated-search/index.blade.php`
+- CSS: `resources/css/features/federated-search.css`
+- JavaScript: `resources/js/features/federated-search.js`
+- Config: `config/federated-search.php`
+- ENV prefix: `LAB_FEDERATED_SEARCH_*`
+- Database: `docs/federated-search/database.md`
+- Hướng dẫn triển khai: `docs/federated-search/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/federated-search/composite-search
+git checkout feat/federated-search/ranking-strategy
 composer install
 npm install
 cp .env.example .env

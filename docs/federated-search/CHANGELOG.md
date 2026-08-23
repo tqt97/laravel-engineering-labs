@@ -41,3 +41,23 @@ Fan-out/fan-in nhiều source.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 4 — `federated-search/ranking-strategy`
+
+### Requirement
+
+Tách thuật toán merge/ranking.
+
+### Decision
+
+Áp dụng **Ranking Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: Kết quả từ mọi source được normalize về canonical result trước khi merge/rank.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+
+## Unreleased — Full-stack demo surface
+
+- Bổ sung Blade view, CSS/JS riêng, controller/route, config/env và feature page test.
+- Bổ sung implementation guide từ cấu trúc đến lưu ý production.

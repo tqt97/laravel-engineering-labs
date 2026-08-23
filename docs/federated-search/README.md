@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Search nhiều nguồn** không phải thuộc lòng **Composite, Strategy, Adapter**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/federated-search`
+- Blade: `resources/views/federated-search/index.blade.php`
+- CSS: `resources/css/features/federated-search.css`
+- JavaScript: `resources/js/features/federated-search.js`
+- Config: `config/federated-search.php`
+- ENV prefix: `LAB_FEDERATED_SEARCH_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`

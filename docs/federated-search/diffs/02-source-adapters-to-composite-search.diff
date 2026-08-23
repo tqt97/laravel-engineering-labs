@@ -1,0 +1,68 @@
+diff --git a/app/Labs/FederatedSearch/FederatedSearchDesign.php b/app/Labs/FederatedSearch/FederatedSearchDesign.php
+index 89219a1..b681989 100644
+--- a/app/Labs/FederatedSearch/FederatedSearchDesign.php
++++ b/app/Labs/FederatedSearch/FederatedSearchDesign.php
+@@ -2,37 +2,34 @@
+ 
+ namespace App\Labs\FederatedSearch;
+ 
+-interface FederatedSearchRule
++interface FederatedSearchStep
+ {
+-    public function supports(array $context): bool;
+-    public function apply(array $context): array;
++    public function name(): string;
++    public function process(array $context): array;
+ }
+ 
+-final class DefaultFederatedSearchRule implements FederatedSearchRule
++final class NormalizeFederatedSearchStep implements FederatedSearchStep
+ {
+-    public function supports(array $context): bool
++    public function name(): string { return 'normalize'; }
++    public function process(array $context): array
+     {
+-        return true;
+-    }
+-
+-    public function apply(array $context): array
+-    {
+-        $context['handled_by'] = self::class;
+-        $context['phase'] = 'source-adapters';
++        $context['normalized'] = true;
+         return $context;
+     }
+ }
+ 
+ final class FederatedSearchDesign
+ {
+-    public function __construct(private FederatedSearchRule $rule = new DefaultFederatedSearchRule()) {}
++    /** @param list<FederatedSearchStep> $steps */
++    public function __construct(private array $steps = [new NormalizeFederatedSearchStep()]) {}
+ 
+     public function execute(array $input): array
+     {
+-        if (!$this->rule->supports($input)) {
+-            throw new \DomainException('Context is not supported by the selected rule.');
++        foreach ($this->steps as $step) {
++            $input = $step->process($input);
+         }
+-        return $this->rule->apply($input);
++        $input['phase'] = 'composite-search';
++        return $input;
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php b/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php
+index 815c449..80a2238 100644
+--- a/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php
++++ b/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php
+@@ -11,7 +11,7 @@ final class FederatedSearchDesignTest extends TestCase
+     {
+         $design = new FederatedSearchDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('source-adapters', $result['phase']);
++        $this->assertSame('composite-search', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

@@ -1,0 +1,62 @@
+diff --git a/app/Labs/FederatedSearch/FederatedSearchDesign.php b/app/Labs/FederatedSearch/FederatedSearchDesign.php
+index 8f5cc52..89219a1 100644
+--- a/app/Labs/FederatedSearch/FederatedSearchDesign.php
++++ b/app/Labs/FederatedSearch/FederatedSearchDesign.php
+@@ -2,17 +2,37 @@
+ 
+ namespace App\Labs\FederatedSearch;
+ 
++interface FederatedSearchRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultFederatedSearchRule implements FederatedSearchRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'source-adapters';
++        return $context;
++    }
++}
++
+ final class FederatedSearchDesign
+ {
++    public function __construct(private FederatedSearchRule $rule = new DefaultFederatedSearchRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'federated-search',
+-            'phase' => 'single-source',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php b/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php
+index bd49810..815c449 100644
+--- a/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php
++++ b/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php
+@@ -11,7 +11,7 @@ final class FederatedSearchDesignTest extends TestCase
+     {
+         $design = new FederatedSearchDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('single-source', $result['phase']);
++        $this->assertSame('source-adapters', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
