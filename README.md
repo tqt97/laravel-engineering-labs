@@ -1,6 +1,6 @@
 # Notification preference inheritance
 
-> Curriculum trung cấp · `feat/notification-preference/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/notification-preference/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/notification-preference`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/notification-preference/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/notification-preference/invariant-safe`
+- Branch hiện tại: `feat/notification-preference/invariant-safe`
+- Branch trước: `feat/notification-preference/baseline`
+- Branch sau: `feat/notification-preference/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/notification-preference/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/notification-preference`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/notification-preference/baseline
+git checkout feat/notification-preference/invariant-safe
 composer install
 npm install
 cp .env.example .env
