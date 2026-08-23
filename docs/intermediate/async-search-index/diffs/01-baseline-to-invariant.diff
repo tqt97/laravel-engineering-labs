@@ -1,0 +1,59 @@
+diff --git a/app/Labs/Intermediate/AsyncSearchIndexLab.php b/app/Labs/Intermediate/AsyncSearchIndexLab.php
+index cd7da31..e1e6f54 100644
+--- a/app/Labs/Intermediate/AsyncSearchIndexLab.php
++++ b/app/Labs/Intermediate/AsyncSearchIndexLab.php
+@@ -25,9 +25,6 @@ final class AsyncSearchIndexLab extends AbstractIntermediateLab
+ 
+     public function run(array $input): array
+     {
+-
+-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
+-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
+-
++        $db=$this->int($input,'db_version',8,0,999);$idx=$this->int($input,'index_version',6,0,999);$dup=$this->str($input,'duplicate_event','no')==='yes';$ev=[LabEvidence::row('compare',$idx<$db?'warning':'success','So sánh aggregate version giữa DB và search index.',['db'=>$db,'index'=>$idx])];if($dup&&$idx>=$db){$ev[]=LabEvidence::row('event','replayed','Duplicate/outdated event không ghi rollback index.');$after=$idx;}else{$after=max($idx,$db);$ev[]=LabEvidence::row('reindex','success','Apply version monotonic từ outbox/reindex worker.',['after'=>$after]);}return LabEvidence::result('converged',['db_version'=>$db,'index_before'=>$idx,'index_after'=>$after],$ev);
+     }
+ }
+diff --git a/database/migrations/2026_08_23_180020_create_lab_async_search_index_table.php b/database/migrations/2026_08_23_180020_create_lab_async_search_index_table.php
+new file mode 100644
+index 0000000..df248c8
+--- /dev/null
++++ b/database/migrations/2026_08_23_180020_create_lab_async_search_index_table.php
+@@ -0,0 +1,25 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('lab_async_search_index', function (Blueprint $table): void {
++            $table->id();
++            $table->string('business_key')->unique();
++            $table->string('status')->index();
++            $table->unsignedBigInteger('version')->default(0);
++            $table->json('payload')->nullable();
++            $table->timestamp('expires_at')->nullable()->index();
++            $table->timestamps();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('lab_async_search_index');
++    }
++};
+diff --git a/tests/Feature/Intermediate/AsyncSearchIndexLabTest.php b/tests/Feature/Intermediate/AsyncSearchIndexLabTest.php
+index 226ca60..a67d9dd 100644
+--- a/tests/Feature/Intermediate/AsyncSearchIndexLabTest.php
++++ b/tests/Feature/Intermediate/AsyncSearchIndexLabTest.php
+@@ -10,7 +10,7 @@ final class AsyncSearchIndexLabTest extends TestCase
+     public function test_lab_returns_structured_evidence(): void
+     {
+         $result = $this->app->make(AsyncSearchIndexLab::class)->run([]);
+-        $this->assertSame('baseline', $result['outcome']);
++        $this->assertNotSame('baseline', $result['outcome']);
+         $this->assertArrayHasKey('metrics', $result);
+         $this->assertArrayHasKey('evidence', $result);
+     }
