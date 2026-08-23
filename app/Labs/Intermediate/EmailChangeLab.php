@@ -24,9 +24,8 @@ final class EmailChangeLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $new=$this->str($input,'new_email','new@example.com');$verified=$this->str($input,'verified','no')==='yes';$s=$this->state->get($this->key,['current'=>'old@example.com','pending'=>null]);$s['pending']=$new;$ev=[LabEvidence::row('request','pending','Email mới được lưu ở pending state, chưa thay identity chính.',['pending'=>$new])];
+        if($verified){$s['current']=$new;$s['pending']=null;$ev[]=LabEvidence::row('verify','success','Token hợp lệ; promote pending email thành current.');$out='changed';}else{$ev[]=LabEvidence::row('verify','blocked','Chưa verify nên current email không đổi.');$out='pending';}
+        $this->state->put($this->key,$s);return LabEvidence::result($out,['current'=>$s['current'],'pending'=>$s['pending']??'-'],$ev,$s);
     }
 }

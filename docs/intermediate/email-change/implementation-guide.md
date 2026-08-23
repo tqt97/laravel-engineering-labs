@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/email-change/baseline`
-- Phase: `baseline`
+- Branch: `feat/email-change/invariant-safe`
+- Phase: `invariant-safe`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
