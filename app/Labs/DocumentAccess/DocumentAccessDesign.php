@@ -2,34 +2,42 @@
 
 namespace App\Labs\DocumentAccess;
 
-interface DocumentAccessStep
+final readonly class DocumentAccessDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeDocumentAccessStep implements DocumentAccessStep
+interface DocumentAccessPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): DocumentAccessDecision;
+}
+
+final class SafeDocumentAccessPolicy implements DocumentAccessPolicy
+{
+    public function decide(array $context): DocumentAccessDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new DocumentAccessDecision(false, 'empty_context');
+        }
+
+        return new DocumentAccessDecision(true, 'decision-chain', [
+            'pattern' => 'Policy, Specification, Chain of Responsibility',
+            'feature' => 'document-access',
+        ]);
     }
 }
 
 final class DocumentAccessDesign
 {
-    /** @param list<DocumentAccessStep> $steps */
-    public function __construct(private array $steps = [new NormalizeDocumentAccessStep()]) {}
+    public function __construct(private DocumentAccessPolicy $policy = new SafeDocumentAccessPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): DocumentAccessDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'access-specifications';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string
