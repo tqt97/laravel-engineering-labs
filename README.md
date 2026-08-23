@@ -43,3 +43,24 @@ php artisan test --filter=OrderNumber
 
 - `OrderNumberFormatter`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/OrderNumber/OrderNumberFormatterTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/order-number`.
+
+- Controller: `app/Http/Controllers/Labs/OrderNumberDemoController.php`
+- View: `resources/views/order-number/index.blade.php`
+- CSS: `resources/css/features/order-number.css`
+- JavaScript: `resources/js/features/order-number.js`
+- Config: `config/order-number.php`
+- ENV prefix: `LAB_ORDER_NUMBER_*`
+- Database: `docs/order-number/database.md`
+- Hướng dẫn triển khai: `docs/order-number/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
