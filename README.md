@@ -1,16 +1,16 @@
 # Shopping Cart Checkout
 
-> **Curriculum:** `checkout` · **Phase hiện tại:** `application-service` · **Branch:** `feat/checkout/application-service`
+> **Curriculum:** `checkout` · **Phase hiện tại:** `provider-strategies` · **Branch:** `feat/checkout/provider-strategies`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/checkout/controller-baseline`.
-- Phase tiếp theo: `feat/checkout/provider-strategies`.
+- Phase trước: `feat/checkout/application-service`.
+- Phase tiếp theo: `feat/checkout/transaction-boundary`.
 
 ```bash
-git diff feat/checkout/controller-baseline..feat/checkout/application-service -- app tests database
+git diff feat/checkout/application-service..feat/checkout/provider-strategies -- app tests database
 ```
 
 ---
