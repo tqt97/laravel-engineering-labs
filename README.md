@@ -43,3 +43,24 @@ php artisan test --filter=OutboundWebhook
 
 - `WebhookDeliveryPolicy`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/OutboundWebhook/WebhookDeliveryPolicyTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/outbound-webhook`.
+
+- Controller: `app/Http/Controllers/Labs/OutboundWebhookDemoController.php`
+- View: `resources/views/outbound-webhook/index.blade.php`
+- CSS: `resources/css/features/outbound-webhook.css`
+- JavaScript: `resources/js/features/outbound-webhook.js`
+- Config: `config/outbound-webhook.php`
+- ENV prefix: `LAB_OUTBOUND_WEBHOOK_*`
+- Database: `docs/outbound-webhook/database.md`
+- Hướng dẫn triển khai: `docs/outbound-webhook/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
