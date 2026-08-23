@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/zero-downtime-migration/expand-schema`
-- Phase: `expand-schema`
+- Branch: `feat/zero-downtime-migration/backfill`
+- Phase: `backfill`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

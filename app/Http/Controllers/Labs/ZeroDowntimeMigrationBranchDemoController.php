@@ -9,6 +9,6 @@ final class ZeroDowntimeMigrationBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('zero-downtime-migration.index', ['title' => 'Zero Downtime Migration', 'branch' => 'feat/zero-downtime-migration/expand-schema', 'phase' => 'expand-schema', 'feature' => config('zero-downtime-migration')]);
+        return view('zero-downtime-migration.index', ['title' => 'Zero Downtime Migration', 'branch' => 'feat/zero-downtime-migration/backfill', 'phase' => 'backfill', 'feature' => config('zero-downtime-migration')]);
     }
 }
