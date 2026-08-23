@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/timezone-booking/baseline`
-- Phase: `baseline`
+- Branch: `feat/timezone-booking/invariant-safe`
+- Phase: `invariant-safe`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

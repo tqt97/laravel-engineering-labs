@@ -1,6 +1,6 @@
 # Database — Timezone Booking
 
-Phase `baseline` có relational state.
+Phase `invariant-safe` có relational state.
 
 ## Tables
 - `lab_stock_items` — fixture model `LabStockItemsRecord`.

@@ -9,6 +9,6 @@ final class TimezoneBookingBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('timezone-booking.index', ['title' => 'Timezone Booking', 'branch' => 'feat/timezone-booking/baseline', 'phase' => 'baseline', 'feature' => config('lab-timezone-booking')]);
+        return view('timezone-booking.index', ['title' => 'Timezone Booking', 'branch' => 'feat/timezone-booking/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-timezone-booking')]);
     }
 }
