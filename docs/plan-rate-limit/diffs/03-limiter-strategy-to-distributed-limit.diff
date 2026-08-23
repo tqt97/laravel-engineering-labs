@@ -1,0 +1,153 @@
+diff --git a/app/Labs/PlanRateLimit/PlanRateLimitDesign.php b/app/Labs/PlanRateLimit/PlanRateLimitDesign.php
+index ebf15ea..8beb5c6 100644
+--- a/app/Labs/PlanRateLimit/PlanRateLimitDesign.php
++++ b/app/Labs/PlanRateLimit/PlanRateLimitDesign.php
+@@ -2,34 +2,42 @@
+
+ namespace App\Labs\PlanRateLimit;
+
+-interface PlanRateLimitStep
++final readonly class PlanRateLimitDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+
+-final class NormalizePlanRateLimitStep implements PlanRateLimitStep
++interface PlanRateLimitPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): PlanRateLimitDecision;
++}
++
++final class SafePlanRateLimitPolicy implements PlanRateLimitPolicy
++{
++    public function decide(array $context): PlanRateLimitDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new PlanRateLimitDecision(false, 'empty_context');
++        }
++
++        return new PlanRateLimitDecision(true, 'distributed-limit', [
++            'pattern' => 'Strategy, Policy',
++            'feature' => 'plan-rate-limit',
++        ]);
+     }
+ }
+
+ final class PlanRateLimitDesign
+ {
+-    /** @param list<PlanRateLimitStep> $steps */
+-    public function __construct(private array $steps = [new NormalizePlanRateLimitStep()]) {}
++    public function __construct(private PlanRateLimitPolicy $policy = new SafePlanRateLimitPolicy()) {}
+
+-    public function execute(array $input): array
++    public function execute(array $input): PlanRateLimitDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'limiter-strategy';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/plan-rate-limit/CHANGELOG.md b/docs/plan-rate-limit/CHANGELOG.md
+index 4983212..aca978a 100644
+--- a/docs/plan-rate-limit/CHANGELOG.md
++++ b/docs/plan-rate-limit/CHANGELOG.md
+@@ -41,3 +41,17 @@ Tách fixed/sliding/token semantics.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 4 — `plan-rate-limit/distributed-limit`
++
++### Requirement
++
++Thiết kế shared counter + retry-after metadata.
++
++### Decision
++
++Áp dụng **Distributed Limit** để xử lý pressure của phase này mà vẫn giữ invariant: Một actor không được vượt quota của window; quyết định limit phải nhất quán giữa nhiều application instance.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/plan-rate-limit/phases/04-distributed-limit.md b/docs/plan-rate-limit/phases/04-distributed-limit.md
+new file mode 100644
+index 0000000..166933f
+--- /dev/null
++++ b/docs/plan-rate-limit/phases/04-distributed-limit.md
+@@ -0,0 +1,46 @@
++# Phase 4 — Distributed Limit
++
++## Requirement
++
++Thiết kế shared counter + retry-after metadata.
++
++## Context
++
++Bài toán: **Rate Limit theo gói user**.
++
++Invariant xuyên suốt:
++
++> Một actor không được vượt quota của window; quyết định limit phải nhất quán giữa nhiều application instance.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Distributed Limit**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Distributed Limit]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php b/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php
+index 6bc4169..3d20e83 100644
+--- a/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php
++++ b/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php
+@@ -10,8 +10,9 @@ final class PlanRateLimitDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new PlanRateLimitDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('limiter-strategy', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('distributed-limit', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

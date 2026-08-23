@@ -1,0 +1,136 @@
+diff --git a/app/Labs/PlanRateLimit/PlanRateLimitDesign.php b/app/Labs/PlanRateLimit/PlanRateLimitDesign.php
+index 457fb82..63f709a 100644
+--- a/app/Labs/PlanRateLimit/PlanRateLimitDesign.php
++++ b/app/Labs/PlanRateLimit/PlanRateLimitDesign.php
+@@ -2,17 +2,37 @@
+
+ namespace App\Labs\PlanRateLimit;
+
++interface PlanRateLimitRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultPlanRateLimitRule implements PlanRateLimitRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'plan-policy';
++        return $context;
++    }
++}
++
+ final class PlanRateLimitDesign
+ {
++    public function __construct(private PlanRateLimitRule $rule = new DefaultPlanRateLimitRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'plan-rate-limit',
+-            'phase' => 'fixed-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/plan-rate-limit/CHANGELOG.md b/docs/plan-rate-limit/CHANGELOG.md
+index 7ef7bad..1088b0d 100644
+--- a/docs/plan-rate-limit/CHANGELOG.md
++++ b/docs/plan-rate-limit/CHANGELOG.md
+@@ -13,3 +13,17 @@ Một limit cho tất cả.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 2 — `plan-rate-limit/plan-policy`
++
++### Requirement
++
++Resolve quota theo plan.
++
++### Decision
++
++Áp dụng **Plan Policy** để xử lý pressure của phase này mà vẫn giữ invariant: Một actor không được vượt quota của window; quyết định limit phải nhất quán giữa nhiều application instance.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/plan-rate-limit/phases/02-plan-policy.md b/docs/plan-rate-limit/phases/02-plan-policy.md
+new file mode 100644
+index 0000000..241973a
+--- /dev/null
++++ b/docs/plan-rate-limit/phases/02-plan-policy.md
+@@ -0,0 +1,46 @@
++# Phase 2 — Plan Policy
++
++## Requirement
++
++Resolve quota theo plan.
++
++## Context
++
++Bài toán: **Rate Limit theo gói user**.
++
++Invariant xuyên suốt:
++
++> Một actor không được vượt quota của window; quyết định limit phải nhất quán giữa nhiều application instance.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Plan Policy**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Plan Policy]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php b/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php
+index 21a3f81..26ac839 100644
+--- a/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php
++++ b/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php
+@@ -11,7 +11,7 @@ final class PlanRateLimitDesignTest extends TestCase
+     {
+         $design = new PlanRateLimitDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('fixed-baseline', $result['phase']);
++        $this->assertSame('plan-policy', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
