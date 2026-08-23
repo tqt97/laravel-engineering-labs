@@ -1,7 +1,0 @@
-<?php
-namespace App\Models\TrainingFixtures;
-use Database\Factories\TrainingFixtures\LabUnreadCounterRecordFactory; use Illuminate\Database\Eloquent\Factories\HasFactory; use Illuminate\Database\Eloquent\Model;
-final class LabUnreadCounterRecord extends Model { use HasFactory; protected $table='lab_unread_counter'; protected $guarded=[]; protected function casts(): array { return [
-            'payload' => 'array',
-            'expires_at' => 'datetime',
-        ]; } }
