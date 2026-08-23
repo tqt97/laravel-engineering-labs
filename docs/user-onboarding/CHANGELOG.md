@@ -27,3 +27,17 @@ Mô hình hóa lifecycle.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 3 — `user-onboarding/step-chain`
+
+### Requirement
+
+Mỗi bước thành handler.
+
+### Decision
+
+Áp dụng **Step Chain** để xử lý pressure của phase này mà vẫn giữ invariant: Không được đánh dấu completed nếu còn required step; resume phải tiếp tục từ state đã persist.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
