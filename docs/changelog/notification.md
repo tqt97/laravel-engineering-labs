@@ -101,3 +101,15 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
 
 ### Trade-off
 - Nếu orchestration chỉ có một `foreach` đơn giản và không phải domain concept, Composite có thể là over-engineering. Branch này tồn tại để minh họa khi multi-channel trở thành behavior cần đóng gói.
+
+## feat/notification/routing
+
+### Requirement
+- Channel không còn do controller hard-code; recipient/event preference quyết định destination.
+
+### Decision
+- Tách `NotificationRoutingStrategy` khỏi Factory.
+- Router trả lời **WHERE TO SEND**; Factory vẫn chỉ trả lời **HOW TO RESOLVE IMPLEMENTATION**.
+
+### Guardrail
+- Không cho Factory đọc DB/user preference/severity; business routing không thuộc object construction.

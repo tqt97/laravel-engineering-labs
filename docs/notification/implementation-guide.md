@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/notification/multi-channel`
-- Phase: `multi-channel`
+- Branch: `feat/notification/routing`
+- Phase: `routing`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
