@@ -186,3 +186,24 @@ Mục tiêu của **Retry External API** không phải thuộc lòng **Decorator
 
 - Thiết kế persistence: [`docs/api-retry/database.md`](docs/api-retry/database.md).
 - Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/api-retry`.
+
+- Controller: `app/Http/Controllers/Labs/ApiRetryDemoController.php`
+- View: `resources/views/api-retry/index.blade.php`
+- CSS: `resources/css/features/api-retry.css`
+- JavaScript: `resources/js/features/api-retry.js`
+- Config: `config/api-retry.php`
+- ENV prefix: `LAB_API_RETRY_*`
+- Database: `docs/api-retry/database.md`
+- Hướng dẫn triển khai: `docs/api-retry/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
