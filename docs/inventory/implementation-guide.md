@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/inventory/repository-boundary`
-- Phase: `repository-boundary`
+- Branch: `feat/inventory/specification`
+- Phase: `specification`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

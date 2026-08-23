@@ -1,7 +1,7 @@
 # Inventory
 
-Branch: `feat/inventory/repository-boundary`  
-Phase: `repository-boundary`
+Branch: `feat/inventory/specification`  
+Phase: `specification`
 
 ## Bài toán
 
