@@ -1,6 +1,6 @@
-# Virus scan quarantine — baseline
+# Virus scan quarantine — invariant-safe
 
-> **Level 2** · branch `feat/virus-scan-quarantine/baseline`
+> **Level 2** · branch `feat/virus-scan-quarantine/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ State, Adapter, quarantine
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/virus-scan-quarantine/invariant-safe`
+- Previous: `feat/virus-scan-quarantine/baseline`
+- Next: `feat/virus-scan-quarantine/final`
 
 ## Chạy
 
