@@ -1,16 +1,16 @@
 # Coupon / Promotion
 
-> **Curriculum:** `promotion` · **Phase hiện tại:** `eligibility-spec` · **Branch:** `feat/promotion/eligibility-spec`
+> **Curriculum:** `promotion` · **Phase hiện tại:** `promotion-chain` · **Branch:** `feat/promotion/promotion-chain`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/promotion/discount-strategy`.
-- Phase tiếp theo: `feat/promotion/promotion-chain`.
+- Phase trước: `feat/promotion/eligibility-spec`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/promotion/discount-strategy..feat/promotion/eligibility-spec -- app tests database
+git diff feat/promotion/eligibility-spec..feat/promotion/promotion-chain -- app tests database
 ```
 
 ---
