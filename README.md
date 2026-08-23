@@ -1,16 +1,16 @@
 # README — Modular Monolith
 
-> **Curriculum:** `modular-monolith` · **Phase hiện tại:** `ports-adapters` · **Branch:** `feat/modular-monolith/ports-adapters`
+> **Curriculum:** `modular-monolith` · **Phase hiện tại:** `domain-events` · **Branch:** `feat/modular-monolith/domain-events`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/modular-monolith/business-modules`.
-- Phase tiếp theo: `feat/modular-monolith/domain-events`.
+- Phase trước: `feat/modular-monolith/ports-adapters`.
+- Phase tiếp theo: `feat/modular-monolith/boundary-tests`.
 
 ```bash
-git diff feat/modular-monolith/business-modules..feat/modular-monolith/ports-adapters -- app tests database
+git diff feat/modular-monolith/ports-adapters..feat/modular-monolith/domain-events -- app tests database
 ```
 
 ---
