@@ -1,6 +1,6 @@
 # Proof Of Delivery
 
-> **Domain:** Logistics · **Mức độ:** Level 2 · **Phase:** `invariant-safe` · **Lab key:** `proof-of-delivery`
+> **Domain:** Logistics · **Mức độ:** Level 2 · **Phase:** `final` · **Lab key:** `proof-of-delivery`
 
 ## Bài toán thực tế
 
