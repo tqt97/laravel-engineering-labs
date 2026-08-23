@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/order-number/sequence-row`
-- Phase: `sequence-row`
+- Branch: `feat/order-number/atomic-allocation`
+- Phase: `atomic-allocation`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
