@@ -25,9 +25,6 @@ final class NotificationPreferenceLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $levels=['org'=>$this->str($input,'org','inherit'),'team'=>$this->str($input,'team','inherit'),'user'=>$this->str($input,'user','inherit')];$decision='off';$source='default';$ev=[];foreach($levels as $level=>$value){$ev[]=LabEvidence::row($level,'info','Evaluate preference layer.',['value'=>$value]);if($value==='off'){$decision='off';$source=$level;}elseif($value==='on'&&$decision!=='off'){$decision='on';$source=$level;}elseif($value==='on'&&$source==='default'){$decision='on';$source=$level;}}$ev[]=LabEvidence::row('decision',$decision==='on'?'success':'blocked','Explicit off có hiệu lực khóa override theo policy.',['decision'=>$decision,'source'=>$source]);return LabEvidence::result($decision,['decision'=>$decision,'source'=>$source],$ev);
     }
 }

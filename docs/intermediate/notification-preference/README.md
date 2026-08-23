@@ -1,7 +1,7 @@
 # Notification Preference
 
-Branch: `feat/notification-preference/baseline`  
-Phase: `baseline`
+Branch: `feat/notification-preference/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 

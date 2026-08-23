@@ -9,6 +9,6 @@ final class NotificationPreferenceBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('notification-preference.index', ['title' => 'Notification Preference', 'branch' => 'feat/notification-preference/baseline', 'phase' => 'baseline', 'feature' => config('lab-notification-preference')]);
+        return view('notification-preference.index', ['title' => 'Notification Preference', 'branch' => 'feat/notification-preference/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-notification-preference')]);
     }
 }
