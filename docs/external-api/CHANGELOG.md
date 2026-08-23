@@ -33,3 +33,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/external-api/retry-backoff`
 - **Branch hiện tại:** `feat/external-api/circuit-breaker`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 5. `rate-limit-observability`
+
+- **Commit:** `feat(integration): add rate budget and provider evidence`
+- **Requirement/Pressure:** 429, latency, circuit state cần đo được.
+- **Branch trước:** `feat/external-api/circuit-breaker`
+- **Branch hiện tại:** `feat/external-api/rate-limit-observability`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
