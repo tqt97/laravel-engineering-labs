@@ -1,7 +1,7 @@
 # Bulk Delete Undo
 
-Branch: `feat/bulk-delete-undo/baseline`  
-Phase: `baseline`
+Branch: `feat/bulk-delete-undo/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 

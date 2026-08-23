@@ -1,8 +1,9 @@
 # Database — Bulk Delete Undo
 
-Phase `baseline` có relational state.
+Phase `invariant-safe` có relational state.
 
 ## Tables
+- `lab_bulk_delete_undo` — fixture model `LabBulkDeleteUndoRecord`.
 - `lab_stock_items` — fixture model `LabStockItemsRecord`.
 - `lab_idempotency_receipts` — fixture model `LabIdempotencyReceiptsRecord`.
 

@@ -25,9 +25,6 @@ final class BulkDeleteUndoLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $count=$this->int($input,'count',120,1,100000);$after=$this->int($input,'undo_after_minutes',8,0,10000);$window=$this->int($input,'undo_window',10,1,10000);$allowed=$after<=$window;$ev=[LabEvidence::row('delete','success','Batch được soft-delete và gắn undo token.',['count'=>$count]),LabEvidence::row('undo',$allowed?'success':'expired',$allowed?'Undo token còn hiệu lực; restore batch với conflict check.':'Undo window đã hết; chuyển sang retention/purge policy.',['after'=>$after,'window'=>$window])];return LabEvidence::result($allowed?'restored':'expired',['deleted'=>$count,'restored'=>$allowed?$count:0],$ev);
     }
 }
