@@ -21,3 +21,10 @@
 - Code: `app/Labs/SessionDevice`.
 - Test: `tests/Unit/Labs/SessionDevice`.
 
+## Phase 4 — `feat/session-device/security-rotation`
+
+- Requirement: Security rotation.
+- Invariant: Revoke session phải có scope user/device rõ và không vô tình logout session hiện tại khi policy không yêu cầu.
+- Code: `app/Labs/SessionDevice`.
+- Test: `tests/Unit/Labs/SessionDevice`.
+

@@ -1,6 +1,6 @@
 # Quản lý Session & Thiết bị đăng nhập
 
-> **Curriculum:** `session-device` · **Phase:** `Targeted revoke` · **Branch:** `feat/session-device/targeted-revoke`
+> **Curriculum:** `session-device` · **Phase:** `Security rotation` · **Branch:** `feat/session-device/security-rotation`
 
 README này chỉ mô tả bài toán **Quản lý Session & Thiết bị đăng nhập**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,18 +18,19 @@ User muốn xem thiết bị, logout một thiết bị hoặc revoke tất cả
 
 ## Điều hướng
 
-- Phase trước: `feat/session-device/device-registry`.
-- Phase tiếp theo: `feat/session-device/security-rotation`.
+- Phase trước: `feat/session-device/targeted-revoke`.
+- Đây là phase cuối hiện tại.
 
 ## Tài liệu
 
 - Full feature guide: [`docs/session-device/README.md`](docs/session-device/README.md).
 - Changelog: [`docs/session-device/CHANGELOG.md`](docs/session-device/CHANGELOG.md).
+- Database: [`docs/session-device/database.md`](docs/session-device/database.md)
 
 ## Diff
 
 ```bash
-git diff feat/session-device/device-registry..feat/session-device/targeted-revoke -- app tests database
+git diff feat/session-device/targeted-revoke..feat/session-device/security-rotation -- app tests database
 ```
 
 ## Test
