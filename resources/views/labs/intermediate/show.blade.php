@@ -49,16 +49,6 @@
         @endif
         <section class="implementation-links">
             <span class="eyebrow">Tài liệu</span>
-            @php
-                if (str_starts_with($lab->category(), 'Level ')) {
-                    $docPath = 'docs/levels/level-'.substr($lab->category(), 6, 1).'/'.$lab->key().'/README.md';
-                } elseif (str_starts_with($lab->category(), 'Domain · ')) {
-                    $parts = explode(' · ', $lab->category());
-                    $docPath = 'docs/domains/'.\Illuminate\Support\Str::slug($parts[1]).'/'.$lab->key().'/README.md';
-                } else {
-                    $docPath = 'docs/intermediate/'.$lab->key().'/README.md';
-                }
-            @endphp
             <p>Đọc <code>{{ $docPath }}</code> để xem flow, UML, database, cách chạy, branch map và trade-off.</p>
         </section>
     </article>
