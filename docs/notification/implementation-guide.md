@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/notification/partial-failure`
-- Phase: `partial-failure`
+- Branch: `feat/notification/per-channel-job`
+- Phase: `per-channel-job`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

@@ -1,7 +1,7 @@
 # Notification
 
-Branch: `feat/notification/partial-failure`  
-Phase: `partial-failure`
+Branch: `feat/notification/per-channel-job`  
+Phase: `per-channel-job`
 
 ## Bài toán
 

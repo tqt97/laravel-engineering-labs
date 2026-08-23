@@ -1,4 +1,4 @@
 # Changelog — Notification
 
-## `feat/notification/partial-failure`
-- Hoàn thiện runtime/docs/database fixture contract cho phase `partial-failure`.
+## `feat/notification/per-channel-job`
+- Hoàn thiện runtime/docs/database fixture contract cho phase `per-channel-job`.

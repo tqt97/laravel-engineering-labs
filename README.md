@@ -1,16 +1,16 @@
 # README — Multi-channel Notification
 
-> **Curriculum:** `notification` · **Phase hiện tại:** `partial-failure` · **Branch:** `feat/notification/partial-failure`
+> **Curriculum:** `notification` · **Phase hiện tại:** `per-channel-job` · **Branch:** `feat/notification/per-channel-job`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/notification/queue`.
-- Phase tiếp theo: `feat/notification/per-channel-job`.
+- Phase trước: `feat/notification/partial-failure`.
+- Phase tiếp theo: `feat/notification/idempotency`.
 
 ```bash
-git diff feat/notification/queue..feat/notification/partial-failure -- app tests database
+git diff feat/notification/partial-failure..feat/notification/per-channel-job -- app tests database
 ```
 
 ---
@@ -1248,7 +1248,7 @@ Production Evidence
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/notification/partial-failure
+git checkout feat/notification/per-channel-job
 composer install
 npm install
 cp .env.example .env
