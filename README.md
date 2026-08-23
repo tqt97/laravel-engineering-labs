@@ -1,13 +1,13 @@
 # README — Inventory Consistency
 
-> **Curriculum:** `inventory` · **Phase hiện tại:** `baseline` · **Branch:** `feat/inventory/baseline`
+> **Curriculum:** `inventory` · **Phase hiện tại:** `repository-boundary` · **Branch:** `feat/inventory/repository-boundary`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/inventory/repository-boundary`.
+- Phase trước: `feat/inventory/baseline`.
+- Phase tiếp theo: `feat/inventory/specification`.
 
 ```bash
 git diff feat/inventory/baseline..feat/inventory/repository-boundary -- app tests database
