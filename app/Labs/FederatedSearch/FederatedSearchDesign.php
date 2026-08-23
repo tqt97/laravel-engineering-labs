@@ -2,34 +2,42 @@
 
 namespace App\Labs\FederatedSearch;
 
-interface FederatedSearchStep
+final readonly class FederatedSearchDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeFederatedSearchStep implements FederatedSearchStep
+interface FederatedSearchPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): FederatedSearchDecision;
+}
+
+final class SafeFederatedSearchPolicy implements FederatedSearchPolicy
+{
+    public function decide(array $context): FederatedSearchDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new FederatedSearchDecision(false, 'empty_context');
+        }
+
+        return new FederatedSearchDecision(true, 'ranking-strategy', [
+            'pattern' => 'Composite, Strategy, Adapter',
+            'feature' => 'federated-search',
+        ]);
     }
 }
 
 final class FederatedSearchDesign
 {
-    /** @param list<FederatedSearchStep> $steps */
-    public function __construct(private array $steps = [new NormalizeFederatedSearchStep()]) {}
+    public function __construct(private FederatedSearchPolicy $policy = new SafeFederatedSearchPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): FederatedSearchDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'composite-search';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string
