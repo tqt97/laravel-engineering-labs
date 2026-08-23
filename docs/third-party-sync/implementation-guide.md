@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/third-party-sync/raw-api`
-- Phase: `raw-api`
+- Branch: `feat/third-party-sync/vendor-adapter`
+- Phase: `vendor-adapter`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

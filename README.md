@@ -1,13 +1,13 @@
 # Đồng bộ dữ liệu API bên thứ ba
 
-> **Curriculum:** `third-party-sync` · **Phase hiện tại:** `raw-api` · **Branch:** `feat/third-party-sync/raw-api`
+> **Curriculum:** `third-party-sync` · **Phase hiện tại:** `vendor-adapter` · **Branch:** `feat/third-party-sync/vendor-adapter`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/third-party-sync/vendor-adapter`.
+- Phase trước: `feat/third-party-sync/raw-api`.
+- Phase tiếp theo: `feat/third-party-sync/domain-mapper`.
 
 ```bash
 git diff feat/third-party-sync/raw-api..feat/third-party-sync/vendor-adapter -- app tests database
@@ -186,7 +186,7 @@ Mục tiêu của **Đồng bộ dữ liệu API bên thứ ba** không phải t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/third-party-sync/raw-api
+git checkout feat/third-party-sync/vendor-adapter
 composer install
 npm install
 cp .env.example .env
