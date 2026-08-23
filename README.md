@@ -1,6 +1,6 @@
-# Scheduled job dedupe — invariant-safe
+# Scheduled job dedupe — final
 
-> **Level 2** · branch `feat/scheduled-job-dedupe/invariant-safe`
+> **Level 2** · branch `feat/scheduled-job-dedupe/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ lock, idempotent command
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/scheduled-job-dedupe/baseline`
-- Next: `feat/scheduled-job-dedupe/final`
+- Previous: `feat/scheduled-job-dedupe/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
