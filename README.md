@@ -1,6 +1,6 @@
 # Import có preview trước commit
 
-> Curriculum trung cấp · `feat/import-preview/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/import-preview/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/import-preview`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/import-preview/invariant-safe`
-- Branch trước: `feat/import-preview/baseline`
-- Branch sau: `feat/import-preview/final`
+- Branch hiện tại: `feat/import-preview/final`
+- Branch trước: `feat/import-preview/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/import-preview/README.md` trên final branch.
 
