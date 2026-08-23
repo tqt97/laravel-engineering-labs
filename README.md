@@ -4,9 +4,6 @@
 
 Laravel Engineering Lab là repository training dành cho PHP/Laravel developer từ Middle đến Senior/Tech Lead. Repo không tổ chức theo kiểu “một folder Strategy, một folder Factory”. Mỗi curriculum bắt đầu từ một bài toán gần với công việc, giữ baseline đủ đơn giản để thấy pain point, rồi tiến hóa qua các branch khi requirement và failure pressure tăng lên.
 
-**Tác giả:** TuanTQ
-**Email:** `quoctuanit2018@gmail.com`
-
 Nếu repo hữu ích cho việc học hoặc training team, hãy **Star**, mở Issue, gửi Pull Request hoặc chia sẻ production case để cùng review reasoning.
 
 ## Trạng thái repository
