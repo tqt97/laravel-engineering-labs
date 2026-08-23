@@ -1,6 +1,6 @@
-# Abandoned cart reminder — baseline
+# Abandoned cart reminder — invariant-safe
 
-> **Level 2** · branch `feat/abandoned-cart-reminder/baseline`
+> **Level 2** · branch `feat/abandoned-cart-reminder/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ scheduler, idempotency, notification
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/abandoned-cart-reminder/invariant-safe`
+- Previous: `feat/abandoned-cart-reminder/baseline`
+- Next: `feat/abandoned-cart-reminder/final`
 
 ## Chạy
 
