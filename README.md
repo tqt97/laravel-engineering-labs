@@ -1,6 +1,6 @@
 # Multi-tenant Data Isolation
 
-> **Curriculum:** `multi-tenant` · **Phase:** `Composite constraint` · **Branch:** `feat/multi-tenant/composite-constraint`
+> **Curriculum:** `multi-tenant` · **Phase:** `Boundary test` · **Branch:** `feat/multi-tenant/boundary-test`
 
 README này chỉ mô tả bài toán **Multi-tenant Data Isolation**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,18 +18,19 @@ Thiếu tenant_id ở một query có thể lộ dữ liệu tenant khác.
 
 ## Điều hướng
 
-- Phase trước: `feat/multi-tenant/tenant-scope`.
-- Phase tiếp theo: `feat/multi-tenant/boundary-test`.
+- Phase trước: `feat/multi-tenant/composite-constraint`.
+- Đây là phase cuối hiện tại.
 
 ## Tài liệu
 
 - Full feature guide: [`docs/multi-tenant/README.md`](docs/multi-tenant/README.md).
 - Changelog: [`docs/multi-tenant/CHANGELOG.md`](docs/multi-tenant/CHANGELOG.md).
+- Database: [`docs/multi-tenant/database.md`](docs/multi-tenant/database.md)
 
 ## Diff
 
 ```bash
-git diff feat/multi-tenant/tenant-scope..feat/multi-tenant/composite-constraint -- app tests database
+git diff feat/multi-tenant/composite-constraint..feat/multi-tenant/boundary-test -- app tests database
 ```
 
 ## Test
