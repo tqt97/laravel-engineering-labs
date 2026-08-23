@@ -11,7 +11,7 @@ final class DocumentAccessDesignTest extends TestCase
     {
         $design = new DocumentAccessDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('role-baseline', $result['phase']);
+        $this->assertSame('access-policy', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }

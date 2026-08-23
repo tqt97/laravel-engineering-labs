@@ -9,6 +9,6 @@ final class DocumentAccessBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('document-access.index', ['title' => 'Document Access', 'branch' => 'feat/document-access/role-baseline', 'phase' => 'role-baseline', 'feature' => config('document-access')]);
+        return view('document-access.index', ['title' => 'Document Access', 'branch' => 'feat/document-access/access-policy', 'phase' => 'access-policy', 'feature' => config('document-access')]);
     }
 }

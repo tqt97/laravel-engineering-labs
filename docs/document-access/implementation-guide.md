@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/document-access/role-baseline`
-- Phase: `role-baseline`
+- Branch: `feat/document-access/access-policy`
+- Phase: `access-policy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
