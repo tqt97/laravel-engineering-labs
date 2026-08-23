@@ -1,6 +1,6 @@
 # Upload file lớn resumable
 
-> Curriculum trung cấp · `feat/resumable-upload/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/resumable-upload/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/resumable-upload`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/resumable-upload/invariant-safe`
-- Branch trước: `feat/resumable-upload/baseline`
-- Branch sau: `feat/resumable-upload/final`
+- Branch hiện tại: `feat/resumable-upload/final`
+- Branch trước: `feat/resumable-upload/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/resumable-upload/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/resumable-upload`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/resumable-upload/invariant-safe
+git checkout feat/resumable-upload/final
 composer install
 npm install
 cp .env.example .env
