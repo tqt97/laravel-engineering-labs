@@ -1,0 +1,54 @@
+diff --git a/app/Labs/SessionDevice/TargetedRevokeExample.php b/app/Labs/SessionDevice/TargetedRevokeExample.php
+new file mode 100644
+index 0000000..e21d0c2
+--- /dev/null
++++ b/app/Labs/SessionDevice/TargetedRevokeExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\SessionDevice;
++
++final class TargetedRevokeExample
++{
++    /**
++     * Phase Targeted revoke: Revoke session phải có scope user/device rõ và không vô tình logout session hiện tại khi policy không yêu cầu.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function revoke(array $context): array
++    {
++        if (!array_key_exists('session_id', $context)) {
++            throw new \InvalidArgumentException('Missing required context: session_id');
++        }
++
++        return [
++            'phase' => 'Targeted revoke',
++            'accepted' => true,
++            'evidence' => $context['session_id'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/SessionDevice/TargetedRevokeExampleTest.php b/tests/Unit/Labs/SessionDevice/TargetedRevokeExampleTest.php
+new file mode 100644
+index 0000000..2e2eb5d
+--- /dev/null
++++ b/tests/Unit/Labs/SessionDevice/TargetedRevokeExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\SessionDevice;
++
++use App\Labs\SessionDevice\TargetedRevokeExample;
++use PHPUnit\Framework\TestCase;
++
++final class TargetedRevokeExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new TargetedRevokeExample())->revoke(['session_id' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Targeted revoke', $result['phase']);
++    }
++}
