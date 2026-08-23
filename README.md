@@ -38,3 +38,8 @@ git diff feat/soft-delete-lifecycle/restore-conflict..feat/soft-delete-lifecycle
 ```bash
 php artisan test --filter=SoftDeleteLifecycle
 ```
+
+## Ví dụ domain ở final phase
+
+- `RestorePolicy`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/SoftDeleteLifecycle/RestorePolicyTest.php`.
