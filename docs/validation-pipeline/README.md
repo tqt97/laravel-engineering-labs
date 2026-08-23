@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Data Validation nhiều bước** không phải thuộc lòng **Chain of Responsibility, Specification**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/validation-pipeline`
+- Blade: `resources/views/validation-pipeline/index.blade.php`
+- CSS: `resources/css/features/validation-pipeline.css`
+- JavaScript: `resources/js/features/validation-pipeline.js`
+- Config: `config/validation-pipeline.php`
+- ENV prefix: `LAB_VALIDATION_PIPELINE_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
