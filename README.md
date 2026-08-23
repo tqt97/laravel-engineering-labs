@@ -1,16 +1,16 @@
 # Upload & xử lý ảnh / file
 
-> **Curriculum:** `media-upload` · **Phase hiện tại:** `processing-pipeline` · **Branch:** `feat/media-upload/processing-pipeline`
+> **Curriculum:** `media-upload` · **Phase hiện tại:** `cloud-adapter` · **Branch:** `feat/media-upload/cloud-adapter`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/media-upload/storage-strategy`.
-- Phase tiếp theo: `feat/media-upload/cloud-adapter`.
+- Phase trước: `feat/media-upload/processing-pipeline`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/media-upload/storage-strategy..feat/media-upload/processing-pipeline -- app tests database
+git diff feat/media-upload/processing-pipeline..feat/media-upload/cloud-adapter -- app tests database
 ```
 
 ---
