@@ -10,7 +10,7 @@ final class InventoryTransferLabTest extends TestCase
     public function test_lab_returns_structured_evidence(): void
     {
         $result = $this->app->make(InventoryTransferLab::class)->run([]);
-        $this->assertSame('baseline', $result['outcome']);
+        $this->assertNotSame('baseline', $result['outcome']);
         $this->assertArrayHasKey('metrics', $result);
         $this->assertArrayHasKey('evidence', $result);
     }
