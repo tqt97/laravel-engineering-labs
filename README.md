@@ -1,6 +1,6 @@
-# SKIP LOCKED worker — invariant-safe
+# SKIP LOCKED worker — final
 
-> **Level 3** · branch `feat/skip-locked-worker/invariant-safe`
+> **Level 3** · branch `feat/skip-locked-worker/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ queue table, work stealing
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/skip-locked-worker/baseline`
-- Next: `feat/skip-locked-worker/final`
+- Previous: `feat/skip-locked-worker/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
