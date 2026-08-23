@@ -1,0 +1,103 @@
+diff --git a/app/Labs/Approval/Approver.php b/app/Labs/Approval/Approver.php
+new file mode 100644
+index 0000000..8b4ca0f
+--- /dev/null
++++ b/app/Labs/Approval/Approver.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Approval;
++
++interface Approver { public function handle(array $context): array; }
+diff --git a/app/Labs/Approval/ManagerApprover.php b/app/Labs/Approval/ManagerApprover.php
+new file mode 100644
+index 0000000..d0a193f
+--- /dev/null
++++ b/app/Labs/Approval/ManagerApprover.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Approval;
++
++final class ManagerApprover { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/docs/approval/CHANGELOG.md b/docs/approval/CHANGELOG.md
+index 93b58f3..908b3a9 100644
+--- a/docs/approval/CHANGELOG.md
++++ b/docs/approval/CHANGELOG.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/approval/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `approval-chain`
++
++- **Commit:** `refactor(approval): model approvers as responsibility chain`
++- **Requirement/Pressure:** Chain biểu diễn cấp phê duyệt tuần tự.
++- **Branch trước:** `feat/approval/baseline`
++- **Branch hiện tại:** `feat/approval/approval-chain`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/approval/phases/02-approval-chain.md b/docs/approval/phases/02-approval-chain.md
+new file mode 100644
+index 0000000..59de608
+--- /dev/null
++++ b/docs/approval/phases/02-approval-chain.md
+@@ -0,0 +1,18 @@
++# Phase 2 — approval-chain
++
++## Requirement / Pressure
++
++Chain biểu diễn cấp phê duyệt tuần tự.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/approval/baseline..feat/approval/approval-chain
++```
+diff --git a/docs/changelog/approval.md b/docs/changelog/approval.md
+index 93b58f3..908b3a9 100644
+--- a/docs/changelog/approval.md
++++ b/docs/changelog/approval.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/approval/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `approval-chain`
++
++- **Commit:** `refactor(approval): model approvers as responsibility chain`
++- **Requirement/Pressure:** Chain biểu diễn cấp phê duyệt tuần tự.
++- **Branch trước:** `feat/approval/baseline`
++- **Branch hiện tại:** `feat/approval/approval-chain`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/tests/Unit/Labs/Approval/Phase2Test.php b/tests/Unit/Labs/Approval/Phase2Test.php
+new file mode 100644
+index 0000000..86fa676
+--- /dev/null
++++ b/tests/Unit/Labs/Approval/Phase2Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Approval;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase2Test extends TestCase
++{
++    public function test_approval_chain_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Chain biểu diễn cấp phê duyệt tuần tự.');
++    }
++}

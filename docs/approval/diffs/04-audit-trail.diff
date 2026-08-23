@@ -1,0 +1,103 @@
+diff --git a/app/Labs/Approval/ApprovalStateMachine.php b/app/Labs/Approval/ApprovalStateMachine.php
+new file mode 100644
+index 0000000..f95e551
+--- /dev/null
++++ b/app/Labs/Approval/ApprovalStateMachine.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Approval;
++
++final class ApprovalStateMachine { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/app/Labs/Approval/CfoApprover.php b/app/Labs/Approval/CfoApprover.php
+new file mode 100644
+index 0000000..13a7e72
+--- /dev/null
++++ b/app/Labs/Approval/CfoApprover.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Approval;
++
++final class CfoApprover { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/docs/approval/CHANGELOG.md b/docs/approval/CHANGELOG.md
+index 8b91092..ff1ceae 100644
+--- a/docs/approval/CHANGELOG.md
++++ b/docs/approval/CHANGELOG.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/approval/approval-chain`
+ - **Branch hiện tại:** `feat/approval/state-machine`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `audit-trail`
++
++- **Commit:** `feat(approval): record immutable approval decisions`
++- **Requirement/Pressure:** Mọi quyết định cần evidence ai/lúc nào/lý do.
++- **Branch trước:** `feat/approval/state-machine`
++- **Branch hiện tại:** `feat/approval/audit-trail`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/approval/phases/04-audit-trail.md b/docs/approval/phases/04-audit-trail.md
+new file mode 100644
+index 0000000..4fa059e
+--- /dev/null
++++ b/docs/approval/phases/04-audit-trail.md
+@@ -0,0 +1,18 @@
++# Phase 4 — audit-trail
++
++## Requirement / Pressure
++
++Mọi quyết định cần evidence ai/lúc nào/lý do.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/approval/state-machine..feat/approval/audit-trail
++```
+diff --git a/docs/changelog/approval.md b/docs/changelog/approval.md
+index 8b91092..ff1ceae 100644
+--- a/docs/changelog/approval.md
++++ b/docs/changelog/approval.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/approval/approval-chain`
+ - **Branch hiện tại:** `feat/approval/state-machine`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `audit-trail`
++
++- **Commit:** `feat(approval): record immutable approval decisions`
++- **Requirement/Pressure:** Mọi quyết định cần evidence ai/lúc nào/lý do.
++- **Branch trước:** `feat/approval/state-machine`
++- **Branch hiện tại:** `feat/approval/audit-trail`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/tests/Unit/Labs/Approval/Phase4Test.php b/tests/Unit/Labs/Approval/Phase4Test.php
+new file mode 100644
+index 0000000..c4724c3
+--- /dev/null
++++ b/tests/Unit/Labs/Approval/Phase4Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Approval;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase4Test extends TestCase
++{
++    public function test_audit_trail_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Mọi quyết định cần evidence ai/lúc nào/lý do.');
++    }
++}

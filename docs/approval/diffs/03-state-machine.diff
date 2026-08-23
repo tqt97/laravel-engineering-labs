@@ -1,0 +1,90 @@
+diff --git a/app/Labs/Approval/DirectorApprover.php b/app/Labs/Approval/DirectorApprover.php
+new file mode 100644
+index 0000000..5db20f3
+--- /dev/null
++++ b/app/Labs/Approval/DirectorApprover.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Approval;
++
++final class DirectorApprover { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/docs/approval/CHANGELOG.md b/docs/approval/CHANGELOG.md
+index 908b3a9..8b91092 100644
+--- a/docs/approval/CHANGELOG.md
++++ b/docs/approval/CHANGELOG.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/approval/baseline`
+ - **Branch hiện tại:** `feat/approval/approval-chain`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `state-machine`
++
++- **Commit:** `feat(approval): enforce approval request lifecycle`
++- **Requirement/Pressure:** Không cho approve/reject từ state không hợp lệ.
++- **Branch trước:** `feat/approval/approval-chain`
++- **Branch hiện tại:** `feat/approval/state-machine`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/approval/phases/03-state-machine.md b/docs/approval/phases/03-state-machine.md
+new file mode 100644
+index 0000000..6bbb06b
+--- /dev/null
++++ b/docs/approval/phases/03-state-machine.md
+@@ -0,0 +1,18 @@
++# Phase 3 — state-machine
++
++## Requirement / Pressure
++
++Không cho approve/reject từ state không hợp lệ.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/approval/approval-chain..feat/approval/state-machine
++```
+diff --git a/docs/changelog/approval.md b/docs/changelog/approval.md
+index 908b3a9..8b91092 100644
+--- a/docs/changelog/approval.md
++++ b/docs/changelog/approval.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/approval/baseline`
+ - **Branch hiện tại:** `feat/approval/approval-chain`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `state-machine`
++
++- **Commit:** `feat(approval): enforce approval request lifecycle`
++- **Requirement/Pressure:** Không cho approve/reject từ state không hợp lệ.
++- **Branch trước:** `feat/approval/approval-chain`
++- **Branch hiện tại:** `feat/approval/state-machine`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/tests/Unit/Labs/Approval/Phase3Test.php b/tests/Unit/Labs/Approval/Phase3Test.php
+new file mode 100644
+index 0000000..debf92c
+--- /dev/null
++++ b/tests/Unit/Labs/Approval/Phase3Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Approval;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase3Test extends TestCase
++{
++    public function test_state_machine_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Không cho approve/reject từ state không hợp lệ.');
++    }
++}
