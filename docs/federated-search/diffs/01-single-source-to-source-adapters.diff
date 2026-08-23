@@ -1,0 +1,136 @@
+diff --git a/app/Labs/FederatedSearch/FederatedSearchDesign.php b/app/Labs/FederatedSearch/FederatedSearchDesign.php
+index 8f5cc52..89219a1 100644
+--- a/app/Labs/FederatedSearch/FederatedSearchDesign.php
++++ b/app/Labs/FederatedSearch/FederatedSearchDesign.php
+@@ -2,17 +2,37 @@
+
+ namespace App\Labs\FederatedSearch;
+
++interface FederatedSearchRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultFederatedSearchRule implements FederatedSearchRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'source-adapters';
++        return $context;
++    }
++}
++
+ final class FederatedSearchDesign
+ {
++    public function __construct(private FederatedSearchRule $rule = new DefaultFederatedSearchRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'federated-search',
+-            'phase' => 'single-source',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/federated-search/CHANGELOG.md b/docs/federated-search/CHANGELOG.md
+index 924c1df..923cd0d 100644
+--- a/docs/federated-search/CHANGELOG.md
++++ b/docs/federated-search/CHANGELOG.md
+@@ -13,3 +13,17 @@ Search một nguồn.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 2 — `federated-search/source-adapters`
++
++### Requirement
++
++Normalize từng nguồn.
++
++### Decision
++
++Áp dụng **Source Adapters** để xử lý pressure của phase này mà vẫn giữ invariant: Kết quả từ mọi source được normalize về canonical result trước khi merge/rank.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/federated-search/phases/02-source-adapters.md b/docs/federated-search/phases/02-source-adapters.md
+new file mode 100644
+index 0000000..9cfdeed
+--- /dev/null
++++ b/docs/federated-search/phases/02-source-adapters.md
+@@ -0,0 +1,46 @@
++# Phase 2 — Source Adapters
++
++## Requirement
++
++Normalize từng nguồn.
++
++## Context
++
++Bài toán: **Search nhiều nguồn**.
++
++Invariant xuyên suốt:
++
++> Kết quả từ mọi source được normalize về canonical result trước khi merge/rank.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Source Adapters**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Source Adapters]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php b/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php
+index bd49810..815c449 100644
+--- a/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php
++++ b/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php
+@@ -11,7 +11,7 @@ final class FederatedSearchDesignTest extends TestCase
+     {
+         $design = new FederatedSearchDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('single-source', $result['phase']);
++        $this->assertSame('source-adapters', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

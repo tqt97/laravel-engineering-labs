@@ -1,0 +1,153 @@
+diff --git a/app/Labs/FederatedSearch/FederatedSearchDesign.php b/app/Labs/FederatedSearch/FederatedSearchDesign.php
+index b681989..4f1eaee 100644
+--- a/app/Labs/FederatedSearch/FederatedSearchDesign.php
++++ b/app/Labs/FederatedSearch/FederatedSearchDesign.php
+@@ -2,34 +2,42 @@
+
+ namespace App\Labs\FederatedSearch;
+
+-interface FederatedSearchStep
++final readonly class FederatedSearchDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+
+-final class NormalizeFederatedSearchStep implements FederatedSearchStep
++interface FederatedSearchPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): FederatedSearchDecision;
++}
++
++final class SafeFederatedSearchPolicy implements FederatedSearchPolicy
++{
++    public function decide(array $context): FederatedSearchDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new FederatedSearchDecision(false, 'empty_context');
++        }
++
++        return new FederatedSearchDecision(true, 'ranking-strategy', [
++            'pattern' => 'Composite, Strategy, Adapter',
++            'feature' => 'federated-search',
++        ]);
+     }
+ }
+
+ final class FederatedSearchDesign
+ {
+-    /** @param list<FederatedSearchStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeFederatedSearchStep()]) {}
++    public function __construct(private FederatedSearchPolicy $policy = new SafeFederatedSearchPolicy()) {}
+
+-    public function execute(array $input): array
++    public function execute(array $input): FederatedSearchDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'composite-search';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/federated-search/CHANGELOG.md b/docs/federated-search/CHANGELOG.md
+index 3e3b91f..e060308 100644
+--- a/docs/federated-search/CHANGELOG.md
++++ b/docs/federated-search/CHANGELOG.md
+@@ -41,3 +41,17 @@ Fan-out/fan-in nhiều source.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 4 — `federated-search/ranking-strategy`
++
++### Requirement
++
++Tách thuật toán merge/ranking.
++
++### Decision
++
++Áp dụng **Ranking Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: Kết quả từ mọi source được normalize về canonical result trước khi merge/rank.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/federated-search/phases/04-ranking-strategy.md b/docs/federated-search/phases/04-ranking-strategy.md
+new file mode 100644
+index 0000000..5be9a85
+--- /dev/null
++++ b/docs/federated-search/phases/04-ranking-strategy.md
+@@ -0,0 +1,46 @@
++# Phase 4 — Ranking Strategy
++
++## Requirement
++
++Tách thuật toán merge/ranking.
++
++## Context
++
++Bài toán: **Search nhiều nguồn**.
++
++Invariant xuyên suốt:
++
++> Kết quả từ mọi source được normalize về canonical result trước khi merge/rank.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Ranking Strategy**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Ranking Strategy]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php b/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php
+index 80a2238..d864441 100644
+--- a/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php
++++ b/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php
+@@ -10,8 +10,9 @@ final class FederatedSearchDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new FederatedSearchDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('composite-search', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('ranking-strategy', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
