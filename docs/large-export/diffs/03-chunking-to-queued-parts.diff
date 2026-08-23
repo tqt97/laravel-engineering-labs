@@ -1,11 +1,21 @@
+diff --git a/app/Labs/LargeExport/DomainExample.php b/app/Labs/LargeExport/DomainExample.php
+new file mode 100644
+index 0000000..0a30d43
+--- /dev/null
++++ b/app/Labs/LargeExport/DomainExample.php
+@@ -0,0 +1,4 @@
++<?php
++namespace App\Labs\LargeExport;
++final class RecordStream { public function rows(iterable $records): \Generator { foreach($records as $record) yield $record; } public function chunks(iterable $records,int $size): \Generator { $chunk=[]; foreach($this->rows($records) as $r){$chunk[]=$r;if(count($chunk)===$size){yield $chunk;$chunk=[];}} if($chunk) yield $chunk; } }
++final class ExportManifest { private array $parts=[]; public function addPart(int $index,int $count): void { if(isset($this->parts[$index])) throw new \DomainException('duplicate_part'); $this->parts[$index]=$count; } public function totalRows(): int { return array_sum($this->parts); } }
 diff --git a/app/Labs/LargeExport/LargeExportDesign.php b/app/Labs/LargeExport/LargeExportDesign.php
 index 90706ae..69466cf 100644
 --- a/app/Labs/LargeExport/LargeExportDesign.php
 +++ b/app/Labs/LargeExport/LargeExportDesign.php
 @@ -2,34 +2,42 @@
-
+ 
  namespace App\Labs\LargeExport;
-
+ 
 -interface LargeExportStep
 +final readonly class LargeExportDecision
  {
@@ -17,7 +27,7 @@ index 90706ae..69466cf 100644
 +        public array $metadata = [],
 +    ) {}
  }
-
+ 
 -final class NormalizeLargeExportStep implements LargeExportStep
 +interface LargeExportPolicy
  {
@@ -42,13 +52,13 @@ index 90706ae..69466cf 100644
 +        ]);
      }
  }
-
+ 
  final class LargeExportDesign
  {
 -    /** @param list<LargeExportStep> $steps */
 -    public function __construct(private array $steps = [new NormalizeLargeExportStep()]) {}
 +    public function __construct(private LargeExportPolicy $policy = new SafeLargeExportPolicy()) {}
-
+ 
 -    public function execute(array $input): array
 +    public function execute(array $input): LargeExportDecision
      {
@@ -59,82 +69,22 @@ index 90706ae..69466cf 100644
 -        return $input;
 +        return $this->policy->decide($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/large-export/CHANGELOG.md b/docs/large-export/CHANGELOG.md
-index b100f95..960a5b3 100644
---- a/docs/large-export/CHANGELOG.md
-+++ b/docs/large-export/CHANGELOG.md
-@@ -41,3 +41,17 @@ Dùng branch này để so sánh với phase trước và thảo luận vì sao
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 4 — `large-export/queued-parts`
-+
-+### Requirement
-+
-+Chia export thành part jobs và manifest hợp nhất.
-+
-+### Decision
-+
-+Áp dụng **Queued Parts** để xử lý pressure của phase này mà vẫn giữ invariant: Mỗi record phải được export đúng một lần trong snapshot logic đã chọn; memory không tăng tuyến tính theo số record.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/large-export/phases/04-queued-parts.md b/docs/large-export/phases/04-queued-parts.md
+diff --git a/tests/Unit/Labs/LargeExport/DomainExampleTest.php b/tests/Unit/Labs/LargeExport/DomainExampleTest.php
 new file mode 100644
-index 0000000..0b59f3d
+index 0000000..19a3737
 --- /dev/null
-+++ b/docs/large-export/phases/04-queued-parts.md
-@@ -0,0 +1,46 @@
-+# Phase 4 — Queued Parts
-+
-+## Requirement
-+
-+Chia export thành part jobs và manifest hợp nhất.
-+
-+## Context
-+
-+Bài toán: **Export dữ liệu dung lượng lớn**.
-+
-+Invariant xuyên suốt:
-+
-+> Mỗi record phải được export đúng một lần trong snapshot logic đã chọn; memory không tăng tuyến tính theo số record.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Queued Parts**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Queued Parts]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
++++ b/tests/Unit/Labs/LargeExport/DomainExampleTest.php
+@@ -0,0 +1,8 @@
++<?php
++namespace Tests\Unit\Labs\LargeExport;
++use App\Labs\LargeExport\RecordStream;
++use App\Labs\LargeExport\ExportManifest;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $s=new RecordStream(); $chunks=iterator_to_array($s->chunks(range(1,5),2)); $this->assertSame([[1,2],[3,4],[5]],$chunks); }
++}
 diff --git a/tests/Unit/Labs/LargeExport/LargeExportDesignTest.php b/tests/Unit/Labs/LargeExport/LargeExportDesignTest.php
 index 2a46629..3c4ab85 100644
 --- a/tests/Unit/Labs/LargeExport/LargeExportDesignTest.php
