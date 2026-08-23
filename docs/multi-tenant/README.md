@@ -87,3 +87,14 @@ git diff feat/multi-tenant/manual-filter..feat/multi-tenant/tenant-scope -- app 
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/multi-tenant`
+- Blade: `resources/views/multi-tenant/index.blade.php`
+- CSS: `resources/css/features/multi-tenant.css`
+- JavaScript: `resources/js/features/multi-tenant.js`
+- Config: `config/multi-tenant.php`
+- ENV prefix: `LAB_MULTI_TENANT_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
