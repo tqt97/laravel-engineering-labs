@@ -258,3 +258,14 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/order-events`
+- Blade: `resources/views/order-events/index.blade.php`
+- CSS: `resources/css/features/order-events.css`
+- JavaScript: `resources/js/features/order-events.js`
+- Config: `config/order-events.php`
+- ENV prefix: `LAB_ORDER_EVENTS_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
