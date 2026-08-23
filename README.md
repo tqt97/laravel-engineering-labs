@@ -181,3 +181,24 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Đồng bộ dữ liệu API bên thứ ba** không phải thuộc lòng **Adapter, Mapper, Anti-Corruption Layer**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/third-party-sync/raw-api
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/third-party-sync`
+- Docs: `docs/third-party-sync/README.md`
+- Implementation: `docs/third-party-sync/implementation-guide.md`
+- Database: `docs/third-party-sync/database.md`
+- Deployment: `docs/third-party-sync/deployment-guide.md`
+- Review: `docs/third-party-sync/review-checklist.md`
