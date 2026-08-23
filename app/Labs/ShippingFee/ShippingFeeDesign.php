@@ -2,34 +2,42 @@
 
 namespace App\Labs\ShippingFee;
 
-interface ShippingFeeStep
+final readonly class ShippingFeeDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeShippingFeeStep implements ShippingFeeStep
+interface ShippingFeePolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): ShippingFeeDecision;
+}
+
+final class SafeShippingFeePolicy implements ShippingFeePolicy
+{
+    public function decide(array $context): ShippingFeeDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new ShippingFeeDecision(false, 'empty_context');
+        }
+
+        return new ShippingFeeDecision(true, 'selection-policy', [
+            'pattern' => 'Strategy, Factory, Selection Policy',
+            'feature' => 'shipping-fee',
+        ]);
     }
 }
 
 final class ShippingFeeDesign
 {
-    /** @param list<ShippingFeeStep> $steps */
-    public function __construct(private array $steps = [new NormalizeShippingFeeStep()]) {}
+    public function __construct(private ShippingFeePolicy $policy = new SafeShippingFeePolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): ShippingFeeDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'provider-factory';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string
