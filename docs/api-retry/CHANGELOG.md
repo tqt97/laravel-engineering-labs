@@ -13,3 +13,17 @@ Gọi API trực tiếp.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 2 — `api-retry/client-decorator`
+
+### Requirement
+
+Bao transport mà không đổi contract.
+
+### Decision
+
+Áp dụng **Client Decorator** để xử lý pressure của phase này mà vẫn giữ invariant: Chỉ retry failure được phân loại là transient; retry phải bounded và không nhân đôi side effect không idempotent.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.

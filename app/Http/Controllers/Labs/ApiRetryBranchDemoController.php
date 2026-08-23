@@ -9,6 +9,6 @@ final class ApiRetryBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('api-retry.index', ['title' => 'API Retry', 'branch' => 'feat/api-retry/direct-client', 'phase' => 'direct-client', 'feature' => config('api-retry')]);
+        return view('api-retry.index', ['title' => 'API Retry', 'branch' => 'feat/api-retry/client-decorator', 'phase' => 'client-decorator', 'feature' => config('api-retry')]);
     }
 }

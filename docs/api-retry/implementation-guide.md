@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/api-retry/direct-client`
-- Phase: `direct-client`
+- Branch: `feat/api-retry/client-decorator`
+- Phase: `client-decorator`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
