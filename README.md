@@ -1,6 +1,6 @@
-# Poison queue message — baseline
+# Poison queue message — invariant-safe
 
-> **Level 3** · branch `feat/poison-queue-message/baseline`
+> **Level 3** · branch `feat/poison-queue-message/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ bounded retry, DLQ/failed_jobs
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/poison-queue-message/invariant-safe`
+- Previous: `feat/poison-queue-message/baseline`
+- Next: `feat/poison-queue-message/final`
 
 ## Chạy
 
