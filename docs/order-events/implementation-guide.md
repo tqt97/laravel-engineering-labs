@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/order-events/queued-listeners`
-- Phase: `queued-listeners`
+- Branch: `feat/order-events/transactional-outbox`
+- Phase: `transactional-outbox`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

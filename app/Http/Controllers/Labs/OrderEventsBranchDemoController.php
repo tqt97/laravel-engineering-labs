@@ -9,6 +9,6 @@ final class OrderEventsBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('order-events.index', ['title' => 'Order Events', 'branch' => 'feat/order-events/queued-listeners', 'phase' => 'queued-listeners', 'feature' => config('order-events')]);
+        return view('order-events.index', ['title' => 'Order Events', 'branch' => 'feat/order-events/transactional-outbox', 'phase' => 'transactional-outbox', 'feature' => config('order-events')]);
     }
 }

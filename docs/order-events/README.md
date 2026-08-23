@@ -1,7 +1,7 @@
 # Order Events
 
-Branch: `feat/order-events/queued-listeners`  
-Phase: `queued-listeners`
+Branch: `feat/order-events/transactional-outbox`  
+Phase: `transactional-outbox`
 
 ## Bài toán
 
