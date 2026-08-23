@@ -2,37 +2,34 @@
 
 namespace App\Labs\MediaUpload;
 
-interface MediaUploadRule
+interface MediaUploadStep
 {
-    public function supports(array $context): bool;
-    public function apply(array $context): array;
+    public function name(): string;
+    public function process(array $context): array;
 }
 
-final class DefaultMediaUploadRule implements MediaUploadRule
+final class NormalizeMediaUploadStep implements MediaUploadStep
 {
-    public function supports(array $context): bool
+    public function name(): string { return 'normalize'; }
+    public function process(array $context): array
     {
-        return true;
-    }
-
-    public function apply(array $context): array
-    {
-        $context['handled_by'] = self::class;
-        $context['phase'] = 'storage-strategy';
+        $context['normalized'] = true;
         return $context;
     }
 }
 
 final class MediaUploadDesign
 {
-    public function __construct(private MediaUploadRule $rule = new DefaultMediaUploadRule()) {}
+    /** @param list<MediaUploadStep> $steps */
+    public function __construct(private array $steps = [new NormalizeMediaUploadStep()]) {}
 
     public function execute(array $input): array
     {
-        if (!$this->rule->supports($input)) {
-            throw new \DomainException('Context is not supported by the selected rule.');
+        foreach ($this->steps as $step) {
+            $input = $step->process($input);
         }
-        return $this->rule->apply($input);
+        $input['phase'] = 'processing-pipeline';
+        return $input;
     }
 
     public function invariant(): string

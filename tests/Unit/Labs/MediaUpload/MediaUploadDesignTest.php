@@ -11,7 +11,7 @@ final class MediaUploadDesignTest extends TestCase
     {
         $design = new MediaUploadDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('storage-strategy', $result['phase']);
+        $this->assertSame('processing-pipeline', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }
