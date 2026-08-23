@@ -1,6 +1,6 @@
-# Event-driven reservation — invariant-safe
+# Event-driven reservation — final
 
-> **Level 4** · branch `feat/event-driven-reservation/invariant-safe`
+> **Level 4** · branch `feat/event-driven-reservation/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ events, idempotent consumer
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/event-driven-reservation/baseline`
-- Next: `feat/event-driven-reservation/final`
+- Previous: `feat/event-driven-reservation/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
