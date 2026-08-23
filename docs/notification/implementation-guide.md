@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/notification/delivery-policy`
-- Phase: `delivery-policy`
+- Branch: `feat/notification/queue`
+- Phase: `queue`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

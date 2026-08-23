@@ -1,16 +1,16 @@
 # README — Multi-channel Notification
 
-> **Curriculum:** `notification` · **Phase hiện tại:** `delivery-policy` · **Branch:** `feat/notification/delivery-policy`
+> **Curriculum:** `notification` · **Phase hiện tại:** `queue` · **Branch:** `feat/notification/queue`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/notification/routing`.
-- Phase tiếp theo: `feat/notification/queue`.
+- Phase trước: `feat/notification/delivery-policy`.
+- Phase tiếp theo: `feat/notification/partial-failure`.
 
 ```bash
-git diff feat/notification/routing..feat/notification/delivery-policy -- app tests database
+git diff feat/notification/delivery-policy..feat/notification/queue -- app tests database
 ```
 
 ---
@@ -1248,7 +1248,7 @@ Production Evidence
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/notification/delivery-policy
+git checkout feat/notification/queue
 composer install
 npm install
 cp .env.example .env
