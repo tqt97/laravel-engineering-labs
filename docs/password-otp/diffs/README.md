@@ -1,6 +1,6 @@
-# Patch artifacts — Password Reset / OTP
+# Patch artifacts — password-otp
 
-Các file `.diff` được generate trực tiếp bằng `git diff` giữa hai branch liên tiếp.
+Patch chỉ chứa thay đổi **code + test** (`app/`, `tests/`) giữa hai branch liên tiếp để tránh self-reference từ chính file tài liệu.
 
 - `01-email-baseline-to-delivery-strategy.diff`: `feat/password-otp/email-baseline` → `feat/password-otp/delivery-strategy`
 - `02-delivery-strategy-to-otp-state.diff`: `feat/password-otp/delivery-strategy` → `feat/password-otp/otp-state`
