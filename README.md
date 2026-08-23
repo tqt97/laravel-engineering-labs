@@ -1,16 +1,16 @@
 # README — High-scale Architecture
 
-> **Curriculum:** `high-scale` · **Phase hiện tại:** `failure-isolation` · **Branch:** `feat/high-scale/failure-isolation`
+> **Curriculum:** `high-scale` · **Phase hiện tại:** `architecture-decision` · **Branch:** `feat/high-scale/architecture-decision`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/high-scale/partitioning`.
-- Phase tiếp theo: `feat/high-scale/architecture-decision`.
+- Phase trước: `feat/high-scale/failure-isolation`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/high-scale/partitioning..feat/high-scale/failure-isolation -- app tests database
+git diff feat/high-scale/failure-isolation..feat/high-scale/architecture-decision -- app tests database
 ```
 
 ---
