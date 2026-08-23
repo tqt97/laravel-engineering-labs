@@ -1,11 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\PaymentDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-use App\Http\Controllers\Labs\PaymentDemoController;
+Route::redirect('/', '/labs/payment');
 Route::get('/labs/payment', PaymentDemoController::class)->name('labs.payment.index');

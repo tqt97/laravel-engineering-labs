@@ -277,3 +277,24 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 
 - Thiết kế persistence: [`docs/payment/database.md`](docs/payment/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/payment`.
+
+- Controller: `app/Http/Controllers/Labs/PaymentDemoController.php`
+- View: `resources/views/payment/index.blade.php`
+- CSS: `resources/css/features/payment.css`
+- JavaScript: `resources/js/features/payment.js`
+- Config: `config/payment.php`
+- ENV prefix: `LAB_PAYMENT_*`
+- Database: `docs/payment/database.md`
+- Hướng dẫn triển khai: `docs/payment/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
