@@ -1,6 +1,6 @@
 # Usage Metering
 
-> **Domain:** Saas · **Mức độ:** Level 3 · **Phase:** `invariant-safe` · **Lab key:** `usage-metering`
+> **Domain:** Saas · **Mức độ:** Level 3 · **Phase:** `final` · **Lab key:** `usage-metering`
 
 ## Bài toán thực tế
 
