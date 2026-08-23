@@ -1,0 +1,111 @@
+diff --git a/app/Labs/FileDeduplication/BlobReferenceCounter.php b/app/Labs/FileDeduplication/BlobReferenceCounter.php
+new file mode 100644
+index 0000000..6ff26b7
+--- /dev/null
++++ b/app/Labs/FileDeduplication/BlobReferenceCounter.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Labs\FileDeduplication;
++final class BlobReferenceCounter { public function hash(string $bytes): string { return hash('sha256',$bytes); } public function afterDetach(int $referenceCount): array { if ($referenceCount < 1) throw new \LogicException('Cannot detach from empty reference set.'); $left=$referenceCount-1; return ['references'=>$left,'delete_blob'=>$left===0]; } }
+diff --git a/app/Labs/FileDeduplication/ReferenceCountingExample.php b/app/Labs/FileDeduplication/ReferenceCountingExample.php
+new file mode 100644
+index 0000000..6676ff7
+--- /dev/null
++++ b/app/Labs/FileDeduplication/ReferenceCountingExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\FileDeduplication;
++
++final class ReferenceCountingExample
++{
++    /**
++     * Phase Reference counting: Một content hash đại diện một blob vật lý; xóa reference cuối mới được xóa blob.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function store(array $context): array
++    {
++        if (!array_key_exists('sha256', $context)) {
++            throw new \InvalidArgumentException('Missing required context: sha256');
++        }
++
++        return [
++            'phase' => 'Reference counting',
++            'accepted' => true,
++            'evidence' => $context['sha256'],
++        ];
++    }
++}
+diff --git a/database/migrations/2026_08_23_100000_create_file_deduplication_training_tables.php b/database/migrations/2026_08_23_100000_create_file_deduplication_training_tables.php
+new file mode 100644
+index 0000000..cc8a3d9
+--- /dev/null
++++ b/database/migrations/2026_08_23_100000_create_file_deduplication_training_tables.php
+@@ -0,0 +1,33 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('content_blobs', function (Blueprint $table): void {
++            $table->id();
++            $table->char('sha256',64)->unique();
++            $table->unsignedBigInteger('size_bytes');
++            $table->string('path')->unique();
++            $table->unsignedBigInteger('reference_count')->default(0);
++            $table->timestampsTz();
++        });
++        Schema::create('blob_references', function (Blueprint $table): void {
++            $table->id();
++            $table->foreignId('content_blob_id')->constrained('content_blobs')->cascadeOnDelete();
++            $table->string('owner_type',64);
++            $table->unsignedBigInteger('owner_id');
++            $table->timestampsTz();
++            $table->unique(['content_blob_id','owner_type','owner_id'],'blob_ref_unique');
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('blob_references');
++        Schema::dropIfExists('content_blobs');
++    }
++};
+diff --git a/tests/Unit/Labs/FileDeduplication/BlobReferenceCounterTest.php b/tests/Unit/Labs/FileDeduplication/BlobReferenceCounterTest.php
+new file mode 100644
+index 0000000..638b755
+--- /dev/null
++++ b/tests/Unit/Labs/FileDeduplication/BlobReferenceCounterTest.php
+@@ -0,0 +1,3 @@
++<?php
++namespace Tests\Unit\Labs\FileDeduplication; use App\Labs\FileDeduplication\BlobReferenceCounter; use PHPUnit\Framework\TestCase;
++final class BlobReferenceCounterTest extends TestCase { public function test_blob_is_deleted_only_after_last_reference(): void { self::assertSame(['references'=>0,'delete_blob'=>true],(new BlobReferenceCounter())->afterDetach(1)); } }
+diff --git a/tests/Unit/Labs/FileDeduplication/ReferenceCountingExampleTest.php b/tests/Unit/Labs/FileDeduplication/ReferenceCountingExampleTest.php
+new file mode 100644
+index 0000000..0ced21a
+--- /dev/null
++++ b/tests/Unit/Labs/FileDeduplication/ReferenceCountingExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\FileDeduplication;
++
++use App\Labs\FileDeduplication\ReferenceCountingExample;
++use PHPUnit\Framework\TestCase;
++
++final class ReferenceCountingExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new ReferenceCountingExample())->store(['sha256' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Reference counting', $result['phase']);
++    }
++}

@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\FileDeduplicationDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/file-deduplication', \App\Http\Controllers\Labs\FileDeduplicationBranchDemoController::class)->name('labs.file-deduplication.index');
+Route::redirect('/', '/labs/file-deduplication');
+Route::get('/labs/file-deduplication', FileDeduplicationDemoController::class)->name('labs.file-deduplication.index');

@@ -1,0 +1,54 @@
+diff --git a/app/Labs/FileDeduplication/ContentAddressedStorageExample.php b/app/Labs/FileDeduplication/ContentAddressedStorageExample.php
+new file mode 100644
+index 0000000..33bbc9a
+--- /dev/null
++++ b/app/Labs/FileDeduplication/ContentAddressedStorageExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\FileDeduplication;
++
++final class ContentAddressedStorageExample
++{
++    /**
++     * Phase Content-addressed storage: Một content hash đại diện một blob vật lý; xóa reference cuối mới được xóa blob.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function store(array $context): array
++    {
++        if (!array_key_exists('sha256', $context)) {
++            throw new \InvalidArgumentException('Missing required context: sha256');
++        }
++
++        return [
++            'phase' => 'Content-addressed storage',
++            'accepted' => true,
++            'evidence' => $context['sha256'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/FileDeduplication/ContentAddressedStorageExampleTest.php b/tests/Unit/Labs/FileDeduplication/ContentAddressedStorageExampleTest.php
+new file mode 100644
+index 0000000..58a70e7
+--- /dev/null
++++ b/tests/Unit/Labs/FileDeduplication/ContentAddressedStorageExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\FileDeduplication;
++
++use App\Labs\FileDeduplication\ContentAddressedStorageExample;
++use PHPUnit\Framework\TestCase;
++
++final class ContentAddressedStorageExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new ContentAddressedStorageExample())->store(['sha256' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Content-addressed storage', $result['phase']);
++    }
++}

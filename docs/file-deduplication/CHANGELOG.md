@@ -21,3 +21,16 @@
 - Code: `app/Labs/FileDeduplication`.
 - Test: `tests/Unit/Labs/FileDeduplication`.
 
+## Phase 4 — `feat/file-deduplication/reference-counting`
+
+- Requirement: Reference counting.
+- Invariant: Một content hash đại diện một blob vật lý; xóa reference cuối mới được xóa blob.
+- Code: `app/Labs/FileDeduplication`.
+- Test: `tests/Unit/Labs/FileDeduplication`.
+
+
+
+## Unreleased — Full-stack demo surface
+
+- Bổ sung Blade view, CSS/JS riêng, controller/route, config/env và feature page test.
+- Bổ sung implementation guide từ cấu trúc đến lưu ý production.

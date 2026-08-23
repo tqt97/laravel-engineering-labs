@@ -87,3 +87,14 @@ git diff feat/file-deduplication/upload-baseline..feat/file-deduplication/conten
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/file-deduplication`
+- Blade: `resources/views/file-deduplication/index.blade.php`
+- CSS: `resources/css/features/file-deduplication.css`
+- JavaScript: `resources/js/features/file-deduplication.js`
+- Config: `config/file-deduplication.php`
+- ENV prefix: `LAB_FILE_DEDUPLICATION_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
