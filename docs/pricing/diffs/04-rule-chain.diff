@@ -1,0 +1,103 @@
+diff --git a/app/Labs/Pricing/EligibilitySpecification.php b/app/Labs/Pricing/EligibilitySpecification.php
+new file mode 100644
+index 0000000..f216d43
+--- /dev/null
++++ b/app/Labs/Pricing/EligibilitySpecification.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Pricing;
++
++final class EligibilitySpecification { public function isSatisfiedBy(Cart $cart): bool { return $cart->subtotalMinor >= 10000; } }
+diff --git a/app/Labs/Pricing/PricingRule.php b/app/Labs/Pricing/PricingRule.php
+new file mode 100644
+index 0000000..a4a5b7e
+--- /dev/null
++++ b/app/Labs/Pricing/PricingRule.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Pricing;
++
++interface PricingRule { public function apply(Money $current, Cart $cart): Money; }
+diff --git a/docs/changelog/pricing.md b/docs/changelog/pricing.md
+index e09c147..b0ce78a 100644
+--- a/docs/changelog/pricing.md
++++ b/docs/changelog/pricing.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/pricing/discount-strategy`
+ - **Branch hiện tại:** `feat/pricing/specification`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `rule-chain`
++
++- **Commit:** `feat(pricing): compose pricing rules in deterministic order`
++- **Requirement/Pressure:** Thứ tự rule và stackability phải explicit.
++- **Branch trước:** `feat/pricing/specification`
++- **Branch hiện tại:** `feat/pricing/rule-chain`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/pricing/CHANGELOG.md b/docs/pricing/CHANGELOG.md
+index e09c147..b0ce78a 100644
+--- a/docs/pricing/CHANGELOG.md
++++ b/docs/pricing/CHANGELOG.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/pricing/discount-strategy`
+ - **Branch hiện tại:** `feat/pricing/specification`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `rule-chain`
++
++- **Commit:** `feat(pricing): compose pricing rules in deterministic order`
++- **Requirement/Pressure:** Thứ tự rule và stackability phải explicit.
++- **Branch trước:** `feat/pricing/specification`
++- **Branch hiện tại:** `feat/pricing/rule-chain`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/pricing/phases/04-rule-chain.md b/docs/pricing/phases/04-rule-chain.md
+new file mode 100644
+index 0000000..4ea80ca
+--- /dev/null
++++ b/docs/pricing/phases/04-rule-chain.md
+@@ -0,0 +1,18 @@
++# Phase 4 — rule-chain
++
++## Requirement / Pressure
++
++Thứ tự rule và stackability phải explicit.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/pricing/specification..feat/pricing/rule-chain
++```
+diff --git a/tests/Unit/Labs/Pricing/Phase4Test.php b/tests/Unit/Labs/Pricing/Phase4Test.php
+new file mode 100644
+index 0000000..de8d752
+--- /dev/null
++++ b/tests/Unit/Labs/Pricing/Phase4Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Pricing;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase4Test extends TestCase
++{
++    public function test_rule_chain_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Thứ tự rule và stackability phải explicit.');
++    }
++}

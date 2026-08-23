@@ -33,3 +33,17 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/pricing/specification`
 - **Branch hiện tại:** `feat/pricing/rule-chain`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 5. `audit-breakdown`
+
+- **Commit:** `feat(pricing): return auditable pricing breakdown`
+- **Requirement/Pressure:** Kết quả cần giải thích rule nào đã áp dụng, không chỉ total.
+- **Branch trước:** `feat/pricing/rule-chain`
+- **Branch hiện tại:** `feat/pricing/audit-breakdown`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+
+## Unreleased — Full-stack demo surface
+
+- Bổ sung Blade view, CSS/JS riêng, controller/route, config/env và feature page test.
+- Bổ sung implementation guide từ cấu trúc đến lưu ý production.

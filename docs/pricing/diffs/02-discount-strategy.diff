@@ -1,0 +1,103 @@
+diff --git a/app/Labs/Pricing/Cart.php b/app/Labs/Pricing/Cart.php
+new file mode 100644
+index 0000000..10d8399
+--- /dev/null
++++ b/app/Labs/Pricing/Cart.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Pricing;
++
++final readonly class Cart { public function __construct(public int $subtotalMinor, public bool $vip=false) {} }
+diff --git a/app/Labs/Pricing/DiscountStrategy.php b/app/Labs/Pricing/DiscountStrategy.php
+new file mode 100644
+index 0000000..f755125
+--- /dev/null
++++ b/app/Labs/Pricing/DiscountStrategy.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Pricing;
++
++interface DiscountStrategy { public function discount(Cart $cart): int; }
+diff --git a/docs/changelog/pricing.md b/docs/changelog/pricing.md
+index 5283769..bc35cf1 100644
+--- a/docs/changelog/pricing.md
++++ b/docs/changelog/pricing.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/pricing/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `discount-strategy`
++
++- **Commit:** `refactor(pricing): extract discount strategies`
++- **Requirement/Pressure:** Các cách tính discount thay đổi độc lập.
++- **Branch trước:** `feat/pricing/baseline`
++- **Branch hiện tại:** `feat/pricing/discount-strategy`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/pricing/CHANGELOG.md b/docs/pricing/CHANGELOG.md
+index 5283769..bc35cf1 100644
+--- a/docs/pricing/CHANGELOG.md
++++ b/docs/pricing/CHANGELOG.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/pricing/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `discount-strategy`
++
++- **Commit:** `refactor(pricing): extract discount strategies`
++- **Requirement/Pressure:** Các cách tính discount thay đổi độc lập.
++- **Branch trước:** `feat/pricing/baseline`
++- **Branch hiện tại:** `feat/pricing/discount-strategy`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/pricing/phases/02-discount-strategy.md b/docs/pricing/phases/02-discount-strategy.md
+new file mode 100644
+index 0000000..c54142e
+--- /dev/null
++++ b/docs/pricing/phases/02-discount-strategy.md
+@@ -0,0 +1,18 @@
++# Phase 2 — discount-strategy
++
++## Requirement / Pressure
++
++Các cách tính discount thay đổi độc lập.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/pricing/baseline..feat/pricing/discount-strategy
++```
+diff --git a/tests/Unit/Labs/Pricing/Phase2Test.php b/tests/Unit/Labs/Pricing/Phase2Test.php
+new file mode 100644
+index 0000000..8d8eb7d
+--- /dev/null
++++ b/tests/Unit/Labs/Pricing/Phase2Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Pricing;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase2Test extends TestCase
++{
++    public function test_discount_strategy_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Các cách tính discount thay đổi độc lập.');
++    }
++}

@@ -1,16 +1,16 @@
 # README — Pricing Engine
 
-> **Curriculum:** `pricing` · **Phase hiện tại:** `rule-chain` · **Branch:** `feat/pricing/rule-chain`
+> **Curriculum:** `pricing` · **Phase hiện tại:** `audit-breakdown` · **Branch:** `feat/pricing/audit-breakdown`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/pricing/specification`.
-- Phase tiếp theo: `feat/pricing/audit-breakdown`.
+- Phase trước: `feat/pricing/rule-chain`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/pricing/specification..feat/pricing/rule-chain -- app tests database
+git diff feat/pricing/rule-chain..feat/pricing/audit-breakdown -- app tests database
 ```
 
 ---
@@ -273,11 +273,37 @@ php artisan test
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/pricing/database.md`](docs/pricing/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/pricing`.
+
+- Controller: `app/Http/Controllers/Labs/PricingDemoController.php`
+- View: `resources/views/pricing/index.blade.php`
+- CSS: `resources/css/features/pricing.css`
+- JavaScript: `resources/js/features/pricing.js`
+- Config: `config/pricing.php`
+- ENV prefix: `LAB_PRICING_*`
+- Database: `docs/pricing/database.md`
+- Hướng dẫn triển khai: `docs/pricing/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/pricing/rule-chain
+git checkout feat/pricing/audit-breakdown
 composer install
 npm install
 cp .env.example .env
