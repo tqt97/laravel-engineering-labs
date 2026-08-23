@@ -1,16 +1,16 @@
 # Search + Filter sản phẩm
 
-> **Curriculum:** `product-search` · **Phase hiện tại:** `query-builder` · **Branch:** `feat/product-search/query-builder`
+> **Curriculum:** `product-search` · **Phase hiện tại:** `pagination-indexing` · **Branch:** `feat/product-search/pagination-indexing`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/product-search/specifications`.
-- Phase tiếp theo: `feat/product-search/pagination-indexing`.
+- Phase trước: `feat/product-search/query-builder`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/product-search/specifications..feat/product-search/query-builder -- app tests database
+git diff feat/product-search/query-builder..feat/product-search/pagination-indexing -- app tests database
 ```
 
 ---
