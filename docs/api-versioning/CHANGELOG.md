@@ -1,0 +1,9 @@
+# Changelog — API Versioning & Backward Compatibility
+
+## Phase 1 — `feat/api-versioning/v1-baseline`
+
+- Requirement: V1 baseline.
+- Invariant: Contract v1 đã publish không được âm thầm đổi semantic; v2 có adapter/mapping rõ.
+- Code: `app/Labs/ApiVersioning`.
+- Test: `tests/Unit/Labs/ApiVersioning`.
+
