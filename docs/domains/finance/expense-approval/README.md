@@ -1,6 +1,6 @@
 # Expense Approval
 
-> **Domain:** Finance · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `expense-approval`
+> **Domain:** Finance · **Mức độ:** Level 1 · **Phase:** `final` · **Lab key:** `expense-approval`
 
 ## Bài toán thực tế
 
