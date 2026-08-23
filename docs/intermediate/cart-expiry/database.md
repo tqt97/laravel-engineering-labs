@@ -1,8 +1,9 @@
 # Database — Cart Expiry
 
-Phase `baseline` có relational state.
+Phase `invariant-safe` có relational state.
 
 ## Tables
+- `lab_cart_expiry` — fixture model `LabCartExpiryRecord`.
 - `lab_stock_items` — fixture model `LabStockItemsRecord`.
 - `lab_idempotency_receipts` — fixture model `LabIdempotencyReceiptsRecord`.
 

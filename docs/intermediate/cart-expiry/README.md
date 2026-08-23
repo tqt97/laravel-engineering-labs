@@ -1,7 +1,7 @@
 # Cart Expiry
 
-Branch: `feat/cart-expiry/baseline`  
-Phase: `baseline`
+Branch: `feat/cart-expiry/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
