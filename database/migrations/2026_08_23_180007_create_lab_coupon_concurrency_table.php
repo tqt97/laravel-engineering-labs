@@ -7,19 +7,19 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_coupon_concurrency', function (Blueprint $table): void {
+        Schema::create('lab_coupon_redemptions', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
+            $table->string('coupon_code')->index();
+            $table->string('order_key')->index();
+            $table->unsignedBigInteger('user_id')->nullable()->index();
             $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->unique(['coupon_code','order_key']);
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_coupon_concurrency');
+        Schema::dropIfExists('lab_coupon_redemptions');
     }
 };
