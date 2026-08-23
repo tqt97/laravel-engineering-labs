@@ -87,3 +87,14 @@ git diff feat/stock-alert/inline-baseline..feat/stock-alert/threshold-event -- a
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/stock-alert`
+- Blade: `resources/views/stock-alert/index.blade.php`
+- CSS: `resources/css/features/stock-alert.css`
+- JavaScript: `resources/js/features/stock-alert.js`
+- Config: `config/stock-alert.php`
+- ENV prefix: `LAB_STOCK_ALERT_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
