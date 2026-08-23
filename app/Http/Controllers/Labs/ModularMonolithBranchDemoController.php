@@ -9,6 +9,6 @@ final class ModularMonolithBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('modular-monolith.index', ['title' => 'Modular Monolith', 'branch' => 'feat/modular-monolith/business-modules', 'phase' => 'business-modules', 'feature' => config('modular-monolith')]);
+        return view('modular-monolith.index', ['title' => 'Modular Monolith', 'branch' => 'feat/modular-monolith/ports-adapters', 'phase' => 'ports-adapters', 'feature' => config('modular-monolith')]);
     }
 }

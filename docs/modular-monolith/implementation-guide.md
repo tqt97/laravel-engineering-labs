@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/modular-monolith/business-modules`
-- Phase: `business-modules`
+- Branch: `feat/modular-monolith/ports-adapters`
+- Phase: `ports-adapters`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

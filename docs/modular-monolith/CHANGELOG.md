@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/modular-monolith/baseline`
 - **Branch hiện tại:** `feat/modular-monolith/business-modules`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 3. `ports-adapters`
+
+- **Commit:** `refactor(modular): expose module ports and adapters`
+- **Requirement/Pressure:** Module phụ thuộc contract thay vì internals.
+- **Branch trước:** `feat/modular-monolith/business-modules`
+- **Branch hiện tại:** `feat/modular-monolith/ports-adapters`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.

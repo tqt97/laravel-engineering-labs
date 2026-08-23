@@ -1,7 +1,7 @@
 # Modular Monolith
 
-Branch: `feat/modular-monolith/business-modules`  
-Phase: `business-modules`
+Branch: `feat/modular-monolith/ports-adapters`  
+Phase: `ports-adapters`
 
 ## Bài toán
 
