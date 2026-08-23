@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/audit-log/domain-observer`
-- Phase: `domain-observer`
+- Branch: `feat/audit-log/service-decorator`
+- Phase: `service-decorator`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

@@ -27,3 +27,17 @@ Phát event và observer ghi audit.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 3 — `audit-log/service-decorator`
+
+### Requirement
+
+Bao command/service cần audit.
+
+### Decision
+
+Áp dụng **Service Decorator** để xử lý pressure của phase này mà vẫn giữ invariant: Audit event phải bất biến về actor/action/subject/time/context và không được thay đổi business result.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.

@@ -1,3 +1,3 @@
 # Factory — Audit Log
 
-Phase `domain-observer` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
+Phase `service-decorator` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
