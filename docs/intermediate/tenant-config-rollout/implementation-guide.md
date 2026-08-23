@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/tenant-config-rollout/baseline`
-- Phase: `baseline`
+- Branch: `feat/tenant-config-rollout/invariant-safe`
+- Phase: `invariant-safe`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

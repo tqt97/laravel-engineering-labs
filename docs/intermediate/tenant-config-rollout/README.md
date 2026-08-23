@@ -1,7 +1,7 @@
 # Tenant Config Rollout
 
-Branch: `feat/tenant-config-rollout/baseline`  
-Phase: `baseline`
+Branch: `feat/tenant-config-rollout/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
