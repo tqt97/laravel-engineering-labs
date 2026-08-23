@@ -278,3 +278,24 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 
 - Thiết kế persistence: [`docs/import-pipeline/database.md`](docs/import-pipeline/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/import-pipeline`.
+
+- Controller: `app/Http/Controllers/Labs/ImportPipelineDemoController.php`
+- View: `resources/views/import-pipeline/index.blade.php`
+- CSS: `resources/css/features/import-pipeline.css`
+- JavaScript: `resources/js/features/import-pipeline.js`
+- Config: `config/import-pipeline.php`
+- ENV prefix: `LAB_IMPORT_PIPELINE_*`
+- Database: `docs/import-pipeline/database.md`
+- Hướng dẫn triển khai: `docs/import-pipeline/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
