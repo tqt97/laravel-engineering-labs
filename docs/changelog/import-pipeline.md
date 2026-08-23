@@ -33,3 +33,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/import-pipeline/parser-strategy`
 - **Branch hiện tại:** `feat/import-pipeline/processing-pipeline`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 5. `batch-checkpoint`
+
+- **Commit:** `feat(import): add batch checkpoint and resume model`
+- **Requirement/Pressure:** File lớn cần chunk, resume và failure isolation.
+- **Branch trước:** `feat/import-pipeline/processing-pipeline`
+- **Branch hiện tại:** `feat/import-pipeline/batch-checkpoint`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
