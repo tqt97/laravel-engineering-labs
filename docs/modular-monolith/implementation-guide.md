@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/modular-monolith/ports-adapters`
-- Phase: `ports-adapters`
+- Branch: `feat/modular-monolith/domain-events`
+- Phase: `domain-events`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

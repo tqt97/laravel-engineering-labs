@@ -1,7 +1,7 @@
 # Modular Monolith
 
-Branch: `feat/modular-monolith/ports-adapters`  
-Phase: `ports-adapters`
+Branch: `feat/modular-monolith/domain-events`  
+Phase: `domain-events`
 
 ## Bài toán
 
