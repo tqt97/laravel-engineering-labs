@@ -1,6 +1,6 @@
 # Subscription Seat Limit
 
-> **Domain:** Saas · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `subscription-seat-limit`
+> **Domain:** Saas · **Mức độ:** Level 1 · **Phase:** `final` · **Lab key:** `subscription-seat-limit`
 
 ## Bài toán thực tế
 
