@@ -1,6 +1,6 @@
-# Read-your-writes — invariant-safe
+# Read-your-writes — final
 
-> **Level 3** · branch `feat/read-your-writes/invariant-safe`
+> **Level 3** · branch `feat/read-your-writes/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ primary stickiness, consistency policy
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/read-your-writes/baseline`
-- Next: `feat/read-your-writes/final`
+- Previous: `feat/read-your-writes/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
