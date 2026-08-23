@@ -1,6 +1,6 @@
 # Order Split Fulfillment
 
-> **Domain:** Ecommerce · **Mức độ:** Level 3 · **Phase:** `baseline` · **Lab key:** `order-split-fulfillment`
+> **Domain:** Ecommerce · **Mức độ:** Level 3 · **Phase:** `invariant-safe` · **Lab key:** `order-split-fulfillment`
 
 ## Bài toán thực tế
 
