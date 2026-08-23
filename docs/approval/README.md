@@ -1,7 +1,7 @@
 # Approval
 
-Branch: `feat/approval/state-machine`  
-Phase: `state-machine`
+Branch: `feat/approval/audit-trail`  
+Phase: `audit-trail`
 
 ## Bài toán
 

@@ -1,16 +1,16 @@
 # README — Approval Workflow
 
-> **Curriculum:** `approval` · **Phase hiện tại:** `state-machine` · **Branch:** `feat/approval/state-machine`
+> **Curriculum:** `approval` · **Phase hiện tại:** `audit-trail` · **Branch:** `feat/approval/audit-trail`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/approval/approval-chain`.
-- Phase tiếp theo: `feat/approval/audit-trail`.
+- Phase trước: `feat/approval/state-machine`.
+- Phase tiếp theo: `feat/approval/escalation`.
 
 ```bash
-git diff feat/approval/approval-chain..feat/approval/state-machine -- app tests database
+git diff feat/approval/state-machine..feat/approval/audit-trail -- app tests database
 ```
 
 ---
@@ -277,7 +277,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/approval/state-machine
+git checkout feat/approval/audit-trail
 composer install
 npm install
 cp .env.example .env

@@ -9,6 +9,6 @@ final class ApprovalBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('approval.index', ['title' => 'Approval', 'branch' => 'feat/approval/state-machine', 'phase' => 'state-machine', 'feature' => config('approval')]);
+        return view('approval.index', ['title' => 'Approval', 'branch' => 'feat/approval/audit-trail', 'phase' => 'audit-trail', 'feature' => config('approval')]);
     }
 }

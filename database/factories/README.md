@@ -1,3 +1,3 @@
 # Factory — Approval
 
-Phase `state-machine` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
+Phase `audit-trail` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.

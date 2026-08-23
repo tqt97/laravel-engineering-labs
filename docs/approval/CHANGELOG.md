@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/approval/approval-chain`
 - **Branch hiện tại:** `feat/approval/state-machine`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 4. `audit-trail`
+
+- **Commit:** `feat(approval): record immutable approval decisions`
+- **Requirement/Pressure:** Mọi quyết định cần evidence ai/lúc nào/lý do.
+- **Branch trước:** `feat/approval/state-machine`
+- **Branch hiện tại:** `feat/approval/audit-trail`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
