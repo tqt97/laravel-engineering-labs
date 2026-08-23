@@ -14,3 +14,10 @@
 - Code: `app/Labs/OrderNumber`.
 - Test: `tests/Unit/Labs/OrderNumber`.
 
+## Phase 3 — `feat/order-number/atomic-allocation`
+
+- Requirement: Atomic allocation.
+- Invariant: Sequence allocation phải atomic; format hiển thị không được quyết định uniqueness.
+- Code: `app/Labs/OrderNumber`.
+- Test: `tests/Unit/Labs/OrderNumber`.
+
