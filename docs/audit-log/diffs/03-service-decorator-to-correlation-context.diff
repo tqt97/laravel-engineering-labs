@@ -1,0 +1,153 @@
+diff --git a/app/Labs/AuditLog/AuditLogDesign.php b/app/Labs/AuditLog/AuditLogDesign.php
+index 4b9b354..820515b 100644
+--- a/app/Labs/AuditLog/AuditLogDesign.php
++++ b/app/Labs/AuditLog/AuditLogDesign.php
+@@ -2,34 +2,42 @@
+
+ namespace App\Labs\AuditLog;
+
+-interface AuditLogStep
++final readonly class AuditLogDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+
+-final class NormalizeAuditLogStep implements AuditLogStep
++interface AuditLogPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): AuditLogDecision;
++}
++
++final class SafeAuditLogPolicy implements AuditLogPolicy
++{
++    public function decide(array $context): AuditLogDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new AuditLogDecision(false, 'empty_context');
++        }
++
++        return new AuditLogDecision(true, 'correlation-context', [
++            'pattern' => 'Observer, Decorator',
++            'feature' => 'audit-log',
++        ]);
+     }
+ }
+
+ final class AuditLogDesign
+ {
+-    /** @param list<AuditLogStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeAuditLogStep()]) {}
++    public function __construct(private AuditLogPolicy $policy = new SafeAuditLogPolicy()) {}
+
+-    public function execute(array $input): array
++    public function execute(array $input): AuditLogDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'service-decorator';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/audit-log/CHANGELOG.md b/docs/audit-log/CHANGELOG.md
+index 11d6680..3d0f465 100644
+--- a/docs/audit-log/CHANGELOG.md
++++ b/docs/audit-log/CHANGELOG.md
+@@ -41,3 +41,17 @@ Bao command/service cần audit.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 4 — `audit-log/correlation-context`
++
++### Requirement
++
++Chuẩn hóa actor/correlation/reason metadata.
++
++### Decision
++
++Áp dụng **Correlation Context** để xử lý pressure của phase này mà vẫn giữ invariant: Audit event phải bất biến về actor/action/subject/time/context và không được thay đổi business result.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/audit-log/phases/04-correlation-context.md b/docs/audit-log/phases/04-correlation-context.md
+new file mode 100644
+index 0000000..d39c72f
+--- /dev/null
++++ b/docs/audit-log/phases/04-correlation-context.md
+@@ -0,0 +1,46 @@
++# Phase 4 — Correlation Context
++
++## Requirement
++
++Chuẩn hóa actor/correlation/reason metadata.
++
++## Context
++
++Bài toán: **Audit Log**.
++
++Invariant xuyên suốt:
++
++> Audit event phải bất biến về actor/action/subject/time/context và không được thay đổi business result.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Correlation Context**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Correlation Context]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/AuditLog/AuditLogDesignTest.php b/tests/Unit/Labs/AuditLog/AuditLogDesignTest.php
+index 2620317..5618618 100644
+--- a/tests/Unit/Labs/AuditLog/AuditLogDesignTest.php
++++ b/tests/Unit/Labs/AuditLog/AuditLogDesignTest.php
+@@ -10,8 +10,9 @@ final class AuditLogDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new AuditLogDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('service-decorator', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('correlation-context', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
