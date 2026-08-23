@@ -41,3 +41,17 @@ Phân loại transient + bounded backoff.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 4 — `api-retry/circuit-breaker`
+
+### Requirement
+
+Fail fast khi upstream unhealthy.
+
+### Decision
+
+Áp dụng **Circuit Breaker** để xử lý pressure của phase này mà vẫn giữ invariant: Chỉ retry failure được phân loại là transient; retry phải bounded và không nhân đôi side effect không idempotent.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
