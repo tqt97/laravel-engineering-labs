@@ -14,3 +14,10 @@
 - Code: `app/Labs/DataRetention`.
 - Test: `tests/Unit/Labs/DataRetention`.
 
+## Phase 3 — `feat/data-retention/legal-hold`
+
+- Requirement: Legal hold.
+- Invariant: Chỉ record vượt retention window và không có legal hold mới được purge.
+- Code: `app/Labs/DataRetention`.
+- Test: `tests/Unit/Labs/DataRetention`.
+
