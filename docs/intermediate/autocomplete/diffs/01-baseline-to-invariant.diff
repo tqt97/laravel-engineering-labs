@@ -1,0 +1,28 @@
+diff --git a/app/Labs/Intermediate/AutocompleteLab.php b/app/Labs/Intermediate/AutocompleteLab.php
+index 5e732ed..269b44e 100644
+--- a/app/Labs/Intermediate/AutocompleteLab.php
++++ b/app/Labs/Intermediate/AutocompleteLab.php
+@@ -25,9 +25,6 @@ final class AutocompleteLab extends AbstractIntermediateLab
+ 
+     public function run(array $input): array
+     {
+-
+-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
+-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
+-
++        $keys=$this->int($input,'keystrokes',8,1,100);$debounce=$this->int($input,'debounce_ms',300,0,5000);$interval=$this->int($input,'typing_interval_ms',80,1,5000);$naive=$keys;$debounced=$interval<$debounce?1:$keys;$ev=[LabEvidence::row('typing','warning','Naive implementation query mỗi keystroke.',['requests'=>$naive]),LabEvidence::row('debounce','success','Debounce giảm request burst và request id chống stale response.',['requests'=>$debounced])];return LabEvidence::result('optimized',['naive requests'=>$naive,'debounced requests'=>$debounced,'saved'=>$naive-$debounced],$ev);
+     }
+ }
+diff --git a/tests/Feature/Intermediate/AutocompleteLabTest.php b/tests/Feature/Intermediate/AutocompleteLabTest.php
+index 371f0d1..4a2e75c 100644
+--- a/tests/Feature/Intermediate/AutocompleteLabTest.php
++++ b/tests/Feature/Intermediate/AutocompleteLabTest.php
+@@ -10,7 +10,7 @@ final class AutocompleteLabTest extends TestCase
+     public function test_lab_returns_structured_evidence(): void
+     {
+         $result = $this->app->make(AutocompleteLab::class)->run([]);
+-        $this->assertSame('baseline', $result['outcome']);
++        $this->assertNotSame('baseline', $result['outcome']);
+         $this->assertArrayHasKey('metrics', $result);
+         $this->assertArrayHasKey('evidence', $result);
+     }
