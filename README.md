@@ -1,6 +1,6 @@
-# Maintenance banner — baseline
+# Maintenance banner — invariant-safe
 
-> **Level 1** · branch `feat/maintenance-banner/baseline`
+> **Level 1** · branch `feat/maintenance-banner/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Feature flag, time window
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/maintenance-banner/invariant-safe`
+- Previous: `feat/maintenance-banner/baseline`
+- Next: `feat/maintenance-banner/final`
 
 ## Chạy
 
