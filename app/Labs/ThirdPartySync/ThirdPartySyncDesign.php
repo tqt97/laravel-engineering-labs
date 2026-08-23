@@ -2,34 +2,42 @@
 
 namespace App\Labs\ThirdPartySync;
 
-interface ThirdPartySyncStep
+final readonly class ThirdPartySyncDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeThirdPartySyncStep implements ThirdPartySyncStep
+interface ThirdPartySyncPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): ThirdPartySyncDecision;
+}
+
+final class SafeThirdPartySyncPolicy implements ThirdPartySyncPolicy
+{
+    public function decide(array $context): ThirdPartySyncDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new ThirdPartySyncDecision(false, 'empty_context');
+        }
+
+        return new ThirdPartySyncDecision(true, 'anti-corruption-layer', [
+            'pattern' => 'Adapter, Mapper, Anti-Corruption Layer',
+            'feature' => 'third-party-sync',
+        ]);
     }
 }
 
 final class ThirdPartySyncDesign
 {
-    /** @param list<ThirdPartySyncStep> $steps */
-    public function __construct(private array $steps = [new NormalizeThirdPartySyncStep()]) {}
+    public function __construct(private ThirdPartySyncPolicy $policy = new SafeThirdPartySyncPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): ThirdPartySyncDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'domain-mapper';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string
