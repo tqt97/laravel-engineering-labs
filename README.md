@@ -275,3 +275,24 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 
 - Thiết kế persistence: [`docs/cache/database.md`](docs/cache/database.md).
 - Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/cache`.
+
+- Controller: `app/Http/Controllers/Labs/CacheDemoController.php`
+- View: `resources/views/cache/index.blade.php`
+- CSS: `resources/css/features/cache.css`
+- JavaScript: `resources/js/features/cache.js`
+- Config: `config/cache.php`
+- ENV prefix: `LAB_CACHE_*`
+- Database: `docs/cache/database.md`
+- Hướng dẫn triển khai: `docs/cache/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
