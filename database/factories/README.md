@@ -1,3 +1,3 @@
 # Factory — Session Device
 
-Phase `device-registry` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
+Phase `targeted-revoke` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.

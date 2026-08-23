@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/session-device/device-registry`
-- Phase: `device-registry`
+- Branch: `feat/session-device/targeted-revoke`
+- Phase: `targeted-revoke`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

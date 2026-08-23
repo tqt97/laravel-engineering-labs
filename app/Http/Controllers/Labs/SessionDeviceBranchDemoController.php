@@ -9,6 +9,6 @@ final class SessionDeviceBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('session-device.index', ['title' => 'Session Device', 'branch' => 'feat/session-device/device-registry', 'phase' => 'device-registry', 'feature' => config('session-device')]);
+        return view('session-device.index', ['title' => 'Session Device', 'branch' => 'feat/session-device/targeted-revoke', 'phase' => 'targeted-revoke', 'feature' => config('session-device')]);
     }
 }
