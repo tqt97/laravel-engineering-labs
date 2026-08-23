@@ -14,3 +14,10 @@
 - Code: `app/Labs/FileDeduplication`.
 - Test: `tests/Unit/Labs/FileDeduplication`.
 
+## Phase 3 — `feat/file-deduplication/content-addressed-storage`
+
+- Requirement: Content-addressed storage.
+- Invariant: Một content hash đại diện một blob vật lý; xóa reference cuối mới được xóa blob.
+- Code: `app/Labs/FileDeduplication`.
+- Test: `tests/Unit/Labs/FileDeduplication`.
+
