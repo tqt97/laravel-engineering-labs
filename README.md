@@ -277,3 +277,24 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 
 - Thiết kế persistence: [`docs/approval/database.md`](docs/approval/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/approval`.
+
+- Controller: `app/Http/Controllers/Labs/ApprovalDemoController.php`
+- View: `resources/views/approval/index.blade.php`
+- CSS: `resources/css/features/approval.css`
+- JavaScript: `resources/js/features/approval.js`
+- Config: `config/approval.php`
+- ENV prefix: `LAB_APPROVAL_*`
+- Database: `docs/approval/database.md`
+- Hướng dẫn triển khai: `docs/approval/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
