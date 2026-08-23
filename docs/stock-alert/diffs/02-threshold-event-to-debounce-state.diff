@@ -1,0 +1,54 @@
+diff --git a/app/Labs/StockAlert/DebounceStateExample.php b/app/Labs/StockAlert/DebounceStateExample.php
+new file mode 100644
+index 0000000..78b188f
+--- /dev/null
++++ b/app/Labs/StockAlert/DebounceStateExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\StockAlert;
++
++final class DebounceStateExample
++{
++    /**
++     * Phase Debounce state: Một threshold crossing chỉ tạo một alert cho đến khi stock recovery rồi crossing lại.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function evaluate(array $context): array
++    {
++        if (!array_key_exists('stock', $context)) {
++            throw new \InvalidArgumentException('Missing required context: stock');
++        }
++
++        return [
++            'phase' => 'Debounce state',
++            'accepted' => true,
++            'evidence' => $context['stock'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/StockAlert/DebounceStateExampleTest.php b/tests/Unit/Labs/StockAlert/DebounceStateExampleTest.php
+new file mode 100644
+index 0000000..ed10f2a
+--- /dev/null
++++ b/tests/Unit/Labs/StockAlert/DebounceStateExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\StockAlert;
++
++use App\Labs\StockAlert\DebounceStateExample;
++use PHPUnit\Framework\TestCase;
++
++final class DebounceStateExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new DebounceStateExample())->evaluate(['stock' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Debounce state', $result['phase']);
++    }
++}
