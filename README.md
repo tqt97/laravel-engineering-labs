@@ -1,6 +1,6 @@
-# Circuit half-open — invariant-safe
+# Circuit half-open — final
 
-> **Level 3** · branch `feat/circuit-half-open/invariant-safe`
+> **Level 3** · branch `feat/circuit-half-open/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ probe policy, state machine
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/circuit-half-open/baseline`
-- Next: `feat/circuit-half-open/final`
+- Previous: `feat/circuit-half-open/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
