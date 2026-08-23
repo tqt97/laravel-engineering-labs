@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/subscription-renewal/renewal-state`
-- Phase: `renewal-state`
+- Branch: `feat/subscription-renewal/idempotent-charge`
+- Phase: `idempotent-charge`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

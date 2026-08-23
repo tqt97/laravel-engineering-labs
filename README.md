@@ -1,6 +1,6 @@
 # Subscription Renewal & Dunning
 
-> **Curriculum:** `subscription-renewal` · **Phase:** `Renewal state` · **Branch:** `feat/subscription-renewal/renewal-state`
+> **Curriculum:** `subscription-renewal` · **Phase:** `Idempotent charge` · **Branch:** `feat/subscription-renewal/idempotent-charge`
 
 README này chỉ mô tả bài toán **Subscription Renewal & Dunning**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Recurring billing có retry, card fail, grace period và duplicate scheduler exe
 
 ## Điều hướng
 
-- Phase trước: `feat/subscription-renewal/cron-baseline`.
-- Phase tiếp theo: `feat/subscription-renewal/idempotent-charge`.
+- Phase trước: `feat/subscription-renewal/renewal-state`.
+- Phase tiếp theo: `feat/subscription-renewal/dunning-policy`.
 
 ## Tài liệu
 
@@ -29,7 +29,7 @@ Recurring billing có retry, card fail, grace period và duplicate scheduler exe
 ## Diff
 
 ```bash
-git diff feat/subscription-renewal/cron-baseline..feat/subscription-renewal/renewal-state -- app tests database
+git diff feat/subscription-renewal/renewal-state..feat/subscription-renewal/idempotent-charge -- app tests database
 ```
 
 ## Test
@@ -42,7 +42,7 @@ php artisan test --filter=SubscriptionRenewal
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/subscription-renewal/renewal-state
+git checkout feat/subscription-renewal/idempotent-charge
 composer install
 npm install
 cp .env.example .env
