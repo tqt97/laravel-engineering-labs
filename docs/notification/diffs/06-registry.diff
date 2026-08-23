@@ -1,0 +1,124 @@
+diff --git a/app/Notifications/ChannelRegistry.php b/app/Notifications/ChannelRegistry.php
+new file mode 100644
+index 0000000..9316e2e
+--- /dev/null
++++ b/app/Notifications/ChannelRegistry.php
+@@ -0,0 +1,19 @@
++<?php
++namespace App\Notifications;
++use App\Notifications\Contracts\NotificationChannel;
++use App\Notifications\Enums\ChannelType;
++use Illuminate\Contracts\Container\Container;
++use InvalidArgumentException;
++final class ChannelRegistry
++{
++    /** @var array<string, class-string<NotificationChannel>> */
++    private array $channels = [];
++    public function __construct(private readonly Container $container) {}
++    /** @param class-string<NotificationChannel> $implementation */
++    public function register(ChannelType $type, string $implementation): void { $this->channels[$type->value] = $implementation; }
++    public function get(ChannelType $type): NotificationChannel
++    {
++        $implementation = $this->channels[$type->value] ?? throw new InvalidArgumentException("Channel [{$type->value}] is not registered.");
++        return $this->container->make($implementation);
++    }
++}
+diff --git a/app/Notifications/NotificationChannelFactory.php b/app/Notifications/NotificationChannelFactory.php
+index e2a15c2..9f29527 100644
+--- a/app/Notifications/NotificationChannelFactory.php
++++ b/app/Notifications/NotificationChannelFactory.php
+@@ -1,18 +1,9 @@
+ <?php
+ namespace App\Notifications;
+-use App\Notifications\Channels\ChatworkChannel;
+-use App\Notifications\Channels\SlackChannel;
+ use App\Notifications\Contracts\NotificationChannel;
+ use App\Notifications\Enums\ChannelType;
+-use Illuminate\Contracts\Container\Container;
+ final readonly class NotificationChannelFactory
+ {
+-    public function __construct(private Container $container) {}
+-    public function make(ChannelType $type): NotificationChannel
+-    {
+-        return match ($type) {
+-            ChannelType::SLACK => $this->container->make(SlackChannel::class),
+-            ChannelType::CHATWORK => $this->container->make(ChatworkChannel::class),
+-        };
+-    }
++    public function __construct(private ChannelRegistry $registry) {}
++    public function make(ChannelType $type): NotificationChannel { return $this->registry->get($type); }
+ }
+diff --git a/app/Providers/AppServiceProvider.php b/app/Providers/AppServiceProvider.php
+index d58df9e..4e6ad94 100644
+--- a/app/Providers/AppServiceProvider.php
++++ b/app/Providers/AppServiceProvider.php
+@@ -1,18 +1,20 @@
+ <?php
+-
+ namespace App\Providers;
+-
++use App\Notifications\ChannelRegistry;
++use App\Notifications\Channels\ChatworkChannel;
++use App\Notifications\Channels\SlackChannel;
++use App\Notifications\Enums\ChannelType;
+ use Illuminate\Support\ServiceProvider;
+-
+ final class AppServiceProvider extends ServiceProvider
+ {
+     public function register(): void
+     {
+-        // Training branches add bindings only when a design pressure requires them.
+-    }
+-
+-    public function boot(): void
+-    {
+-        //
++        $this->app->singleton(ChannelRegistry::class, function ($app): ChannelRegistry {
++            $registry = new ChannelRegistry($app);
++            $registry->register(ChannelType::SLACK, SlackChannel::class);
++            $registry->register(ChannelType::CHATWORK, ChatworkChannel::class);
++            return $registry;
++        });
+     }
++    public function boot(): void {}
+ }
+diff --git a/docs/changelog/notification.md b/docs/changelog/notification.md
+index 3480b6a..0e70600 100644
+--- a/docs/changelog/notification.md
++++ b/docs/changelog/notification.md
+@@ -77,3 +77,15 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
+ 
+ ### Training checkpoint
+ - Phân biệt `Factory = chọn object` và `Container = dựng object graph`.
++
++## feat/notification/registry
++
++### Requirement
++- Cho phép provider được đăng ký tập trung theo kiểu plugin-like thay vì mở rộng `match` mãi mãi.
++
++### Decision
++- `ChannelRegistry` ánh xạ `ChannelType` → implementation class.
++- `AppServiceProvider` đăng ký provider; Factory chỉ resolve qua Registry.
++
++### Boundary
++- Registry là lựa chọn có chủ đích, không phải replacement mặc định cho `match`. Với ít provider cố định, `match` vẫn đơn giản và dễ đọc hơn.
+diff --git a/tests/Unit/ChannelRegistryTest.php b/tests/Unit/ChannelRegistryTest.php
+new file mode 100644
+index 0000000..e6dcf8c
+--- /dev/null
++++ b/tests/Unit/ChannelRegistryTest.php
+@@ -0,0 +1,14 @@
++<?php
++namespace Tests\Unit;
++use App\Notifications\ChannelRegistry;
++use App\Notifications\Channels\SlackChannel;
++use App\Notifications\Enums\ChannelType;
++use Tests\TestCase;
++final class ChannelRegistryTest extends TestCase
++{
++    public function test_registered_provider_can_be_resolved_through_the_container(): void
++    {
++        $registry = app(ChannelRegistry::class);
++        $this->assertInstanceOf(SlackChannel::class, $registry->get(ChannelType::SLACK));
++    }
++}

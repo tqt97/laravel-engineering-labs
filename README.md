@@ -1,16 +1,16 @@
 # README — Multi-channel Notification
 
-> **Curriculum:** `notification` · **Phase hiện tại:** `observability` · **Branch:** `feat/notification/observability`
+> **Curriculum:** `notification` · **Phase hiện tại:** `final` · **Branch:** `feat/notification/final`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/notification/idempotency`.
-- Phase tiếp theo: `feat/notification/final`.
+- Phase trước: `feat/notification/observability`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/notification/idempotency..feat/notification/observability -- app tests database
+git diff feat/notification/observability..feat/notification/final -- app tests database
 ```
 
 ---
@@ -1244,11 +1244,37 @@ Production Evidence
 
 Đây là tư duy quan trọng nhất mà tài liệu muốn truyền đạt.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/notification/database.md`](docs/notification/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/notification`.
+
+- Controller: `app/Http/Controllers/Labs/NotificationDemoController.php`
+- View: `resources/views/notification/index.blade.php`
+- CSS: `resources/css/features/notification.css`
+- JavaScript: `resources/js/features/notification.js`
+- Config: `config/notification.php`
+- ENV prefix: `LAB_NOTIFICATION_*`
+- Database: `docs/notification/database.md`
+- Hướng dẫn triển khai: `docs/notification/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/notification/observability
+git checkout feat/notification/final
 composer install
 npm install
 cp .env.example .env

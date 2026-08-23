@@ -1,0 +1,74 @@
+diff --git a/app/Jobs/SendNotificationDeliveryJob.php b/app/Jobs/SendNotificationDeliveryJob.php
+new file mode 100644
+index 0000000..361bc4d
+--- /dev/null
++++ b/app/Jobs/SendNotificationDeliveryJob.php
+@@ -0,0 +1,28 @@
++<?php
++namespace App\Jobs;
++use App\Models\NotificationDelivery;
++use App\Notifications\Data\NotificationMessage;
++use App\Notifications\Enums\DeliveryStatus;
++use App\Notifications\NotificationChannelFactory;
++use Illuminate\Contracts\Queue\ShouldQueue;
++use Illuminate\Foundation\Queue\Queueable;
++use Throwable;
++final class SendNotificationDeliveryJob implements ShouldQueue
++{
++    use Queueable;
++    public int $tries = 3;
++    public int $timeout = 15;
++    public function __construct(public readonly int $deliveryId) {}
++    public function backoff(): array { return [5, 30, 120]; }
++    public function handle(NotificationChannelFactory $factory): void
++    {
++        $delivery = NotificationDelivery::query()->with('notification')->findOrFail($this->deliveryId);
++        $delivery->update(['status' => DeliveryStatus::PROCESSING, 'attempts' => $delivery->attempts + 1]);
++        $result = $factory->make($delivery->channel)->send(new NotificationMessage((string) data_get($delivery->notification->payload, 'body')));
++        $delivery->update(['status' => DeliveryStatus::SENT, 'external_id' => $result->externalId, 'sent_at' => now(), 'last_error' => null]);
++    }
++    public function failed(?Throwable $exception): void
++    {
++        NotificationDelivery::query()->whereKey($this->deliveryId)->update(['status' => DeliveryStatus::FAILED, 'last_error' => $exception?->getMessage()]);
++    }
++}
+diff --git a/docs/changelog/notification.md b/docs/changelog/notification.md
+index 0648eac..d862a7c 100644
+--- a/docs/changelog/notification.md
++++ b/docs/changelog/notification.md
+@@ -152,3 +152,15 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
+ 
+ ### Benefit
+ - Có evidence để retry đúng channel, audit và giải thích partial failure.
++
++## feat/notification/per-channel-job
++
++### Pressure
++- Retry một job chứa nhiều provider có thể gửi lại channel đã thành công.
++
++### Decision
++- Mỗi `NotificationDelivery` là một queue job độc lập.
++- Failure boundary và retry boundary trùng nhau ở cấp channel delivery.
++
++### Principle
++> Retry boundary nên càng gần failure boundary càng tốt.
+diff --git a/tests/Unit/SendNotificationDeliveryJobTest.php b/tests/Unit/SendNotificationDeliveryJobTest.php
+new file mode 100644
+index 0000000..60432ff
+--- /dev/null
++++ b/tests/Unit/SendNotificationDeliveryJobTest.php
+@@ -0,0 +1,14 @@
++<?php
++namespace Tests\Unit;
++use App\Jobs\SendNotificationDeliveryJob;
++use PHPUnit\Framework\TestCase;
++final class SendNotificationDeliveryJobTest extends TestCase
++{
++    public function test_job_represents_exactly_one_delivery_failure_boundary(): void
++    {
++        $job = new SendNotificationDeliveryJob(123);
++        self::assertSame(123, $job->deliveryId);
++        self::assertSame(3, $job->tries);
++        self::assertSame([5, 30, 120], $job->backoff());
++    }
++}
