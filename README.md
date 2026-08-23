@@ -543,6 +543,8 @@ Bốn nhánh chuyên sâu nối nhiều capability thành transaction/outbox/pro
 
 Xem `docs/domains/executable-depth/README.md`.
 
+Xem trạng thái 4 nhánh tại `docs/domains/executable-depth/branch-status.md`.
+
 ## Domain Depth — học cách kết hợp capability
 
 Ngoài các case độc lập, repo có tầng **Domain Depth** để ghép nhiều bài thành product journey thực tế. Mỗi domain có architecture map, integration guide và trainer guide; mục tiêu là học ownership, transaction boundary, event/outbox, idempotency, projection, reconciliation và failure evidence xuyên nhiều capability.

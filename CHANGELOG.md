@@ -1,3 +1,9 @@
+## 2026-08-23 — Four executable domain-depth branches
+
+- Hoàn tất E-commerce, Realtime, Marketplace và Finance trên bốn nhánh chuyên sâu độc lập.
+- Mỗi nhánh có transaction/outbox/projection/fake provider/reconciliation, failure injection, persistence fixtures, UI extension, tests và full operational docs.
+- Static verification PASS; framework/runtime tests vẫn BLOCKED do môi trường build artifact thiếu Composer/vendor/node_modules.
+
 
 ## 2026-08-23 — Executable Domain Depth foundation
 
