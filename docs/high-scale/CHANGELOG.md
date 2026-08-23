@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `main`
 - **Branch hiện tại:** `feat/high-scale/baseline`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 2. `measurement`
+
+- **Commit:** `feat(scale): define latency budget and bottleneck evidence`
+- **Requirement/Pressure:** p50/p95/p99 và saturation quyết định nơi tối ưu.
+- **Branch trước:** `feat/high-scale/baseline`
+- **Branch hiện tại:** `feat/high-scale/measurement`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
