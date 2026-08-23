@@ -152,3 +152,15 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
 
 ### Benefit
 - Có evidence để retry đúng channel, audit và giải thích partial failure.
+
+## feat/notification/per-channel-job
+
+### Pressure
+- Retry một job chứa nhiều provider có thể gửi lại channel đã thành công.
+
+### Decision
+- Mỗi `NotificationDelivery` là một queue job độc lập.
+- Failure boundary và retry boundary trùng nhau ở cấp channel delivery.
+
+### Principle
+> Retry boundary nên càng gần failure boundary càng tốt.
