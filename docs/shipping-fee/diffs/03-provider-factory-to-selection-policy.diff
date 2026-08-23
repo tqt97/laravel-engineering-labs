@@ -1,0 +1,153 @@
+diff --git a/app/Labs/ShippingFee/ShippingFeeDesign.php b/app/Labs/ShippingFee/ShippingFeeDesign.php
+index 3bc4733..ee59ce3 100644
+--- a/app/Labs/ShippingFee/ShippingFeeDesign.php
++++ b/app/Labs/ShippingFee/ShippingFeeDesign.php
+@@ -2,34 +2,42 @@
+
+ namespace App\Labs\ShippingFee;
+
+-interface ShippingFeeStep
++final readonly class ShippingFeeDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+
+-final class NormalizeShippingFeeStep implements ShippingFeeStep
++interface ShippingFeePolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): ShippingFeeDecision;
++}
++
++final class SafeShippingFeePolicy implements ShippingFeePolicy
++{
++    public function decide(array $context): ShippingFeeDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new ShippingFeeDecision(false, 'empty_context');
++        }
++
++        return new ShippingFeeDecision(true, 'selection-policy', [
++            'pattern' => 'Strategy, Factory, Selection Policy',
++            'feature' => 'shipping-fee',
++        ]);
+     }
+ }
+
+ final class ShippingFeeDesign
+ {
+-    /** @param list<ShippingFeeStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeShippingFeeStep()]) {}
++    public function __construct(private ShippingFeePolicy $policy = new SafeShippingFeePolicy()) {}
+
+-    public function execute(array $input): array
++    public function execute(array $input): ShippingFeeDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'provider-factory';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/shipping-fee/CHANGELOG.md b/docs/shipping-fee/CHANGELOG.md
+index 1a6e1b2..c5b7d9c 100644
+--- a/docs/shipping-fee/CHANGELOG.md
++++ b/docs/shipping-fee/CHANGELOG.md
+@@ -41,3 +41,17 @@ Resolve calculator theo provider.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 4 — `shipping-fee/selection-policy`
++
++### Requirement
++
++Chọn cheapest/fastest/allowed provider theo policy.
++
++### Decision
++
++Áp dụng **Selection Policy** để xử lý pressure của phase này mà vẫn giữ invariant: Cùng shipment input, mỗi provider quote theo contract thống nhất; lựa chọn provider không làm thay đổi quote gốc.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/shipping-fee/phases/04-selection-policy.md b/docs/shipping-fee/phases/04-selection-policy.md
+new file mode 100644
+index 0000000..d745236
+--- /dev/null
++++ b/docs/shipping-fee/phases/04-selection-policy.md
+@@ -0,0 +1,46 @@
++# Phase 4 — Selection Policy
++
++## Requirement
++
++Chọn cheapest/fastest/allowed provider theo policy.
++
++## Context
++
++Bài toán: **Shipping Fee Calculator**.
++
++Invariant xuyên suốt:
++
++> Cùng shipment input, mỗi provider quote theo contract thống nhất; lựa chọn provider không làm thay đổi quote gốc.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Selection Policy**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Selection Policy]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/ShippingFee/ShippingFeeDesignTest.php b/tests/Unit/Labs/ShippingFee/ShippingFeeDesignTest.php
+index 305f5e2..8e75ace 100644
+--- a/tests/Unit/Labs/ShippingFee/ShippingFeeDesignTest.php
++++ b/tests/Unit/Labs/ShippingFee/ShippingFeeDesignTest.php
+@@ -10,8 +10,9 @@ final class ShippingFeeDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new ShippingFeeDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('provider-factory', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('selection-policy', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
