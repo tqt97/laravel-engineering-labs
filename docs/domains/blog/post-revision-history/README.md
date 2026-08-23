@@ -1,6 +1,6 @@
 # Post Revision History
 
-> **Domain:** Blog · **Mức độ:** Level 1 · **Phase:** `baseline` · **Lab key:** `post-revision-history`
+> **Domain:** Blog · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `post-revision-history`
 
 ## Bài toán thực tế
 
