@@ -14,3 +14,10 @@
 - Code: `app/Labs/SessionDevice`.
 - Test: `tests/Unit/Labs/SessionDevice`.
 
+## Phase 3 — `feat/session-device/targeted-revoke`
+
+- Requirement: Targeted revoke.
+- Invariant: Revoke session phải có scope user/device rõ và không vô tình logout session hiện tại khi policy không yêu cầu.
+- Code: `app/Labs/SessionDevice`.
+- Test: `tests/Unit/Labs/SessionDevice`.
+
