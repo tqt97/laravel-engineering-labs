@@ -37,3 +37,24 @@ git diff feat/api-versioning/v1-baseline..feat/api-versioning/response-contract 
 ```bash
 php artisan test --filter=ApiVersioning
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/api-versioning/v1-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/api-versioning`
+- Docs: `docs/api-versioning/README.md`
+- Implementation: `docs/api-versioning/implementation-guide.md`
+- Database: `docs/api-versioning/database.md`
+- Deployment: `docs/api-versioning/deployment-guide.md`
+- Review: `docs/api-versioning/review-checklist.md`
