@@ -1,0 +1,142 @@
+diff --git a/app/Labs/ProductSearch/ProductSearchDesign.php b/app/Labs/ProductSearch/ProductSearchDesign.php
+index bd9083a..940cd6b 100644
+--- a/app/Labs/ProductSearch/ProductSearchDesign.php
++++ b/app/Labs/ProductSearch/ProductSearchDesign.php
+@@ -2,37 +2,34 @@
+
+ namespace App\Labs\ProductSearch;
+
+-interface ProductSearchRule
++interface ProductSearchStep
+ {
+-    public function supports(array $context): bool;
+-    public function apply(array $context): array;
++    public function name(): string;
++    public function process(array $context): array;
+ }
+
+-final class DefaultProductSearchRule implements ProductSearchRule
++final class NormalizeProductSearchStep implements ProductSearchStep
+ {
+-    public function supports(array $context): bool
++    public function name(): string { return 'normalize'; }
++    public function process(array $context): array
+     {
+-        return true;
+-    }
+-
+-    public function apply(array $context): array
+-    {
+-        $context['handled_by'] = self::class;
+-        $context['phase'] = 'specifications';
++        $context['normalized'] = true;
+         return $context;
+     }
+ }
+
+ final class ProductSearchDesign
+ {
+-    public function __construct(private ProductSearchRule $rule = new DefaultProductSearchRule()) {}
++    /** @param list<ProductSearchStep> $steps */
++    public function __construct(private array $steps = [new NormalizeProductSearchStep()]) {}
+
+     public function execute(array $input): array
+     {
+-        if (!$this->rule->supports($input)) {
+-            throw new \DomainException('Context is not supported by the selected rule.');
++        foreach ($this->steps as $step) {
++            $input = $step->process($input);
+         }
+-        return $this->rule->apply($input);
++        $input['phase'] = 'query-builder';
++        return $input;
+     }
+
+     public function invariant(): string
+diff --git a/docs/product-search/CHANGELOG.md b/docs/product-search/CHANGELOG.md
+index 915303c..1b1ffb1 100644
+--- a/docs/product-search/CHANGELOG.md
++++ b/docs/product-search/CHANGELOG.md
+@@ -27,3 +27,17 @@ Mỗi điều kiện lọc thành specification độc lập.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 3 — `product-search/query-builder`
++
++### Requirement
++
++Builder ghép specification và sort theo một contract.
++
++### Decision
++
++Áp dụng **Query Builder** để xử lý pressure của phase này mà vẫn giữ invariant: Filter nào không được yêu cầu thì không được làm thay đổi tập kết quả; các filter kết hợp theo semantics xác định.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/product-search/phases/03-query-builder.md b/docs/product-search/phases/03-query-builder.md
+new file mode 100644
+index 0000000..9b48789
+--- /dev/null
++++ b/docs/product-search/phases/03-query-builder.md
+@@ -0,0 +1,46 @@
++# Phase 3 — Query Builder
++
++## Requirement
++
++Builder ghép specification và sort theo một contract.
++
++## Context
++
++Bài toán: **Search + Filter sản phẩm**.
++
++Invariant xuyên suốt:
++
++> Filter nào không được yêu cầu thì không được làm thay đổi tập kết quả; các filter kết hợp theo semantics xác định.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Query Builder**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Query Builder]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php b/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php
+index 004df4a..acde66e 100644
+--- a/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php
++++ b/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php
+@@ -11,7 +11,7 @@ final class ProductSearchDesignTest extends TestCase
+     {
+         $design = new ProductSearchDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('specifications', $result['phase']);
++        $this->assertSame('query-builder', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

@@ -1,0 +1,136 @@
+diff --git a/app/Labs/ProductSearch/ProductSearchDesign.php b/app/Labs/ProductSearch/ProductSearchDesign.php
+index dc9d626..bd9083a 100644
+--- a/app/Labs/ProductSearch/ProductSearchDesign.php
++++ b/app/Labs/ProductSearch/ProductSearchDesign.php
+@@ -2,17 +2,37 @@
+
+ namespace App\Labs\ProductSearch;
+
++interface ProductSearchRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultProductSearchRule implements ProductSearchRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'specifications';
++        return $context;
++    }
++}
++
+ final class ProductSearchDesign
+ {
++    public function __construct(private ProductSearchRule $rule = new DefaultProductSearchRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'product-search',
+-            'phase' => 'query-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/product-search/CHANGELOG.md b/docs/product-search/CHANGELOG.md
+index 27edd5b..915303c 100644
+--- a/docs/product-search/CHANGELOG.md
++++ b/docs/product-search/CHANGELOG.md
+@@ -13,3 +13,17 @@ Controller ghép điều kiện filter trực tiếp.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 2 — `product-search/specifications`
++
++### Requirement
++
++Mỗi điều kiện lọc thành specification độc lập.
++
++### Decision
++
++Áp dụng **Specifications** để xử lý pressure của phase này mà vẫn giữ invariant: Filter nào không được yêu cầu thì không được làm thay đổi tập kết quả; các filter kết hợp theo semantics xác định.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/product-search/phases/02-specifications.md b/docs/product-search/phases/02-specifications.md
+new file mode 100644
+index 0000000..082e941
+--- /dev/null
++++ b/docs/product-search/phases/02-specifications.md
+@@ -0,0 +1,46 @@
++# Phase 2 — Specifications
++
++## Requirement
++
++Mỗi điều kiện lọc thành specification độc lập.
++
++## Context
++
++Bài toán: **Search + Filter sản phẩm**.
++
++Invariant xuyên suốt:
++
++> Filter nào không được yêu cầu thì không được làm thay đổi tập kết quả; các filter kết hợp theo semantics xác định.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Specifications**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Specifications]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php b/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php
+index 2c5f9d7..004df4a 100644
+--- a/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php
++++ b/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php
+@@ -11,7 +11,7 @@ final class ProductSearchDesignTest extends TestCase
+     {
+         $design = new ProductSearchDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('query-baseline', $result['phase']);
++        $this->assertSame('specifications', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
