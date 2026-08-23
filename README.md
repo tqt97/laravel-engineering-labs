@@ -43,3 +43,24 @@ php artisan test --filter=Pagination
 
 - `StableCursor`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/Pagination/StableCursorTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/pagination`.
+
+- Controller: `app/Http/Controllers/Labs/PaginationDemoController.php`
+- View: `resources/views/pagination/index.blade.php`
+- CSS: `resources/css/features/pagination.css`
+- JavaScript: `resources/js/features/pagination.js`
+- Config: `config/pagination.php`
+- ENV prefix: `LAB_PAGINATION_*`
+- Database: `docs/pagination/database.md`
+- Hướng dẫn triển khai: `docs/pagination/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
