@@ -3,24 +3,16 @@
 namespace App\Labs\Level4;
 
 use App\Labs\Support\AbstractRoadmapLab;
-use App\Labs\Support\LabEvidence;
 
 final class DataPartitioningLab extends AbstractRoadmapLab
 {
     protected string $key = 'data-partitioning';
     protected string $title = "Data partitioning";
-    protected string $category = 'Level 4 · Baseline';
+    protected string $category = "Level 4 · Architecture";
     protected string $level = 'Level 4';
     protected string $summary = "table quá lớn";
     protected string $problem = "table quá lớn";
-    protected string $invariant = "Invariant mục tiêu: partition key, hot partition";
-    protected string $failure = "Baseline cố ý chưa bảo vệ đầy đủ: table quá lớn";
-    protected string $safeMechanism = 'Chưa xuất hiện ở baseline.';
-
-    public function controls(): array { return [['name'=>'load','label'=>'Tải mô phỏng','type'=>'number','value'=>'10','min'=>1,'max'=>1000]]; }
-    public function run(array $input): array
-    {
-        $load=$this->int($input,'load',10,1,1000);
-        return LabEvidence::result('risk',['phase'=>'baseline','load'=>$load],[LabEvidence::row('failure','warning',$this->failure),LabEvidence::row('invariant','risk',$this->invariant)]);
-    }
+    protected string $invariant = "Invariant: partition key, hot partition";
+    protected string $failure = "Baseline không xử lý đầy đủ: table quá lớn";
+    protected string $safeMechanism = "Áp dụng partition key, hot partition để bảo vệ invariant và làm failure có evidence quan sát được.";
 }

@@ -1,6 +1,6 @@
-# Data partitioning — baseline
+# Data partitioning — invariant-safe
 
-> **Level 4** · branch `feat/data-partitioning/baseline`
+> **Level 4** · branch `feat/data-partitioning/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ partition key, hot partition
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/data-partitioning/invariant-safe`
+- Previous: `feat/data-partitioning/baseline`
+- Next: `feat/data-partitioning/final`
 
 ## Chạy
 
