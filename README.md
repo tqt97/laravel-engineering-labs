@@ -1,6 +1,6 @@
-# Adaptive backpressure — invariant-safe
+# Adaptive backpressure — final
 
-> **Level 3** · branch `feat/adaptive-backpressure/invariant-safe`
+> **Level 3** · branch `feat/adaptive-backpressure/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ admission control, concurrency limit
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/adaptive-backpressure/baseline`
-- Next: `feat/adaptive-backpressure/final`
+- Previous: `feat/adaptive-backpressure/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
