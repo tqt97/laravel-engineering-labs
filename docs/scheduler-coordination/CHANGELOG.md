@@ -7,3 +7,10 @@
 - Code: `app/Labs/SchedulerCoordination`.
 - Test: `tests/Unit/Labs/SchedulerCoordination`.
 
+## Phase 2 — `feat/scheduler-coordination/without-overlap`
+
+- Requirement: Without overlap.
+- Invariant: Tại một thời điểm chỉ một owner giữ lease cho cùng scheduled operation.
+- Code: `app/Labs/SchedulerCoordination`.
+- Test: `tests/Unit/Labs/SchedulerCoordination`.
+
