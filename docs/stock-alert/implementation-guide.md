@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/stock-alert/threshold-event`
-- Phase: `threshold-event`
+- Branch: `feat/stock-alert/debounce-state`
+- Phase: `debounce-state`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
