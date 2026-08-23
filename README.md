@@ -38,3 +38,8 @@ git diff feat/money-value-object/rounding-policy..feat/money-value-object/curren
 ```bash
 php artisan test --filter=MoneyValueObject
 ```
+
+## Ví dụ domain ở final phase
+
+- `Money`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/MoneyValueObject/MoneyTest.php`.
