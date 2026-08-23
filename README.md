@@ -1,6 +1,6 @@
-# Outbox cleanup — baseline
+# Outbox cleanup — invariant-safe
 
-> **Level 3** · branch `feat/outbox-cleanup/baseline`
+> **Level 3** · branch `feat/outbox-cleanup/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ retention, partition/archival
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/outbox-cleanup/invariant-safe`
+- Previous: `feat/outbox-cleanup/baseline`
+- Next: `feat/outbox-cleanup/final`
 
 ## Chạy
 
