@@ -25,9 +25,6 @@ final class ReadReplicaLagLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $primary=$this->int($input,'primary_version',10,0,999);$replica=$this->int($input,'replica_version',8,0,999);$sticky=$this->str($input,'sticky','no')==='yes';$source=$sticky?'primary':'replica';$seen=$sticky?$primary:$replica;$ev=[LabEvidence::row('route',$sticky?'success':'warning',$sticky?'Consistency token buộc read về primary trong read-your-write window.':'Read replica có thể trả version cũ.',['source'=>$source,'seen'=>$seen])];return LabEvidence::result($seen===$primary?'fresh':'stale',['primary'=>$primary,'replica'=>$replica,'read_from'=>$source,'seen'=>$seen],$ev);
     }
 }
