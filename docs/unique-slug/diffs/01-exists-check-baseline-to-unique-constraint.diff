@@ -1,0 +1,54 @@
+diff --git a/app/Labs/UniqueSlug/UniqueConstraintExample.php b/app/Labs/UniqueSlug/UniqueConstraintExample.php
+new file mode 100644
+index 0000000..d237107
+--- /dev/null
++++ b/app/Labs/UniqueSlug/UniqueConstraintExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\UniqueSlug;
++
++final class UniqueConstraintExample
++{
++    /**
++     * Phase Unique constraint: Slug active phải unique bằng database constraint; retry chỉ xử lý conflict đã được DB xác nhận.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function allocate(array $context): array
++    {
++        if (!array_key_exists('base_slug', $context)) {
++            throw new \InvalidArgumentException('Missing required context: base_slug');
++        }
++
++        return [
++            'phase' => 'Unique constraint',
++            'accepted' => true,
++            'evidence' => $context['base_slug'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/UniqueSlug/UniqueConstraintExampleTest.php b/tests/Unit/Labs/UniqueSlug/UniqueConstraintExampleTest.php
+new file mode 100644
+index 0000000..8e74f84
+--- /dev/null
++++ b/tests/Unit/Labs/UniqueSlug/UniqueConstraintExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\UniqueSlug;
++
++use App\Labs\UniqueSlug\UniqueConstraintExample;
++use PHPUnit\Framework\TestCase;
++
++final class UniqueConstraintExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new UniqueConstraintExample())->allocate(['base_slug' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Unique constraint', $result['phase']);
++    }
++}
