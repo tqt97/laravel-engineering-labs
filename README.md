@@ -43,3 +43,24 @@ php artisan test --filter=FileDeduplication
 
 - `BlobReferenceCounter`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/FileDeduplication/BlobReferenceCounterTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/file-deduplication`.
+
+- Controller: `app/Http/Controllers/Labs/FileDeduplicationDemoController.php`
+- View: `resources/views/file-deduplication/index.blade.php`
+- CSS: `resources/css/features/file-deduplication.css`
+- JavaScript: `resources/js/features/file-deduplication.js`
+- Config: `config/file-deduplication.php`
+- ENV prefix: `LAB_FILE_DEDUPLICATION_*`
+- Database: `docs/file-deduplication/database.md`
+- Hướng dẫn triển khai: `docs/file-deduplication/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
