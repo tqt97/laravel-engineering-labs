@@ -25,9 +25,8 @@ final class CartExpiryLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $age=$this->int($input,'age_minutes',45,0,10000);$ttl=$this->int($input,'ttl_minutes',30,1,10000);$changed=$this->str($input,'price_changed','yes')==='yes';$expired=$age>$ttl;$ev=[];
+        $ev[]=LabEvidence::row('expiry',$expired?'expired':'success',$expired?'Cart vượt TTL.':'Cart còn trong TTL.',['age'=>$age,'ttl'=>$ttl]); if($expired){$ev[]=LabEvidence::row('revalidate',$changed?'warning':'success',$changed?'Giá/stock đã đổi; checkout phải dùng snapshot mới.':'Revalidation không phát hiện thay đổi.');}
+        return LabEvidence::result($expired?'revalidate':'fresh',['expired'=>$expired?'yes':'no','reprice'=>$expired&&$changed?'required':'no'],$ev);
     }
 }
