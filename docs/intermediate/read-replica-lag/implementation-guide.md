@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/read-replica-lag/baseline`
-- Phase: `baseline`
+- Branch: `feat/read-replica-lag/invariant-safe`
+- Phase: `invariant-safe`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
