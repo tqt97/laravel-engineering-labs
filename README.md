@@ -1,16 +1,16 @@
 # README — Inventory Consistency
 
-> **Curriculum:** `inventory` · **Phase hiện tại:** `reservation` · **Branch:** `feat/inventory/reservation`
+> **Curriculum:** `inventory` · **Phase hiện tại:** `concurrency-control` · **Branch:** `feat/inventory/concurrency-control`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/inventory/specification`.
-- Phase tiếp theo: `feat/inventory/concurrency-control`.
+- Phase trước: `feat/inventory/reservation`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/inventory/specification..feat/inventory/reservation -- app tests database
+git diff feat/inventory/reservation..feat/inventory/concurrency-control -- app tests database
 ```
 
 ---
