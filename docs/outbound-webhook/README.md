@@ -87,3 +87,14 @@ git diff feat/outbound-webhook/direct-call..feat/outbound-webhook/signed-payload
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/outbound-webhook`
+- Blade: `resources/views/outbound-webhook/index.blade.php`
+- CSS: `resources/css/features/outbound-webhook.css`
+- JavaScript: `resources/js/features/outbound-webhook.js`
+- Config: `config/outbound-webhook.php`
+- ENV prefix: `LAB_OUTBOUND_WEBHOOK_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
