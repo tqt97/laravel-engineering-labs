@@ -164,3 +164,21 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
 
 ### Principle
 > Retry boundary nên càng gần failure boundary càng tốt.
+
+## feat/notification/idempotency
+
+### Pressure
+- Provider có thể nhận request thành công nhưng client timeout; queue retry có nguy cơ tạo duplicate side effect.
+
+### Decision
+- Mỗi delivery có `idempotency_key` unique ở database.
+- Job lock row và short-circuit nếu delivery đã `SENT`.
+
+### Boundary quan trọng
+- Local idempotency ngăn worker xử lý lại delivery đã ghi nhận thành công.
+- Với provider hỗ trợ idempotency key, key này phải được truyền ra external API; nếu provider không hỗ trợ, exactly-once end-to-end không thể được hứa tuyệt đối.
+
+### Correctness note — local concurrency
+- Shared cache lock serialize các worker cùng xử lý một `idempotency_key` trong local system.
+- Row status được đọc lại bên trong lock và `SENT` sẽ short-circuit.
+- Nếu process chết **sau khi provider đã tạo side effect nhưng trước khi local DB ghi `SENT`**, local lock không thể chứng minh exactly-once. Provider-side idempotency key hoặc reconciliation vẫn cần nếu domain yêu cầu guarantee mạnh hơn.

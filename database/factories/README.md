@@ -1,3 +1,3 @@
 # Factory — Notification
 
-Phase `per-channel-job` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
+Phase `idempotency` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.

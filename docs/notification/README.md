@@ -1,7 +1,7 @@
 # Notification
 
-Branch: `feat/notification/per-channel-job`  
-Phase: `per-channel-job`
+Branch: `feat/notification/idempotency`  
+Phase: `idempotency`
 
 ## Bài toán
 
