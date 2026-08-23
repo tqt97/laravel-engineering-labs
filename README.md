@@ -38,3 +38,8 @@ git diff feat/file-deduplication/content-addressed-storage..feat/file-deduplicat
 ```bash
 php artisan test --filter=FileDeduplication
 ```
+
+## Ví dụ domain ở final phase
+
+- `BlobReferenceCounter`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/FileDeduplication/BlobReferenceCounterTest.php`.
