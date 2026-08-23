@@ -33,3 +33,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/payment/state-machine`
 - **Branch hiện tại:** `feat/payment/idempotent-webhook`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 5. `reconciliation`
+
+- **Commit:** `feat(payment): add payment reconciliation workflow`
+- **Requirement/Pressure:** Provider và local state có thể lệch; reconciliation phát hiện và sửa sai lệch.
+- **Branch trước:** `feat/payment/idempotent-webhook`
+- **Branch hiện tại:** `feat/payment/reconciliation`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
