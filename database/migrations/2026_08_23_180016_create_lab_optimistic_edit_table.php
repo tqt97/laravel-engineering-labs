@@ -7,19 +7,18 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_optimistic_edit', function (Blueprint $table): void {
+        Schema::create('lab_editable_records', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
-            $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->string('record_key')->unique();
+            $table->text('content')->nullable();
+            $table->unsignedBigInteger('version')->default(1);
+            $table->unsignedBigInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_optimistic_edit');
+        Schema::dropIfExists('lab_editable_records');
     }
 };
