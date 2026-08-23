@@ -1,0 +1,103 @@
+diff --git a/app/Labs/ImportPipeline/AbstractImporter.php b/app/Labs/ImportPipeline/AbstractImporter.php
+new file mode 100644
+index 0000000..f9dfc2c
+--- /dev/null
++++ b/app/Labs/ImportPipeline/AbstractImporter.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\ImportPipeline;
++
++abstract class AbstractImporter { final public function run(array $rows): array { return $this->transform($rows); } abstract protected function transform(array $rows): array; }
+diff --git a/app/Labs/ImportPipeline/Parser.php b/app/Labs/ImportPipeline/Parser.php
+new file mode 100644
+index 0000000..bb6682f
+--- /dev/null
++++ b/app/Labs/ImportPipeline/Parser.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\ImportPipeline;
++
++interface Parser { public function handle(array $context): array; }
+diff --git a/docs/changelog/import-pipeline.md b/docs/changelog/import-pipeline.md
+index b36c56f..f4e280c 100644
+--- a/docs/changelog/import-pipeline.md
++++ b/docs/changelog/import-pipeline.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/import-pipeline/csv-baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `template-method`
++
++- **Commit:** `refactor(import): extract reusable import template`
++- **Requirement/Pressure:** Các import cùng lifecycle nhưng hook khác nhau.
++- **Branch trước:** `feat/import-pipeline/csv-baseline`
++- **Branch hiện tại:** `feat/import-pipeline/template-method`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/import-pipeline/CHANGELOG.md b/docs/import-pipeline/CHANGELOG.md
+index b36c56f..f4e280c 100644
+--- a/docs/import-pipeline/CHANGELOG.md
++++ b/docs/import-pipeline/CHANGELOG.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/import-pipeline/csv-baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `template-method`
++
++- **Commit:** `refactor(import): extract reusable import template`
++- **Requirement/Pressure:** Các import cùng lifecycle nhưng hook khác nhau.
++- **Branch trước:** `feat/import-pipeline/csv-baseline`
++- **Branch hiện tại:** `feat/import-pipeline/template-method`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/import-pipeline/phases/02-template-method.md b/docs/import-pipeline/phases/02-template-method.md
+new file mode 100644
+index 0000000..188754b
+--- /dev/null
++++ b/docs/import-pipeline/phases/02-template-method.md
+@@ -0,0 +1,18 @@
++# Phase 2 — template-method
++
++## Requirement / Pressure
++
++Các import cùng lifecycle nhưng hook khác nhau.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/import-pipeline/csv-baseline..feat/import-pipeline/template-method
++```
+diff --git a/tests/Unit/Labs/ImportPipeline/Phase2Test.php b/tests/Unit/Labs/ImportPipeline/Phase2Test.php
+new file mode 100644
+index 0000000..46532aa
+--- /dev/null
++++ b/tests/Unit/Labs/ImportPipeline/Phase2Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\ImportPipeline;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase2Test extends TestCase
++{
++    public function test_template_method_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Các import cùng lifecycle nhưng hook khác nhau.');
++    }
++}

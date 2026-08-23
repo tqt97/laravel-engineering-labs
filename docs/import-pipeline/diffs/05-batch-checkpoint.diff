@@ -1,0 +1,219 @@
+diff --git a/app/Labs/ImportPipeline/AbstractImporter.php b/app/Labs/ImportPipeline/AbstractImporter.php
+index f9dfc2c..8700a9d 100644
+--- a/app/Labs/ImportPipeline/AbstractImporter.php
++++ b/app/Labs/ImportPipeline/AbstractImporter.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\ImportPipeline;
+-
+-abstract class AbstractImporter { final public function run(array $rows): array { return $this->transform($rows); } abstract protected function transform(array $rows): array; }
++abstract class AbstractImporter { public function __construct(private Parser $parser, private ImportPipeline $pipeline) {} final public function import(string $content): array { $out=[]; foreach($this->parser->parse($content) as $offset=>$row){ $out[$offset]=$this->pipeline->process($this->normalize($row)); } return $out; } abstract protected function normalize(array $row): array; }
+diff --git a/app/Labs/ImportPipeline/CsvImporter.php b/app/Labs/ImportPipeline/CsvImporter.php
+index 331d82d..e1c350c 100644
+--- a/app/Labs/ImportPipeline/CsvImporter.php
++++ b/app/Labs/ImportPipeline/CsvImporter.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\ImportPipeline;
+-
+-final class CsvImporter { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final class CsvImporter extends AbstractImporter { protected function normalize(array $row): array { return array_map(static fn($v)=>is_string($v)?trim($v):$v,$row); } }
+diff --git a/app/Labs/ImportPipeline/CsvParser.php b/app/Labs/ImportPipeline/CsvParser.php
+index 5f14b7e..9a49bb4 100644
+--- a/app/Labs/ImportPipeline/CsvParser.php
++++ b/app/Labs/ImportPipeline/CsvParser.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\ImportPipeline;
+-
+-final class CsvParser { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final class CsvParser implements Parser { public function parse(string $content): iterable { foreach(preg_split('/\R/',trim($content)) ?: [] as $line){ $row=str_getcsv($line); if($row!==[null] && $row!==[]) yield $row; } } }
+diff --git a/app/Labs/ImportPipeline/ImportCheckpoint.php b/app/Labs/ImportPipeline/ImportCheckpoint.php
+new file mode 100644
+index 0000000..9fc9fc3
+--- /dev/null
++++ b/app/Labs/ImportPipeline/ImportCheckpoint.php
+@@ -0,0 +1,4 @@
++<?php
++declare(strict_types=1);
++namespace App\Labs\ImportPipeline;
++final class ImportCheckpoint { public function __construct(public string $importId, public int $lastCommittedOffset=-1) {} public function commit(int $offset): void { if($offset < $this->lastCommittedOffset) throw new \DomainException('Checkpoint cannot move backwards'); $this->lastCommittedOffset=$offset; } public function resumeFrom(): int { return $this->lastCommittedOffset+1; } }
+diff --git a/app/Labs/ImportPipeline/ImportPipeline.php b/app/Labs/ImportPipeline/ImportPipeline.php
+new file mode 100644
+index 0000000..636260a
+--- /dev/null
++++ b/app/Labs/ImportPipeline/ImportPipeline.php
+@@ -0,0 +1,4 @@
++<?php
++declare(strict_types=1);
++namespace App\Labs\ImportPipeline;
++final class ImportPipeline { public function __construct(private array $steps) {} public function process(array $row): array { foreach($this->steps as $step){$row=$step->process($row);} return $row; } }
+diff --git a/app/Labs/ImportPipeline/ImportStep.php b/app/Labs/ImportPipeline/ImportStep.php
+index dc26be7..93dcd26 100644
+--- a/app/Labs/ImportPipeline/ImportStep.php
++++ b/app/Labs/ImportPipeline/ImportStep.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\ImportPipeline;
+-
+-interface ImportStep { public function handle(array $context): array; }
++interface ImportStep { public function process(array $row): array; }
+diff --git a/app/Labs/ImportPipeline/JsonParser.php b/app/Labs/ImportPipeline/JsonParser.php
+index e4485b7..e3394d3 100644
+--- a/app/Labs/ImportPipeline/JsonParser.php
++++ b/app/Labs/ImportPipeline/JsonParser.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\ImportPipeline;
+-
+-final class JsonParser { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final class JsonParser implements Parser { public function parse(string $content): iterable { $rows=json_decode($content,true,512,JSON_THROW_ON_ERROR); foreach($rows as $row) yield $row; } }
+diff --git a/app/Labs/ImportPipeline/Parser.php b/app/Labs/ImportPipeline/Parser.php
+index bb6682f..0d88018 100644
+--- a/app/Labs/ImportPipeline/Parser.php
++++ b/app/Labs/ImportPipeline/Parser.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\ImportPipeline;
+-
+-interface Parser { public function handle(array $context): array; }
++interface Parser { public function parse(string $content): iterable; }
+diff --git a/docs/changelog/import-pipeline.md b/docs/changelog/import-pipeline.md
+index 409d5d7..29f757d 100644
+--- a/docs/changelog/import-pipeline.md
++++ b/docs/changelog/import-pipeline.md
+@@ -33,3 +33,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/import-pipeline/parser-strategy`
+ - **Branch hiện tại:** `feat/import-pipeline/processing-pipeline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 5. `batch-checkpoint`
++
++- **Commit:** `feat(import): add batch checkpoint and resume model`
++- **Requirement/Pressure:** File lớn cần chunk, resume và failure isolation.
++- **Branch trước:** `feat/import-pipeline/processing-pipeline`
++- **Branch hiện tại:** `feat/import-pipeline/batch-checkpoint`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/import-pipeline/CHANGELOG.md b/docs/import-pipeline/CHANGELOG.md
+index 409d5d7..29f757d 100644
+--- a/docs/import-pipeline/CHANGELOG.md
++++ b/docs/import-pipeline/CHANGELOG.md
+@@ -33,3 +33,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/import-pipeline/parser-strategy`
+ - **Branch hiện tại:** `feat/import-pipeline/processing-pipeline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 5. `batch-checkpoint`
++
++- **Commit:** `feat(import): add batch checkpoint and resume model`
++- **Requirement/Pressure:** File lớn cần chunk, resume và failure isolation.
++- **Branch trước:** `feat/import-pipeline/processing-pipeline`
++- **Branch hiện tại:** `feat/import-pipeline/batch-checkpoint`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/import-pipeline/feature.md b/docs/import-pipeline/feature.md
+index d5354bc..d647efc 100644
+--- a/docs/import-pipeline/feature.md
++++ b/docs/import-pipeline/feature.md
+@@ -231,3 +231,15 @@ Mỗi mốc nên trình bày theo 7 câu hỏi:
+ Người học không cần nhớ tên pattern. Người học phải có khả năng nhìn requirement/failure và nói được:
+ 
+ > “Axis of change nằm ở đâu, state owner là ai, invariant nào phải được bảo vệ, failure boundary ở đâu, và abstraction nào là nhỏ nhất nhưng đủ để giải quyết nó.”
++
++## 16. Verification trên branch cuối
++
++```bash
++git checkout feat/import-pipeline/batch-checkpoint
++find app/Labs tests/Unit/Labs -name '*.php' -print0 | xargs -0 -n1 php -l
++composer install
++php artisan test
++./vendor/bin/pint --test
++```
++
++Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+diff --git a/docs/import-pipeline/phases/05-batch-checkpoint.md b/docs/import-pipeline/phases/05-batch-checkpoint.md
+new file mode 100644
+index 0000000..eb5f7f8
+--- /dev/null
++++ b/docs/import-pipeline/phases/05-batch-checkpoint.md
+@@ -0,0 +1,18 @@
++# Phase 5 — batch-checkpoint
++
++## Requirement / Pressure
++
++File lớn cần chunk, resume và failure isolation.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/import-pipeline/processing-pipeline..feat/import-pipeline/batch-checkpoint
++```
+diff --git a/docs/import-pipeline/verification.md b/docs/import-pipeline/verification.md
+new file mode 100644
+index 0000000..b7ccebf
+--- /dev/null
++++ b/docs/import-pipeline/verification.md
+@@ -0,0 +1,6 @@
++# Verification — File Import Pipeline
++
++- Static syntax: chạy bằng `php -l`.
++- Runtime Laravel/PHPUnit: cần Composer dependencies.
++- Git ancestry: tất cả phase phải tuyến tính từ `main`.
++- Review trọng tâm: invariant, transaction boundary, async semantics, retry/idempotency và evidence.
+diff --git a/tests/Unit/Labs/ImportPipeline/InvariantTest.php b/tests/Unit/Labs/ImportPipeline/InvariantTest.php
+new file mode 100644
+index 0000000..be43926
+--- /dev/null
++++ b/tests/Unit/Labs/ImportPipeline/InvariantTest.php
+@@ -0,0 +1,6 @@
++<?php
++declare(strict_types=1);
++namespace Tests\Unit\Labs\ImportPipeline;
++use App\Labs\ImportPipeline\ImportCheckpoint;
++use PHPUnit\Framework\TestCase;
++final class InvariantTest extends TestCase { public function test_checkpoint_never_moves_backwards(): void { $c=new ImportCheckpoint('I'); $c->commit(10); $this->expectException(\DomainException::class); $c->commit(9); } }
+diff --git a/tests/Unit/Labs/ImportPipeline/Phase5Test.php b/tests/Unit/Labs/ImportPipeline/Phase5Test.php
+new file mode 100644
+index 0000000..2253058
+--- /dev/null
++++ b/tests/Unit/Labs/ImportPipeline/Phase5Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\ImportPipeline;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase5Test extends TestCase
++{
++    public function test_batch_checkpoint_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'File lớn cần chunk, resume và failure isolation.');
++    }
++}

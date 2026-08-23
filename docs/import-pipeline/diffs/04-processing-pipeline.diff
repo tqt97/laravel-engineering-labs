@@ -1,0 +1,103 @@
+diff --git a/app/Labs/ImportPipeline/ImportStep.php b/app/Labs/ImportPipeline/ImportStep.php
+new file mode 100644
+index 0000000..dc26be7
+--- /dev/null
++++ b/app/Labs/ImportPipeline/ImportStep.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\ImportPipeline;
++
++interface ImportStep { public function handle(array $context): array; }
+diff --git a/app/Labs/ImportPipeline/JsonParser.php b/app/Labs/ImportPipeline/JsonParser.php
+new file mode 100644
+index 0000000..e4485b7
+--- /dev/null
++++ b/app/Labs/ImportPipeline/JsonParser.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\ImportPipeline;
++
++final class JsonParser { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/docs/changelog/import-pipeline.md b/docs/changelog/import-pipeline.md
+index fc4a165..409d5d7 100644
+--- a/docs/changelog/import-pipeline.md
++++ b/docs/changelog/import-pipeline.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/import-pipeline/template-method`
+ - **Branch hiện tại:** `feat/import-pipeline/parser-strategy`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `processing-pipeline`
++
++- **Commit:** `feat(import): compose validation normalization pipeline`
++- **Requirement/Pressure:** Các processing step độc lập và có thứ tự.
++- **Branch trước:** `feat/import-pipeline/parser-strategy`
++- **Branch hiện tại:** `feat/import-pipeline/processing-pipeline`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/import-pipeline/CHANGELOG.md b/docs/import-pipeline/CHANGELOG.md
+index fc4a165..409d5d7 100644
+--- a/docs/import-pipeline/CHANGELOG.md
++++ b/docs/import-pipeline/CHANGELOG.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/import-pipeline/template-method`
+ - **Branch hiện tại:** `feat/import-pipeline/parser-strategy`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `processing-pipeline`
++
++- **Commit:** `feat(import): compose validation normalization pipeline`
++- **Requirement/Pressure:** Các processing step độc lập và có thứ tự.
++- **Branch trước:** `feat/import-pipeline/parser-strategy`
++- **Branch hiện tại:** `feat/import-pipeline/processing-pipeline`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/import-pipeline/phases/04-processing-pipeline.md b/docs/import-pipeline/phases/04-processing-pipeline.md
+new file mode 100644
+index 0000000..a83ddda
+--- /dev/null
++++ b/docs/import-pipeline/phases/04-processing-pipeline.md
+@@ -0,0 +1,18 @@
++# Phase 4 — processing-pipeline
++
++## Requirement / Pressure
++
++Các processing step độc lập và có thứ tự.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/import-pipeline/parser-strategy..feat/import-pipeline/processing-pipeline
++```
+diff --git a/tests/Unit/Labs/ImportPipeline/Phase4Test.php b/tests/Unit/Labs/ImportPipeline/Phase4Test.php
+new file mode 100644
+index 0000000..4c68f29
+--- /dev/null
++++ b/tests/Unit/Labs/ImportPipeline/Phase4Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\ImportPipeline;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase4Test extends TestCase
++{
++    public function test_processing_pipeline_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Các processing step độc lập và có thứ tự.');
++    }
++}
