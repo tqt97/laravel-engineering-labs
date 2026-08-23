@@ -2,34 +2,42 @@
 
 namespace App\Labs\MediaUpload;
 
-interface MediaUploadStep
+final readonly class MediaUploadDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeMediaUploadStep implements MediaUploadStep
+interface MediaUploadPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): MediaUploadDecision;
+}
+
+final class SafeMediaUploadPolicy implements MediaUploadPolicy
+{
+    public function decide(array $context): MediaUploadDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new MediaUploadDecision(false, 'empty_context');
+        }
+
+        return new MediaUploadDecision(true, 'cloud-adapter', [
+            'pattern' => 'Strategy, Pipeline, Adapter',
+            'feature' => 'media-upload',
+        ]);
     }
 }
 
 final class MediaUploadDesign
 {
-    /** @param list<MediaUploadStep> $steps */
-    public function __construct(private array $steps = [new NormalizeMediaUploadStep()]) {}
+    public function __construct(private MediaUploadPolicy $policy = new SafeMediaUploadPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): MediaUploadDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'processing-pipeline';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string

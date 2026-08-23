@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Upload & xử lý ảnh / file** không phải thuộc lòng **Strategy, Pipeline, Adapter**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/media-upload`
+- Blade: `resources/views/media-upload/index.blade.php`
+- CSS: `resources/css/features/media-upload.css`
+- JavaScript: `resources/js/features/media-upload.js`
+- Config: `config/media-upload.php`
+- ENV prefix: `LAB_MEDIA_UPLOAD_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`

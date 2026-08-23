@@ -1,16 +1,16 @@
 # Upload & xử lý ảnh / file
 
-> **Curriculum:** `media-upload` · **Phase hiện tại:** `processing-pipeline` · **Branch:** `feat/media-upload/processing-pipeline`
+> **Curriculum:** `media-upload` · **Phase hiện tại:** `cloud-adapter` · **Branch:** `feat/media-upload/cloud-adapter`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/media-upload/storage-strategy`.
-- Phase tiếp theo: `feat/media-upload/cloud-adapter`.
+- Phase trước: `feat/media-upload/processing-pipeline`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/media-upload/storage-strategy..feat/media-upload/processing-pipeline -- app tests database
+git diff feat/media-upload/processing-pipeline..feat/media-upload/cloud-adapter -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Upload & xử lý ảnh / file** không phải thuộc lòng **Strategy, Pipeline, Adapter**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/media-upload/database.md`](docs/media-upload/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/media-upload`.
+
+- Controller: `app/Http/Controllers/Labs/MediaUploadDemoController.php`
+- View: `resources/views/media-upload/index.blade.php`
+- CSS: `resources/css/features/media-upload.css`
+- JavaScript: `resources/js/features/media-upload.js`
+- Config: `config/media-upload.php`
+- ENV prefix: `LAB_MEDIA_UPLOAD_*`
+- Database: `docs/media-upload/database.md`
+- Hướng dẫn triển khai: `docs/media-upload/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/media-upload/processing-pipeline
+git checkout feat/media-upload/cloud-adapter
 composer install
 npm install
 cp .env.example .env
