@@ -1,4 +1,4 @@
 # Changelog — Timezone Booking
 
-## `feat/timezone-booking/baseline`
-- Hoàn thiện runtime/docs/database fixture contract cho phase `baseline`.
+## `feat/timezone-booking/invariant-safe`
+- Hoàn thiện runtime/docs/database fixture contract cho phase `invariant-safe`.

@@ -1,7 +1,7 @@
 # Timezone Booking
 
-Branch: `feat/timezone-booking/baseline`  
-Phase: `baseline`
+Branch: `feat/timezone-booking/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
