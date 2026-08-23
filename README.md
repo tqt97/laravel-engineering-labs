@@ -1,6 +1,6 @@
 # Unread counter nhiều thiết bị
 
-> Curriculum trung cấp · `feat/unread-counter/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/unread-counter/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/unread-counter`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/unread-counter/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/unread-counter/invariant-safe`
+- Branch hiện tại: `feat/unread-counter/invariant-safe`
+- Branch trước: `feat/unread-counter/baseline`
+- Branch sau: `feat/unread-counter/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/unread-counter/README.md` trên final branch.
 
