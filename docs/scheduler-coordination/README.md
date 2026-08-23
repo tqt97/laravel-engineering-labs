@@ -87,3 +87,14 @@ git diff feat/scheduler-coordination/single-node-baseline..feat/scheduler-coordi
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/scheduler-coordination`
+- Blade: `resources/views/scheduler-coordination/index.blade.php`
+- CSS: `resources/css/features/scheduler-coordination.css`
+- JavaScript: `resources/js/features/scheduler-coordination.js`
+- Config: `config/scheduler-coordination.php`
+- ENV prefix: `LAB_SCHEDULER_COORDINATION_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
