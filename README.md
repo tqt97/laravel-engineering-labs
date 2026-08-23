@@ -186,3 +186,24 @@ Mục tiêu của **Search + Filter sản phẩm** không phải thuộc lòng *
 
 - Thiết kế persistence: [`docs/product-search/database.md`](docs/product-search/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/product-search`.
+
+- Controller: `app/Http/Controllers/Labs/ProductSearchDemoController.php`
+- View: `resources/views/product-search/index.blade.php`
+- CSS: `resources/css/features/product-search.css`
+- JavaScript: `resources/js/features/product-search.js`
+- Config: `config/product-search.php`
+- ENV prefix: `LAB_PRODUCT_SEARCH_*`
+- Database: `docs/product-search/database.md`
+- Hướng dẫn triển khai: `docs/product-search/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
