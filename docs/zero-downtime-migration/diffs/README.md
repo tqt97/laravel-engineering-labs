@@ -1,4 +1,4 @@
-# Diff guide — Zero-downtime Database Migration
+# Diff guide — zero-downtime-migration
 
 - `01-blocking-change-to-expand-schema.diff`: `feat/zero-downtime-migration/blocking-change` → `feat/zero-downtime-migration/expand-schema`.
 - `02-expand-schema-to-backfill.diff`: `feat/zero-downtime-migration/expand-schema` → `feat/zero-downtime-migration/backfill`.
