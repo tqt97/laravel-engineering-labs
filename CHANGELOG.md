@@ -33,3 +33,24 @@ Tất cả thay đổi đáng chú ý của Laravel Engineering Lab được ghi
 - Mỗi final branch có UI demo riêng dưới `/labs/<feature>` và asset Vite riêng.
 - Bổ sung `scripts/verify-full-stack-surfaces.sh` để kiểm tra completeness xuyên toàn repo.
 - Siết boundary: business truth ở server/domain, secret không được expose sang Blade/JS, database invariant phải được document rõ.
+
+## 2026-08-23 — Integrated Executable Failure Labs
+
+### Added
+
+- Tích hợp `main` thành runnable Lab Portal mà không merge cơ học toàn bộ curriculum branches.
+- Thêm executable Concurrency Lab với naive read-then-write và atomic conditional update.
+- Thêm Retry Lab với evidence từng attempt cho 429/5xx/timeout/permanent failure.
+- Thêm Idempotency Lab dùng database UNIQUE key để replay canonical response.
+- Thêm External API Circuit Breaker Lab với provider simulator, OPEN state và short-circuit evidence.
+- Thêm Blade UI, CSS, JavaScript và Vite entrypoint cho Failure Labs.
+- Thêm migration riêng cho lab stock và idempotency receipt.
+- Thêm runtime config/env cho concurrency và circuit breaker.
+- Thêm unit/feature test fixtures cho retry, atomic reservation và idempotent replay.
+- Thêm `docs/failure-labs/README.md`, integration strategy và backlog case trung cấp tiếp theo.
+
+### Architecture decision
+
+- Giữ `feat/*` làm curriculum/history để checkout và `git diff`.
+- `main` chỉ tích hợp final module đã review dưới namespace `/labs/*`.
+- Không dùng hundreds-of-branches merge graph làm cấu trúc runtime của main.

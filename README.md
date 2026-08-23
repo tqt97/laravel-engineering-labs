@@ -250,3 +250,45 @@ Kiểm tra completeness của toàn bộ final curriculum:
 ```bash
 bash scripts/verify-full-stack-surfaces.sh
 ```
+
+## Integrated Lab Portal trên `main`
+
+`main` hiện có thêm lớp **runnable showcase** cho các failure lab quan trọng. Các branch `feat/*` vẫn được giữ nguyên làm curriculum tuyến tính để học bằng `git diff`; `main` chỉ tích hợp bản final đã chọn lọc dưới namespace riêng.
+
+```text
+Curriculum branch                         main portal
+──────────────────────────                ─────────────────────────
+feat/booking/*                            /labs/failure
+feat/api-retry/*                 →        Concurrency / Retry
+feat/webhook-ingestion/*                  Idempotency
+feat/external-api/*                       Circuit Breaker
+```
+
+Không nên merge cơ học toàn bộ feature branch vào `main`. Xem quyết định và tiêu chí integration tại `docs/failure-labs/main-integration-strategy.md`.
+
+### Chạy Failure Labs
+
+```bash
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+npm run dev
+php artisan serve
+```
+
+Mở `http://localhost:8000/labs/failure`.
+
+Bốn lab đầu tiên:
+
+- **Concurrency:** bắn nhiều request song song để quan sát race window của read-then-write và so sánh với conditional atomic update.
+- **Retry:** quan sát từng attempt với `429`, `503`, timeout và permanent `422`.
+- **Idempotency:** gửi nhiều request cùng key, dùng UNIQUE constraint để chứng minh một canonical side effect/response.
+- **External API / Circuit Breaker:** làm provider lỗi liên tiếp cho tới khi circuit OPEN và request mới bị short-circuit.
+
+Tài liệu: `docs/failure-labs/README.md`.
+
+## Backlog bài toán trung cấp tiếp theo
+
+Danh sách đầy đủ tại `docs/failure-labs/next-intermediate-cases.md`. Các bài nên ưu tiên tiếp theo là **coupon usage concurrency, appointment conflict, job progress/cancellation, double-submit idempotency, optimistic edit conflict, webhook out-of-order, read-replica lag và cache invalidation** vì đều gần gũi, dễ tái hiện bằng UI và tạo bridge rất tốt từ Laravel application code sang reliability engineering.
