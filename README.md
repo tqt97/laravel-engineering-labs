@@ -1,6 +1,6 @@
 # Zero-downtime Database Migration
 
-> **Curriculum:** `zero-downtime-migration` · **Phase:** `Blocking change` · **Branch:** `feat/zero-downtime-migration/blocking-change`
+> **Curriculum:** `zero-downtime-migration` · **Phase:** `Expand schema` · **Branch:** `feat/zero-downtime-migration/expand-schema`
 
 README này chỉ mô tả bài toán **Zero-downtime Database Migration**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Rename/drop column trực tiếp có thể làm old code và new code chạy đ�
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/zero-downtime-migration/expand-schema`.
+- Phase trước: `feat/zero-downtime-migration/blocking-change`.
+- Phase tiếp theo: `feat/zero-downtime-migration/backfill`.
 
 ## Tài liệu
 
