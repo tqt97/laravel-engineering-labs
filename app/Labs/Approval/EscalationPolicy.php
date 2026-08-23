@@ -1,7 +1,4 @@
 <?php
-
 declare(strict_types=1);
-
 namespace App\Labs\Approval;
-
-final class EscalationPolicy { public function allows(array $context=[]): bool { return true; } }
+final readonly class EscalationPolicy { public function __construct(private int $slaSeconds=86400) {} public function shouldEscalate(\DateTimeImmutable $submittedAt, \DateTimeImmutable $now): bool { return ($now->getTimestamp()-$submittedAt->getTimestamp()) >= $this->slaSeconds; } }
