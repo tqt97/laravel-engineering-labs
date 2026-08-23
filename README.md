@@ -275,3 +275,24 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 
 - Thiết kế persistence: [`docs/high-scale/database.md`](docs/high-scale/database.md).
 - Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/high-scale`.
+
+- Controller: `app/Http/Controllers/Labs/HighScaleDemoController.php`
+- View: `resources/views/high-scale/index.blade.php`
+- CSS: `resources/css/features/high-scale.css`
+- JavaScript: `resources/js/features/high-scale.js`
+- Config: `config/high-scale.php`
+- ENV prefix: `LAB_HIGH_SCALE_*`
+- Database: `docs/high-scale/database.md`
+- Hướng dẫn triển khai: `docs/high-scale/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
