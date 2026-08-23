@@ -1,0 +1,87 @@
+diff --git a/app/Labs/WebhookIngestion/AsyncProcessingExample.php b/app/Labs/WebhookIngestion/AsyncProcessingExample.php
+new file mode 100644
+index 0000000..2571c2a
+--- /dev/null
++++ b/app/Labs/WebhookIngestion/AsyncProcessingExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\WebhookIngestion;
++
++final class AsyncProcessingExample
++{
++    /**
++     * Phase Async processing: Một provider event chỉ tạo side effect business một lần; signature phải được verify trước processing.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function ingest(array $context): array
++    {
++        if (!array_key_exists('event_id', $context)) {
++            throw new \InvalidArgumentException('Missing required context: event_id');
++        }
++
++        return [
++            'phase' => 'Async processing',
++            'accepted' => true,
++            'evidence' => $context['event_id'],
++        ];
++    }
++}
+diff --git a/database/migrations/2026_08_23_100000_create_webhook_ingestion_training_tables.php b/database/migrations/2026_08_23_100000_create_webhook_ingestion_training_tables.php
+new file mode 100644
+index 0000000..030578e
+--- /dev/null
++++ b/database/migrations/2026_08_23_100000_create_webhook_ingestion_training_tables.php
+@@ -0,0 +1,27 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('webhook_inbox', function (Blueprint $table): void {
++            $table->id();
++            $table->string('provider',32);
++            $table->string('event_id');
++            $table->char('payload_hash',64);
++            $table->jsonb('payload');
++            $table->string('status',24)->index();
++            $table->timestampTz('processed_at')->nullable();
++            $table->timestampsTz();
++            $table->unique(['provider','event_id']);
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('webhook_inbox');
++    }
++};
+diff --git a/tests/Unit/Labs/WebhookIngestion/AsyncProcessingExampleTest.php b/tests/Unit/Labs/WebhookIngestion/AsyncProcessingExampleTest.php
+new file mode 100644
+index 0000000..cca92fa
+--- /dev/null
++++ b/tests/Unit/Labs/WebhookIngestion/AsyncProcessingExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\WebhookIngestion;
++
++use App\Labs\WebhookIngestion\AsyncProcessingExample;
++use PHPUnit\Framework\TestCase;
++
++final class AsyncProcessingExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new AsyncProcessingExample())->ingest(['event_id' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Async processing', $result['phase']);
++    }
++}
