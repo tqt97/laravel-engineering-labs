@@ -181,3 +181,8 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Shopping Cart Checkout** không phải thuộc lòng **Facade/Application Service, Strategy**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/checkout/database.md`](docs/checkout/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
