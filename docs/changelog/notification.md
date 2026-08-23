@@ -113,3 +113,17 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
 
 ### Guardrail
 - Không cho Factory đọc DB/user preference/severity; business routing không thuộc object construction.
+
+## feat/notification/delivery-policy
+
+### Requirement
+- Multi-channel có ba semantics khác nhau: `ALL`, `ANY`, `FALLBACK`.
+
+### Decision
+- Model `DeliveryPolicy` riêng thay vì suy luận từ danh sách channels.
+- Mỗi semantics là một `DeliveryStrategy`.
+
+### Learning point
+- Provider Strategy = **HOW provider sends**.
+- Routing Strategy = **WHERE notification goes**.
+- Delivery Strategy = **HOW multiple destinations are coordinated**.
