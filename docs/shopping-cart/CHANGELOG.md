@@ -27,3 +27,17 @@ Tách cách tính giá line/cart.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 3 — `shopping-cart/cart-state`
+
+### Requirement
+
+Khóa mutation theo lifecycle.
+
+### Decision
+
+Áp dụng **Cart State** để xử lý pressure của phase này mà vẫn giữ invariant: Tổng tiền bằng tổng line item sau rule hợp lệ; cart đã checked-out không được mutate. Tiền dùng integer minor units.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.

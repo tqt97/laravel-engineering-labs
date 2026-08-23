@@ -2,37 +2,34 @@
 
 namespace App\Labs\ShoppingCart;
 
-interface ShoppingCartRule
+interface ShoppingCartStep
 {
-    public function supports(array $context): bool;
-    public function apply(array $context): array;
+    public function name(): string;
+    public function process(array $context): array;
 }
 
-final class DefaultShoppingCartRule implements ShoppingCartRule
+final class NormalizeShoppingCartStep implements ShoppingCartStep
 {
-    public function supports(array $context): bool
+    public function name(): string { return 'normalize'; }
+    public function process(array $context): array
     {
-        return true;
-    }
-
-    public function apply(array $context): array
-    {
-        $context['handled_by'] = self::class;
-        $context['phase'] = 'pricing-strategy';
+        $context['normalized'] = true;
         return $context;
     }
 }
 
 final class ShoppingCartDesign
 {
-    public function __construct(private ShoppingCartRule $rule = new DefaultShoppingCartRule()) {}
+    /** @param list<ShoppingCartStep> $steps */
+    public function __construct(private array $steps = [new NormalizeShoppingCartStep()]) {}
 
     public function execute(array $input): array
     {
-        if (!$this->rule->supports($input)) {
-            throw new \DomainException('Context is not supported by the selected rule.');
+        foreach ($this->steps as $step) {
+            $input = $step->process($input);
         }
-        return $this->rule->apply($input);
+        $input['phase'] = 'cart-state';
+        return $input;
     }
 
     public function invariant(): string
