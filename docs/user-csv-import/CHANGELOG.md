@@ -1,0 +1,15 @@
+# Changelog — Import user từ CSV
+
+## Phase 1 — `user-csv-import/csv-baseline`
+
+### Requirement
+
+Đọc CSV và tạo user trực tiếp.
+
+### Decision
+
+Áp dụng **CSV baseline** để xử lý pressure của phase này mà vẫn giữ invariant: Một row invalid không được âm thầm biến thành user sai; mỗi row phải có result/error xác định.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
