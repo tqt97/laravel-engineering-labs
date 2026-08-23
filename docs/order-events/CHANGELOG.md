@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/order-events/domain-events`
 - **Branch hiện tại:** `feat/order-events/queued-listeners`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 4. `transactional-outbox`
+
+- **Commit:** `feat(order-events): persist outbox message with order transaction`
+- **Requirement/Pressure:** Outbox đóng atomicity gap DB commit vs publish.
+- **Branch trước:** `feat/order-events/queued-listeners`
+- **Branch hiện tại:** `feat/order-events/transactional-outbox`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
