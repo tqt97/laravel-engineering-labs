@@ -1,0 +1,61 @@
+diff --git a/app/Labs/Intermediate/ResumableUploadLab.php b/app/Labs/Intermediate/ResumableUploadLab.php
+index 7929e28..2a5a7f2 100644
+--- a/app/Labs/Intermediate/ResumableUploadLab.php
++++ b/app/Labs/Intermediate/ResumableUploadLab.php
+@@ -25,9 +25,8 @@ final class ResumableUploadLab extends AbstractIntermediateLab
+ 
+     public function run(array $input): array
+     {
+-
+-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
+-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
+-
++        $total=$this->int($input,'total_chunks',5,1,1000);$received=$this->int($input,'received_chunks',3,0,$total);$checksum=$this->str($input,'checksum','ok');$ev=[];
++        if($checksum!=='ok'){$ev[]=LabEvidence::row('checksum','rejected','Chunk checksum sai; không được mark committed.');return LabEvidence::result('checksum_failed',['committed'=>$received,'total'=>$total],$ev);}
++        $ev[]=LabEvidence::row('manifest','success','Server chỉ yêu cầu upload các chunk còn thiếu.',['missing'=>$total-$received]);$complete=$received===$total;$ev[]=LabEvidence::row('finalize',$complete?'success':'pending',$complete?'Đủ chunk, có thể finalize atomically.':'Chưa đủ chunk, giữ upload session để resume.');return LabEvidence::result($complete?'complete':'resumable',['received'=>$received,'missing'=>$total-$received,'progress'=>round($received/$total*100,1).'%'],$ev);
+     }
+ }
+diff --git a/database/migrations/2026_08_23_180002_create_lab_resumable_upload_table.php b/database/migrations/2026_08_23_180002_create_lab_resumable_upload_table.php
+new file mode 100644
+index 0000000..7edea80
+--- /dev/null
++++ b/database/migrations/2026_08_23_180002_create_lab_resumable_upload_table.php
+@@ -0,0 +1,25 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('lab_resumable_upload', function (Blueprint $table): void {
++            $table->id();
++            $table->string('business_key')->unique();
++            $table->string('status')->index();
++            $table->unsignedBigInteger('version')->default(0);
++            $table->json('payload')->nullable();
++            $table->timestamp('expires_at')->nullable()->index();
++            $table->timestamps();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('lab_resumable_upload');
++    }
++};
+diff --git a/tests/Feature/Intermediate/ResumableUploadLabTest.php b/tests/Feature/Intermediate/ResumableUploadLabTest.php
+index e6f6bf9..1b60700 100644
+--- a/tests/Feature/Intermediate/ResumableUploadLabTest.php
++++ b/tests/Feature/Intermediate/ResumableUploadLabTest.php
+@@ -10,7 +10,7 @@ final class ResumableUploadLabTest extends TestCase
+     public function test_lab_returns_structured_evidence(): void
+     {
+         $result = $this->app->make(ResumableUploadLab::class)->run([]);
+-        $this->assertSame('baseline', $result['outcome']);
++        $this->assertNotSame('baseline', $result['outcome']);
+         $this->assertArrayHasKey('metrics', $result);
+         $this->assertArrayHasKey('evidence', $result);
+     }
