@@ -1,6 +1,6 @@
-# Search projection — invariant-safe
+# Search projection — final
 
-> **Level 4** · branch `feat/search-projection/invariant-safe`
+> **Level 4** · branch `feat/search-projection/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Outbox, projection/rebuild
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/search-projection/baseline`
-- Next: `feat/search-projection/final`
+- Previous: `feat/search-projection/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
