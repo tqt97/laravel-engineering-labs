@@ -48,3 +48,24 @@ Mở `http://localhost:8000/labs/intermediate/timezone-booking`.
 - Nếu cần persistence, database constraint là lớp bảo vệ cuối.
 - Queue/retry phải giả định at-least-once.
 - Mọi failure quan trọng phải trả evidence có thể quan sát trên UI.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/timezone-booking/baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/timezone-booking`
+- Docs: `docs/intermediate/timezone-booking/README.md`
+- Implementation: `docs/intermediate/timezone-booking/implementation-guide.md`
+- Database: `docs/intermediate/timezone-booking/database.md`
+- Deployment: `docs/intermediate/timezone-booking/deployment-guide.md`
+- Review: `docs/intermediate/timezone-booking/review-checklist.md`
