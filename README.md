@@ -1,13 +1,13 @@
 # README — Booking / Concurrency
 
-> **Curriculum:** `booking` · **Phase hiện tại:** `baseline` · **Branch:** `feat/booking/baseline`
+> **Curriculum:** `booking` · **Phase hiện tại:** `transaction` · **Branch:** `feat/booking/transaction`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/booking/transaction`.
+- Phase trước: `feat/booking/baseline`.
+- Phase tiếp theo: `feat/booking/pessimistic-lock`.
 
 ```bash
 git diff feat/booking/baseline..feat/booking/transaction -- app tests database
