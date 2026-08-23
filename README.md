@@ -43,3 +43,24 @@ php artisan test --filter=SchedulerCoordination
 
 - `Lease`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/SchedulerCoordination/LeaseTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/scheduler-coordination`.
+
+- Controller: `app/Http/Controllers/Labs/SchedulerCoordinationDemoController.php`
+- View: `resources/views/scheduler-coordination/index.blade.php`
+- CSS: `resources/css/features/scheduler-coordination.css`
+- JavaScript: `resources/js/features/scheduler-coordination.js`
+- Config: `config/scheduler-coordination.php`
+- ENV prefix: `LAB_SCHEDULER_COORDINATION_*`
+- Database: `docs/scheduler-coordination/database.md`
+- Hướng dẫn triển khai: `docs/scheduler-coordination/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
