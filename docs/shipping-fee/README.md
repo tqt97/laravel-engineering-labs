@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Shipping Fee Calculator** không phải thuộc lòng **Strategy, Factory, Selection Policy**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/shipping-fee`
+- Blade: `resources/views/shipping-fee/index.blade.php`
+- CSS: `resources/css/features/shipping-fee.css`
+- JavaScript: `resources/js/features/shipping-fee.js`
+- Config: `config/shipping-fee.php`
+- ENV prefix: `LAB_SHIPPING_FEE_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
