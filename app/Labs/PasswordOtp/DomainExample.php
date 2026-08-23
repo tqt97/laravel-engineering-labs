@@ -1,0 +1,3 @@
+<?php
+namespace App\Labs\PasswordOtp;
+final class OtpChallenge { private int $attempts=0; private bool $consumed=false; public function __construct(private string $hash,private int $expiresAt,private int $maxAttempts=5) {} public static function issue(string $code,int $expiresAt,int $maxAttempts=5): self{return new self(hash('sha256',$code),$expiresAt,$maxAttempts);} public function verify(string $code,int $now): bool { if($this->consumed)throw new \DomainException('otp_consumed'); if($now>$this->expiresAt)throw new \DomainException('otp_expired'); if($this->attempts >= $this->maxAttempts)throw new \DomainException('otp_locked'); $this->attempts++; if(!hash_equals($this->hash,hash('sha256',$code)))return false; $this->consumed=true;return true; } }
