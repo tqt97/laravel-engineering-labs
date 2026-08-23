@@ -1,6 +1,6 @@
 # Follow Relationship
 
-> **Domain:** Social · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `follow-relationship`
+> **Domain:** Social · **Mức độ:** Level 1 · **Phase:** `final` · **Lab key:** `follow-relationship`
 
 ## Bài toán thực tế
 
