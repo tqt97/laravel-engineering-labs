@@ -1,6 +1,6 @@
 # Sinh Slug duy nhất dưới concurrency
 
-> **Curriculum:** `unique-slug` · **Phase:** `Exists check baseline` · **Branch:** `feat/unique-slug/exists-check-baseline`
+> **Curriculum:** `unique-slug` · **Phase:** `Unique constraint` · **Branch:** `feat/unique-slug/unique-constraint`
 
 README này chỉ mô tả bài toán **Sinh Slug duy nhất dưới concurrency**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Check slug tồn tại rồi insert vẫn race khi hai request chạy cùng lúc
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/unique-slug/unique-constraint`.
+- Phase trước: `feat/unique-slug/exists-check-baseline`.
+- Phase tiếp theo: `feat/unique-slug/conflict-retry`.
 
 ## Tài liệu
 
@@ -42,7 +42,7 @@ php artisan test --filter=UniqueSlug
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/unique-slug/exists-check-baseline
+git checkout feat/unique-slug/unique-constraint
 composer install
 npm install
 cp .env.example .env

@@ -7,3 +7,10 @@
 - Code: `app/Labs/UniqueSlug`.
 - Test: `tests/Unit/Labs/UniqueSlug`.
 
+## Phase 2 — `feat/unique-slug/unique-constraint`
+
+- Requirement: Unique constraint.
+- Invariant: Slug active phải unique bằng database constraint; retry chỉ xử lý conflict đã được DB xác nhận.
+- Code: `app/Labs/UniqueSlug`.
+- Test: `tests/Unit/Labs/UniqueSlug`.
+

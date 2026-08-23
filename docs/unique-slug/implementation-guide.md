@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/unique-slug/exists-check-baseline`
-- Phase: `exists-check-baseline`
+- Branch: `feat/unique-slug/unique-constraint`
+- Phase: `unique-constraint`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
