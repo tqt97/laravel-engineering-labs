@@ -1,6 +1,6 @@
 # Wallet Ledger
 
-> **Domain:** Finance · **Mức độ:** Level 2 · **Phase:** `baseline` · **Lab key:** `wallet-ledger`
+> **Domain:** Finance · **Mức độ:** Level 2 · **Phase:** `invariant-safe` · **Lab key:** `wallet-ledger`
 
 ## Bài toán thực tế
 
