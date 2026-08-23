@@ -1,16 +1,16 @@
 # Đồng bộ dữ liệu API bên thứ ba
 
-> **Curriculum:** `third-party-sync` · **Phase hiện tại:** `domain-mapper` · **Branch:** `feat/third-party-sync/domain-mapper`
+> **Curriculum:** `third-party-sync` · **Phase hiện tại:** `anti-corruption-layer` · **Branch:** `feat/third-party-sync/anti-corruption-layer`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/third-party-sync/vendor-adapter`.
-- Phase tiếp theo: `feat/third-party-sync/anti-corruption-layer`.
+- Phase trước: `feat/third-party-sync/domain-mapper`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/third-party-sync/vendor-adapter..feat/third-party-sync/domain-mapper -- app tests database
+git diff feat/third-party-sync/domain-mapper..feat/third-party-sync/anti-corruption-layer -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Đồng bộ dữ liệu API bên thứ ba** không phải thuộc lòng **Adapter, Mapper, Anti-Corruption Layer**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/third-party-sync/database.md`](docs/third-party-sync/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/third-party-sync`.
+
+- Controller: `app/Http/Controllers/Labs/ThirdPartySyncDemoController.php`
+- View: `resources/views/third-party-sync/index.blade.php`
+- CSS: `resources/css/features/third-party-sync.css`
+- JavaScript: `resources/js/features/third-party-sync.js`
+- Config: `config/third-party-sync.php`
+- ENV prefix: `LAB_THIRD_PARTY_SYNC_*`
+- Database: `docs/third-party-sync/database.md`
+- Hướng dẫn triển khai: `docs/third-party-sync/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/third-party-sync/domain-mapper
+git checkout feat/third-party-sync/anti-corruption-layer
 composer install
 npm install
 cp .env.example .env

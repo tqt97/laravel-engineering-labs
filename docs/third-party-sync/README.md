@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Đồng bộ dữ liệu API bên thứ ba** không phải thuộc lòng **Adapter, Mapper, Anti-Corruption Layer**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/third-party-sync`
+- Blade: `resources/views/third-party-sync/index.blade.php`
+- CSS: `resources/css/features/third-party-sync.css`
+- JavaScript: `resources/js/features/third-party-sync.js`
+- Config: `config/third-party-sync.php`
+- ENV prefix: `LAB_THIRD_PARTY_SYNC_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`

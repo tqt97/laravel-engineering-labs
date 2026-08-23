@@ -1,0 +1,68 @@
+diff --git a/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php b/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php
+index ace0486..2f99a51 100644
+--- a/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php
++++ b/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php
+@@ -2,37 +2,34 @@
+ 
+ namespace App\Labs\ThirdPartySync;
+ 
+-interface ThirdPartySyncRule
++interface ThirdPartySyncStep
+ {
+-    public function supports(array $context): bool;
+-    public function apply(array $context): array;
++    public function name(): string;
++    public function process(array $context): array;
+ }
+ 
+-final class DefaultThirdPartySyncRule implements ThirdPartySyncRule
++final class NormalizeThirdPartySyncStep implements ThirdPartySyncStep
+ {
+-    public function supports(array $context): bool
++    public function name(): string { return 'normalize'; }
++    public function process(array $context): array
+     {
+-        return true;
+-    }
+-
+-    public function apply(array $context): array
+-    {
+-        $context['handled_by'] = self::class;
+-        $context['phase'] = 'vendor-adapter';
++        $context['normalized'] = true;
+         return $context;
+     }
+ }
+ 
+ final class ThirdPartySyncDesign
+ {
+-    public function __construct(private ThirdPartySyncRule $rule = new DefaultThirdPartySyncRule()) {}
++    /** @param list<ThirdPartySyncStep> $steps */
++    public function __construct(private array $steps = [new NormalizeThirdPartySyncStep()]) {}
+ 
+     public function execute(array $input): array
+     {
+-        if (!$this->rule->supports($input)) {
+-            throw new \DomainException('Context is not supported by the selected rule.');
++        foreach ($this->steps as $step) {
++            $input = $step->process($input);
+         }
+-        return $this->rule->apply($input);
++        $input['phase'] = 'domain-mapper';
++        return $input;
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/ThirdPartySync/ThirdPartySyncDesignTest.php b/tests/Unit/Labs/ThirdPartySync/ThirdPartySyncDesignTest.php
+index d48c3d5..ab6ef73 100644
+--- a/tests/Unit/Labs/ThirdPartySync/ThirdPartySyncDesignTest.php
++++ b/tests/Unit/Labs/ThirdPartySync/ThirdPartySyncDesignTest.php
+@@ -11,7 +11,7 @@ final class ThirdPartySyncDesignTest extends TestCase
+     {
+         $design = new ThirdPartySyncDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('vendor-adapter', $result['phase']);
++        $this->assertSame('domain-mapper', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

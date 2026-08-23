@@ -1,0 +1,107 @@
+diff --git a/app/Labs/ThirdPartySync/DomainExample.php b/app/Labs/ThirdPartySync/DomainExample.php
+new file mode 100644
+index 0000000..3731280
+--- /dev/null
++++ b/app/Labs/ThirdPartySync/DomainExample.php
+@@ -0,0 +1,6 @@
++<?php
++namespace App\Labs\ThirdPartySync;
++final readonly class CustomerProfile { public function __construct(public string $externalId,public string $name,public string $status) {} }
++interface VendorClient { public function fetch(string $id): array; }
++final class VendorCustomerMapper { public function map(array $payload): CustomerProfile { $status=match($payload['state']??'unknown'){'A'=>'active','D'=>'disabled',default=>'unknown'}; return new CustomerProfile((string)$payload['customer_code'],trim((string)$payload['display_name']),$status); } }
++final class CustomerSyncGateway { public function __construct(private VendorClient $client,private VendorCustomerMapper $mapper) {} public function sync(string $id): CustomerProfile { return $this->mapper->map($this->client->fetch($id)); } }
+diff --git a/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php b/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php
+index 2f99a51..3e1f84a 100644
+--- a/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php
++++ b/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php
+@@ -2,34 +2,42 @@
+ 
+ namespace App\Labs\ThirdPartySync;
+ 
+-interface ThirdPartySyncStep
++final readonly class ThirdPartySyncDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+ 
+-final class NormalizeThirdPartySyncStep implements ThirdPartySyncStep
++interface ThirdPartySyncPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): ThirdPartySyncDecision;
++}
++
++final class SafeThirdPartySyncPolicy implements ThirdPartySyncPolicy
++{
++    public function decide(array $context): ThirdPartySyncDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new ThirdPartySyncDecision(false, 'empty_context');
++        }
++
++        return new ThirdPartySyncDecision(true, 'anti-corruption-layer', [
++            'pattern' => 'Adapter, Mapper, Anti-Corruption Layer',
++            'feature' => 'third-party-sync',
++        ]);
+     }
+ }
+ 
+ final class ThirdPartySyncDesign
+ {
+-    /** @param list<ThirdPartySyncStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeThirdPartySyncStep()]) {}
++    public function __construct(private ThirdPartySyncPolicy $policy = new SafeThirdPartySyncPolicy()) {}
+ 
+-    public function execute(array $input): array
++    public function execute(array $input): ThirdPartySyncDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'domain-mapper';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/ThirdPartySync/DomainExampleTest.php b/tests/Unit/Labs/ThirdPartySync/DomainExampleTest.php
+new file mode 100644
+index 0000000..b93e3b5
+--- /dev/null
++++ b/tests/Unit/Labs/ThirdPartySync/DomainExampleTest.php
+@@ -0,0 +1,10 @@
++<?php
++namespace Tests\Unit\Labs\ThirdPartySync;
++use App\Labs\ThirdPartySync\CustomerProfile;
++use App\Labs\ThirdPartySync\VendorClient;
++use App\Labs\ThirdPartySync\VendorCustomerMapper;
++use App\Labs\ThirdPartySync\CustomerSyncGateway;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $m=new VendorCustomerMapper(); $c=$m->map(['customer_code'=>7,'display_name'=>' A ','state'=>'A']); $this->assertSame('active',$c->status); $this->assertSame('A',$c->name); }
++}
+diff --git a/tests/Unit/Labs/ThirdPartySync/ThirdPartySyncDesignTest.php b/tests/Unit/Labs/ThirdPartySync/ThirdPartySyncDesignTest.php
+index ab6ef73..ac78dd1 100644
+--- a/tests/Unit/Labs/ThirdPartySync/ThirdPartySyncDesignTest.php
++++ b/tests/Unit/Labs/ThirdPartySync/ThirdPartySyncDesignTest.php
+@@ -10,8 +10,9 @@ final class ThirdPartySyncDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new ThirdPartySyncDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('domain-mapper', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('anti-corruption-layer', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

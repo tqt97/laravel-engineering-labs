@@ -1,1 +1,1 @@
-.feature-third-party-sync{--feature-accent:#0f766e}.feature-third-party-sync .feature-panel{border-top:3px solid var(--feature-accent)}
+:root{--feature-accent:hsl(273 80% 65%)} .third-party-sync-hero{border-bottom:1px solid hsl(273 35% 28%);padding-bottom:24px} .third-party-sync-demo{box-shadow:0 0 0 1px hsl(273 35% 24%) inset} code{overflow-wrap:anywhere}

@@ -1,0 +1,62 @@
+diff --git a/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php b/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php
+index ec109e2..ace0486 100644
+--- a/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php
++++ b/app/Labs/ThirdPartySync/ThirdPartySyncDesign.php
+@@ -2,17 +2,37 @@
+ 
+ namespace App\Labs\ThirdPartySync;
+ 
++interface ThirdPartySyncRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultThirdPartySyncRule implements ThirdPartySyncRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'vendor-adapter';
++        return $context;
++    }
++}
++
+ final class ThirdPartySyncDesign
+ {
++    public function __construct(private ThirdPartySyncRule $rule = new DefaultThirdPartySyncRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'third-party-sync',
+-            'phase' => 'raw-api',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/ThirdPartySync/ThirdPartySyncDesignTest.php b/tests/Unit/Labs/ThirdPartySync/ThirdPartySyncDesignTest.php
+index bc545dd..d48c3d5 100644
+--- a/tests/Unit/Labs/ThirdPartySync/ThirdPartySyncDesignTest.php
++++ b/tests/Unit/Labs/ThirdPartySync/ThirdPartySyncDesignTest.php
+@@ -11,7 +11,7 @@ final class ThirdPartySyncDesignTest extends TestCase
+     {
+         $design = new ThirdPartySyncDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('raw-api', $result['phase']);
++        $this->assertSame('vendor-adapter', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
