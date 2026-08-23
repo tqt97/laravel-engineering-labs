@@ -1,6 +1,6 @@
 # Recent activity / timeline ổn định
 
-> Curriculum trung cấp · `feat/activity-timeline/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/activity-timeline/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/activity-timeline`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/activity-timeline/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/activity-timeline/invariant-safe`
+- Branch hiện tại: `feat/activity-timeline/invariant-safe`
+- Branch trước: `feat/activity-timeline/baseline`
+- Branch sau: `feat/activity-timeline/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/activity-timeline/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/activity-timeline`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/activity-timeline/baseline
+git checkout feat/activity-timeline/invariant-safe
 composer install
 npm install
 cp .env.example .env
