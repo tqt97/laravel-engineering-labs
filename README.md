@@ -1,13 +1,13 @@
 # Xuất báo cáo CSV / Excel / PDF
 
-> **Curriculum:** `report-export` · **Phase hiện tại:** `csv-baseline` · **Branch:** `feat/report-export/csv-baseline`
+> **Curriculum:** `report-export` · **Phase hiện tại:** `format-strategy` · **Branch:** `feat/report-export/format-strategy`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/report-export/format-strategy`.
+- Phase trước: `feat/report-export/csv-baseline`.
+- Phase tiếp theo: `feat/report-export/exporter-factory`.
 
 ```bash
 git diff feat/report-export/csv-baseline..feat/report-export/format-strategy -- app tests database
@@ -186,7 +186,7 @@ Mục tiêu của **Xuất báo cáo CSV / Excel / PDF** không phải thuộc l
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/report-export/csv-baseline
+git checkout feat/report-export/format-strategy
 composer install
 npm install
 cp .env.example .env

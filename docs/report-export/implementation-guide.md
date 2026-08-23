@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/report-export/csv-baseline`
-- Phase: `csv-baseline`
+- Branch: `feat/report-export/format-strategy`
+- Phase: `format-strategy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
