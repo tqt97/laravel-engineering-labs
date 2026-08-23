@@ -1,16 +1,16 @@
 # README — Booking / Concurrency
 
-> **Curriculum:** `booking` · **Phase hiện tại:** `pessimistic-lock` · **Branch:** `feat/booking/pessimistic-lock`
+> **Curriculum:** `booking` · **Phase hiện tại:** `optimistic-constraint` · **Branch:** `feat/booking/optimistic-constraint`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/booking/transaction`.
-- Phase tiếp theo: `feat/booking/optimistic-constraint`.
+- Phase trước: `feat/booking/pessimistic-lock`.
+- Phase tiếp theo: `feat/booking/contention-observability`.
 
 ```bash
-git diff feat/booking/transaction..feat/booking/pessimistic-lock -- app tests database
+git diff feat/booking/pessimistic-lock..feat/booking/optimistic-constraint -- app tests database
 ```
 
 ---
