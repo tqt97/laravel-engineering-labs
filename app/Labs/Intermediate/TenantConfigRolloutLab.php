@@ -25,9 +25,6 @@ final class TenantConfigRolloutLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $tenant=$this->str($input,'tenant_id','tenant-42');$pct=$this->int($input,'rollout_percent',25,0,100);$version=$this->str($input,'version','v2');$bucket=hexdec(substr(hash('sha256',$tenant),0,8))%100;$enabled=$bucket<$pct;$ev=[LabEvidence::row('bucket','success','Hash tenant id tạo bucket deterministic.',['tenant'=>$tenant,'bucket'=>$bucket,'rollout'=>$pct]),LabEvidence::row('select','info','Tenant luôn nhận cùng config version cho cùng rollout window.',['selected'=>$enabled?$version:'stable'])];return LabEvidence::result($enabled?'candidate':'stable',['bucket'=>$bucket,'rollout'=>$pct.'%','config'=>$enabled?$version:'stable'],$ev);
     }
 }
