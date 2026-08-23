@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Audit Log** không phải thuộc lòng **Observer, Decorator**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/audit-log`
+- Blade: `resources/views/audit-log/index.blade.php`
+- CSS: `resources/css/features/audit-log.css`
+- JavaScript: `resources/js/features/audit-log.js`
+- Config: `config/audit-log.php`
+- ENV prefix: `LAB_AUDIT_LOG_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
