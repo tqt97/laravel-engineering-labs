@@ -33,3 +33,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/approval/state-machine`
 - **Branch hiện tại:** `feat/approval/audit-trail`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 5. `escalation`
+
+- **Commit:** `feat(approval): add overdue approval escalation`
+- **Requirement/Pressure:** Workflow thực tế cần timeout/delegation/escalation.
+- **Branch trước:** `feat/approval/audit-trail`
+- **Branch hiện tại:** `feat/approval/escalation`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
