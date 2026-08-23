@@ -1,6 +1,6 @@
 # Login lockout chống brute force
 
-> Curriculum trung cấp · `feat/login-lockout/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/login-lockout/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/login-lockout`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/login-lockout/invariant-safe`
-- Branch trước: `feat/login-lockout/baseline`
-- Branch sau: `feat/login-lockout/final`
+- Branch hiện tại: `feat/login-lockout/final`
+- Branch trước: `feat/login-lockout/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/login-lockout/README.md` trên final branch.
 
