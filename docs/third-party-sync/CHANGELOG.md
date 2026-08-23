@@ -27,3 +27,17 @@ Dùng branch này để so sánh với phase trước và thảo luận vì sao 
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 3 — `third-party-sync/domain-mapper`
+
+### Requirement
+
+Map vendor DTO sang canonical model.
+
+### Decision
+
+Áp dụng **Domain Mapper** để xử lý pressure của phase này mà vẫn giữ invariant: Domain model nội bộ không phụ thuộc field name, enum hay lỗi đặc thù của vendor.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
