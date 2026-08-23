@@ -38,3 +38,8 @@ git diff feat/bulk-action/chunked-jobs..feat/bulk-action/partial-result -- app t
 ```bash
 php artisan test --filter=BulkAction
 ```
+
+## Ví dụ domain ở final phase
+
+- `BulkResult`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/BulkAction/BulkResultTest.php`.
