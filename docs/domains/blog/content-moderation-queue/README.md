@@ -1,6 +1,6 @@
 # Content Moderation Queue
 
-> **Domain:** Blog · **Mức độ:** Level 3 · **Phase:** `invariant-safe` · **Lab key:** `content-moderation-queue`
+> **Domain:** Blog · **Mức độ:** Level 3 · **Phase:** `final` · **Lab key:** `content-moderation-queue`
 
 ## Bài toán thực tế
 
