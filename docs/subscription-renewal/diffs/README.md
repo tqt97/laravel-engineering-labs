@@ -1,4 +1,4 @@
-# Diff guide — Subscription Renewal & Dunning
+# Diff guide — subscription-renewal
 
 - `01-cron-baseline-to-renewal-state.diff`: `feat/subscription-renewal/cron-baseline` → `feat/subscription-renewal/renewal-state`.
 - `02-renewal-state-to-idempotent-charge.diff`: `feat/subscription-renewal/renewal-state` → `feat/subscription-renewal/idempotent-charge`.

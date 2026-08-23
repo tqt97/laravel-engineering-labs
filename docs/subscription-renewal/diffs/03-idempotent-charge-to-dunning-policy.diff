@@ -29,6 +29,15 @@ index 0000000..9636fc3
 +        ];
 +    }
 +}
+diff --git a/app/Labs/SubscriptionRenewal/RenewalAttemptPolicy.php b/app/Labs/SubscriptionRenewal/RenewalAttemptPolicy.php
+new file mode 100644
+index 0000000..c770f06
+--- /dev/null
++++ b/app/Labs/SubscriptionRenewal/RenewalAttemptPolicy.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Labs\SubscriptionRenewal;
++final class RenewalAttemptPolicy { public function idempotencyKey(int $subscriptionId,string $period): string { return 'renewal:'.$subscriptionId.':'.$period; } public function nextRetry(int $attempt,\DateTimeImmutable $now): ?\DateTimeImmutable { $days=[1=>1,2=>3,3=>7]; return isset($days[$attempt]) ? $now->modify('+'.$days[$attempt].' days') : null; } }
 diff --git a/database/migrations/2026_08_23_100000_create_subscription_renewal_training_tables.php b/database/migrations/2026_08_23_100000_create_subscription_renewal_training_tables.php
 new file mode 100644
 index 0000000..07bb399
@@ -93,3 +102,12 @@ index 0000000..e2482b4
 +        self::assertSame('Dunning policy', $result['phase']);
 +    }
 +}
+diff --git a/tests/Unit/Labs/SubscriptionRenewal/RenewalAttemptPolicyTest.php b/tests/Unit/Labs/SubscriptionRenewal/RenewalAttemptPolicyTest.php
+new file mode 100644
+index 0000000..f81fef9
+--- /dev/null
++++ b/tests/Unit/Labs/SubscriptionRenewal/RenewalAttemptPolicyTest.php
+@@ -0,0 +1,3 @@
++<?php
++namespace Tests\Unit\Labs\SubscriptionRenewal; use App\Labs\SubscriptionRenewal\RenewalAttemptPolicy; use PHPUnit\Framework\TestCase;
++final class RenewalAttemptPolicyTest extends TestCase { public function test_period_key_is_idempotent(): void { self::assertSame('renewal:7:2026-08',(new RenewalAttemptPolicy())->idempotencyKey(7,'2026-08')); } }
