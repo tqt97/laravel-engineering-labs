@@ -181,3 +181,8 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **User Onboarding nhiều bước** không phải thuộc lòng **State, Chain of Responsibility**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/user-onboarding/database.md`](docs/user-onboarding/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
