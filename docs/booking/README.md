@@ -1,7 +1,7 @@
 # Booking
 
-Branch: `feat/booking/transaction`  
-Phase: `transaction`
+Branch: `feat/booking/pessimistic-lock`  
+Phase: `pessimistic-lock`
 
 ## Bài toán
 

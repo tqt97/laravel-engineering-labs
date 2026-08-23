@@ -1,16 +1,16 @@
 # README — Booking / Concurrency
 
-> **Curriculum:** `booking` · **Phase hiện tại:** `transaction` · **Branch:** `feat/booking/transaction`
+> **Curriculum:** `booking` · **Phase hiện tại:** `pessimistic-lock` · **Branch:** `feat/booking/pessimistic-lock`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/booking/baseline`.
-- Phase tiếp theo: `feat/booking/pessimistic-lock`.
+- Phase trước: `feat/booking/transaction`.
+- Phase tiếp theo: `feat/booking/optimistic-constraint`.
 
 ```bash
-git diff feat/booking/baseline..feat/booking/transaction -- app tests database
+git diff feat/booking/transaction..feat/booking/pessimistic-lock -- app tests database
 ```
 
 ---
@@ -276,7 +276,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/booking/transaction
+git checkout feat/booking/pessimistic-lock
 composer install
 npm install
 cp .env.example .env

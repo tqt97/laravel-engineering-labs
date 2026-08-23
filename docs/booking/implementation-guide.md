@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/booking/transaction`
-- Phase: `transaction`
+- Branch: `feat/booking/pessimistic-lock`
+- Phase: `pessimistic-lock`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

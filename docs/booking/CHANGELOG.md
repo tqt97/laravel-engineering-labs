@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/booking/baseline`
 - **Branch hiện tại:** `feat/booking/transaction`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 3. `pessimistic-lock`
+
+- **Commit:** `feat(booking): serialize competing reservations with row lock`
+- **Requirement/Pressure:** lockForUpdate bảo vệ tài nguyên nóng trong transaction ngắn.
+- **Branch trước:** `feat/booking/transaction`
+- **Branch hiện tại:** `feat/booking/pessimistic-lock`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
