@@ -1,6 +1,6 @@
-# Tenant sharding — baseline
+# Tenant sharding — invariant-safe
 
-> **Level 4** · branch `feat/tenant-sharding/baseline`
+> **Level 4** · branch `feat/tenant-sharding/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ routing, migration, operational cost
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/tenant-sharding/invariant-safe`
+- Previous: `feat/tenant-sharding/baseline`
+- Next: `feat/tenant-sharding/final`
 
 ## Chạy
 
