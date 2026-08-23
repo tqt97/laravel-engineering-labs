@@ -9,6 +9,6 @@ final class CacheInvalidationBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('cache-invalidation.index', ['title' => 'Cache Invalidation', 'branch' => 'feat/cache-invalidation/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-cache-invalidation')]);
+        return view('cache-invalidation.index', ['title' => 'Cache Invalidation', 'branch' => 'feat/cache-invalidation/final', 'phase' => 'final', 'feature' => config('lab-cache-invalidation')]);
     }
 }
