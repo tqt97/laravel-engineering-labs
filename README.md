@@ -1,6 +1,6 @@
-# Search projection — baseline
+# Search projection — invariant-safe
 
-> **Level 4** · branch `feat/search-projection/baseline`
+> **Level 4** · branch `feat/search-projection/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Outbox, projection/rebuild
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/search-projection/invariant-safe`
+- Previous: `feat/search-projection/baseline`
+- Next: `feat/search-projection/final`
 
 ## Chạy
 
