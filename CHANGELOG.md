@@ -10,6 +10,13 @@ Tất cả thay đổi đáng chú ý của Laravel Engineering Lab được ghi
 - Bổ sung 20 Everyday Laravel Pattern curricula với branch evolution, code, tests, feature README, phase notes, changelog và diff artifacts.
 - Chuẩn hóa README riêng cho 14 curriculum đã có.
 
+### Improved
+
+- Sửa root `README.md` trên toàn bộ feature branch để phản ánh đúng curriculum/phase thay vì kế thừa README tổng quan của `main`.
+- Bổ sung database contract cho toàn bộ 54 curriculum; 44 curriculum có migration minh họa, 10 curriculum giải thích rõ vì sao core flow không cần relational persistence.
+- Bổ sung 20 practical curricula về Money, Pagination, Soft Delete, Webhook, Scheduler Lock, File Deduplication, API Versioning, Zero-downtime Migration, Unique Slug, Multi-tenant, Bulk Action, Email Verification, Session/Device, Retention, Order Number, Notification Digest, Form Draft, Stock Alert, Subscription Renewal và Outbound Webhook.
+- Thêm script verify curriculum structure/PHP syntax và review roadmap cho runtime/concurrency/DB evidence.
+
 ### Documentation
 
 - Bổ sung hướng dẫn checkout, compare branch, contribution và author metadata.
