@@ -1,0 +1,15 @@
+# Changelog — Data Validation nhiều bước
+
+## Phase 1 — `validation-pipeline/validator-baseline`
+
+### Requirement
+
+Validation trong một service.
+
+### Decision
+
+Áp dụng **Validator baseline** để xử lý pressure của phase này mà vẫn giữ invariant: Dữ liệu chỉ được xử lý khi tất cả invariant bắt buộc pass; lỗi phải giữ field/rule/reason rõ.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
