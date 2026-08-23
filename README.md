@@ -38,3 +38,8 @@ git diff feat/data-retention/legal-hold..feat/data-retention/audited-purge -- ap
 ```bash
 php artisan test --filter=DataRetention
 ```
+
+## Ví dụ domain ở final phase
+
+- `RetentionPolicy`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/DataRetention/RetentionPolicyTest.php`.
