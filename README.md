@@ -1,6 +1,6 @@
-# Contact form anti-spam — invariant-safe
+# Contact form anti-spam — final
 
-> **Level 1** · branch `feat/contact-form-anti-spam/invariant-safe`
+> **Level 1** · branch `feat/contact-form-anti-spam/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ throttle, honeypot, idempotency
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/contact-form-anti-spam/baseline`
-- Next: `feat/contact-form-anti-spam/final`
+- Previous: `feat/contact-form-anti-spam/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
