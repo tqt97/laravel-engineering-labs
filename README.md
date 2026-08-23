@@ -37,3 +37,24 @@ git diff feat/zero-downtime-migration/blocking-change..feat/zero-downtime-migrat
 ```bash
 php artisan test --filter=ZeroDowntimeMigration
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/zero-downtime-migration/blocking-change
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/zero-downtime-migration`
+- Docs: `docs/zero-downtime-migration/README.md`
+- Implementation: `docs/zero-downtime-migration/implementation-guide.md`
+- Database: `docs/zero-downtime-migration/database.md`
+- Deployment: `docs/zero-downtime-migration/deployment-guide.md`
+- Review: `docs/zero-downtime-migration/review-checklist.md`
