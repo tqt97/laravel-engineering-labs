@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/stock-alert/inline-baseline`
-- Phase: `inline-baseline`
+- Branch: `feat/stock-alert/threshold-event`
+- Phase: `threshold-event`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

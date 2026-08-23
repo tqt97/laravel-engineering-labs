@@ -9,6 +9,6 @@ final class StockAlertBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('stock-alert.index', ['title' => 'Stock Alert', 'branch' => 'feat/stock-alert/inline-baseline', 'phase' => 'inline-baseline', 'feature' => config('stock-alert')]);
+        return view('stock-alert.index', ['title' => 'Stock Alert', 'branch' => 'feat/stock-alert/threshold-event', 'phase' => 'threshold-event', 'feature' => config('stock-alert')]);
     }
 }
