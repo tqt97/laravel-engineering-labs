@@ -37,3 +37,24 @@ git diff feat/webhook-ingestion/endpoint-baseline..feat/webhook-ingestion/signat
 ```bash
 php artisan test --filter=WebhookIngestion
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/webhook-ingestion/endpoint-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/webhook-ingestion`
+- Docs: `docs/webhook-ingestion/README.md`
+- Implementation: `docs/webhook-ingestion/implementation-guide.md`
+- Database: `docs/webhook-ingestion/database.md`
+- Deployment: `docs/webhook-ingestion/deployment-guide.md`
+- Review: `docs/webhook-ingestion/review-checklist.md`
