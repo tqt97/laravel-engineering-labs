@@ -1,13 +1,13 @@
 # README — External API Resilience
 
-> **Curriculum:** `external-api` · **Phase hiện tại:** `baseline` · **Branch:** `feat/external-api/baseline`
+> **Curriculum:** `external-api` · **Phase hiện tại:** `adapter` · **Branch:** `feat/external-api/adapter`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/external-api/adapter`.
+- Phase trước: `feat/external-api/baseline`.
+- Phase tiếp theo: `feat/external-api/retry-backoff`.
 
 ```bash
 git diff feat/external-api/baseline..feat/external-api/adapter -- app tests database
