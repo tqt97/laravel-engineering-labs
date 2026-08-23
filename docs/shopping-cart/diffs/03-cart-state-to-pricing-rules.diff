@@ -1,11 +1,21 @@
+diff --git a/app/Labs/ShoppingCart/DomainExample.php b/app/Labs/ShoppingCart/DomainExample.php
+new file mode 100644
+index 0000000..3258c8b
+--- /dev/null
++++ b/app/Labs/ShoppingCart/DomainExample.php
+@@ -0,0 +1,4 @@
++<?php
++namespace App\Labs\ShoppingCart;
++enum CartState:string { case OPEN='open'; case CHECKED_OUT='checked_out'; }
++final class Cart { private array $lines=[]; public function __construct(private CartState $state=CartState::OPEN) {} public function add(string $sku,int $unitPrice,int $qty): void { if($this->state!==CartState::OPEN) throw new \DomainException('cart_locked'); if($unitPrice<0||$qty<1) throw new \InvalidArgumentException(); $this->lines[]=['sku'=>$sku,'unit'=>$unitPrice,'qty'=>$qty]; } public function subtotal(): int { return array_sum(array_map(fn($l)=>$l['unit']*$l['qty'],$this->lines)); } public function checkout(): int { $this->state=CartState::CHECKED_OUT; return $this->subtotal(); } }
 diff --git a/app/Labs/ShoppingCart/ShoppingCartDesign.php b/app/Labs/ShoppingCart/ShoppingCartDesign.php
 index bed1132..831a7ac 100644
 --- a/app/Labs/ShoppingCart/ShoppingCartDesign.php
 +++ b/app/Labs/ShoppingCart/ShoppingCartDesign.php
 @@ -2,34 +2,42 @@
-
+ 
  namespace App\Labs\ShoppingCart;
-
+ 
 -interface ShoppingCartStep
 +final readonly class ShoppingCartDecision
  {
@@ -17,7 +27,7 @@ index bed1132..831a7ac 100644
 +        public array $metadata = [],
 +    ) {}
  }
-
+ 
 -final class NormalizeShoppingCartStep implements ShoppingCartStep
 +interface ShoppingCartPolicy
  {
@@ -42,13 +52,13 @@ index bed1132..831a7ac 100644
 +        ]);
      }
  }
-
+ 
  final class ShoppingCartDesign
  {
 -    /** @param list<ShoppingCartStep> $steps */
 -    public function __construct(private array $steps = [new NormalizeShoppingCartStep()]) {}
 +    public function __construct(private ShoppingCartPolicy $policy = new SafeShoppingCartPolicy()) {}
-
+ 
 -    public function execute(array $input): array
 +    public function execute(array $input): ShoppingCartDecision
      {
@@ -59,82 +69,22 @@ index bed1132..831a7ac 100644
 -        return $input;
 +        return $this->policy->decide($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/shopping-cart/CHANGELOG.md b/docs/shopping-cart/CHANGELOG.md
-index e30a4b8..3cf1c2b 100644
---- a/docs/shopping-cart/CHANGELOG.md
-+++ b/docs/shopping-cart/CHANGELOG.md
-@@ -41,3 +41,17 @@ Khóa mutation theo lifecycle.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 4 — `shopping-cart/pricing-rules`
-+
-+### Requirement
-+
-+Ghép rule deterministic và tạo pricing breakdown.
-+
-+### Decision
-+
-+Áp dụng **Pricing Rules** để xử lý pressure của phase này mà vẫn giữ invariant: Tổng tiền bằng tổng line item sau rule hợp lệ; cart đã checked-out không được mutate. Tiền dùng integer minor units.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/shopping-cart/phases/04-pricing-rules.md b/docs/shopping-cart/phases/04-pricing-rules.md
+diff --git a/tests/Unit/Labs/ShoppingCart/DomainExampleTest.php b/tests/Unit/Labs/ShoppingCart/DomainExampleTest.php
 new file mode 100644
-index 0000000..8f574b0
+index 0000000..d7e6b5e
 --- /dev/null
-+++ b/docs/shopping-cart/phases/04-pricing-rules.md
-@@ -0,0 +1,46 @@
-+# Phase 4 — Pricing Rules
-+
-+## Requirement
-+
-+Ghép rule deterministic và tạo pricing breakdown.
-+
-+## Context
-+
-+Bài toán: **Giỏ hàng**.
-+
-+Invariant xuyên suốt:
-+
-+> Tổng tiền bằng tổng line item sau rule hợp lệ; cart đã checked-out không được mutate. Tiền dùng integer minor units.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Pricing Rules**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Pricing Rules]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
++++ b/tests/Unit/Labs/ShoppingCart/DomainExampleTest.php
+@@ -0,0 +1,8 @@
++<?php
++namespace Tests\Unit\Labs\ShoppingCart;
++use App\Labs\ShoppingCart\CartState;
++use App\Labs\ShoppingCart\Cart;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $c=new Cart(); $c->add('SKU',1000,2); $this->assertSame(2000,$c->checkout()); $this->expectException(\DomainException::class); $c->add('X',100,1); }
++}
 diff --git a/tests/Unit/Labs/ShoppingCart/ShoppingCartDesignTest.php b/tests/Unit/Labs/ShoppingCart/ShoppingCartDesignTest.php
 index 2799046..1a12820 100644
 --- a/tests/Unit/Labs/ShoppingCart/ShoppingCartDesignTest.php
