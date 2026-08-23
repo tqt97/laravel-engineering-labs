@@ -1,6 +1,6 @@
-# Flash sale stock — invariant-safe
+# Flash sale stock — final
 
-> **Level 2** · branch `feat/flash-sale-stock/invariant-safe`
+> **Level 2** · branch `feat/flash-sale-stock/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ atomic update, lock, contention
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/flash-sale-stock/baseline`
-- Next: `feat/flash-sale-stock/final`
+- Previous: `feat/flash-sale-stock/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
