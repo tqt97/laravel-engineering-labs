@@ -1,6 +1,6 @@
 # Cart Price Refresh
 
-> **Domain:** Ecommerce · **Mức độ:** Level 2 · **Phase:** `baseline` · **Lab key:** `cart-price-refresh`
+> **Domain:** Ecommerce · **Mức độ:** Level 2 · **Phase:** `invariant-safe` · **Lab key:** `cart-price-refresh`
 
 ## Bài toán thực tế
 
