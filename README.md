@@ -1,16 +1,16 @@
 # README — Distributed Order / Saga
 
-> **Curriculum:** `distributed-order` · **Phase hiện tại:** `process-manager` · **Branch:** `feat/distributed-order/process-manager`
+> **Curriculum:** `distributed-order` · **Phase hiện tại:** `idempotent-messages` · **Branch:** `feat/distributed-order/idempotent-messages`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/distributed-order/compensation`.
-- Phase tiếp theo: `feat/distributed-order/idempotent-messages`.
+- Phase trước: `feat/distributed-order/process-manager`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/distributed-order/compensation..feat/distributed-order/process-manager -- app tests database
+git diff feat/distributed-order/process-manager..feat/distributed-order/idempotent-messages -- app tests database
 ```
 
 ---
