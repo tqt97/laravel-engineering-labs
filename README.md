@@ -1,6 +1,6 @@
-# Multi-tenant noisy neighbor — invariant-safe
+# Multi-tenant noisy neighbor — final
 
-> **Level 3** · branch `feat/multi-tenant-noisy-neighbor/invariant-safe`
+> **Level 3** · branch `feat/multi-tenant-noisy-neighbor/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ quota, queue/db isolation
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/multi-tenant-noisy-neighbor/baseline`
-- Next: `feat/multi-tenant-noisy-neighbor/final`
+- Previous: `feat/multi-tenant-noisy-neighbor/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
