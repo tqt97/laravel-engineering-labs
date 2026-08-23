@@ -1,6 +1,6 @@
 # Doctor Slot Booking
 
-> **Domain:** Healthcare · **Mức độ:** Level 2 · **Phase:** `invariant-safe` · **Lab key:** `doctor-slot-booking`
+> **Domain:** Healthcare · **Mức độ:** Level 2 · **Phase:** `final` · **Lab key:** `doctor-slot-booking`
 
 ## Bài toán thực tế
 
