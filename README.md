@@ -1,6 +1,6 @@
-# API token scopes — baseline
+# API token scopes — invariant-safe
 
-> **Level 2** · branch `feat/api-token-scopes/baseline`
+> **Level 2** · branch `feat/api-token-scopes/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ capability/policy, rotation
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/api-token-scopes/invariant-safe`
+- Previous: `feat/api-token-scopes/baseline`
+- Next: `feat/api-token-scopes/final`
 
 ## Chạy
 
