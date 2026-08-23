@@ -1,6 +1,6 @@
 # Course Enrollment Capacity
 
-> **Domain:** Education · **Mức độ:** Level 1 · **Phase:** `baseline` · **Lab key:** `course-enrollment`
+> **Domain:** Education · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `course-enrollment`
 
 ## Bài toán thực tế
 
