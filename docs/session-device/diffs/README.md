@@ -1,4 +1,4 @@
-# Diff guide — Quản lý Session & Thiết bị đăng nhập
+# Diff guide — session-device
 
 - `01-session-baseline-to-device-registry.diff`: `feat/session-device/session-baseline` → `feat/session-device/device-registry`.
 - `02-device-registry-to-targeted-revoke.diff`: `feat/session-device/device-registry` → `feat/session-device/targeted-revoke`.
