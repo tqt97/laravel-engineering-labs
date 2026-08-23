@@ -277,3 +277,24 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 
 - Thiết kế persistence: [`docs/pricing/database.md`](docs/pricing/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/pricing`.
+
+- Controller: `app/Http/Controllers/Labs/PricingDemoController.php`
+- View: `resources/views/pricing/index.blade.php`
+- CSS: `resources/css/features/pricing.css`
+- JavaScript: `resources/js/features/pricing.js`
+- Config: `config/pricing.php`
+- ENV prefix: `LAB_PRICING_*`
+- Database: `docs/pricing/database.md`
+- Hướng dẫn triển khai: `docs/pricing/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```

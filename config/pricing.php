@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'enabled' => (bool) env('LAB_PRICING_ENABLED', true),
+    'enabled' => filter_var(env('LAB_PRICING_ENABLED', true), FILTER_VALIDATE_BOOL),
     'demo_mode' => env('LAB_PRICING_DEMO_MODE', 'safe'),
     'timeout_seconds' => (int) env('LAB_PRICING_TIMEOUT', 5),
     'title' => 'README — Pricing Engine',
