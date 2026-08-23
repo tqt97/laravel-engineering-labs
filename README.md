@@ -43,3 +43,24 @@ php artisan test --filter=WebhookIngestion
 
 - `WebhookSignature`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/WebhookIngestion/WebhookSignatureTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/webhook-ingestion`.
+
+- Controller: `app/Http/Controllers/Labs/WebhookIngestionDemoController.php`
+- View: `resources/views/webhook-ingestion/index.blade.php`
+- CSS: `resources/css/features/webhook-ingestion.css`
+- JavaScript: `resources/js/features/webhook-ingestion.js`
+- Config: `config/webhook-ingestion.php`
+- ENV prefix: `LAB_WEBHOOK_INGESTION_*`
+- Database: `docs/webhook-ingestion/database.md`
+- Hướng dẫn triển khai: `docs/webhook-ingestion/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
