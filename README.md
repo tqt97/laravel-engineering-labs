@@ -1,16 +1,16 @@
 # Giỏ hàng
 
-> **Curriculum:** `shopping-cart` · **Phase hiện tại:** `cart-state` · **Branch:** `feat/shopping-cart/cart-state`
+> **Curriculum:** `shopping-cart` · **Phase hiện tại:** `pricing-rules` · **Branch:** `feat/shopping-cart/pricing-rules`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/shopping-cart/pricing-strategy`.
-- Phase tiếp theo: `feat/shopping-cart/pricing-rules`.
+- Phase trước: `feat/shopping-cart/cart-state`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/shopping-cart/pricing-strategy..feat/shopping-cart/cart-state -- app tests database
+git diff feat/shopping-cart/cart-state..feat/shopping-cart/pricing-rules -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Giỏ hàng** không phải thuộc lòng **Strategy, State, Pricing Rules**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/shopping-cart/database.md`](docs/shopping-cart/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/shopping-cart`.
+
+- Controller: `app/Http/Controllers/Labs/ShoppingCartDemoController.php`
+- View: `resources/views/shopping-cart/index.blade.php`
+- CSS: `resources/css/features/shopping-cart.css`
+- JavaScript: `resources/js/features/shopping-cart.js`
+- Config: `config/shopping-cart.php`
+- ENV prefix: `LAB_SHOPPING_CART_*`
+- Database: `docs/shopping-cart/database.md`
+- Hướng dẫn triển khai: `docs/shopping-cart/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/shopping-cart/cart-state
+git checkout feat/shopping-cart/pricing-rules
 composer install
 npm install
 cp .env.example .env
