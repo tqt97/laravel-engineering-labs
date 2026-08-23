@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/audit-log/inline-baseline`
-- Phase: `inline-baseline`
+- Branch: `feat/audit-log/domain-observer`
+- Phase: `domain-observer`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

@@ -1,13 +1,13 @@
 # Audit Log
 
-> **Curriculum:** `audit-log` · **Phase hiện tại:** `inline-baseline` · **Branch:** `feat/audit-log/inline-baseline`
+> **Curriculum:** `audit-log` · **Phase hiện tại:** `domain-observer` · **Branch:** `feat/audit-log/domain-observer`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/audit-log/domain-observer`.
+- Phase trước: `feat/audit-log/inline-baseline`.
+- Phase tiếp theo: `feat/audit-log/service-decorator`.
 
 ```bash
 git diff feat/audit-log/inline-baseline..feat/audit-log/domain-observer -- app tests database
@@ -186,7 +186,7 @@ Mục tiêu của **Audit Log** không phải thuộc lòng **Observer, Decorato
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/audit-log/inline-baseline
+git checkout feat/audit-log/domain-observer
 composer install
 npm install
 cp .env.example .env
