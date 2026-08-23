@@ -1,6 +1,6 @@
 # Grade Publication
 
-> **Domain:** Education · **Mức độ:** Level 3 · **Phase:** `baseline` · **Lab key:** `grade-publication`
+> **Domain:** Education · **Mức độ:** Level 3 · **Phase:** `invariant-safe` · **Lab key:** `grade-publication`
 
 ## Bài toán thực tế
 
