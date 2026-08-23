@@ -9,6 +9,6 @@ final class BulkDeleteUndoBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('bulk-delete-undo.index', ['title' => 'Bulk Delete Undo', 'branch' => 'feat/bulk-delete-undo/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-bulk-delete-undo')]);
+        return view('bulk-delete-undo.index', ['title' => 'Bulk Delete Undo', 'branch' => 'feat/bulk-delete-undo/final', 'phase' => 'final', 'feature' => config('lab-bulk-delete-undo')]);
     }
 }
