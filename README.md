@@ -1,6 +1,6 @@
 # CSV export bảo vệ dữ liệu nhạy cảm
 
-> Curriculum trung cấp · `feat/sensitive-export/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/sensitive-export/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/sensitive-export`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/sensitive-export/invariant-safe`
-- Branch trước: `feat/sensitive-export/baseline`
-- Branch sau: `feat/sensitive-export/final`
+- Branch hiện tại: `feat/sensitive-export/final`
+- Branch trước: `feat/sensitive-export/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/sensitive-export/README.md` trên final branch.
 
