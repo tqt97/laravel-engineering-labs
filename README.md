@@ -1,16 +1,16 @@
 # Phân quyền tài liệu
 
-> **Curriculum:** `document-access` · **Phase hiện tại:** `access-policy` · **Branch:** `feat/document-access/access-policy`
+> **Curriculum:** `document-access` · **Phase hiện tại:** `access-specifications` · **Branch:** `feat/document-access/access-specifications`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/document-access/role-baseline`.
-- Phase tiếp theo: `feat/document-access/access-specifications`.
+- Phase trước: `feat/document-access/access-policy`.
+- Phase tiếp theo: `feat/document-access/decision-chain`.
 
 ```bash
-git diff feat/document-access/role-baseline..feat/document-access/access-policy -- app tests database
+git diff feat/document-access/access-policy..feat/document-access/access-specifications -- app tests database
 ```
 
 ---
@@ -186,7 +186,7 @@ Mục tiêu của **Phân quyền tài liệu** không phải thuộc lòng **Po
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/document-access/access-policy
+git checkout feat/document-access/access-specifications
 composer install
 npm install
 cp .env.example .env

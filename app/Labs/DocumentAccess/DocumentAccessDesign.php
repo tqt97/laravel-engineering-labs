@@ -2,37 +2,34 @@
 
 namespace App\Labs\DocumentAccess;
 
-interface DocumentAccessRule
+interface DocumentAccessStep
 {
-    public function supports(array $context): bool;
-    public function apply(array $context): array;
+    public function name(): string;
+    public function process(array $context): array;
 }
 
-final class DefaultDocumentAccessRule implements DocumentAccessRule
+final class NormalizeDocumentAccessStep implements DocumentAccessStep
 {
-    public function supports(array $context): bool
+    public function name(): string { return 'normalize'; }
+    public function process(array $context): array
     {
-        return true;
-    }
-
-    public function apply(array $context): array
-    {
-        $context['handled_by'] = self::class;
-        $context['phase'] = 'access-policy';
+        $context['normalized'] = true;
         return $context;
     }
 }
 
 final class DocumentAccessDesign
 {
-    public function __construct(private DocumentAccessRule $rule = new DefaultDocumentAccessRule()) {}
+    /** @param list<DocumentAccessStep> $steps */
+    public function __construct(private array $steps = [new NormalizeDocumentAccessStep()]) {}
 
     public function execute(array $input): array
     {
-        if (!$this->rule->supports($input)) {
-            throw new \DomainException('Context is not supported by the selected rule.');
+        foreach ($this->steps as $step) {
+            $input = $step->process($input);
         }
-        return $this->rule->apply($input);
+        $input['phase'] = 'access-specifications';
+        return $input;
     }
 
     public function invariant(): string

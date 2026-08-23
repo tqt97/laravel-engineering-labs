@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/document-access/access-policy`
-- Phase: `access-policy`
+- Branch: `feat/document-access/access-specifications`
+- Phase: `access-specifications`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
