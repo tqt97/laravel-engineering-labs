@@ -26,3 +26,10 @@ Tất cả thay đổi đáng chú ý của Laravel Engineering Lab được ghi
 
 - Bổ sung 20 curriculum thực tế: money-value-object, pagination, soft-delete-lifecycle, webhook-ingestion, scheduler-coordination, file-deduplication, api-versioning, zero-downtime-migration, unique-slug, multi-tenant, bulk-action, email-verification, session-device, data-retention, order-number, notification-digest, form-draft, stock-alert, subscription-renewal, outbound-webhook.
 - Chuẩn hóa README riêng, database contract và code-only diff guide cho từng curriculum mới.
+
+## 2026-08-23 — Full-stack curriculum hardening
+
+- Bổ sung chuẩn full-stack cho 54 final curriculum: route/controller/config/env/Blade/CSS/JavaScript/test/implementation guide.
+- Mỗi final branch có UI demo riêng dưới `/labs/<feature>` và asset Vite riêng.
+- Bổ sung `scripts/verify-full-stack-surfaces.sh` để kiểm tra completeness xuyên toàn repo.
+- Siết boundary: business truth ở server/domain, secret không được expose sang Blade/JS, database invariant phải được document rõ.

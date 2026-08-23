@@ -219,3 +219,34 @@ Repo được xây dựng với mục tiêu tạo một không gian học kỹ t
 ## License
 
 MIT.
+
+## Full-stack Training Surface
+
+Từ vòng nâng cấp full-stack, **final branch của mỗi curriculum** có một trang demo Blade riêng, CSS/JavaScript riêng, config/env riêng và implementation guide riêng. Mục tiêu là để người học có thể theo một feature xuyên suốt từ UI đến domain/database thay vì chỉ đọc backend class.
+
+Sau khi checkout final branch:
+
+```bash
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+npm run dev
+php artisan serve
+```
+
+Sau đó mở URL được ghi trong `docs/<feature>/implementation-guide.md`, ví dụ:
+
+```text
+/labs/shipping-fee
+/labs/payment
+/labs/booking
+```
+
+Chuẩn bắt buộc cho mọi curriculum được mô tả tại [`docs/full-stack-feature-standard.md`](docs/full-stack-feature-standard.md).
+
+Kiểm tra completeness của toàn bộ final curriculum:
+
+```bash
+bash scripts/verify-full-stack-surfaces.sh
+```
