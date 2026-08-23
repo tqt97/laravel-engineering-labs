@@ -3,9 +3,9 @@ index 63f709a..ebf15ea 100644
 --- a/app/Labs/PlanRateLimit/PlanRateLimitDesign.php
 +++ b/app/Labs/PlanRateLimit/PlanRateLimitDesign.php
 @@ -2,37 +2,34 @@
-
+ 
  namespace App\Labs\PlanRateLimit;
-
+ 
 -interface PlanRateLimitRule
 +interface PlanRateLimitStep
  {
@@ -14,7 +14,7 @@ index 63f709a..ebf15ea 100644
 +    public function name(): string;
 +    public function process(array $context): array;
  }
-
+ 
 -final class DefaultPlanRateLimitRule implements PlanRateLimitRule
 +final class NormalizePlanRateLimitStep implements PlanRateLimitStep
  {
@@ -33,13 +33,13 @@ index 63f709a..ebf15ea 100644
          return $context;
      }
  }
-
+ 
  final class PlanRateLimitDesign
  {
 -    public function __construct(private PlanRateLimitRule $rule = new DefaultPlanRateLimitRule()) {}
 +    /** @param list<PlanRateLimitStep> $steps */
 +    public function __construct(private array $steps = [new NormalizePlanRateLimitStep()]) {}
-
+ 
      public function execute(array $input): array
      {
 -        if (!$this->rule->supports($input)) {
@@ -51,82 +51,8 @@ index 63f709a..ebf15ea 100644
 +        $input['phase'] = 'limiter-strategy';
 +        return $input;
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/plan-rate-limit/CHANGELOG.md b/docs/plan-rate-limit/CHANGELOG.md
-index 1088b0d..4983212 100644
---- a/docs/plan-rate-limit/CHANGELOG.md
-+++ b/docs/plan-rate-limit/CHANGELOG.md
-@@ -27,3 +27,17 @@ Resolve quota theo plan.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 3 — `plan-rate-limit/limiter-strategy`
-+
-+### Requirement
-+
-+Tách fixed/sliding/token semantics.
-+
-+### Decision
-+
-+Áp dụng **Limiter Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: Một actor không được vượt quota của window; quyết định limit phải nhất quán giữa nhiều application instance.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/plan-rate-limit/phases/03-limiter-strategy.md b/docs/plan-rate-limit/phases/03-limiter-strategy.md
-new file mode 100644
-index 0000000..584f7ae
---- /dev/null
-+++ b/docs/plan-rate-limit/phases/03-limiter-strategy.md
-@@ -0,0 +1,46 @@
-+# Phase 3 — Limiter Strategy
-+
-+## Requirement
-+
-+Tách fixed/sliding/token semantics.
-+
-+## Context
-+
-+Bài toán: **Rate Limit theo gói user**.
-+
-+Invariant xuyên suốt:
-+
-+> Một actor không được vượt quota của window; quyết định limit phải nhất quán giữa nhiều application instance.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Limiter Strategy**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Limiter Strategy]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
 diff --git a/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php b/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php
 index 26ac839..6bc4169 100644
 --- a/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php
