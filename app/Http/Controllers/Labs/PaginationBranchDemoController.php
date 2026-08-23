@@ -9,6 +9,6 @@ final class PaginationBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('pagination.index', ['title' => 'Pagination', 'branch' => 'feat/pagination/cursor-pagination', 'phase' => 'cursor-pagination', 'feature' => config('pagination')]);
+        return view('pagination.index', ['title' => 'Pagination', 'branch' => 'feat/pagination/stable-order', 'phase' => 'stable-order', 'feature' => config('pagination')]);
     }
 }

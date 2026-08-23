@@ -1,6 +1,6 @@
 # Pagination ổn định cho dữ liệu lớn
 
-> **Curriculum:** `pagination` · **Phase:** `Cursor pagination` · **Branch:** `feat/pagination/cursor-pagination`
+> **Curriculum:** `pagination` · **Phase:** `Stable ordering` · **Branch:** `feat/pagination/stable-order`
 
 README này chỉ mô tả bài toán **Pagination ổn định cho dữ liệu lớn**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ OFFSET lớn chậm và dữ liệu thay đổi làm duplicate/missing item gi�
 
 ## Điều hướng
 
-- Phase trước: `feat/pagination/offset-baseline`.
-- Phase tiếp theo: `feat/pagination/stable-order`.
+- Phase trước: `feat/pagination/cursor-pagination`.
+- Phase tiếp theo: `feat/pagination/index-aware-query`.
 
 ## Tài liệu
 
@@ -29,7 +29,7 @@ OFFSET lớn chậm và dữ liệu thay đổi làm duplicate/missing item gi�
 ## Diff
 
 ```bash
-git diff feat/pagination/offset-baseline..feat/pagination/cursor-pagination -- app tests database
+git diff feat/pagination/cursor-pagination..feat/pagination/stable-order -- app tests database
 ```
 
 ## Test
@@ -42,7 +42,7 @@ php artisan test --filter=Pagination
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/pagination/cursor-pagination
+git checkout feat/pagination/stable-order
 composer install
 npm install
 cp .env.example .env
