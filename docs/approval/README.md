@@ -1,7 +1,7 @@
 # Approval
 
-Branch: `feat/approval/baseline`  
-Phase: `baseline`
+Branch: `feat/approval/approval-chain`  
+Phase: `approval-chain`
 
 ## Bài toán
 

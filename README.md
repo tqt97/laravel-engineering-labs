@@ -1,13 +1,13 @@
 # README — Approval Workflow
 
-> **Curriculum:** `approval` · **Phase hiện tại:** `baseline` · **Branch:** `feat/approval/baseline`
+> **Curriculum:** `approval` · **Phase hiện tại:** `approval-chain` · **Branch:** `feat/approval/approval-chain`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/approval/approval-chain`.
+- Phase trước: `feat/approval/baseline`.
+- Phase tiếp theo: `feat/approval/state-machine`.
 
 ```bash
 git diff feat/approval/baseline..feat/approval/approval-chain -- app tests database
@@ -277,7 +277,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/approval/baseline
+git checkout feat/approval/approval-chain
 composer install
 npm install
 cp .env.example .env

@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/approval/baseline`
-- Phase: `baseline`
+- Branch: `feat/approval/approval-chain`
+- Phase: `approval-chain`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
