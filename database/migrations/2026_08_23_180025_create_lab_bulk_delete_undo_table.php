@@ -7,19 +7,21 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_bulk_delete_undo', function (Blueprint $table): void {
+        Schema::create('lab_delete_batches', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
+            $table->uuid('batch_key')->unique();
+            $table->unsignedBigInteger('actor_id')->nullable()->index();
             $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->string('undo_token_hash',64)->unique();
+            $table->unsignedInteger('item_count');
+            $table->timestamp('undo_expires_at')->index();
+            $table->timestamp('restored_at')->nullable();
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_bulk_delete_undo');
+        Schema::dropIfExists('lab_delete_batches');
     }
 };
