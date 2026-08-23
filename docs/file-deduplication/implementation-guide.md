@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/file-deduplication/upload-baseline`
-- Phase: `upload-baseline`
+- Branch: `feat/file-deduplication/content-hash`
+- Phase: `content-hash`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
