@@ -1,7 +1,7 @@
 # Job Cancellation
 
-Branch: `feat/job-cancellation/baseline`  
-Phase: `baseline`
+Branch: `feat/job-cancellation/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
