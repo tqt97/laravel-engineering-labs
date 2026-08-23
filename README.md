@@ -1,6 +1,6 @@
-# UUIDv7/Snowflake IDs — baseline
+# UUIDv7/Snowflake IDs — invariant-safe
 
-> **Level 4** · branch `feat/uuidv7-snowflake-ids/baseline`
+> **Level 4** · branch `feat/uuidv7-snowflake-ids/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ ordering, uniqueness, DB index
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/uuidv7-snowflake-ids/invariant-safe`
+- Previous: `feat/uuidv7-snowflake-ids/baseline`
+- Next: `feat/uuidv7-snowflake-ids/final`
 
 ## Chạy
 
