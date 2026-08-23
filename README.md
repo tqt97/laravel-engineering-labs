@@ -186,3 +186,24 @@ Mục tiêu của **Giỏ hàng** không phải thuộc lòng **Strategy, State,
 
 - Thiết kế persistence: [`docs/shopping-cart/database.md`](docs/shopping-cart/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/shopping-cart`.
+
+- Controller: `app/Http/Controllers/Labs/ShoppingCartDemoController.php`
+- View: `resources/views/shopping-cart/index.blade.php`
+- CSS: `resources/css/features/shopping-cart.css`
+- JavaScript: `resources/js/features/shopping-cart.js`
+- Config: `config/shopping-cart.php`
+- ENV prefix: `LAB_SHOPPING_CART_*`
+- Database: `docs/shopping-cart/database.md`
+- Hướng dẫn triển khai: `docs/shopping-cart/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
