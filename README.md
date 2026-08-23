@@ -1,6 +1,6 @@
-# Secret rotation platform — baseline
+# Secret rotation platform — invariant-safe
 
-> **Level 4** · branch `feat/secret-rotation-platform/baseline`
+> **Level 4** · branch `feat/secret-rotation-platform/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ versioning, distribution
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/secret-rotation-platform/invariant-safe`
+- Previous: `feat/secret-rotation-platform/baseline`
+- Next: `feat/secret-rotation-platform/final`
 
 ## Chạy
 
