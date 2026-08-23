@@ -3,9 +3,9 @@ index 4b9b354..820515b 100644
 --- a/app/Labs/AuditLog/AuditLogDesign.php
 +++ b/app/Labs/AuditLog/AuditLogDesign.php
 @@ -2,34 +2,42 @@
-
+ 
  namespace App\Labs\AuditLog;
-
+ 
 -interface AuditLogStep
 +final readonly class AuditLogDecision
  {
@@ -17,7 +17,7 @@ index 4b9b354..820515b 100644
 +        public array $metadata = [],
 +    ) {}
  }
-
+ 
 -final class NormalizeAuditLogStep implements AuditLogStep
 +interface AuditLogPolicy
  {
@@ -42,13 +42,13 @@ index 4b9b354..820515b 100644
 +        ]);
      }
  }
-
+ 
  final class AuditLogDesign
  {
 -    /** @param list<AuditLogStep> $steps */
 -    public function __construct(private array $steps = [new NormalizeAuditLogStep()]) {}
 +    public function __construct(private AuditLogPolicy $policy = new SafeAuditLogPolicy()) {}
-
+ 
 -    public function execute(array $input): array
 +    public function execute(array $input): AuditLogDecision
      {
@@ -59,82 +59,20 @@ index 4b9b354..820515b 100644
 -        return $input;
 +        return $this->policy->decide($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/audit-log/CHANGELOG.md b/docs/audit-log/CHANGELOG.md
-index 11d6680..3d0f465 100644
---- a/docs/audit-log/CHANGELOG.md
-+++ b/docs/audit-log/CHANGELOG.md
-@@ -41,3 +41,17 @@ Bao command/service cần audit.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 4 — `audit-log/correlation-context`
-+
-+### Requirement
-+
-+Chuẩn hóa actor/correlation/reason metadata.
-+
-+### Decision
-+
-+Áp dụng **Correlation Context** để xử lý pressure của phase này mà vẫn giữ invariant: Audit event phải bất biến về actor/action/subject/time/context và không được thay đổi business result.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/audit-log/phases/04-correlation-context.md b/docs/audit-log/phases/04-correlation-context.md
+diff --git a/app/Labs/AuditLog/DomainExample.php b/app/Labs/AuditLog/DomainExample.php
 new file mode 100644
-index 0000000..d39c72f
+index 0000000..39eb201
 --- /dev/null
-+++ b/docs/audit-log/phases/04-correlation-context.md
-@@ -0,0 +1,46 @@
-+# Phase 4 — Correlation Context
-+
-+## Requirement
-+
-+Chuẩn hóa actor/correlation/reason metadata.
-+
-+## Context
-+
-+Bài toán: **Audit Log**.
-+
-+Invariant xuyên suốt:
-+
-+> Audit event phải bất biến về actor/action/subject/time/context và không được thay đổi business result.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Correlation Context**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Correlation Context]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
++++ b/app/Labs/AuditLog/DomainExample.php
+@@ -0,0 +1,6 @@
++<?php
++namespace App\Labs\AuditLog;
++final readonly class AuditEvent { public function __construct(public string $actor,public string $action,public string $subject,public string $correlationId,public array $metadata=[]) {} }
++interface AuditSink { public function append(AuditEvent $event): void; }
++final class MemoryAuditSink implements AuditSink { public array $events=[]; public function append(AuditEvent $event): void {$this->events[]=$event;} }
++final class AuditedCommand { public function __construct(private AuditSink $sink) {} public function execute(string $actor,string $subject,string $correlationId): string { $result='updated'; $this->sink->append(new AuditEvent($actor,'document.updated',$subject,$correlationId)); return $result; } }
 diff --git a/tests/Unit/Labs/AuditLog/AuditLogDesignTest.php b/tests/Unit/Labs/AuditLog/AuditLogDesignTest.php
 index 2620317..5618618 100644
 --- a/tests/Unit/Labs/AuditLog/AuditLogDesignTest.php
@@ -151,3 +89,19 @@ index 2620317..5618618 100644
          $this->assertNotSame('', $design->invariant());
      }
  }
+diff --git a/tests/Unit/Labs/AuditLog/DomainExampleTest.php b/tests/Unit/Labs/AuditLog/DomainExampleTest.php
+new file mode 100644
+index 0000000..ae17d83
+--- /dev/null
++++ b/tests/Unit/Labs/AuditLog/DomainExampleTest.php
+@@ -0,0 +1,10 @@
++<?php
++namespace Tests\Unit\Labs\AuditLog;
++use App\Labs\AuditLog\AuditEvent;
++use App\Labs\AuditLog\AuditSink;
++use App\Labs\AuditLog\MemoryAuditSink;
++use App\Labs\AuditLog\AuditedCommand;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $s=new MemoryAuditSink(); (new AuditedCommand($s))->execute('u1','doc1','corr-1'); $this->assertSame('corr-1',$s->events[0]->correlationId); }
++}

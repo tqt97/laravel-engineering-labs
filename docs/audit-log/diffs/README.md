@@ -1,6 +1,6 @@
-# Patch artifacts — Audit Log
+# Patch artifacts — audit-log
 
-Các file `.diff` được generate trực tiếp bằng `git diff` giữa hai branch liên tiếp.
+Patch chỉ chứa thay đổi **code + test** (`app/`, `tests/`) giữa hai branch liên tiếp để tránh self-reference từ chính file tài liệu.
 
 - `01-inline-baseline-to-domain-observer.diff`: `feat/audit-log/inline-baseline` → `feat/audit-log/domain-observer`
 - `02-domain-observer-to-service-decorator.diff`: `feat/audit-log/domain-observer` → `feat/audit-log/service-decorator`
