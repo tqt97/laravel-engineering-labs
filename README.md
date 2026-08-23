@@ -1,6 +1,6 @@
 # Bulk delete có undo window
 
-> Curriculum trung cấp · `feat/bulk-delete-undo/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/bulk-delete-undo/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/bulk-delete-undo`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/bulk-delete-undo/invariant-safe`
-- Branch trước: `feat/bulk-delete-undo/baseline`
-- Branch sau: `feat/bulk-delete-undo/final`
+- Branch hiện tại: `feat/bulk-delete-undo/final`
+- Branch trước: `feat/bulk-delete-undo/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/bulk-delete-undo/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/bulk-delete-undo`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/bulk-delete-undo/invariant-safe
+git checkout feat/bulk-delete-undo/final
 composer install
 npm install
 cp .env.example .env
