@@ -1,6 +1,6 @@
 # Notification Digest & Batching
 
-> **Curriculum:** `notification-digest` · **Phase:** `Window policy` · **Branch:** `feat/notification-digest/window-policy`
+> **Curriculum:** `notification-digest` · **Phase:** `Idempotent batch` · **Branch:** `feat/notification-digest/idempotent-batch`
 
 README này chỉ mô tả bài toán **Notification Digest & Batching**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,18 +18,19 @@ Gửi từng email cho mọi event gây spam; digest phải gom đúng window v�
 
 ## Điều hướng
 
-- Phase trước: `feat/notification-digest/digest-collector`.
-- Phase tiếp theo: `feat/notification-digest/idempotent-batch`.
+- Phase trước: `feat/notification-digest/window-policy`.
+- Đây là phase cuối hiện tại.
 
 ## Tài liệu
 
 - Full feature guide: [`docs/notification-digest/README.md`](docs/notification-digest/README.md).
 - Changelog: [`docs/notification-digest/CHANGELOG.md`](docs/notification-digest/CHANGELOG.md).
+- Database: [`docs/notification-digest/database.md`](docs/notification-digest/database.md)
 
 ## Diff
 
 ```bash
-git diff feat/notification-digest/digest-collector..feat/notification-digest/window-policy -- app tests database
+git diff feat/notification-digest/window-policy..feat/notification-digest/idempotent-batch -- app tests database
 ```
 
 ## Test
