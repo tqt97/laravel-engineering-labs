@@ -1,6 +1,6 @@
 # Playback Progress
 
-> **Domain:** Media · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `playback-progress`
+> **Domain:** Media · **Mức độ:** Level 1 · **Phase:** `final` · **Lab key:** `playback-progress`
 
 ## Bài toán thực tế
 
