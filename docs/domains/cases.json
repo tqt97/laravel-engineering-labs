@@ -1,0 +1,338 @@
+[
+  {
+    "domain": "ecommerce",
+    "slug": "product-variant-stock",
+    "title": "Product Variant Stock",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "ecommerce",
+    "slug": "product-price-history",
+    "title": "Product Price History",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "ecommerce",
+    "slug": "cart-price-refresh",
+    "title": "Cart Price Refresh",
+    "level": 2,
+    "persistent": true
+  },
+  {
+    "domain": "ecommerce",
+    "slug": "order-split-fulfillment",
+    "title": "Order Split Fulfillment",
+    "level": 3,
+    "persistent": true
+  },
+  {
+    "domain": "blog",
+    "slug": "post-revision-history",
+    "title": "Post Revision History",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "blog",
+    "slug": "comment-threading",
+    "title": "Comment Threading",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "blog",
+    "slug": "scheduled-publishing",
+    "title": "Scheduled Publishing",
+    "level": 2,
+    "persistent": true
+  },
+  {
+    "domain": "blog",
+    "slug": "content-moderation-queue",
+    "title": "Content Moderation Queue",
+    "level": 3,
+    "persistent": true
+  },
+  {
+    "domain": "realtime",
+    "slug": "presence-room",
+    "title": "Realtime Presence Room",
+    "level": 1,
+    "persistent": false
+  },
+  {
+    "domain": "realtime",
+    "slug": "typing-indicator",
+    "title": "Typing Indicator",
+    "level": 1,
+    "persistent": false
+  },
+  {
+    "domain": "realtime",
+    "slug": "chat-message-delivery",
+    "title": "Chat Message Delivery",
+    "level": 2,
+    "persistent": true
+  },
+  {
+    "domain": "realtime",
+    "slug": "collaborative-edit-conflict",
+    "title": "Collaborative Edit Conflict",
+    "level": 3,
+    "persistent": true
+  },
+  {
+    "domain": "sportsbook",
+    "slug": "bet-slip-validation",
+    "title": "Bet Slip Validation",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "sportsbook",
+    "slug": "odds-snapshot",
+    "title": "Odds Snapshot",
+    "level": 2,
+    "persistent": true
+  },
+  {
+    "domain": "sportsbook",
+    "slug": "settlement-ledger",
+    "title": "Settlement Ledger",
+    "level": 3,
+    "persistent": true
+  },
+  {
+    "domain": "sportsbook",
+    "slug": "live-event-feed-ordering",
+    "title": "Live Event Feed Ordering",
+    "level": 4,
+    "persistent": true
+  },
+  {
+    "domain": "saas",
+    "slug": "subscription-seat-limit",
+    "title": "Subscription Seat Limit",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "saas",
+    "slug": "tenant-invitation",
+    "title": "Tenant Invitation",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "saas",
+    "slug": "plan-change-proration",
+    "title": "Plan Change Proration",
+    "level": 2,
+    "persistent": true
+  },
+  {
+    "domain": "saas",
+    "slug": "usage-metering",
+    "title": "Usage Metering",
+    "level": 3,
+    "persistent": true
+  },
+  {
+    "domain": "marketplace",
+    "slug": "seller-product-approval",
+    "title": "Seller Product Approval",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "marketplace",
+    "slug": "commission-calculation",
+    "title": "Marketplace Commission",
+    "level": 2,
+    "persistent": true
+  },
+  {
+    "domain": "marketplace",
+    "slug": "escrow-release",
+    "title": "Escrow Release",
+    "level": 3,
+    "persistent": true
+  },
+  {
+    "domain": "marketplace",
+    "slug": "seller-payout-batch",
+    "title": "Seller Payout Batch",
+    "level": 4,
+    "persistent": true
+  },
+  {
+    "domain": "logistics",
+    "slug": "shipment-status",
+    "title": "Shipment Status Timeline",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "logistics",
+    "slug": "delivery-slot-capacity",
+    "title": "Delivery Slot Capacity",
+    "level": 2,
+    "persistent": true
+  },
+  {
+    "domain": "logistics",
+    "slug": "route-stop-sequencing",
+    "title": "Route Stop Sequencing",
+    "level": 3,
+    "persistent": true
+  },
+  {
+    "domain": "logistics",
+    "slug": "proof-of-delivery",
+    "title": "Proof Of Delivery",
+    "level": 2,
+    "persistent": true
+  },
+  {
+    "domain": "healthcare",
+    "slug": "appointment-reminder",
+    "title": "Appointment Reminder",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "healthcare",
+    "slug": "doctor-slot-booking",
+    "title": "Doctor Slot Booking",
+    "level": 2,
+    "persistent": true
+  },
+  {
+    "domain": "healthcare",
+    "slug": "patient-consent",
+    "title": "Patient Consent Version",
+    "level": 2,
+    "persistent": true
+  },
+  {
+    "domain": "healthcare",
+    "slug": "medical-record-access-audit",
+    "title": "Medical Record Access Audit",
+    "level": 3,
+    "persistent": true
+  },
+  {
+    "domain": "education",
+    "slug": "course-enrollment",
+    "title": "Course Enrollment Capacity",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "education",
+    "slug": "quiz-attempt",
+    "title": "Quiz Attempt State",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "education",
+    "slug": "assignment-deadline",
+    "title": "Assignment Deadline",
+    "level": 2,
+    "persistent": true
+  },
+  {
+    "domain": "education",
+    "slug": "grade-publication",
+    "title": "Grade Publication",
+    "level": 3,
+    "persistent": true
+  },
+  {
+    "domain": "social",
+    "slug": "follow-relationship",
+    "title": "Follow Relationship",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "social",
+    "slug": "reaction-counter",
+    "title": "Reaction Counter",
+    "level": 2,
+    "persistent": true
+  },
+  {
+    "domain": "social",
+    "slug": "feed-fanout",
+    "title": "Social Feed Fanout",
+    "level": 3,
+    "persistent": true
+  },
+  {
+    "domain": "social",
+    "slug": "content-report-moderation",
+    "title": "Content Report Moderation",
+    "level": 2,
+    "persistent": true
+  },
+  {
+    "domain": "finance",
+    "slug": "expense-approval",
+    "title": "Expense Approval",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "finance",
+    "slug": "wallet-ledger",
+    "title": "Wallet Ledger",
+    "level": 2,
+    "persistent": true
+  },
+  {
+    "domain": "finance",
+    "slug": "bank-statement-reconciliation",
+    "title": "Bank Reconciliation",
+    "level": 3,
+    "persistent": true
+  },
+  {
+    "domain": "finance",
+    "slug": "monthly-closing",
+    "title": "Monthly Accounting Close",
+    "level": 4,
+    "persistent": true
+  },
+  {
+    "domain": "media",
+    "slug": "video-processing-pipeline",
+    "title": "Video Processing Pipeline",
+    "level": 2,
+    "persistent": true
+  },
+  {
+    "domain": "media",
+    "slug": "media-entitlement",
+    "title": "Media Entitlement",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "media",
+    "slug": "playback-progress",
+    "title": "Playback Progress",
+    "level": 1,
+    "persistent": true
+  },
+  {
+    "domain": "media",
+    "slug": "live-stream-session",
+    "title": "Live Stream Session",
+    "level": 3,
+    "persistent": true
+  }
+]

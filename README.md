@@ -11,11 +11,11 @@ Nếu repo hữu ích cho việc học hoặc training team, hãy **Star**, mở
 
 ## Trạng thái repository
 
-- **166 curriculum**.
-- **576 feature branches** + `main` (**577 branches** tổng cộng).
-- **132 final curriculum** có feature-owned relational migration.
-- **34 final curriculum** chủ đích stateless/cache/external-policy ở core flow.
-- Toàn bộ 576 feature branch có README, config/env, Vite, route, view, CSS/JS, tests, feature docs, implementation/database/deployment guide và changelog.
+- **214 curriculum**.
+- **720 feature branches** + `main` (**721 branches** tổng cộng).
+- **178 final curriculum** có feature-owned relational migration.
+- **36 final curriculum** chủ đích stateless/cache/external-policy ở core flow.
+- Toàn bộ 720 feature branch có README, config/env, Vite, route, view, CSS/JS, tests, feature docs, implementation/database/deployment guide và changelog.
 - Branch có relational schema có Factory/Seeder fixture; branch không sở hữu DB phải giải thích rõ storage boundary thay vì tạo table giả.
 - `main` là **Integrated Lab Portal** có shared layout, theme, mobile navigation, evidence renderer và feature auto-loader.
 
@@ -83,7 +83,13 @@ git checkout feat/coupon-concurrency/final
 
 Branch trước không bị “backport” giải pháp của branch sau. Runtime/docs surface được chuẩn hóa, nhưng domain abstraction và database constraint vẫn xuất hiện đúng phase.
 
-## Learning map — 166 curriculum
+## Domain Case Studies — 48 bài mới
+
+Repo bổ sung một learning map theo **lĩnh vực sản phẩm** để developer có thể chọn case gần với công việc: E-commerce, Blog/CMS, Realtime, Sportsbook, SaaS, Marketplace, Logistics, Healthcare, Education, Social, Finance và Media. Mỗi domain có case Level 1 → 4, không học pattern tách rời khỏi business invariant.
+
+Xem danh sách đầy đủ tại [`docs/domains/README.md`](docs/domains/README.md).
+
+## Learning map — 214 curriculum
 
 ### A. Everyday Laravel Patterns — 20 bài
 

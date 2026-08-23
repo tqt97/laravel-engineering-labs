@@ -62,6 +62,7 @@ final class DatabaseSeeder extends Seeder
             FailureStockItemRecordSeeder::class,
             FailureIdempotencyReceiptRecordSeeder::class,
             RoadmapLevelSeeder::class,
+            DomainCaseSeeder::class,
         ]);
     }
 }

@@ -98,3 +98,7 @@ Một database section đạt yêu cầu khi trả lời được:
 - Seeder tổng: `Database\Seeders\RoadmapLevelSeeder`.
 
 Mỗi case có quyết định chi tiết tại `docs/levels/level-<n>/<feature>/database.md`.
+
+## Domain Case Expansion
+
+48 domain case mới bổ sung **46 curriculum có relational persistence** và **2 curriculum ephemeral/stateless** (`presence-room`, `typing-indicator`). Schema trong lab là schema huấn luyện tối thiểu; tài liệu từng feature ghi rõ constraint/index và production boundary cần nâng cấp theo invariant domain.

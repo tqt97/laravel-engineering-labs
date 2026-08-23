@@ -82,3 +82,19 @@ Tất cả thay đổi đáng chú ý của Laravel Engineering Lab được ghi
 - Thêm config/ENV/test/run guide/database guide/changelog/diff patches cho từng case.
 - Harden database contract theo domain cho các case persistence: reservation, appointment, upload chunk, import staging, email change, coupon redemption, webhook inbox, idempotency, optimistic edit, outbox, reconciliation, inventory transfer và các case liên quan.
 - Bổ sung `docs/intermediate/merge-contract.md` và `scripts/verify-intermediate-labs.sh` để feature final merge-safe với portal.
+
+## Domain expansion — 48 case studies
+- Thêm 12 domain phổ biến, mỗi domain 4 case từ cơ bản đến kiến trúc/reliability.
+- Mỗi case có executable lab, UI, config/env, test, docs và database decision.
+
+## Domain expansion — 48 case studies
+- Thêm 12 domain phổ biến, mỗi domain 4 case từ cơ bản đến kiến trúc/reliability.
+- Mỗi case có executable lab, UI, config/env, test, docs và database decision.
+
+## Domain expansion — 48 case studies
+- Thêm 12 domain phổ biến, mỗi domain 4 case từ cơ bản đến kiến trúc/reliability.
+- Mỗi case có executable lab, UI, config/env, test, docs và database decision.
+
+## Domain expansion — 48 case studies
+- Thêm 12 domain phổ biến, mỗi domain 4 case từ cơ bản đến kiến trúc/reliability.
+- Mỗi case có executable lab, UI, config/env, test, docs và database decision.

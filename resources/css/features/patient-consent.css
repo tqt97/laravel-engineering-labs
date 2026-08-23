@@ -1,0 +1,2 @@
+[data-feature-extension="patient-consent"] { border-inline-start: 3px solid var(--lab-accent, currentColor); }
+[data-feature-extension="patient-consent"] b { font-weight: 650; }

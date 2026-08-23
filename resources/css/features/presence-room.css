@@ -1,0 +1,2 @@
+[data-feature-extension="presence-room"] { border-inline-start: 3px solid var(--lab-accent, currentColor); }
+[data-feature-extension="presence-room"] b { font-weight: 650; }
