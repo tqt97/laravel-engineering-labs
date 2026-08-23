@@ -11,7 +11,7 @@ final class ReportExportDesignTest extends TestCase
     {
         $design = new ReportExportDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('format-strategy', $result['phase']);
+        $this->assertSame('exporter-factory', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }

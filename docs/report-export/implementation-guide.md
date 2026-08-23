@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/report-export/format-strategy`
-- Phase: `format-strategy`
+- Branch: `feat/report-export/exporter-factory`
+- Phase: `exporter-factory`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

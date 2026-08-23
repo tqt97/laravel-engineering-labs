@@ -1,6 +1,6 @@
 # Review checklist — Report Export
 
-- [ ] README đúng phase `format-strategy`, không leak solution phase sau.
+- [ ] README đúng phase `exporter-factory`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.
