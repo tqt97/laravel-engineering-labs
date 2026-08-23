@@ -38,3 +38,8 @@ git diff feat/stock-alert/debounce-state..feat/stock-alert/recovery-reset -- app
 ```bash
 php artisan test --filter=StockAlert
 ```
+
+## Ví dụ domain ở final phase
+
+- `LowStockState`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/StockAlert/LowStockStateTest.php`.
