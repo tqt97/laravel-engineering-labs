@@ -1,6 +1,6 @@
 # Live Event Feed Ordering
 
-> **Domain:** Sportsbook · **Mức độ:** Level 4 · **Phase:** `baseline` · **Lab key:** `live-event-feed-ordering`
+> **Domain:** Sportsbook · **Mức độ:** Level 4 · **Phase:** `invariant-safe` · **Lab key:** `live-event-feed-ordering`
 
 ## Bài toán thực tế
 
