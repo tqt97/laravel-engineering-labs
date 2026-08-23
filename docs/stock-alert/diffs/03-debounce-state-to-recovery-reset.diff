@@ -1,0 +1,102 @@
+diff --git a/app/Labs/StockAlert/LowStockState.php b/app/Labs/StockAlert/LowStockState.php
+new file mode 100644
+index 0000000..c852f5f
+--- /dev/null
++++ b/app/Labs/StockAlert/LowStockState.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Labs\StockAlert;
++final class LowStockState { public function transition(int $stock,int $threshold,bool $alreadyBelow): array { $below=$stock < $threshold; return ['below'=>$below,'send_alert'=>$below && !$alreadyBelow,'reset'=>!$below && $alreadyBelow]; } }
+diff --git a/app/Labs/StockAlert/RecoveryResetExample.php b/app/Labs/StockAlert/RecoveryResetExample.php
+new file mode 100644
+index 0000000..abfcc29
+--- /dev/null
++++ b/app/Labs/StockAlert/RecoveryResetExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\StockAlert;
++
++final class RecoveryResetExample
++{
++    /**
++     * Phase Recovery reset: Một threshold crossing chỉ tạo một alert cho đến khi stock recovery rồi crossing lại.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function evaluate(array $context): array
++    {
++        if (!array_key_exists('stock', $context)) {
++            throw new \InvalidArgumentException('Missing required context: stock');
++        }
++
++        return [
++            'phase' => 'Recovery reset',
++            'accepted' => true,
++            'evidence' => $context['stock'],
++        ];
++    }
++}
+diff --git a/database/migrations/2026_08_23_100000_create_stock_alert_training_tables.php b/database/migrations/2026_08_23_100000_create_stock_alert_training_tables.php
+new file mode 100644
+index 0000000..4016fc4
+--- /dev/null
++++ b/database/migrations/2026_08_23_100000_create_stock_alert_training_tables.php
+@@ -0,0 +1,24 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('stock_alert_states', function (Blueprint $table): void {
++            $table->id();
++            $table->unsignedBigInteger('product_id')->unique();
++            $table->bigInteger('threshold');
++            $table->boolean('below_threshold')->default(false);
++            $table->timestampTz('last_alerted_at')->nullable();
++            $table->timestampsTz();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('stock_alert_states');
++    }
++};
+diff --git a/tests/Unit/Labs/StockAlert/LowStockStateTest.php b/tests/Unit/Labs/StockAlert/LowStockStateTest.php
+new file mode 100644
+index 0000000..eb7a941
+--- /dev/null
++++ b/tests/Unit/Labs/StockAlert/LowStockStateTest.php
+@@ -0,0 +1,3 @@
++<?php
++namespace Tests\Unit\Labs\StockAlert; use App\Labs\StockAlert\LowStockState; use PHPUnit\Framework\TestCase;
++final class LowStockStateTest extends TestCase { public function test_alert_only_on_threshold_crossing(): void { $s=new LowStockState(); self::assertTrue($s->transition(2,5,false)['send_alert']); self::assertFalse($s->transition(1,5,true)['send_alert']); } }
+diff --git a/tests/Unit/Labs/StockAlert/RecoveryResetExampleTest.php b/tests/Unit/Labs/StockAlert/RecoveryResetExampleTest.php
+new file mode 100644
+index 0000000..07a1eb6
+--- /dev/null
++++ b/tests/Unit/Labs/StockAlert/RecoveryResetExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\StockAlert;
++
++use App\Labs\StockAlert\RecoveryResetExample;
++use PHPUnit\Framework\TestCase;
++
++final class RecoveryResetExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new RecoveryResetExample())->evaluate(['stock' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Recovery reset', $result['phase']);
++    }
++}

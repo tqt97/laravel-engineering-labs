@@ -1,2 +1,3 @@
-const root=document.querySelector('[data-feature="stock-alert"]');
-if(root){root.querySelector('[data-feature-run]')?.addEventListener('click',()=>{const out=root.querySelector('[data-feature-result]');if(out)out.textContent=JSON.stringify({feature:'stock-alert',phase:'debounce-state',note:'UI chỉ xác minh wiring; invariant được chứng minh bằng backend tests và database/runtime evidence.'},null,2);});}
+const button=document.querySelector('[data-feature-run]');
+const result=document.querySelector('[data-feature-result]');
+if(button&&result){button.addEventListener('click',()=>{const steps=['Nhận input cho Low-stock Alert chống spam','Áp dụng: Observer, Debounce, Idempotency','Kiểm tra invariant','Trả canonical result + evidence'];result.textContent=steps.map((s,i)=>`${i+1}. ${s}`).join('\n');});}

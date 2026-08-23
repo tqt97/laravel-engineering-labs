@@ -1,6 +1,6 @@
 # Low-stock Alert chống spam
 
-> **Curriculum:** `stock-alert` · **Phase:** `Debounce state` · **Branch:** `feat/stock-alert/debounce-state`
+> **Curriculum:** `stock-alert` · **Phase:** `Recovery reset` · **Branch:** `feat/stock-alert/recovery-reset`
 
 README này chỉ mô tả bài toán **Low-stock Alert chống spam**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,18 +18,19 @@ Mỗi lần stock thay đổi dưới threshold đều gửi alert làm spam hà
 
 ## Điều hướng
 
-- Phase trước: `feat/stock-alert/threshold-event`.
-- Phase tiếp theo: `feat/stock-alert/recovery-reset`.
+- Phase trước: `feat/stock-alert/debounce-state`.
+- Đây là phase cuối hiện tại.
 
 ## Tài liệu
 
 - Full feature guide: [`docs/stock-alert/README.md`](docs/stock-alert/README.md).
 - Changelog: [`docs/stock-alert/CHANGELOG.md`](docs/stock-alert/CHANGELOG.md).
+- Database: [`docs/stock-alert/database.md`](docs/stock-alert/database.md)
 
 ## Diff
 
 ```bash
-git diff feat/stock-alert/threshold-event..feat/stock-alert/debounce-state -- app tests database
+git diff feat/stock-alert/debounce-state..feat/stock-alert/recovery-reset -- app tests database
 ```
 
 ## Test
@@ -38,11 +39,37 @@ git diff feat/stock-alert/threshold-event..feat/stock-alert/debounce-state -- ap
 php artisan test --filter=StockAlert
 ```
 
+## Ví dụ domain ở final phase
+
+- `LowStockState`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/StockAlert/LowStockStateTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/stock-alert`.
+
+- Controller: `app/Http/Controllers/Labs/StockAlertDemoController.php`
+- View: `resources/views/stock-alert/index.blade.php`
+- CSS: `resources/css/features/stock-alert.css`
+- JavaScript: `resources/js/features/stock-alert.js`
+- Config: `config/stock-alert.php`
+- ENV prefix: `LAB_STOCK_ALERT_*`
+- Database: `docs/stock-alert/database.md`
+- Hướng dẫn triển khai: `docs/stock-alert/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/stock-alert/debounce-state
+git checkout feat/stock-alert/recovery-reset
 composer install
 npm install
 cp .env.example .env
