@@ -87,3 +87,14 @@ git diff feat/unique-slug/exists-check-baseline..feat/unique-slug/unique-constra
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/unique-slug`
+- Blade: `resources/views/unique-slug/index.blade.php`
+- CSS: `resources/css/features/unique-slug.css`
+- JavaScript: `resources/js/features/unique-slug.js`
+- Config: `config/unique-slug.php`
+- ENV prefix: `LAB_UNIQUE_SLUG_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`

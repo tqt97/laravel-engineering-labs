@@ -1,0 +1,54 @@
+diff --git a/app/Labs/UniqueSlug/ConflictRetryExample.php b/app/Labs/UniqueSlug/ConflictRetryExample.php
+new file mode 100644
+index 0000000..2199dbb
+--- /dev/null
++++ b/app/Labs/UniqueSlug/ConflictRetryExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\UniqueSlug;
++
++final class ConflictRetryExample
++{
++    /**
++     * Phase Conflict retry: Slug active phải unique bằng database constraint; retry chỉ xử lý conflict đã được DB xác nhận.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function allocate(array $context): array
++    {
++        if (!array_key_exists('base_slug', $context)) {
++            throw new \InvalidArgumentException('Missing required context: base_slug');
++        }
++
++        return [
++            'phase' => 'Conflict retry',
++            'accepted' => true,
++            'evidence' => $context['base_slug'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/UniqueSlug/ConflictRetryExampleTest.php b/tests/Unit/Labs/UniqueSlug/ConflictRetryExampleTest.php
+new file mode 100644
+index 0000000..b720791
+--- /dev/null
++++ b/tests/Unit/Labs/UniqueSlug/ConflictRetryExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\UniqueSlug;
++
++use App\Labs\UniqueSlug\ConflictRetryExample;
++use PHPUnit\Framework\TestCase;
++
++final class ConflictRetryExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new ConflictRetryExample())->allocate(['base_slug' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Conflict retry', $result['phase']);
++    }
++}

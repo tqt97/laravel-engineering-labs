@@ -21,3 +21,16 @@
 - Code: `app/Labs/UniqueSlug`.
 - Test: `tests/Unit/Labs/UniqueSlug`.
 
+## Phase 4 — `feat/unique-slug/deterministic-suffix`
+
+- Requirement: Deterministic suffix.
+- Invariant: Slug active phải unique bằng database constraint; retry chỉ xử lý conflict đã được DB xác nhận.
+- Code: `app/Labs/UniqueSlug`.
+- Test: `tests/Unit/Labs/UniqueSlug`.
+
+
+
+## Unreleased — Full-stack demo surface
+
+- Bổ sung Blade view, CSS/JS riêng, controller/route, config/env và feature page test.
+- Bổ sung implementation guide từ cấu trúc đến lưu ý production.

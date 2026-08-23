@@ -1,2 +1,2 @@
 document.documentElement.classList.add('js');
-document.addEventListener('keydown',event=>{if(event.key==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName??'')){const target=document.querySelector('[data-lab-focus]');if(target){event.preventDefault();target.focus();}}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){const el=document.querySelector('[data-lab-focus]');if(el){e.preventDefault();el.focus();}}});

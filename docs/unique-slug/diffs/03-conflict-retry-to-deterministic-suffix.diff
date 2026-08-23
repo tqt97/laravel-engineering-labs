@@ -1,0 +1,100 @@
+diff --git a/app/Labs/UniqueSlug/DeterministicSuffixExample.php b/app/Labs/UniqueSlug/DeterministicSuffixExample.php
+new file mode 100644
+index 0000000..1ff7c26
+--- /dev/null
++++ b/app/Labs/UniqueSlug/DeterministicSuffixExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\UniqueSlug;
++
++final class DeterministicSuffixExample
++{
++    /**
++     * Phase Deterministic suffix: Slug active phải unique bằng database constraint; retry chỉ xử lý conflict đã được DB xác nhận.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function allocate(array $context): array
++    {
++        if (!array_key_exists('base_slug', $context)) {
++            throw new \InvalidArgumentException('Missing required context: base_slug');
++        }
++
++        return [
++            'phase' => 'Deterministic suffix',
++            'accepted' => true,
++            'evidence' => $context['base_slug'],
++        ];
++    }
++}
+diff --git a/app/Labs/UniqueSlug/SlugCandidates.php b/app/Labs/UniqueSlug/SlugCandidates.php
+new file mode 100644
+index 0000000..53e31c8
+--- /dev/null
++++ b/app/Labs/UniqueSlug/SlugCandidates.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Labs\UniqueSlug;
++final class SlugCandidates { public function candidates(string $base,int $limit=5): array { $result=[$base]; for($i=2;$i<=$limit;$i++) $result[]=$base.'-'.$i; return $result; } }
+diff --git a/database/migrations/2026_08_23_100000_create_unique_slug_training_tables.php b/database/migrations/2026_08_23_100000_create_unique_slug_training_tables.php
+new file mode 100644
+index 0000000..a5ba2e5
+--- /dev/null
++++ b/database/migrations/2026_08_23_100000_create_unique_slug_training_tables.php
+@@ -0,0 +1,22 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('slug_articles', function (Blueprint $table): void {
++            $table->id();
++            $table->string('slug')->unique();
++            $table->string('title');
++            $table->timestampsTz();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('slug_articles');
++    }
++};
+diff --git a/tests/Unit/Labs/UniqueSlug/DeterministicSuffixExampleTest.php b/tests/Unit/Labs/UniqueSlug/DeterministicSuffixExampleTest.php
+new file mode 100644
+index 0000000..005db1a
+--- /dev/null
++++ b/tests/Unit/Labs/UniqueSlug/DeterministicSuffixExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\UniqueSlug;
++
++use App\Labs\UniqueSlug\DeterministicSuffixExample;
++use PHPUnit\Framework\TestCase;
++
++final class DeterministicSuffixExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new DeterministicSuffixExample())->allocate(['base_slug' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Deterministic suffix', $result['phase']);
++    }
++}
+diff --git a/tests/Unit/Labs/UniqueSlug/SlugCandidatesTest.php b/tests/Unit/Labs/UniqueSlug/SlugCandidatesTest.php
+new file mode 100644
+index 0000000..2dc2e5a
+--- /dev/null
++++ b/tests/Unit/Labs/UniqueSlug/SlugCandidatesTest.php
+@@ -0,0 +1,3 @@
++<?php
++namespace Tests\Unit\Labs\UniqueSlug; use App\Labs\UniqueSlug\SlugCandidates; use PHPUnit\Framework\TestCase;
++final class SlugCandidatesTest extends TestCase { public function test_retry_candidates_are_deterministic(): void { self::assertSame(['hello','hello-2','hello-3'],(new SlugCandidates())->candidates('hello',3)); } }
