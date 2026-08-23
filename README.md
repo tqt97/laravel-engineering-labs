@@ -1,6 +1,6 @@
-# Trace propagation — baseline
+# Trace propagation — invariant-safe
 
-> **Level 4** · branch `feat/trace-propagation/baseline`
+> **Level 4** · branch `feat/trace-propagation/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ correlation/trace context
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/trace-propagation/invariant-safe`
+- Previous: `feat/trace-propagation/baseline`
+- Next: `feat/trace-propagation/final`
 
 ## Chạy
 
