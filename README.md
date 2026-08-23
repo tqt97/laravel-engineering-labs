@@ -1,6 +1,6 @@
-# Comment moderation — invariant-safe
+# Comment moderation — final
 
-> **Level 2** · branch `feat/comment-moderation/invariant-safe`
+> **Level 2** · branch `feat/comment-moderation/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ State, Policy, audit
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/comment-moderation/baseline`
-- Next: `feat/comment-moderation/final`
+- Previous: `feat/comment-moderation/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
