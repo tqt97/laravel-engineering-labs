@@ -1,29 +1,92 @@
+diff --git a/app/Labs/OrderWorkflow/CancelOrder.php b/app/Labs/OrderWorkflow/CancelOrder.php
+index d1ecbb5..a85c9fb 100644
+--- a/app/Labs/OrderWorkflow/CancelOrder.php
++++ b/app/Labs/OrderWorkflow/CancelOrder.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\OrderWorkflow;
+-
+-final class CancelOrder { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final readonly class CancelOrder { public function __construct(public string $orderId, public string $reason) {} }
+diff --git a/app/Labs/OrderWorkflow/ConfirmOrder.php b/app/Labs/OrderWorkflow/ConfirmOrder.php
+index c638e94..b70ad53 100644
+--- a/app/Labs/OrderWorkflow/ConfirmOrder.php
++++ b/app/Labs/OrderWorkflow/ConfirmOrder.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\OrderWorkflow;
+-
+-final class ConfirmOrder { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final readonly class ConfirmOrder { public function __construct(public string $orderId) {} }
 diff --git a/app/Labs/OrderWorkflow/OrderEvent.php b/app/Labs/OrderWorkflow/OrderEvent.php
 new file mode 100644
-index 0000000..a01b238
+index 0000000..ebf7528
 --- /dev/null
 +++ b/app/Labs/OrderWorkflow/OrderEvent.php
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,4 @@
 +<?php
-+
 +declare(strict_types=1);
-+
 +namespace App\Labs\OrderWorkflow;
-+
-+final class OrderEvent { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final readonly class OrderEvent { public function __construct(public string $orderId, public string $name, public array $metadata=[]) {} }
+diff --git a/app/Labs/OrderWorkflow/OrderStateMachine.php b/app/Labs/OrderWorkflow/OrderStateMachine.php
+index 55a2756..799fc11 100644
+--- a/app/Labs/OrderWorkflow/OrderStateMachine.php
++++ b/app/Labs/OrderWorkflow/OrderStateMachine.php
+@@ -1,7 +1,15 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\OrderWorkflow;
+-
+-final class OrderStateMachine { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final class OrderStateMachine {
++ public function transition(OrderStatus $from, OrderStatus $to): OrderStatus {
++  $allowed=match($from){
++   OrderStatus::DRAFT=>[OrderStatus::CONFIRMED,OrderStatus::CANCELLED],
++   OrderStatus::CONFIRMED=>[OrderStatus::FULFILLING,OrderStatus::CANCELLED],
++   OrderStatus::FULFILLING=>[OrderStatus::COMPLETED],
++   default=>[],
++  };
++  if(!in_array($to,$allowed,true)) throw new \DomainException("Invalid order transition {$from->value} -> {$to->value}");
++  return $to;
++ }
++}
+diff --git a/app/Labs/OrderWorkflow/OrderStatus.php b/app/Labs/OrderWorkflow/OrderStatus.php
+index a1c75e4..f5d0dc4 100644
+--- a/app/Labs/OrderWorkflow/OrderStatus.php
++++ b/app/Labs/OrderWorkflow/OrderStatus.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\OrderWorkflow;
+-
+-enum OrderStatus: string { case PENDING='pending'; case ACTIVE='active'; case COMPLETED='completed'; case FAILED='failed'; }
++enum OrderStatus: string { case DRAFT='draft'; case CONFIRMED='confirmed'; case FULFILLING='fulfilling'; case COMPLETED='completed'; case CANCELLED='cancelled'; }
 diff --git a/app/Labs/OrderWorkflow/OrderWorkflowOrchestrator.php b/app/Labs/OrderWorkflow/OrderWorkflowOrchestrator.php
 new file mode 100644
-index 0000000..1e6566b
+index 0000000..6911b14
 --- /dev/null
 +++ b/app/Labs/OrderWorkflow/OrderWorkflowOrchestrator.php
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,10 @@
 +<?php
-+
 +declare(strict_types=1);
-+
 +namespace App\Labs\OrderWorkflow;
-+
-+final class OrderWorkflowOrchestrator { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final class OrderWorkflowOrchestrator {
++ public function __construct(private OrderStateMachine $states) {}
++ public function confirm(string $orderId, OrderStatus $current): array {
++  $next=$this->states->transition($current,OrderStatus::CONFIRMED);
++  return [$next,new OrderEvent($orderId,'order.confirmed')];
++ }
++}
 diff --git a/docs/changelog/order-workflow.md b/docs/changelog/order-workflow.md
 index 10df833..a0f1336 100644
 --- a/docs/changelog/order-workflow.md
@@ -112,6 +175,20 @@ index 0000000..b8f1199
 +- Runtime Laravel/PHPUnit: cần Composer dependencies.
 +- Git ancestry: tất cả phase phải tuyến tính từ `main`.
 +- Review trọng tâm: invariant, transaction boundary, async semantics, retry/idempotency và evidence.
+diff --git a/tests/Unit/Labs/OrderWorkflow/InvariantTest.php b/tests/Unit/Labs/OrderWorkflow/InvariantTest.php
+new file mode 100644
+index 0000000..bd47dcb
+--- /dev/null
++++ b/tests/Unit/Labs/OrderWorkflow/InvariantTest.php
+@@ -0,0 +1,8 @@
++<?php
++declare(strict_types=1);
++namespace Tests\Unit\Labs\OrderWorkflow;
++use App\Labs\OrderWorkflow\{OrderStateMachine,OrderStatus};
++use PHPUnit\Framework\TestCase;
++final class InvariantTest extends TestCase {
++ public function test_completed_order_cannot_return_to_draft(): void { $this->expectException(\DomainException::class); (new OrderStateMachine())->transition(OrderStatus::COMPLETED,OrderStatus::DRAFT); }
++}
 diff --git a/tests/Unit/Labs/OrderWorkflow/Phase5Test.php b/tests/Unit/Labs/OrderWorkflow/Phase5Test.php
 new file mode 100644
 index 0000000..f096c1a
