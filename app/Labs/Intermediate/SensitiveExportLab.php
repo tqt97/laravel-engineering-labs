@@ -24,9 +24,6 @@ final class SensitiveExportLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $role=$this->str($input,'role','support');$rows=$this->int($input,'rows',100,1,100000);$columns=['id','name','email','phone','salary'];$allowed=match($role){'admin'=>$columns,'manager'=>['id','name','email','phone'],'support'=>['id','name','email'],default=>['id','name']};$masked=array_values(array_diff($columns,$allowed));$ev=[LabEvidence::row('projection','success','Server-side projection theo role, không gửi cột cấm xuống browser.',['role'=>$role,'columns'=>$allowed]),LabEvidence::row('audit','info','Export event ghi actor, filter và projection policy.',['rows'=>$rows,'masked'=>$masked])];return LabEvidence::result('exportable',['rows'=>$rows,'visible_columns'=>count($allowed),'masked_columns'=>count($masked)],$ev);
     }
 }
