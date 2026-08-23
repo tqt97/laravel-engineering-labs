@@ -1,0 +1,62 @@
+diff --git a/app/Labs/ReportExport/ReportExportDesign.php b/app/Labs/ReportExport/ReportExportDesign.php
+index 8ea5d32..9c7af7d 100644
+--- a/app/Labs/ReportExport/ReportExportDesign.php
++++ b/app/Labs/ReportExport/ReportExportDesign.php
+@@ -2,17 +2,37 @@
+ 
+ namespace App\Labs\ReportExport;
+ 
++interface ReportExportRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultReportExportRule implements ReportExportRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'format-strategy';
++        return $context;
++    }
++}
++
+ final class ReportExportDesign
+ {
++    public function __construct(private ReportExportRule $rule = new DefaultReportExportRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'report-export',
+-            'phase' => 'csv-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/ReportExport/ReportExportDesignTest.php b/tests/Unit/Labs/ReportExport/ReportExportDesignTest.php
+index e352733..e439038 100644
+--- a/tests/Unit/Labs/ReportExport/ReportExportDesignTest.php
++++ b/tests/Unit/Labs/ReportExport/ReportExportDesignTest.php
+@@ -11,7 +11,7 @@ final class ReportExportDesignTest extends TestCase
+     {
+         $design = new ReportExportDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('csv-baseline', $result['phase']);
++        $this->assertSame('format-strategy', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

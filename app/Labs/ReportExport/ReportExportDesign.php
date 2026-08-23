@@ -2,34 +2,42 @@
 
 namespace App\Labs\ReportExport;
 
-interface ReportExportStep
+final readonly class ReportExportDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeReportExportStep implements ReportExportStep
+interface ReportExportPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): ReportExportDecision;
+}
+
+final class SafeReportExportPolicy implements ReportExportPolicy
+{
+    public function decide(array $context): ReportExportDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new ReportExportDecision(false, 'empty_context');
+        }
+
+        return new ReportExportDecision(true, 'template-method', [
+            'pattern' => 'Strategy, Factory, Template Method',
+            'feature' => 'report-export',
+        ]);
     }
 }
 
 final class ReportExportDesign
 {
-    /** @param list<ReportExportStep> $steps */
-    public function __construct(private array $steps = [new NormalizeReportExportStep()]) {}
+    public function __construct(private ReportExportPolicy $policy = new SafeReportExportPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): ReportExportDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'exporter-factory';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string

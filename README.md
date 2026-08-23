@@ -1,16 +1,16 @@
 # Xuất báo cáo CSV / Excel / PDF
 
-> **Curriculum:** `report-export` · **Phase hiện tại:** `exporter-factory` · **Branch:** `feat/report-export/exporter-factory`
+> **Curriculum:** `report-export` · **Phase hiện tại:** `template-method` · **Branch:** `feat/report-export/template-method`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/report-export/format-strategy`.
-- Phase tiếp theo: `feat/report-export/template-method`.
+- Phase trước: `feat/report-export/exporter-factory`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/report-export/format-strategy..feat/report-export/exporter-factory -- app tests database
+git diff feat/report-export/exporter-factory..feat/report-export/template-method -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Xuất báo cáo CSV / Excel / PDF** không phải thuộc lòng **Strategy, Factory, Template Method**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/report-export/database.md`](docs/report-export/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/report-export`.
+
+- Controller: `app/Http/Controllers/Labs/ReportExportDemoController.php`
+- View: `resources/views/report-export/index.blade.php`
+- CSS: `resources/css/features/report-export.css`
+- JavaScript: `resources/js/features/report-export.js`
+- Config: `config/report-export.php`
+- ENV prefix: `LAB_REPORT_EXPORT_*`
+- Database: `docs/report-export/database.md`
+- Hướng dẫn triển khai: `docs/report-export/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/report-export/exporter-factory
+git checkout feat/report-export/template-method
 composer install
 npm install
 cp .env.example .env
