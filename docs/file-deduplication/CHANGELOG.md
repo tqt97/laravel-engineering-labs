@@ -21,3 +21,10 @@
 - Code: `app/Labs/FileDeduplication`.
 - Test: `tests/Unit/Labs/FileDeduplication`.
 
+## Phase 4 — `feat/file-deduplication/reference-counting`
+
+- Requirement: Reference counting.
+- Invariant: Một content hash đại diện một blob vật lý; xóa reference cuối mới được xóa blob.
+- Code: `app/Labs/FileDeduplication`.
+- Test: `tests/Unit/Labs/FileDeduplication`.
+

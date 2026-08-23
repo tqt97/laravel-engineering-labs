@@ -1,6 +1,6 @@
 # File Deduplication & Content Addressing
 
-> **Curriculum:** `file-deduplication` · **Phase:** `Content-addressed storage` · **Branch:** `feat/file-deduplication/content-addressed-storage`
+> **Curriculum:** `file-deduplication` · **Phase:** `Reference counting` · **Branch:** `feat/file-deduplication/reference-counting`
 
 README này chỉ mô tả bài toán **File Deduplication & Content Addressing**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,18 +18,19 @@ User upload cùng file nhiều lần làm tốn storage và cleanup khó đúng.
 
 ## Điều hướng
 
-- Phase trước: `feat/file-deduplication/content-hash`.
-- Phase tiếp theo: `feat/file-deduplication/reference-counting`.
+- Phase trước: `feat/file-deduplication/content-addressed-storage`.
+- Đây là phase cuối hiện tại.
 
 ## Tài liệu
 
 - Full feature guide: [`docs/file-deduplication/README.md`](docs/file-deduplication/README.md).
 - Changelog: [`docs/file-deduplication/CHANGELOG.md`](docs/file-deduplication/CHANGELOG.md).
+- Database: [`docs/file-deduplication/database.md`](docs/file-deduplication/database.md)
 
 ## Diff
 
 ```bash
-git diff feat/file-deduplication/content-hash..feat/file-deduplication/content-addressed-storage -- app tests database
+git diff feat/file-deduplication/content-addressed-storage..feat/file-deduplication/reference-counting -- app tests database
 ```
 
 ## Test
