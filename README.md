@@ -1,6 +1,6 @@
 # Upload file lớn resumable
 
-> Curriculum trung cấp · `feat/resumable-upload/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/resumable-upload/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/resumable-upload`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/resumable-upload/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/resumable-upload/invariant-safe`
+- Branch hiện tại: `feat/resumable-upload/invariant-safe`
+- Branch trước: `feat/resumable-upload/baseline`
+- Branch sau: `feat/resumable-upload/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/resumable-upload/README.md` trên final branch.
 
