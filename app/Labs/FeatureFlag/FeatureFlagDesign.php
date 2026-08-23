@@ -2,34 +2,42 @@
 
 namespace App\Labs\FeatureFlag;
 
-interface FeatureFlagStep
+final readonly class FeatureFlagDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeFeatureFlagStep implements FeatureFlagStep
+interface FeatureFlagPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): FeatureFlagDecision;
+}
+
+final class SafeFeatureFlagPolicy implements FeatureFlagPolicy
+{
+    public function decide(array $context): FeatureFlagDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new FeatureFlagDecision(false, 'empty_context');
+        }
+
+        return new FeatureFlagDecision(true, 'percentage-rollout', [
+            'pattern' => 'Strategy, Specification',
+            'feature' => 'feature-flag',
+        ]);
     }
 }
 
 final class FeatureFlagDesign
 {
-    /** @param list<FeatureFlagStep> $steps */
-    public function __construct(private array $steps = [new NormalizeFeatureFlagStep()]) {}
+    public function __construct(private FeatureFlagPolicy $policy = new SafeFeatureFlagPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): FeatureFlagDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'target-specifications';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string
