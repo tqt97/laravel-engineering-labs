@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Giỏ hàng** không phải thuộc lòng **Strategy, State, Pricing Rules**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/shopping-cart`
+- Blade: `resources/views/shopping-cart/index.blade.php`
+- CSS: `resources/css/features/shopping-cart.css`
+- JavaScript: `resources/js/features/shopping-cart.js`
+- Config: `config/shopping-cart.php`
+- ENV prefix: `LAB_SHOPPING_CART_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
