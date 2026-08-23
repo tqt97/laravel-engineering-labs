@@ -1,6 +1,6 @@
 # Review checklist — Notification
 
-- [ ] README đúng phase `idempotency`, không leak solution phase sau.
+- [ ] README đúng phase `observability`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

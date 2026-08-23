@@ -182,3 +182,15 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
 - Shared cache lock serialize các worker cùng xử lý một `idempotency_key` trong local system.
 - Row status được đọc lại bên trong lock và `SENT` sẽ short-circuit.
 - Nếu process chết **sau khi provider đã tạo side effect nhưng trước khi local DB ghi `SENT`**, local lock không thể chứng minh exactly-once. Provider-side idempotency key hoặc reconciliation vẫn cần nếu domain yêu cầu guarantee mạnh hơn.
+
+## feat/notification/observability
+
+### Requirement
+- Khi user báo "không nhận được notification", team phải truy được lifecycle thay vì đoán.
+
+### Decision
+- Structured logs theo `notification_id`, `delivery_id`, `channel`, `attempt`, `idempotency_key`.
+- Ghi các event `started`, `sent`, `attempt_failed`, `failed`, `skipped_already_sent` và duration.
+
+### Benefit
+- Runtime evidence trở thành một phần của architecture, không phải logging bổ sung sau cùng.

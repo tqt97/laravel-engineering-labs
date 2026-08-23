@@ -1,7 +1,7 @@
 # Notification
 
-Branch: `feat/notification/idempotency`  
-Phase: `idempotency`
+Branch: `feat/notification/observability`  
+Phase: `observability`
 
 ## Bài toán
 
