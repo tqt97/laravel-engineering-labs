@@ -1,6 +1,6 @@
 # Outbound Webhook Delivery
 
-> **Curriculum:** `outbound-webhook` · **Phase:** `Signed payload` · **Branch:** `feat/outbound-webhook/signed-payload`
+> **Curriculum:** `outbound-webhook` · **Phase:** `Delivery outbox` · **Branch:** `feat/outbound-webhook/delivery-outbox`
 
 README này chỉ mô tả bài toán **Outbound Webhook Delivery**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Gọi webhook client trong transaction làm request chậm và mất event khi e
 
 ## Điều hướng
 
-- Phase trước: `feat/outbound-webhook/direct-call`.
-- Phase tiếp theo: `feat/outbound-webhook/delivery-outbox`.
+- Phase trước: `feat/outbound-webhook/signed-payload`.
+- Phase tiếp theo: `feat/outbound-webhook/retry-policy`.
 
 ## Tài liệu
 
@@ -29,7 +29,7 @@ Gọi webhook client trong transaction làm request chậm và mất event khi e
 ## Diff
 
 ```bash
-git diff feat/outbound-webhook/direct-call..feat/outbound-webhook/signed-payload -- app tests database
+git diff feat/outbound-webhook/signed-payload..feat/outbound-webhook/delivery-outbox -- app tests database
 ```
 
 ## Test
@@ -42,7 +42,7 @@ php artisan test --filter=OutboundWebhook
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/outbound-webhook/signed-payload
+git checkout feat/outbound-webhook/delivery-outbox
 composer install
 npm install
 cp .env.example .env

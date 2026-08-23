@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/outbound-webhook/signed-payload`
-- Phase: `signed-payload`
+- Branch: `feat/outbound-webhook/delivery-outbox`
+- Phase: `delivery-outbox`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
