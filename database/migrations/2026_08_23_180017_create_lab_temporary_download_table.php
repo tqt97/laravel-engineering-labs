@@ -7,19 +7,20 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_temporary_download', function (Blueprint $table): void {
+        Schema::create('lab_download_audits', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
-            $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->string('file_key')->index();
+            $table->unsignedBigInteger('user_id')->index();
+            $table->string('decision')->index();
+            $table->timestamp('expires_at')->nullable();
+            $table->timestamp('accessed_at')->nullable();
+            $table->string('correlation_id')->nullable()->index();
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_temporary_download');
+        Schema::dropIfExists('lab_download_audits');
     }
 };

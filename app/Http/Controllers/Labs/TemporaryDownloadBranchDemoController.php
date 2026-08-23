@@ -9,6 +9,6 @@ final class TemporaryDownloadBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('temporary-download.index', ['title' => 'Temporary Download', 'branch' => 'feat/temporary-download/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-temporary-download')]);
+        return view('temporary-download.index', ['title' => 'Temporary Download', 'branch' => 'feat/temporary-download/final', 'phase' => 'final', 'feature' => config('lab-temporary-download')]);
     }
 }
