@@ -181,3 +181,24 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Export dữ liệu dung lượng lớn** không phải thuộc lòng **Iterator/Generator, Chunking, Queue**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/large-export/all-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/large-export`
+- Docs: `docs/large-export/README.md`
+- Implementation: `docs/large-export/implementation-guide.md`
+- Database: `docs/large-export/database.md`
+- Deployment: `docs/large-export/deployment-guide.md`
+- Review: `docs/large-export/review-checklist.md`
