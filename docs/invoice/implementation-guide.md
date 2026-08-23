@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/invoice/array-baseline`
-- Phase: `array-baseline`
+- Branch: `feat/invoice/invoice-builder`
+- Phase: `invoice-builder`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
