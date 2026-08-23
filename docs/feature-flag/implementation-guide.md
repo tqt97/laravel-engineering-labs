@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/feature-flag/boolean-baseline`
-- Phase: `boolean-baseline`
+- Branch: `feat/feature-flag/evaluation-strategy`
+- Phase: `evaluation-strategy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
