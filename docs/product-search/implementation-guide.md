@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/product-search/query-baseline`
-- Phase: `query-baseline`
+- Branch: `feat/product-search/specifications`
+- Phase: `specifications`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

@@ -1,13 +1,13 @@
 # Search + Filter sản phẩm
 
-> **Curriculum:** `product-search` · **Phase hiện tại:** `query-baseline` · **Branch:** `feat/product-search/query-baseline`
+> **Curriculum:** `product-search` · **Phase hiện tại:** `specifications` · **Branch:** `feat/product-search/specifications`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/product-search/specifications`.
+- Phase trước: `feat/product-search/query-baseline`.
+- Phase tiếp theo: `feat/product-search/query-builder`.
 
 ```bash
 git diff feat/product-search/query-baseline..feat/product-search/specifications -- app tests database
@@ -186,7 +186,7 @@ Mục tiêu của **Search + Filter sản phẩm** không phải thuộc lòng *
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/product-search/query-baseline
+git checkout feat/product-search/specifications
 composer install
 npm install
 cp .env.example .env

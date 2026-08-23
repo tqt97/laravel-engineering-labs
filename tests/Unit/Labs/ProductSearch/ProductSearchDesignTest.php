@@ -11,7 +11,7 @@ final class ProductSearchDesignTest extends TestCase
     {
         $design = new ProductSearchDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('query-baseline', $result['phase']);
+        $this->assertSame('specifications', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }

@@ -9,6 +9,6 @@ final class ProductSearchBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('product-search.index', ['title' => 'Product Search', 'branch' => 'feat/product-search/query-baseline', 'phase' => 'query-baseline', 'feature' => config('product-search')]);
+        return view('product-search.index', ['title' => 'Product Search', 'branch' => 'feat/product-search/specifications', 'phase' => 'specifications', 'feature' => config('product-search')]);
     }
 }
