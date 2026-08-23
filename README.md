@@ -1,6 +1,6 @@
-# Category tree — invariant-safe
+# Category tree — final
 
-> **Level 1** · branch `feat/category-tree/invariant-safe`
+> **Level 1** · branch `feat/category-tree/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ tree invariant, recursive query
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/category-tree/baseline`
-- Next: `feat/category-tree/final`
+- Previous: `feat/category-tree/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
