@@ -1,16 +1,16 @@
 # Shipping Fee Calculator
 
-> **Curriculum:** `shipping-fee` · **Phase hiện tại:** `provider-strategy` · **Branch:** `feat/shipping-fee/provider-strategy`
+> **Curriculum:** `shipping-fee` · **Phase hiện tại:** `provider-factory` · **Branch:** `feat/shipping-fee/provider-factory`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/shipping-fee/single-provider`.
-- Phase tiếp theo: `feat/shipping-fee/provider-factory`.
+- Phase trước: `feat/shipping-fee/provider-strategy`.
+- Phase tiếp theo: `feat/shipping-fee/selection-policy`.
 
 ```bash
-git diff feat/shipping-fee/single-provider..feat/shipping-fee/provider-strategy -- app tests database
+git diff feat/shipping-fee/provider-strategy..feat/shipping-fee/provider-factory -- app tests database
 ```
 
 ---
@@ -186,7 +186,7 @@ Mục tiêu của **Shipping Fee Calculator** không phải thuộc lòng **Stra
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/shipping-fee/provider-strategy
+git checkout feat/shipping-fee/provider-factory
 composer install
 npm install
 cp .env.example .env

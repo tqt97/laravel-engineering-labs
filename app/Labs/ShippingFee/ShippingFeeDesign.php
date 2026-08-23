@@ -2,37 +2,34 @@
 
 namespace App\Labs\ShippingFee;
 
-interface ShippingFeeRule
+interface ShippingFeeStep
 {
-    public function supports(array $context): bool;
-    public function apply(array $context): array;
+    public function name(): string;
+    public function process(array $context): array;
 }
 
-final class DefaultShippingFeeRule implements ShippingFeeRule
+final class NormalizeShippingFeeStep implements ShippingFeeStep
 {
-    public function supports(array $context): bool
+    public function name(): string { return 'normalize'; }
+    public function process(array $context): array
     {
-        return true;
-    }
-
-    public function apply(array $context): array
-    {
-        $context['handled_by'] = self::class;
-        $context['phase'] = 'provider-strategy';
+        $context['normalized'] = true;
         return $context;
     }
 }
 
 final class ShippingFeeDesign
 {
-    public function __construct(private ShippingFeeRule $rule = new DefaultShippingFeeRule()) {}
+    /** @param list<ShippingFeeStep> $steps */
+    public function __construct(private array $steps = [new NormalizeShippingFeeStep()]) {}
 
     public function execute(array $input): array
     {
-        if (!$this->rule->supports($input)) {
-            throw new \DomainException('Context is not supported by the selected rule.');
+        foreach ($this->steps as $step) {
+            $input = $step->process($input);
         }
-        return $this->rule->apply($input);
+        $input['phase'] = 'provider-factory';
+        return $input;
     }
 
     public function invariant(): string
