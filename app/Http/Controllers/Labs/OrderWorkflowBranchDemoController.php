@@ -9,6 +9,6 @@ final class OrderWorkflowBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('order-workflow.index', ['title' => 'Order Workflow', 'branch' => 'feat/order-workflow/commands', 'phase' => 'commands', 'feature' => config('order-workflow')]);
+        return view('order-workflow.index', ['title' => 'Order Workflow', 'branch' => 'feat/order-workflow/domain-events', 'phase' => 'domain-events', 'feature' => config('order-workflow')]);
     }
 }

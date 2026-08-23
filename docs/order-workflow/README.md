@@ -1,7 +1,7 @@
 # Order Workflow
 
-Branch: `feat/order-workflow/commands`  
-Phase: `commands`
+Branch: `feat/order-workflow/domain-events`  
+Phase: `domain-events`
 
 ## Bài toán
 

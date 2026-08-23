@@ -1,16 +1,16 @@
 # README — Order Workflow
 
-> **Curriculum:** `order-workflow` · **Phase hiện tại:** `commands` · **Branch:** `feat/order-workflow/commands`
+> **Curriculum:** `order-workflow` · **Phase hiện tại:** `domain-events` · **Branch:** `feat/order-workflow/domain-events`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/order-workflow/state-machine`.
-- Phase tiếp theo: `feat/order-workflow/domain-events`.
+- Phase trước: `feat/order-workflow/commands`.
+- Phase tiếp theo: `feat/order-workflow/orchestration`.
 
 ```bash
-git diff feat/order-workflow/state-machine..feat/order-workflow/commands -- app tests database
+git diff feat/order-workflow/commands..feat/order-workflow/domain-events -- app tests database
 ```
 
 ---
@@ -276,7 +276,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/order-workflow/commands
+git checkout feat/order-workflow/domain-events
 composer install
 npm install
 cp .env.example .env

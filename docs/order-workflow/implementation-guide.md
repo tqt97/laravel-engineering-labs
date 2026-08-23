@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/order-workflow/commands`
-- Phase: `commands`
+- Branch: `feat/order-workflow/domain-events`
+- Phase: `domain-events`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

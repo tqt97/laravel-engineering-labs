@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/order-workflow/state-machine`
 - **Branch hiện tại:** `feat/order-workflow/commands`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 4. `domain-events`
+
+- **Commit:** `feat(order-workflow): publish domain events after transitions`
+- **Requirement/Pressure:** Observer giảm coupling với email/analytics/notification.
+- **Branch trước:** `feat/order-workflow/commands`
+- **Branch hiện tại:** `feat/order-workflow/domain-events`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
