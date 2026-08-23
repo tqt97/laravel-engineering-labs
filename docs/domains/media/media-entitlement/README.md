@@ -1,6 +1,6 @@
 # Media Entitlement
 
-> **Domain:** Media · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `media-entitlement`
+> **Domain:** Media · **Mức độ:** Level 1 · **Phase:** `final` · **Lab key:** `media-entitlement`
 
 ## Bài toán thực tế
 
