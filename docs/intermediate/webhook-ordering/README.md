@@ -1,7 +1,7 @@
 # Webhook Ordering
 
-Branch: `feat/webhook-ordering/baseline`  
-Phase: `baseline`
+Branch: `feat/webhook-ordering/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
