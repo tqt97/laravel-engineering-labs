@@ -7,19 +7,22 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_payment_reconciliation', function (Blueprint $table): void {
+        Schema::create('lab_reconciliation_items', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
+            $table->string('provider')->index();
+            $table->string('provider_reference');
+            $table->string('local_reference')->nullable()->index();
+            $table->bigInteger('amount_minor');
+            $table->char('currency',3);
             $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->json('evidence')->nullable();
+            $table->unique(['provider','provider_reference']);
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_payment_reconciliation');
+        Schema::dropIfExists('lab_reconciliation_items');
     }
 };

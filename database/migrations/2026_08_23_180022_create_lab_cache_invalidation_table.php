@@ -7,19 +7,18 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_cache_invalidation', function (Blueprint $table): void {
+        Schema::create('lab_cache_versions', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
-            $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->string('namespace')->index();
+            $table->string('entity_key')->index();
+            $table->unsignedBigInteger('version')->default(1);
+            $table->unique(['namespace','entity_key']);
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_cache_invalidation');
+        Schema::dropIfExists('lab_cache_versions');
     }
 };

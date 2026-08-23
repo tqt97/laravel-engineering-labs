@@ -7,19 +7,20 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_email_change', function (Blueprint $table): void {
+        Schema::create('lab_email_changes', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
-            $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->unsignedBigInteger('user_id')->index();
+            $table->string('new_email')->index();
+            $table->string('token_hash',64)->unique();
+            $table->timestamp('expires_at')->index();
+            $table->timestamp('verified_at')->nullable();
+            $table->timestamp('applied_at')->nullable();
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_email_change');
+        Schema::dropIfExists('lab_email_changes');
     }
 };

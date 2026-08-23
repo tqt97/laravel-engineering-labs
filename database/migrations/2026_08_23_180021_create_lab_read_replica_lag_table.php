@@ -7,19 +7,19 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_read_replica_lag', function (Blueprint $table): void {
+        Schema::create('lab_consistency_tokens', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
-            $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->string('session_key')->unique();
+            $table->unsignedBigInteger('user_id')->nullable()->index();
+            $table->string('resource_key')->index();
+            $table->unsignedBigInteger('write_version');
+            $table->timestamp('sticky_until')->index();
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_read_replica_lag');
+        Schema::dropIfExists('lab_consistency_tokens');
     }
 };

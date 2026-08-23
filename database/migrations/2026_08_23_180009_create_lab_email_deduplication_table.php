@@ -7,19 +7,20 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_email_deduplication', function (Blueprint $table): void {
+        Schema::create('lab_email_deliveries', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
+            $table->string('delivery_key')->unique();
+            $table->string('recipient')->index();
+            $table->string('template_key')->index();
             $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->string('provider_message_id')->nullable();
+            $table->unsignedInteger('attempts')->default(0);
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_email_deduplication');
+        Schema::dropIfExists('lab_email_deliveries');
     }
 };
