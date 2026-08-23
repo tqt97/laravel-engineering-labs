@@ -5,11 +5,12 @@ Tất cả thay đổi đáng chú ý của Laravel Engineering Lab được ghi
 ## Unreleased
 
 ### Added
-- Khởi tạo tài liệu nền cho repository training theo architecture evolution.
-- Thêm tài liệu chuyên sâu cho case study Notification.
-- Thêm quy ước changelog theo từng case study.
 
-## Curriculum Expansion
+- Chuẩn hóa README root thành curriculum map toàn repository.
+- Bổ sung 20 Everyday Laravel Pattern curricula với branch evolution, code, tests, feature README, phase notes, changelog và diff artifacts.
+- Chuẩn hóa README riêng cho 14 curriculum đã có.
 
-- Bổ sung index cho 14 curriculum engineering/design-pattern/system-architecture.
-- Chuẩn hóa quy ước mỗi curriculum có docs/changelog/diff-guide và linear branch evolution riêng.
+### Documentation
+
+- Bổ sung hướng dẫn checkout, compare branch, contribution và author metadata.
+- Bổ sung curriculum index theo cấp độ P0/P1/P2 và nhóm nâng cao.
