@@ -1,6 +1,6 @@
 # Shipment Status Timeline
 
-> **Domain:** Logistics · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `shipment-status`
+> **Domain:** Logistics · **Mức độ:** Level 1 · **Phase:** `final` · **Lab key:** `shipment-status`
 
 ## Bài toán thực tế
 
