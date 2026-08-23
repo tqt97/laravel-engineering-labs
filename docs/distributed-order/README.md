@@ -1,7 +1,7 @@
 # Distributed Order
 
-Branch: `feat/distributed-order/saga-steps`  
-Phase: `saga-steps`
+Branch: `feat/distributed-order/compensation`  
+Phase: `compensation`
 
 ## Bài toán
 
