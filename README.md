@@ -1,16 +1,16 @@
 # README — Order Workflow
 
-> **Curriculum:** `order-workflow` · **Phase hiện tại:** `state-machine` · **Branch:** `feat/order-workflow/state-machine`
+> **Curriculum:** `order-workflow` · **Phase hiện tại:** `commands` · **Branch:** `feat/order-workflow/commands`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/order-workflow/baseline`.
-- Phase tiếp theo: `feat/order-workflow/commands`.
+- Phase trước: `feat/order-workflow/state-machine`.
+- Phase tiếp theo: `feat/order-workflow/domain-events`.
 
 ```bash
-git diff feat/order-workflow/baseline..feat/order-workflow/state-machine -- app tests database
+git diff feat/order-workflow/state-machine..feat/order-workflow/commands -- app tests database
 ```
 
 ---
