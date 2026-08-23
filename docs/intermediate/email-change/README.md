@@ -1,7 +1,7 @@
 # Email Change
 
-Branch: `feat/email-change/baseline`  
-Phase: `baseline`
+Branch: `feat/email-change/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 

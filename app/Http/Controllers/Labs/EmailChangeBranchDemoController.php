@@ -9,6 +9,6 @@ final class EmailChangeBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('email-change.index', ['title' => 'Email Change', 'branch' => 'feat/email-change/baseline', 'phase' => 'baseline', 'feature' => config('lab-email-change')]);
+        return view('email-change.index', ['title' => 'Email Change', 'branch' => 'feat/email-change/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-email-change')]);
     }
 }
