@@ -9,6 +9,6 @@ final class NotificationBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('notification.index', ['title' => 'Notification', 'branch' => 'feat/notification/chatwork-naive', 'phase' => 'chatwork-naive', 'feature' => config('notification')]);
+        return view('notification.index', ['title' => 'Notification', 'branch' => 'feat/notification/strategy', 'phase' => 'strategy', 'feature' => config('notification')]);
     }
 }

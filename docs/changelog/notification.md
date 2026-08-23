@@ -37,3 +37,19 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
 ### Added
 - Chatwork delivery và feature test.
 - Slack test cập nhật theo runtime channel selection.
+
+## feat/notification/strategy
+
+### Requirement
+- Provider behavior phải mở rộng mà `NotificationService` không chứa provider-specific code.
+
+### Design pressure
+- Change axis là **HOW TO SEND**.
+
+### Decision
+- Introduce `NotificationChannel` Strategy contract.
+- Slack và Chatwork encapsulate behavior riêng; service chỉ phụ thuộc abstraction.
+
+### Benefit
+- Provider-specific auth/payload/error boundary không còn nằm trong orchestration service.
+- Test từng behavior độc lập hơn.

@@ -1,7 +1,7 @@
 # Notification
 
-Branch: `feat/notification/chatwork-naive`  
-Phase: `chatwork-naive`
+Branch: `feat/notification/strategy`  
+Phase: `strategy`
 
 ## Bài toán
 
