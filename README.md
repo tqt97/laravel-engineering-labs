@@ -1,6 +1,6 @@
-# Trace propagation — invariant-safe
+# Trace propagation — final
 
-> **Level 4** · branch `feat/trace-propagation/invariant-safe`
+> **Level 4** · branch `feat/trace-propagation/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ correlation/trace context
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/trace-propagation/baseline`
-- Next: `feat/trace-propagation/final`
+- Previous: `feat/trace-propagation/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
