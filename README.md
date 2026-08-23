@@ -1,6 +1,6 @@
 # Outbound Webhook Delivery
 
-> **Curriculum:** `outbound-webhook` · **Phase:** `Direct call` · **Branch:** `feat/outbound-webhook/direct-call`
+> **Curriculum:** `outbound-webhook` · **Phase:** `Signed payload` · **Branch:** `feat/outbound-webhook/signed-payload`
 
 README này chỉ mô tả bài toán **Outbound Webhook Delivery**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Gọi webhook client trong transaction làm request chậm và mất event khi e
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/outbound-webhook/signed-payload`.
+- Phase trước: `feat/outbound-webhook/direct-call`.
+- Phase tiếp theo: `feat/outbound-webhook/delivery-outbox`.
 
 ## Tài liệu
 
