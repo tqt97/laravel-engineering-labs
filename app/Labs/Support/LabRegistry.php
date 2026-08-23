@@ -49,6 +49,9 @@ final class LabRegistry
             }
             /** @var ExecutableLab $lab */
             $lab = $this->container->make($class);
+            if (! config("lab-{$lab->key()}.enabled", true)) {
+                continue;
+            }
             $classes[$lab->key()] = $class;
         }
 

@@ -54,3 +54,12 @@ Tất cả thay đổi đáng chú ý của Laravel Engineering Lab được ghi
 - Giữ `feat/*` làm curriculum/history để checkout và `git diff`.
 - `main` chỉ tích hợp final module đã review dưới namespace `/labs/*`.
 - Không dùng hundreds-of-branches merge graph làm cấu trúc runtime của main.
+
+## 2026-08-23 — Intermediate Executable Labs
+
+- Thêm 30 curriculum trung cấp, mỗi curriculum có `baseline → invariant-safe → final`.
+- Tích hợp final modules vào `main` bằng convention-based `LabRegistry`, không merge cơ học toàn bộ branch history.
+- Thêm shared Lab Portal, sidebar/search, form runner, reset action, metrics và structured evidence renderer.
+- Thêm config/ENV/test/run guide/database guide/changelog/diff patches cho từng case.
+- Harden database contract theo domain cho các case persistence: reservation, appointment, upload chunk, import staging, email change, coupon redemption, webhook inbox, idempotency, optimistic edit, outbox, reconciliation, inventory transfer và các case liên quan.
+- Bổ sung `docs/intermediate/merge-contract.md` và `scripts/verify-intermediate-labs.sh` để feature final merge-safe với portal.

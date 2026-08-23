@@ -66,3 +66,9 @@ Các bài dưới đây tập trung những lỗi production rất gần với c
 | P2 | **Subscription Renewal & Dunning** | `feat/subscription-renewal/dunning-policy` | `docs/subscription-renewal/README.md` |
 | P2 | **Outbound Webhook Delivery** | `feat/outbound-webhook/retry-policy` | `docs/outbound-webhook/README.md` |
 
+
+## Intermediate Executable Labs — 30 case
+
+Toàn bộ backlog trong `docs/failure-labs/next-intermediate-cases.md` đã được triển khai. Final branch và UI URL nằm tại `docs/intermediate/README.md`.
+
+Kiến trúc integration dùng `ExecutableLab → LabRegistry → Shared Portal`, vì vậy final module không cần thêm route/controller/view riêng khi được đưa vào `main`.
