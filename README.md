@@ -1,6 +1,6 @@
-# Mention notifications — invariant-safe
+# Mention notifications — final
 
-> **Level 2** · branch `feat/mention-notifications/invariant-safe`
+> **Level 2** · branch `feat/mention-notifications/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ parsing, dedupe, events
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/mention-notifications/baseline`
-- Next: `feat/mention-notifications/final`
+- Previous: `feat/mention-notifications/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
