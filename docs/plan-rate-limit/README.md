@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Rate Limit theo gói user** không phải thuộc lòng **Strategy, Policy**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/plan-rate-limit`
+- Blade: `resources/views/plan-rate-limit/index.blade.php`
+- CSS: `resources/css/features/plan-rate-limit.css`
+- JavaScript: `resources/js/features/plan-rate-limit.js`
+- Config: `config/plan-rate-limit.php`
+- ENV prefix: `LAB_PLAN_RATE_LIMIT_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`

@@ -2,34 +2,42 @@
 
 namespace App\Labs\PlanRateLimit;
 
-interface PlanRateLimitStep
+final readonly class PlanRateLimitDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizePlanRateLimitStep implements PlanRateLimitStep
+interface PlanRateLimitPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): PlanRateLimitDecision;
+}
+
+final class SafePlanRateLimitPolicy implements PlanRateLimitPolicy
+{
+    public function decide(array $context): PlanRateLimitDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new PlanRateLimitDecision(false, 'empty_context');
+        }
+
+        return new PlanRateLimitDecision(true, 'distributed-limit', [
+            'pattern' => 'Strategy, Policy',
+            'feature' => 'plan-rate-limit',
+        ]);
     }
 }
 
 final class PlanRateLimitDesign
 {
-    /** @param list<PlanRateLimitStep> $steps */
-    public function __construct(private array $steps = [new NormalizePlanRateLimitStep()]) {}
+    public function __construct(private PlanRateLimitPolicy $policy = new SafePlanRateLimitPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): PlanRateLimitDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'limiter-strategy';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string

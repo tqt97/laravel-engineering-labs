@@ -1,0 +1,105 @@
+diff --git a/app/Labs/PlanRateLimit/DomainExample.php b/app/Labs/PlanRateLimit/DomainExample.php
+new file mode 100644
+index 0000000..cc4dc24
+--- /dev/null
++++ b/app/Labs/PlanRateLimit/DomainExample.php
+@@ -0,0 +1,5 @@
++<?php
++namespace App\Labs\PlanRateLimit;
++final readonly class Limit { public function __construct(public int $maxAttempts,public int $windowSeconds) {} }
++final class PlanLimitPolicy { public function for(string $plan): Limit { return match($plan){'free'=>new Limit(60,60),'pro'=>new Limit(600,60),'enterprise'=>new Limit(3000,60),default=>new Limit(30,60)}; } }
++final class MemoryWindowLimiter { private array $hits=[]; public function allow(string $key,Limit $limit,int $now): bool { $floor=$now-$limit->windowSeconds; $this->hits[$key]=array_values(array_filter($this->hits[$key]??[],fn($t)=>$t>$floor)); if(count($this->hits[$key]) >= $limit->maxAttempts)return false; $this->hits[$key][]=$now;return true; } }
+diff --git a/app/Labs/PlanRateLimit/PlanRateLimitDesign.php b/app/Labs/PlanRateLimit/PlanRateLimitDesign.php
+index ebf15ea..8beb5c6 100644
+--- a/app/Labs/PlanRateLimit/PlanRateLimitDesign.php
++++ b/app/Labs/PlanRateLimit/PlanRateLimitDesign.php
+@@ -2,34 +2,42 @@
+ 
+ namespace App\Labs\PlanRateLimit;
+ 
+-interface PlanRateLimitStep
++final readonly class PlanRateLimitDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+ 
+-final class NormalizePlanRateLimitStep implements PlanRateLimitStep
++interface PlanRateLimitPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): PlanRateLimitDecision;
++}
++
++final class SafePlanRateLimitPolicy implements PlanRateLimitPolicy
++{
++    public function decide(array $context): PlanRateLimitDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new PlanRateLimitDecision(false, 'empty_context');
++        }
++
++        return new PlanRateLimitDecision(true, 'distributed-limit', [
++            'pattern' => 'Strategy, Policy',
++            'feature' => 'plan-rate-limit',
++        ]);
+     }
+ }
+ 
+ final class PlanRateLimitDesign
+ {
+-    /** @param list<PlanRateLimitStep> $steps */
+-    public function __construct(private array $steps = [new NormalizePlanRateLimitStep()]) {}
++    public function __construct(private PlanRateLimitPolicy $policy = new SafePlanRateLimitPolicy()) {}
+ 
+-    public function execute(array $input): array
++    public function execute(array $input): PlanRateLimitDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'limiter-strategy';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/PlanRateLimit/DomainExampleTest.php b/tests/Unit/Labs/PlanRateLimit/DomainExampleTest.php
+new file mode 100644
+index 0000000..e702bfe
+--- /dev/null
++++ b/tests/Unit/Labs/PlanRateLimit/DomainExampleTest.php
+@@ -0,0 +1,9 @@
++<?php
++namespace Tests\Unit\Labs\PlanRateLimit;
++use App\Labs\PlanRateLimit\Limit;
++use App\Labs\PlanRateLimit\PlanLimitPolicy;
++use App\Labs\PlanRateLimit\MemoryWindowLimiter;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $l=new MemoryWindowLimiter(); $limit=new Limit(2,60); $this->assertTrue($l->allow('u', $limit, 100)); $this->assertTrue($l->allow('u', $limit, 101)); $this->assertFalse($l->allow('u', $limit, 102)); }
++}
+diff --git a/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php b/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php
+index 6bc4169..3d20e83 100644
+--- a/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php
++++ b/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php
+@@ -10,8 +10,9 @@ final class PlanRateLimitDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new PlanRateLimitDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('limiter-strategy', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('distributed-limit', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

@@ -1,16 +1,16 @@
 # Rate Limit theo gói user
 
-> **Curriculum:** `plan-rate-limit` · **Phase hiện tại:** `limiter-strategy` · **Branch:** `feat/plan-rate-limit/limiter-strategy`
+> **Curriculum:** `plan-rate-limit` · **Phase hiện tại:** `distributed-limit` · **Branch:** `feat/plan-rate-limit/distributed-limit`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/plan-rate-limit/plan-policy`.
-- Phase tiếp theo: `feat/plan-rate-limit/distributed-limit`.
+- Phase trước: `feat/plan-rate-limit/limiter-strategy`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/plan-rate-limit/plan-policy..feat/plan-rate-limit/limiter-strategy -- app tests database
+git diff feat/plan-rate-limit/limiter-strategy..feat/plan-rate-limit/distributed-limit -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Rate Limit theo gói user** không phải thuộc lòng **Strategy, Policy**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/plan-rate-limit/database.md`](docs/plan-rate-limit/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/plan-rate-limit`.
+
+- Controller: `app/Http/Controllers/Labs/PlanRateLimitDemoController.php`
+- View: `resources/views/plan-rate-limit/index.blade.php`
+- CSS: `resources/css/features/plan-rate-limit.css`
+- JavaScript: `resources/js/features/plan-rate-limit.js`
+- Config: `config/plan-rate-limit.php`
+- ENV prefix: `LAB_PLAN_RATE_LIMIT_*`
+- Database: `docs/plan-rate-limit/database.md`
+- Hướng dẫn triển khai: `docs/plan-rate-limit/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/plan-rate-limit/limiter-strategy
+git checkout feat/plan-rate-limit/distributed-limit
 composer install
 npm install
 cp .env.example .env

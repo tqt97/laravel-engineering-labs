@@ -1,0 +1,68 @@
+diff --git a/app/Labs/PlanRateLimit/PlanRateLimitDesign.php b/app/Labs/PlanRateLimit/PlanRateLimitDesign.php
+index 63f709a..ebf15ea 100644
+--- a/app/Labs/PlanRateLimit/PlanRateLimitDesign.php
++++ b/app/Labs/PlanRateLimit/PlanRateLimitDesign.php
+@@ -2,37 +2,34 @@
+ 
+ namespace App\Labs\PlanRateLimit;
+ 
+-interface PlanRateLimitRule
++interface PlanRateLimitStep
+ {
+-    public function supports(array $context): bool;
+-    public function apply(array $context): array;
++    public function name(): string;
++    public function process(array $context): array;
+ }
+ 
+-final class DefaultPlanRateLimitRule implements PlanRateLimitRule
++final class NormalizePlanRateLimitStep implements PlanRateLimitStep
+ {
+-    public function supports(array $context): bool
++    public function name(): string { return 'normalize'; }
++    public function process(array $context): array
+     {
+-        return true;
+-    }
+-
+-    public function apply(array $context): array
+-    {
+-        $context['handled_by'] = self::class;
+-        $context['phase'] = 'plan-policy';
++        $context['normalized'] = true;
+         return $context;
+     }
+ }
+ 
+ final class PlanRateLimitDesign
+ {
+-    public function __construct(private PlanRateLimitRule $rule = new DefaultPlanRateLimitRule()) {}
++    /** @param list<PlanRateLimitStep> $steps */
++    public function __construct(private array $steps = [new NormalizePlanRateLimitStep()]) {}
+ 
+     public function execute(array $input): array
+     {
+-        if (!$this->rule->supports($input)) {
+-            throw new \DomainException('Context is not supported by the selected rule.');
++        foreach ($this->steps as $step) {
++            $input = $step->process($input);
+         }
+-        return $this->rule->apply($input);
++        $input['phase'] = 'limiter-strategy';
++        return $input;
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php b/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php
+index 26ac839..6bc4169 100644
+--- a/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php
++++ b/tests/Unit/Labs/PlanRateLimit/PlanRateLimitDesignTest.php
+@@ -11,7 +11,7 @@ final class PlanRateLimitDesignTest extends TestCase
+     {
+         $design = new PlanRateLimitDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('plan-policy', $result['phase']);
++        $this->assertSame('limiter-strategy', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
