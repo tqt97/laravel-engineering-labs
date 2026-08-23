@@ -1,0 +1,59 @@
+diff --git a/app/Labs/Intermediate/TemporaryDownloadLab.php b/app/Labs/Intermediate/TemporaryDownloadLab.php
+index 42789ae..431919f 100644
+--- a/app/Labs/Intermediate/TemporaryDownloadLab.php
++++ b/app/Labs/Intermediate/TemporaryDownloadLab.php
+@@ -25,9 +25,6 @@ final class TemporaryDownloadLab extends AbstractIntermediateLab
+ 
+     public function run(array $input): array
+     {
+-
+-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
+-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
+-
++        $auth=$this->str($input,'authorized','yes')==='yes';$expires=$this->int($input,'expires_in',60,1,86400);$after=$this->int($input,'after_seconds',90,0,864000);$ev=[];if(!$auth){$ev[]=LabEvidence::row('authorize','rejected','User không có quyền với file dù URL còn signature.');$out='denied';}elseif($after>$expires){$ev[]=LabEvidence::row('expiry','expired','Signed URL đã hết hạn.',['expires_in'=>$expires,'requested_after'=>$after]);$out='expired';}else{$ev[]=LabEvidence::row('signature','success','Authorization + signature + expiry đều hợp lệ.');$out='allowed';}return LabEvidence::result($out,['authorized'=>$auth?'yes':'no','expires_in'=>$expires,'after'=>$after],$ev);
+     }
+ }
+diff --git a/database/migrations/2026_08_23_180017_create_lab_temporary_download_table.php b/database/migrations/2026_08_23_180017_create_lab_temporary_download_table.php
+new file mode 100644
+index 0000000..c14d1fb
+--- /dev/null
++++ b/database/migrations/2026_08_23_180017_create_lab_temporary_download_table.php
+@@ -0,0 +1,25 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('lab_temporary_download', function (Blueprint $table): void {
++            $table->id();
++            $table->string('business_key')->unique();
++            $table->string('status')->index();
++            $table->unsignedBigInteger('version')->default(0);
++            $table->json('payload')->nullable();
++            $table->timestamp('expires_at')->nullable()->index();
++            $table->timestamps();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('lab_temporary_download');
++    }
++};
+diff --git a/tests/Feature/Intermediate/TemporaryDownloadLabTest.php b/tests/Feature/Intermediate/TemporaryDownloadLabTest.php
+index 2a3f5db..9a2cb7a 100644
+--- a/tests/Feature/Intermediate/TemporaryDownloadLabTest.php
++++ b/tests/Feature/Intermediate/TemporaryDownloadLabTest.php
+@@ -10,7 +10,7 @@ final class TemporaryDownloadLabTest extends TestCase
+     public function test_lab_returns_structured_evidence(): void
+     {
+         $result = $this->app->make(TemporaryDownloadLab::class)->run([]);
+-        $this->assertSame('baseline', $result['outcome']);
++        $this->assertNotSame('baseline', $result['outcome']);
+         $this->assertArrayHasKey('metrics', $result);
+         $this->assertArrayHasKey('evidence', $result);
+     }
