@@ -48,3 +48,24 @@ Mở `http://localhost:8000/labs/intermediate/async-search-index`.
 - Nếu cần persistence, database constraint là lớp bảo vệ cuối.
 - Queue/retry phải giả định at-least-once.
 - Mọi failure quan trọng phải trả evidence có thể quan sát trên UI.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/async-search-index/baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/async-search-index`
+- Docs: `docs/intermediate/async-search-index/README.md`
+- Implementation: `docs/intermediate/async-search-index/implementation-guide.md`
+- Database: `docs/intermediate/async-search-index/database.md`
+- Deployment: `docs/intermediate/async-search-index/deployment-guide.md`
+- Review: `docs/intermediate/async-search-index/review-checklist.md`
