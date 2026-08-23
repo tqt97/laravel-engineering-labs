@@ -35,12 +35,13 @@ final class EcommerceOutboxProcessor
             return ['status' => 'projected', 'provider_status' => 'deduped', 'provider_reference' => $attempt->provider_reference];
         }
         $result = $this->provider->send($idempotencyKey, $failure === 'provider_timeout');
+        $attemptCount = (int) ($attempt->attempt_count ?? 0) + 1;
         DB::table('dd_exec_ecommerce_fulfillment_attempts')->updateOrInsert(
             ['idempotency_key' => $idempotencyKey],
             ['correlation_id' => $event->correlation_id, 'aggregate_key' => $event->aggregate_key,
              'status' => $result['status'], 'provider_reference' => $result['reference'],
-             'attempt_count' => DB::raw('COALESCE(attempt_count, 0) + 1'), 'last_error' => $result['error'],
-             'created_at' => now(), 'updated_at' => now()]
+             'attempt_count' => $attemptCount, 'last_error' => $result['error'],
+             'created_at' => $attempt?->created_at ?? now(), 'updated_at' => now()]
         );
         return ['status' => 'projected', 'provider_status' => $result['status'], 'provider_reference' => $result['reference']];
     }
