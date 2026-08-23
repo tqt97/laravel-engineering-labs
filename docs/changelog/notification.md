@@ -77,3 +77,15 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
 
 ### Training checkpoint
 - Phân biệt `Factory = chọn object` và `Container = dựng object graph`.
+
+## feat/notification/registry
+
+### Requirement
+- Cho phép provider được đăng ký tập trung theo kiểu plugin-like thay vì mở rộng `match` mãi mãi.
+
+### Decision
+- `ChannelRegistry` ánh xạ `ChannelType` → implementation class.
+- `AppServiceProvider` đăng ký provider; Factory chỉ resolve qua Registry.
+
+### Boundary
+- Registry là lựa chọn có chủ đích, không phải replacement mặc định cho `match`. Với ít provider cố định, `match` vẫn đơn giản và dễ đọc hơn.

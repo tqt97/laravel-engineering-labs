@@ -1,7 +1,7 @@
 # Notification
 
-Branch: `feat/notification/container`  
-Phase: `container`
+Branch: `feat/notification/registry`  
+Phase: `registry`
 
 ## Bài toán
 
