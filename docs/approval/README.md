@@ -258,3 +258,14 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/approval`
+- Blade: `resources/views/approval/index.blade.php`
+- CSS: `resources/css/features/approval.css`
+- JavaScript: `resources/js/features/approval.js`
+- Config: `config/approval.php`
+- ENV prefix: `LAB_APPROVAL_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
