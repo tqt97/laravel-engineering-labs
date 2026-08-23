@@ -181,3 +181,24 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Audit Log** không phải thuộc lòng **Observer, Decorator**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/audit-log/inline-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/audit-log`
+- Docs: `docs/audit-log/README.md`
+- Implementation: `docs/audit-log/implementation-guide.md`
+- Database: `docs/audit-log/database.md`
+- Deployment: `docs/audit-log/deployment-guide.md`
+- Review: `docs/audit-log/review-checklist.md`
