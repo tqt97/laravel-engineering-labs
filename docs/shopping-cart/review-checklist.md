@@ -1,6 +1,6 @@
 # Review checklist — Shopping Cart
 
-- [ ] README đúng phase `cart-baseline`, không leak solution phase sau.
+- [ ] README đúng phase `pricing-strategy`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

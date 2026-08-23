@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/shopping-cart/cart-baseline`
-- Phase: `cart-baseline`
+- Branch: `feat/shopping-cart/pricing-strategy`
+- Phase: `pricing-strategy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

@@ -9,6 +9,6 @@ final class ShoppingCartBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('shopping-cart.index', ['title' => 'Shopping Cart', 'branch' => 'feat/shopping-cart/cart-baseline', 'phase' => 'cart-baseline', 'feature' => config('shopping-cart')]);
+        return view('shopping-cart.index', ['title' => 'Shopping Cart', 'branch' => 'feat/shopping-cart/pricing-strategy', 'phase' => 'pricing-strategy', 'feature' => config('shopping-cart')]);
     }
 }
