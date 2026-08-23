@@ -87,3 +87,14 @@ git diff feat/order-number/count-baseline..feat/order-number/sequence-row -- app
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/order-number`
+- Blade: `resources/views/order-number/index.blade.php`
+- CSS: `resources/css/features/order-number.css`
+- JavaScript: `resources/js/features/order-number.js`
+- Config: `config/order-number.php`
+- ENV prefix: `LAB_ORDER_NUMBER_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
