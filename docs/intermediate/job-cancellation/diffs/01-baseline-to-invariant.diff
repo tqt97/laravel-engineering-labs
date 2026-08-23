@@ -1,0 +1,59 @@
+diff --git a/app/Labs/Intermediate/JobCancellationLab.php b/app/Labs/Intermediate/JobCancellationLab.php
+index 5c23c65..d22e521 100644
+--- a/app/Labs/Intermediate/JobCancellationLab.php
++++ b/app/Labs/Intermediate/JobCancellationLab.php
+@@ -24,9 +24,6 @@ final class JobCancellationLab extends AbstractIntermediateLab
+ 
+     public function run(array $input): array
+     {
+-
+-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
+-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
+-
++        $total=$this->int($input,'total_chunks',20,1,1000);$cancel=$this->int($input,'cancel_at',7,1,$total);$ev=[];for($i=1;$i<=$cancel;$i++){$ev[]=LabEvidence::row('chunk-'.$i,$i===$cancel?'blocked':'success',$i===$cancel?'Cancellation flag observed at safe checkpoint; stop before next chunk.':'Chunk committed.');}return LabEvidence::result('cancelled',['committed_chunks'=>$cancel-1,'remaining'=>$total-$cancel+1],$ev);
+     }
+ }
+diff --git a/database/migrations/2026_08_23_180011_create_lab_job_cancellation_table.php b/database/migrations/2026_08_23_180011_create_lab_job_cancellation_table.php
+new file mode 100644
+index 0000000..48bca70
+--- /dev/null
++++ b/database/migrations/2026_08_23_180011_create_lab_job_cancellation_table.php
+@@ -0,0 +1,25 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('lab_job_cancellation', function (Blueprint $table): void {
++            $table->id();
++            $table->string('business_key')->unique();
++            $table->string('status')->index();
++            $table->unsignedBigInteger('version')->default(0);
++            $table->json('payload')->nullable();
++            $table->timestamp('expires_at')->nullable()->index();
++            $table->timestamps();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('lab_job_cancellation');
++    }
++};
+diff --git a/tests/Feature/Intermediate/JobCancellationLabTest.php b/tests/Feature/Intermediate/JobCancellationLabTest.php
+index 87c320e..272f095 100644
+--- a/tests/Feature/Intermediate/JobCancellationLabTest.php
++++ b/tests/Feature/Intermediate/JobCancellationLabTest.php
+@@ -10,7 +10,7 @@ final class JobCancellationLabTest extends TestCase
+     public function test_lab_returns_structured_evidence(): void
+     {
+         $result = $this->app->make(JobCancellationLab::class)->run([]);
+-        $this->assertSame('baseline', $result['outcome']);
++        $this->assertNotSame('baseline', $result['outcome']);
+         $this->assertArrayHasKey('metrics', $result);
+         $this->assertArrayHasKey('evidence', $result);
+     }
