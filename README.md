@@ -1,6 +1,6 @@
-# Export job + signed link — baseline
+# Export job + signed link — invariant-safe
 
-> **Level 2** · branch `feat/export-job-plus-signed-link/baseline`
+> **Level 2** · branch `feat/export-job-plus-signed-link/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Queue, object storage, signed URL
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/export-job-plus-signed-link/invariant-safe`
+- Previous: `feat/export-job-plus-signed-link/baseline`
+- Next: `feat/export-job-plus-signed-link/final`
 
 ## Chạy
 
