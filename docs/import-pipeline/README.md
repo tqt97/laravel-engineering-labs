@@ -1,7 +1,7 @@
 # Import Pipeline
 
-Branch: `feat/import-pipeline/template-method`  
-Phase: `template-method`
+Branch: `feat/import-pipeline/parser-strategy`  
+Phase: `parser-strategy`
 
 ## Bài toán
 

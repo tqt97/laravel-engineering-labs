@@ -9,6 +9,6 @@ final class ImportPipelineBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('import-pipeline.index', ['title' => 'Import Pipeline', 'branch' => 'feat/import-pipeline/template-method', 'phase' => 'template-method', 'feature' => config('import-pipeline')]);
+        return view('import-pipeline.index', ['title' => 'Import Pipeline', 'branch' => 'feat/import-pipeline/parser-strategy', 'phase' => 'parser-strategy', 'feature' => config('import-pipeline')]);
     }
 }

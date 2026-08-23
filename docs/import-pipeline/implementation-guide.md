@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/import-pipeline/template-method`
-- Phase: `template-method`
+- Branch: `feat/import-pipeline/parser-strategy`
+- Phase: `parser-strategy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
