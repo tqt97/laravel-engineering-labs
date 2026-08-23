@@ -9,6 +9,6 @@ final class ImportPreviewBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('import-preview.index', ['title' => 'Import Preview', 'branch' => 'feat/import-preview/baseline', 'phase' => 'baseline', 'feature' => config('lab-import-preview')]);
+        return view('import-preview.index', ['title' => 'Import Preview', 'branch' => 'feat/import-preview/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-import-preview')]);
     }
 }
