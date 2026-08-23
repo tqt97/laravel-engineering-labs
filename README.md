@@ -38,3 +38,8 @@ git diff feat/email-verification/resend-throttle..feat/email-verification/single
 ```bash
 php artisan test --filter=EmailVerification
 ```
+
+## Ví dụ domain ở final phase
+
+- `VerificationTokenState`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/EmailVerification/VerificationTokenStateTest.php`.
