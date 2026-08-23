@@ -1,4 +1,4 @@
-# Diff guide — Sinh mã đơn hàng an toàn
+# Diff guide — order-number
 
 - `01-count-baseline-to-sequence-row.diff`: `feat/order-number/count-baseline` → `feat/order-number/sequence-row`.
 - `02-sequence-row-to-atomic-allocation.diff`: `feat/order-number/sequence-row` → `feat/order-number/atomic-allocation`.

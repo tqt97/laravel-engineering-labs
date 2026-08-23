@@ -29,6 +29,15 @@ index 0000000..a98aedf
 +        ];
 +    }
 +}
+diff --git a/app/Labs/OrderNumber/OrderNumberFormatter.php b/app/Labs/OrderNumber/OrderNumberFormatter.php
+new file mode 100644
+index 0000000..51ecb90
+--- /dev/null
++++ b/app/Labs/OrderNumber/OrderNumberFormatter.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Labs\OrderNumber;
++final class OrderNumberFormatter { public function format(string $scope,int $sequence,\DateTimeImmutable $at): string { return sprintf('%s-%s-%08d',strtoupper($scope),$at->format('Ym'),$sequence); } }
 diff --git a/database/migrations/2026_08_23_100000_create_order_number_training_tables.php b/database/migrations/2026_08_23_100000_create_order_number_training_tables.php
 new file mode 100644
 index 0000000..a6426c2
@@ -89,3 +98,12 @@ index 0000000..41a393f
 +        self::assertSame('Format strategy', $result['phase']);
 +    }
 +}
+diff --git a/tests/Unit/Labs/OrderNumber/OrderNumberFormatterTest.php b/tests/Unit/Labs/OrderNumber/OrderNumberFormatterTest.php
+new file mode 100644
+index 0000000..30058ca
+--- /dev/null
++++ b/tests/Unit/Labs/OrderNumber/OrderNumberFormatterTest.php
+@@ -0,0 +1,3 @@
++<?php
++namespace Tests\Unit\Labs\OrderNumber; use App\Labs\OrderNumber\OrderNumberFormatter; use PHPUnit\Framework\TestCase;
++final class OrderNumberFormatterTest extends TestCase { public function test_format_does_not_replace_atomic_sequence(): void { self::assertSame('WEB-202608-00000042',(new OrderNumberFormatter())->format('web',42,new \DateTimeImmutable('2026-08-23'))); } }
