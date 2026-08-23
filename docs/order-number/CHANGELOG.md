@@ -21,3 +21,16 @@
 - Code: `app/Labs/OrderNumber`.
 - Test: `tests/Unit/Labs/OrderNumber`.
 
+## Phase 4 — `feat/order-number/format-strategy`
+
+- Requirement: Format strategy.
+- Invariant: Sequence allocation phải atomic; format hiển thị không được quyết định uniqueness.
+- Code: `app/Labs/OrderNumber`.
+- Test: `tests/Unit/Labs/OrderNumber`.
+
+
+
+## Unreleased — Full-stack demo surface
+
+- Bổ sung Blade view, CSS/JS riêng, controller/route, config/env và feature page test.
+- Bổ sung implementation guide từ cấu trúc đến lưu ý production.

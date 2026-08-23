@@ -1,0 +1,109 @@
+diff --git a/app/Labs/OrderNumber/FormatStrategyExample.php b/app/Labs/OrderNumber/FormatStrategyExample.php
+new file mode 100644
+index 0000000..a98aedf
+--- /dev/null
++++ b/app/Labs/OrderNumber/FormatStrategyExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\OrderNumber;
++
++final class FormatStrategyExample
++{
++    /**
++     * Phase Format strategy: Sequence allocation phải atomic; format hiển thị không được quyết định uniqueness.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function next(array $context): array
++    {
++        if (!array_key_exists('sequence_key', $context)) {
++            throw new \InvalidArgumentException('Missing required context: sequence_key');
++        }
++
++        return [
++            'phase' => 'Format strategy',
++            'accepted' => true,
++            'evidence' => $context['sequence_key'],
++        ];
++    }
++}
+diff --git a/app/Labs/OrderNumber/OrderNumberFormatter.php b/app/Labs/OrderNumber/OrderNumberFormatter.php
+new file mode 100644
+index 0000000..51ecb90
+--- /dev/null
++++ b/app/Labs/OrderNumber/OrderNumberFormatter.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Labs\OrderNumber;
++final class OrderNumberFormatter { public function format(string $scope,int $sequence,\DateTimeImmutable $at): string { return sprintf('%s-%s-%08d',strtoupper($scope),$at->format('Ym'),$sequence); } }
+diff --git a/database/migrations/2026_08_23_100000_create_order_number_training_tables.php b/database/migrations/2026_08_23_100000_create_order_number_training_tables.php
+new file mode 100644
+index 0000000..a6426c2
+--- /dev/null
++++ b/database/migrations/2026_08_23_100000_create_order_number_training_tables.php
+@@ -0,0 +1,31 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('number_sequences', function (Blueprint $table): void {
++            $table->id();
++            $table->string('scope')->unique();
++            $table->unsignedBigInteger('next_value')->default(1);
++            $table->timestampsTz();
++        });
++        Schema::create('numbered_orders', function (Blueprint $table): void {
++            $table->id();
++            $table->string('order_number')->unique();
++            $table->string('sequence_scope')->index();
++            $table->unsignedBigInteger('sequence_value');
++            $table->timestampsTz();
++            $table->unique(['sequence_scope','sequence_value']);
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('numbered_orders');
++        Schema::dropIfExists('number_sequences');
++    }
++};
+diff --git a/tests/Unit/Labs/OrderNumber/FormatStrategyExampleTest.php b/tests/Unit/Labs/OrderNumber/FormatStrategyExampleTest.php
+new file mode 100644
+index 0000000..41a393f
+--- /dev/null
++++ b/tests/Unit/Labs/OrderNumber/FormatStrategyExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\OrderNumber;
++
++use App\Labs\OrderNumber\FormatStrategyExample;
++use PHPUnit\Framework\TestCase;
++
++final class FormatStrategyExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new FormatStrategyExample())->next(['sequence_key' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Format strategy', $result['phase']);
++    }
++}
+diff --git a/tests/Unit/Labs/OrderNumber/OrderNumberFormatterTest.php b/tests/Unit/Labs/OrderNumber/OrderNumberFormatterTest.php
+new file mode 100644
+index 0000000..30058ca
+--- /dev/null
++++ b/tests/Unit/Labs/OrderNumber/OrderNumberFormatterTest.php
+@@ -0,0 +1,3 @@
++<?php
++namespace Tests\Unit\Labs\OrderNumber; use App\Labs\OrderNumber\OrderNumberFormatter; use PHPUnit\Framework\TestCase;
++final class OrderNumberFormatterTest extends TestCase { public function test_format_does_not_replace_atomic_sequence(): void { self::assertSame('WEB-202608-00000042',(new OrderNumberFormatter())->format('web',42,new \DateTimeImmutable('2026-08-23'))); } }

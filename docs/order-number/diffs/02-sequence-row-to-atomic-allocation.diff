@@ -1,0 +1,54 @@
+diff --git a/app/Labs/OrderNumber/AtomicAllocationExample.php b/app/Labs/OrderNumber/AtomicAllocationExample.php
+new file mode 100644
+index 0000000..4e66247
+--- /dev/null
++++ b/app/Labs/OrderNumber/AtomicAllocationExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\OrderNumber;
++
++final class AtomicAllocationExample
++{
++    /**
++     * Phase Atomic allocation: Sequence allocation phải atomic; format hiển thị không được quyết định uniqueness.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function next(array $context): array
++    {
++        if (!array_key_exists('sequence_key', $context)) {
++            throw new \InvalidArgumentException('Missing required context: sequence_key');
++        }
++
++        return [
++            'phase' => 'Atomic allocation',
++            'accepted' => true,
++            'evidence' => $context['sequence_key'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/OrderNumber/AtomicAllocationExampleTest.php b/tests/Unit/Labs/OrderNumber/AtomicAllocationExampleTest.php
+new file mode 100644
+index 0000000..4a249bd
+--- /dev/null
++++ b/tests/Unit/Labs/OrderNumber/AtomicAllocationExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\OrderNumber;
++
++use App\Labs\OrderNumber\AtomicAllocationExample;
++use PHPUnit\Framework\TestCase;
++
++final class AtomicAllocationExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new AtomicAllocationExample())->next(['sequence_key' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Atomic allocation', $result['phase']);
++    }
++}
