@@ -1,6 +1,6 @@
 # Medical Record Access Audit
 
-> **Domain:** Healthcare · **Mức độ:** Level 3 · **Phase:** `baseline` · **Lab key:** `medical-record-access-audit`
+> **Domain:** Healthcare · **Mức độ:** Level 3 · **Phase:** `invariant-safe` · **Lab key:** `medical-record-access-audit`
 
 ## Bài toán thực tế
 
