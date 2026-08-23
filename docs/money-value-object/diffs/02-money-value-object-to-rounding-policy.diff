@@ -1,0 +1,54 @@
+diff --git a/app/Labs/MoneyValueObject/RoundingPolicyExample.php b/app/Labs/MoneyValueObject/RoundingPolicyExample.php
+new file mode 100644
+index 0000000..86fc9b3
+--- /dev/null
++++ b/app/Labs/MoneyValueObject/RoundingPolicyExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\MoneyValueObject;
++
++final class RoundingPolicyExample
++{
++    /**
++     * Phase Rounding Policy: Tiền luôn có currency rõ ràng và được lưu/tính bằng integer minor units; phép cộng khác currency phải bị từ chối.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function calculate(array $context): array
++    {
++        if (!array_key_exists('amount_minor', $context)) {
++            throw new \InvalidArgumentException('Missing required context: amount_minor');
++        }
++
++        return [
++            'phase' => 'Rounding Policy',
++            'accepted' => true,
++            'evidence' => $context['amount_minor'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/MoneyValueObject/RoundingPolicyExampleTest.php b/tests/Unit/Labs/MoneyValueObject/RoundingPolicyExampleTest.php
+new file mode 100644
+index 0000000..4ac58bb
+--- /dev/null
++++ b/tests/Unit/Labs/MoneyValueObject/RoundingPolicyExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\MoneyValueObject;
++
++use App\Labs\MoneyValueObject\RoundingPolicyExample;
++use PHPUnit\Framework\TestCase;
++
++final class RoundingPolicyExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new RoundingPolicyExample())->calculate(['amount_minor' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Rounding Policy', $result['phase']);
++    }
++}

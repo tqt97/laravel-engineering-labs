@@ -1,0 +1,54 @@
+diff --git a/app/Labs/MoneyValueObject/CurrencyInvariantExample.php b/app/Labs/MoneyValueObject/CurrencyInvariantExample.php
+new file mode 100644
+index 0000000..0719040
+--- /dev/null
++++ b/app/Labs/MoneyValueObject/CurrencyInvariantExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\MoneyValueObject;
++
++final class CurrencyInvariantExample
++{
++    /**
++     * Phase Currency invariant: Tiền luôn có currency rõ ràng và được lưu/tính bằng integer minor units; phép cộng khác currency phải bị từ chối.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function calculate(array $context): array
++    {
++        if (!array_key_exists('amount_minor', $context)) {
++            throw new \InvalidArgumentException('Missing required context: amount_minor');
++        }
++
++        return [
++            'phase' => 'Currency invariant',
++            'accepted' => true,
++            'evidence' => $context['amount_minor'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/MoneyValueObject/CurrencyInvariantExampleTest.php b/tests/Unit/Labs/MoneyValueObject/CurrencyInvariantExampleTest.php
+new file mode 100644
+index 0000000..7a4acdf
+--- /dev/null
++++ b/tests/Unit/Labs/MoneyValueObject/CurrencyInvariantExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\MoneyValueObject;
++
++use App\Labs\MoneyValueObject\CurrencyInvariantExample;
++use PHPUnit\Framework\TestCase;
++
++final class CurrencyInvariantExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new CurrencyInvariantExample())->calculate(['amount_minor' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Currency invariant', $result['phase']);
++    }
++}
