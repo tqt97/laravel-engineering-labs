@@ -13,3 +13,17 @@ Một limit cho tất cả.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 2 — `plan-rate-limit/plan-policy`
+
+### Requirement
+
+Resolve quota theo plan.
+
+### Decision
+
+Áp dụng **Plan Policy** để xử lý pressure của phase này mà vẫn giữ invariant: Một actor không được vượt quota của window; quyết định limit phải nhất quán giữa nhiều application instance.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
