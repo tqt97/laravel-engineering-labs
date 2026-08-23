@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/inventory/baseline`
 - **Branch hiện tại:** `feat/inventory/repository-boundary`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 3. `specification`
+
+- **Commit:** `feat(inventory): model reservable stock specification`
+- **Requirement/Pressure:** Rule đủ hàng/được phép reserve trở thành domain predicate.
+- **Branch trước:** `feat/inventory/repository-boundary`
+- **Branch hiện tại:** `feat/inventory/specification`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
