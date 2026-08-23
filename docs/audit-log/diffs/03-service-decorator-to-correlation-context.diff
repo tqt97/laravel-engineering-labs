@@ -1,0 +1,107 @@
+diff --git a/app/Labs/AuditLog/AuditLogDesign.php b/app/Labs/AuditLog/AuditLogDesign.php
+index 4b9b354..820515b 100644
+--- a/app/Labs/AuditLog/AuditLogDesign.php
++++ b/app/Labs/AuditLog/AuditLogDesign.php
+@@ -2,34 +2,42 @@
+ 
+ namespace App\Labs\AuditLog;
+ 
+-interface AuditLogStep
++final readonly class AuditLogDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+ 
+-final class NormalizeAuditLogStep implements AuditLogStep
++interface AuditLogPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): AuditLogDecision;
++}
++
++final class SafeAuditLogPolicy implements AuditLogPolicy
++{
++    public function decide(array $context): AuditLogDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new AuditLogDecision(false, 'empty_context');
++        }
++
++        return new AuditLogDecision(true, 'correlation-context', [
++            'pattern' => 'Observer, Decorator',
++            'feature' => 'audit-log',
++        ]);
+     }
+ }
+ 
+ final class AuditLogDesign
+ {
+-    /** @param list<AuditLogStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeAuditLogStep()]) {}
++    public function __construct(private AuditLogPolicy $policy = new SafeAuditLogPolicy()) {}
+ 
+-    public function execute(array $input): array
++    public function execute(array $input): AuditLogDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'service-decorator';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/app/Labs/AuditLog/DomainExample.php b/app/Labs/AuditLog/DomainExample.php
+new file mode 100644
+index 0000000..39eb201
+--- /dev/null
++++ b/app/Labs/AuditLog/DomainExample.php
+@@ -0,0 +1,6 @@
++<?php
++namespace App\Labs\AuditLog;
++final readonly class AuditEvent { public function __construct(public string $actor,public string $action,public string $subject,public string $correlationId,public array $metadata=[]) {} }
++interface AuditSink { public function append(AuditEvent $event): void; }
++final class MemoryAuditSink implements AuditSink { public array $events=[]; public function append(AuditEvent $event): void {$this->events[]=$event;} }
++final class AuditedCommand { public function __construct(private AuditSink $sink) {} public function execute(string $actor,string $subject,string $correlationId): string { $result='updated'; $this->sink->append(new AuditEvent($actor,'document.updated',$subject,$correlationId)); return $result; } }
+diff --git a/tests/Unit/Labs/AuditLog/AuditLogDesignTest.php b/tests/Unit/Labs/AuditLog/AuditLogDesignTest.php
+index 2620317..5618618 100644
+--- a/tests/Unit/Labs/AuditLog/AuditLogDesignTest.php
++++ b/tests/Unit/Labs/AuditLog/AuditLogDesignTest.php
+@@ -10,8 +10,9 @@ final class AuditLogDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new AuditLogDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('service-decorator', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('correlation-context', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
+diff --git a/tests/Unit/Labs/AuditLog/DomainExampleTest.php b/tests/Unit/Labs/AuditLog/DomainExampleTest.php
+new file mode 100644
+index 0000000..ae17d83
+--- /dev/null
++++ b/tests/Unit/Labs/AuditLog/DomainExampleTest.php
+@@ -0,0 +1,10 @@
++<?php
++namespace Tests\Unit\Labs\AuditLog;
++use App\Labs\AuditLog\AuditEvent;
++use App\Labs\AuditLog\AuditSink;
++use App\Labs\AuditLog\MemoryAuditSink;
++use App\Labs\AuditLog\AuditedCommand;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $s=new MemoryAuditSink(); (new AuditedCommand($s))->execute('u1','doc1','corr-1'); $this->assertSame('corr-1',$s->events[0]->correlationId); }
++}

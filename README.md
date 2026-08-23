@@ -1,16 +1,16 @@
 # Audit Log
 
-> **Curriculum:** `audit-log` · **Phase hiện tại:** `service-decorator` · **Branch:** `feat/audit-log/service-decorator`
+> **Curriculum:** `audit-log` · **Phase hiện tại:** `correlation-context` · **Branch:** `feat/audit-log/correlation-context`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/audit-log/domain-observer`.
-- Phase tiếp theo: `feat/audit-log/correlation-context`.
+- Phase trước: `feat/audit-log/service-decorator`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/audit-log/domain-observer..feat/audit-log/service-decorator -- app tests database
+git diff feat/audit-log/service-decorator..feat/audit-log/correlation-context -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Audit Log** không phải thuộc lòng **Observer, Decorator**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/audit-log/database.md`](docs/audit-log/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/audit-log`.
+
+- Controller: `app/Http/Controllers/Labs/AuditLogDemoController.php`
+- View: `resources/views/audit-log/index.blade.php`
+- CSS: `resources/css/features/audit-log.css`
+- JavaScript: `resources/js/features/audit-log.js`
+- Config: `config/audit-log.php`
+- ENV prefix: `LAB_AUDIT_LOG_*`
+- Database: `docs/audit-log/database.md`
+- Hướng dẫn triển khai: `docs/audit-log/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/audit-log/service-decorator
+git checkout feat/audit-log/correlation-context
 composer install
 npm install
 cp .env.example .env

@@ -2,34 +2,42 @@
 
 namespace App\Labs\AuditLog;
 
-interface AuditLogStep
+final readonly class AuditLogDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeAuditLogStep implements AuditLogStep
+interface AuditLogPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): AuditLogDecision;
+}
+
+final class SafeAuditLogPolicy implements AuditLogPolicy
+{
+    public function decide(array $context): AuditLogDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new AuditLogDecision(false, 'empty_context');
+        }
+
+        return new AuditLogDecision(true, 'correlation-context', [
+            'pattern' => 'Observer, Decorator',
+            'feature' => 'audit-log',
+        ]);
     }
 }
 
 final class AuditLogDesign
 {
-    /** @param list<AuditLogStep> $steps */
-    public function __construct(private array $steps = [new NormalizeAuditLogStep()]) {}
+    public function __construct(private AuditLogPolicy $policy = new SafeAuditLogPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): AuditLogDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'service-decorator';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string

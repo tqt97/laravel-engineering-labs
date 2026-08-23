@@ -1,1 +1,1 @@
-.feature-audit-log{--feature-accent:#0f766e}.feature-audit-log .feature-panel{border-top:3px solid var(--feature-accent)}
+:root{--feature-accent:hsl(142 80% 65%)} .audit-log-hero{border-bottom:1px solid hsl(142 35% 28%);padding-bottom:24px} .audit-log-demo{box-shadow:0 0 0 1px hsl(142 35% 24%) inset} code{overflow-wrap:anywhere}
