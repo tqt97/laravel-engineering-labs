@@ -1,6 +1,6 @@
-# Split shipment — baseline
+# Split shipment — invariant-safe
 
-> **Level 2** · branch `feat/split-shipment/baseline`
+> **Level 2** · branch `feat/split-shipment/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ aggregate decomposition, state
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/split-shipment/invariant-safe`
+- Previous: `feat/split-shipment/baseline`
+- Next: `feat/split-shipment/final`
 
 ## Chạy
 
