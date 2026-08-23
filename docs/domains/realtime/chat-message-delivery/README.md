@@ -1,6 +1,6 @@
 # Chat Message Delivery
 
-> **Domain:** Realtime · **Mức độ:** Level 2 · **Phase:** `baseline` · **Lab key:** `chat-message-delivery`
+> **Domain:** Realtime · **Mức độ:** Level 2 · **Phase:** `invariant-safe` · **Lab key:** `chat-message-delivery`
 
 ## Bài toán thực tế
 
