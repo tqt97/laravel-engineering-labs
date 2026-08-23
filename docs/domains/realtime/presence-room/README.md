@@ -1,6 +1,6 @@
 # Realtime Presence Room
 
-> **Domain:** Realtime · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `presence-room`
+> **Domain:** Realtime · **Mức độ:** Level 1 · **Phase:** `final` · **Lab key:** `presence-room`
 
 ## Bài toán thực tế
 
