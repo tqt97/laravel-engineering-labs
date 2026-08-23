@@ -1,6 +1,6 @@
 # Assignment Deadline
 
-> **Domain:** Education · **Mức độ:** Level 2 · **Phase:** `invariant-safe` · **Lab key:** `assignment-deadline`
+> **Domain:** Education · **Mức độ:** Level 2 · **Phase:** `final` · **Lab key:** `assignment-deadline`
 
 ## Bài toán thực tế
 
