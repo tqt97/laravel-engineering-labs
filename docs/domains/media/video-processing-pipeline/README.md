@@ -1,6 +1,6 @@
 # Video Processing Pipeline
 
-> **Domain:** Media · **Mức độ:** Level 2 · **Phase:** `baseline` · **Lab key:** `video-processing-pipeline`
+> **Domain:** Media · **Mức độ:** Level 2 · **Phase:** `invariant-safe` · **Lab key:** `video-processing-pipeline`
 
 ## Bài toán thực tế
 
