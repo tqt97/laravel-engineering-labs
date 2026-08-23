@@ -1,0 +1,11 @@
+# Changelog — Order Events & Transactional Outbox
+
+Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê file.
+
+## 1. `baseline`
+
+- **Commit:** `feat(order-events): add direct post order side effects`
+- **Requirement/Pressure:** Order service gọi mail/inventory/analytics trực tiếp gây coupling.
+- **Branch trước:** `main`
+- **Branch hiện tại:** `feat/order-events/baseline`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
