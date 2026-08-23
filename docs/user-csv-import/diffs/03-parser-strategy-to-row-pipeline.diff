@@ -1,0 +1,153 @@
+diff --git a/app/Labs/UserCsvImport/UserCsvImportDesign.php b/app/Labs/UserCsvImport/UserCsvImportDesign.php
+index 5777bfb..158de71 100644
+--- a/app/Labs/UserCsvImport/UserCsvImportDesign.php
++++ b/app/Labs/UserCsvImport/UserCsvImportDesign.php
+@@ -2,34 +2,42 @@
+
+ namespace App\Labs\UserCsvImport;
+
+-interface UserCsvImportStep
++final readonly class UserCsvImportDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+
+-final class NormalizeUserCsvImportStep implements UserCsvImportStep
++interface UserCsvImportPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): UserCsvImportDecision;
++}
++
++final class SafeUserCsvImportPolicy implements UserCsvImportPolicy
++{
++    public function decide(array $context): UserCsvImportDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new UserCsvImportDecision(false, 'empty_context');
++        }
++
++        return new UserCsvImportDecision(true, 'row-pipeline', [
++            'pattern' => 'Template Method, Strategy, Pipeline',
++            'feature' => 'user-csv-import',
++        ]);
+     }
+ }
+
+ final class UserCsvImportDesign
+ {
+-    /** @param list<UserCsvImportStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeUserCsvImportStep()]) {}
++    public function __construct(private UserCsvImportPolicy $policy = new SafeUserCsvImportPolicy()) {}
+
+-    public function execute(array $input): array
++    public function execute(array $input): UserCsvImportDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'parser-strategy';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/user-csv-import/CHANGELOG.md b/docs/user-csv-import/CHANGELOG.md
+index 488eea1..30fb9d8 100644
+--- a/docs/user-csv-import/CHANGELOG.md
++++ b/docs/user-csv-import/CHANGELOG.md
+@@ -41,3 +41,17 @@ Cho phép CSV/delimiter/parser khác nhau.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 4 — `user-csv-import/row-pipeline`
++
++### Requirement
++
++Validate → normalize → map → persist theo pipeline.
++
++### Decision
++
++Áp dụng **Row Pipeline** để xử lý pressure của phase này mà vẫn giữ invariant: Một row invalid không được âm thầm biến thành user sai; mỗi row phải có result/error xác định.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/user-csv-import/phases/04-row-pipeline.md b/docs/user-csv-import/phases/04-row-pipeline.md
+new file mode 100644
+index 0000000..503fb79
+--- /dev/null
++++ b/docs/user-csv-import/phases/04-row-pipeline.md
+@@ -0,0 +1,46 @@
++# Phase 4 — Row Pipeline
++
++## Requirement
++
++Validate → normalize → map → persist theo pipeline.
++
++## Context
++
++Bài toán: **Import user từ CSV**.
++
++Invariant xuyên suốt:
++
++> Một row invalid không được âm thầm biến thành user sai; mỗi row phải có result/error xác định.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Row Pipeline**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Row Pipeline]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/UserCsvImport/UserCsvImportDesignTest.php b/tests/Unit/Labs/UserCsvImport/UserCsvImportDesignTest.php
+index 1b00a19..a05b14f 100644
+--- a/tests/Unit/Labs/UserCsvImport/UserCsvImportDesignTest.php
++++ b/tests/Unit/Labs/UserCsvImport/UserCsvImportDesignTest.php
+@@ -10,8 +10,9 @@ final class UserCsvImportDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new UserCsvImportDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('parser-strategy', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('row-pipeline', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

@@ -1,0 +1,142 @@
+diff --git a/app/Labs/UserCsvImport/UserCsvImportDesign.php b/app/Labs/UserCsvImport/UserCsvImportDesign.php
+index 4f5f683..5777bfb 100644
+--- a/app/Labs/UserCsvImport/UserCsvImportDesign.php
++++ b/app/Labs/UserCsvImport/UserCsvImportDesign.php
+@@ -2,37 +2,34 @@
+
+ namespace App\Labs\UserCsvImport;
+
+-interface UserCsvImportRule
++interface UserCsvImportStep
+ {
+-    public function supports(array $context): bool;
+-    public function apply(array $context): array;
++    public function name(): string;
++    public function process(array $context): array;
+ }
+
+-final class DefaultUserCsvImportRule implements UserCsvImportRule
++final class NormalizeUserCsvImportStep implements UserCsvImportStep
+ {
+-    public function supports(array $context): bool
++    public function name(): string { return 'normalize'; }
++    public function process(array $context): array
+     {
+-        return true;
+-    }
+-
+-    public function apply(array $context): array
+-    {
+-        $context['handled_by'] = self::class;
+-        $context['phase'] = 'template-method';
++        $context['normalized'] = true;
+         return $context;
+     }
+ }
+
+ final class UserCsvImportDesign
+ {
+-    public function __construct(private UserCsvImportRule $rule = new DefaultUserCsvImportRule()) {}
++    /** @param list<UserCsvImportStep> $steps */
++    public function __construct(private array $steps = [new NormalizeUserCsvImportStep()]) {}
+
+     public function execute(array $input): array
+     {
+-        if (!$this->rule->supports($input)) {
+-            throw new \DomainException('Context is not supported by the selected rule.');
++        foreach ($this->steps as $step) {
++            $input = $step->process($input);
+         }
+-        return $this->rule->apply($input);
++        $input['phase'] = 'parser-strategy';
++        return $input;
+     }
+
+     public function invariant(): string
+diff --git a/docs/user-csv-import/CHANGELOG.md b/docs/user-csv-import/CHANGELOG.md
+index 877bd64..488eea1 100644
+--- a/docs/user-csv-import/CHANGELOG.md
++++ b/docs/user-csv-import/CHANGELOG.md
+@@ -27,3 +27,17 @@ Chuẩn hóa lifecycle import.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 3 — `user-csv-import/parser-strategy`
++
++### Requirement
++
++Cho phép CSV/delimiter/parser khác nhau.
++
++### Decision
++
++Áp dụng **Parser Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: Một row invalid không được âm thầm biến thành user sai; mỗi row phải có result/error xác định.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/user-csv-import/phases/03-parser-strategy.md b/docs/user-csv-import/phases/03-parser-strategy.md
+new file mode 100644
+index 0000000..51ed2b8
+--- /dev/null
++++ b/docs/user-csv-import/phases/03-parser-strategy.md
+@@ -0,0 +1,46 @@
++# Phase 3 — Parser Strategy
++
++## Requirement
++
++Cho phép CSV/delimiter/parser khác nhau.
++
++## Context
++
++Bài toán: **Import user từ CSV**.
++
++Invariant xuyên suốt:
++
++> Một row invalid không được âm thầm biến thành user sai; mỗi row phải có result/error xác định.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Parser Strategy**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Parser Strategy]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/UserCsvImport/UserCsvImportDesignTest.php b/tests/Unit/Labs/UserCsvImport/UserCsvImportDesignTest.php
+index 472b179..1b00a19 100644
+--- a/tests/Unit/Labs/UserCsvImport/UserCsvImportDesignTest.php
++++ b/tests/Unit/Labs/UserCsvImport/UserCsvImportDesignTest.php
+@@ -11,7 +11,7 @@ final class UserCsvImportDesignTest extends TestCase
+     {
+         $design = new UserCsvImportDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('template-method', $result['phase']);
++        $this->assertSame('parser-strategy', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
