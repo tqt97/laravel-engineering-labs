@@ -7,3 +7,10 @@
 - Code: `app/Labs/MoneyValueObject`.
 - Test: `tests/Unit/Labs/MoneyValueObject`.
 
+## Phase 2 — `feat/money-value-object/money-value-object`
+
+- Requirement: Money Value Object.
+- Invariant: Tiền luôn có currency rõ ràng và được lưu/tính bằng integer minor units; phép cộng khác currency phải bị từ chối.
+- Code: `app/Labs/MoneyValueObject`.
+- Test: `tests/Unit/Labs/MoneyValueObject`.
+

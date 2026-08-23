@@ -1,6 +1,6 @@
 # Money & Rounding an toàn
 
-> **Curriculum:** `money-value-object` · **Phase:** `Float baseline` · **Branch:** `feat/money-value-object/float-baseline`
+> **Curriculum:** `money-value-object` · **Phase:** `Money Value Object` · **Branch:** `feat/money-value-object/money-value-object`
 
 README này chỉ mô tả bài toán **Money & Rounding an toàn**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Float, rounding và currency mismatch tạo sai số tiền khó phát hiện.
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/money-value-object/money-value-object`.
+- Phase trước: `feat/money-value-object/float-baseline`.
+- Phase tiếp theo: `feat/money-value-object/rounding-policy`.
 
 ## Tài liệu
 
