@@ -1,6 +1,6 @@
-# Stale-while-revalidate — baseline
+# Stale-while-revalidate — invariant-safe
 
-> **Level 3** · branch `feat/stale-while-revalidate/baseline`
+> **Level 3** · branch `feat/stale-while-revalidate/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ stale serving, async refresh
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/stale-while-revalidate/invariant-safe`
+- Previous: `feat/stale-while-revalidate/baseline`
+- Next: `feat/stale-while-revalidate/final`
 
 ## Chạy
 
