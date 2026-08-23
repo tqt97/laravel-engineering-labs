@@ -1,13 +1,13 @@
 # README — Multi-channel Notification
 
-> **Curriculum:** `notification` · **Phase hiện tại:** `slack-baseline` · **Branch:** `feat/notification/slack-baseline`
+> **Curriculum:** `notification` · **Phase hiện tại:** `chatwork-naive` · **Branch:** `feat/notification/chatwork-naive`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/notification/chatwork-naive`.
+- Phase trước: `feat/notification/slack-baseline`.
+- Phase tiếp theo: `feat/notification/strategy`.
 
 ```bash
 git diff feat/notification/slack-baseline..feat/notification/chatwork-naive -- app tests database
