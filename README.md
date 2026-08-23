@@ -1,6 +1,6 @@
-# Order cancellation window — invariant-safe
+# Order cancellation window — final
 
-> **Level 2** · branch `feat/order-cancellation-window/invariant-safe`
+> **Level 2** · branch `feat/order-cancellation-window/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ State, Specification, policy
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/order-cancellation-window/baseline`
-- Next: `feat/order-cancellation-window/final`
+- Previous: `feat/order-cancellation-window/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
