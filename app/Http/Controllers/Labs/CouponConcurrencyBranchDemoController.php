@@ -9,6 +9,6 @@ final class CouponConcurrencyBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('coupon-concurrency.index', ['title' => 'Coupon Concurrency', 'branch' => 'feat/coupon-concurrency/baseline', 'phase' => 'baseline', 'feature' => config('lab-coupon-concurrency')]);
+        return view('coupon-concurrency.index', ['title' => 'Coupon Concurrency', 'branch' => 'feat/coupon-concurrency/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-coupon-concurrency')]);
     }
 }
