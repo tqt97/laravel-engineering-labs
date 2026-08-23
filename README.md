@@ -1,6 +1,6 @@
-# Image processing jobs — invariant-safe
+# Image processing jobs — final
 
-> **Level 2** · branch `feat/image-processing-jobs/invariant-safe`
+> **Level 2** · branch `feat/image-processing-jobs/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Pipeline, job chain, failure isolation
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/image-processing-jobs/baseline`
-- Next: `feat/image-processing-jobs/final`
+- Previous: `feat/image-processing-jobs/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
