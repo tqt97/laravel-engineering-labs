@@ -1,6 +1,6 @@
-# BFF cho web/mobile — baseline
+# BFF cho web/mobile — invariant-safe
 
-> **Level 4** · branch `feat/bff-cho-web-mobile/baseline`
+> **Level 4** · branch `feat/bff-cho-web-mobile/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ API composition, boundary
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/bff-cho-web-mobile/invariant-safe`
+- Previous: `feat/bff-cho-web-mobile/baseline`
+- Next: `feat/bff-cho-web-mobile/final`
 
 ## Chạy
 
