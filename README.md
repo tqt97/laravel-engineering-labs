@@ -1,6 +1,6 @@
-# Category tree — baseline
+# Category tree — invariant-safe
 
-> **Level 1** · branch `feat/category-tree/baseline`
+> **Level 1** · branch `feat/category-tree/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ tree invariant, recursive query
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/category-tree/invariant-safe`
+- Previous: `feat/category-tree/baseline`
+- Next: `feat/category-tree/final`
 
 ## Chạy
 
