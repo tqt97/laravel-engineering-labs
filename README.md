@@ -278,3 +278,24 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 
 - Thiết kế persistence: [`docs/external-api/database.md`](docs/external-api/database.md).
 - Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/external-api`.
+
+- Controller: `app/Http/Controllers/Labs/ExternalApiDemoController.php`
+- View: `resources/views/external-api/index.blade.php`
+- CSS: `resources/css/features/external-api.css`
+- JavaScript: `resources/js/features/external-api.js`
+- Config: `config/external-api.php`
+- ENV prefix: `LAB_EXTERNAL_API_*`
+- Database: `docs/external-api/database.md`
+- Hướng dẫn triển khai: `docs/external-api/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
