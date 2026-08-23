@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Phân quyền tài liệu** không phải thuộc lòng **Policy, Specification, Chain of Responsibility**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/document-access`
+- Blade: `resources/views/document-access/index.blade.php`
+- CSS: `resources/css/features/document-access.css`
+- JavaScript: `resources/js/features/document-access.js`
+- Config: `config/document-access.php`
+- ENV prefix: `LAB_DOCUMENT_ACCESS_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
