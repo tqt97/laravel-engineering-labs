@@ -25,9 +25,6 @@ final class TimezoneBookingLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $hour=$this->int($input,'local_hour',9,0,23);$offset=$this->int($input,'utc_offset',7,-12,14);$gap=$this->str($input,'dst_gap','no')==='yes';$utc=($hour-$offset+24)%24;$ev=[];if($gap){$ev[]=LabEvidence::row('parse','rejected','Local wall time rơi vào DST gap; yêu cầu user chọn thời điểm hợp lệ.');return LabEvidence::result('invalid_local_time',['local_hour'=>$hour],$ev);} $ev[]=LabEvidence::row('normalize','success','Convert local time thành UTC instant trước khi persist.',['local_hour'=>$hour,'offset'=>$offset,'utc_hour'=>$utc]);return LabEvidence::result('normalized',['utc_hour'=>$utc,'stored_timezone'=>'UTC'], $ev);
     }
 }
