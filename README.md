@@ -276,3 +276,24 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 
 - Thiết kế persistence: [`docs/order-workflow/database.md`](docs/order-workflow/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/order-workflow`.
+
+- Controller: `app/Http/Controllers/Labs/OrderWorkflowDemoController.php`
+- View: `resources/views/order-workflow/index.blade.php`
+- CSS: `resources/css/features/order-workflow.css`
+- JavaScript: `resources/js/features/order-workflow.js`
+- Config: `config/order-workflow.php`
+- ENV prefix: `LAB_ORDER_WORKFLOW_*`
+- Database: `docs/order-workflow/database.md`
+- Hướng dẫn triển khai: `docs/order-workflow/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
