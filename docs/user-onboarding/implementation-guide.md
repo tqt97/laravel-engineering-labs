@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/user-onboarding/onboarding-state`
-- Phase: `onboarding-state`
+- Branch: `feat/user-onboarding/step-chain`
+- Phase: `step-chain`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
