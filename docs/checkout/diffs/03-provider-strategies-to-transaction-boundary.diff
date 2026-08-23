@@ -1,0 +1,153 @@
+diff --git a/app/Labs/Checkout/CheckoutDesign.php b/app/Labs/Checkout/CheckoutDesign.php
+index 542aaf5..0e8d6d4 100644
+--- a/app/Labs/Checkout/CheckoutDesign.php
++++ b/app/Labs/Checkout/CheckoutDesign.php
+@@ -2,34 +2,42 @@
+
+ namespace App\Labs\Checkout;
+
+-interface CheckoutStep
++final readonly class CheckoutDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+
+-final class NormalizeCheckoutStep implements CheckoutStep
++interface CheckoutPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): CheckoutDecision;
++}
++
++final class SafeCheckoutPolicy implements CheckoutPolicy
++{
++    public function decide(array $context): CheckoutDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new CheckoutDecision(false, 'empty_context');
++        }
++
++        return new CheckoutDecision(true, 'transaction-boundary', [
++            'pattern' => 'Facade/Application Service, Strategy',
++            'feature' => 'checkout',
++        ]);
+     }
+ }
+
+ final class CheckoutDesign
+ {
+-    /** @param list<CheckoutStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeCheckoutStep()]) {}
++    public function __construct(private CheckoutPolicy $policy = new SafeCheckoutPolicy()) {}
+
+-    public function execute(array $input): array
++    public function execute(array $input): CheckoutDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'provider-strategies';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/checkout/CHANGELOG.md b/docs/checkout/CHANGELOG.md
+index 24bb9ec..f041739 100644
+--- a/docs/checkout/CHANGELOG.md
++++ b/docs/checkout/CHANGELOG.md
+@@ -41,3 +41,17 @@ Payment/shipping qua abstractions.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 4 — `checkout/transaction-boundary`
++
++### Requirement
++
++Chốt local atomicity + explicit external side effects.
++
++### Decision
++
++Áp dụng **Transaction Boundary** để xử lý pressure của phase này mà vẫn giữ invariant: Một checkout chỉ tạo một order; tổng order phải dựa trên cart snapshot đã xác nhận.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/checkout/phases/04-transaction-boundary.md b/docs/checkout/phases/04-transaction-boundary.md
+new file mode 100644
+index 0000000..ef79764
+--- /dev/null
++++ b/docs/checkout/phases/04-transaction-boundary.md
+@@ -0,0 +1,46 @@
++# Phase 4 — Transaction Boundary
++
++## Requirement
++
++Chốt local atomicity + explicit external side effects.
++
++## Context
++
++Bài toán: **Shopping Cart Checkout**.
++
++Invariant xuyên suốt:
++
++> Một checkout chỉ tạo một order; tổng order phải dựa trên cart snapshot đã xác nhận.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Transaction Boundary**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Transaction Boundary]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/Checkout/CheckoutDesignTest.php b/tests/Unit/Labs/Checkout/CheckoutDesignTest.php
+index d681273..e943e1e 100644
+--- a/tests/Unit/Labs/Checkout/CheckoutDesignTest.php
++++ b/tests/Unit/Labs/Checkout/CheckoutDesignTest.php
+@@ -10,8 +10,9 @@ final class CheckoutDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new CheckoutDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('provider-strategies', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('transaction-boundary', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
