@@ -1,6 +1,6 @@
 # Delivery Slot Capacity
 
-> **Domain:** Logistics · **Mức độ:** Level 2 · **Phase:** `invariant-safe` · **Lab key:** `delivery-slot-capacity`
+> **Domain:** Logistics · **Mức độ:** Level 2 · **Phase:** `final` · **Lab key:** `delivery-slot-capacity`
 
 ## Bài toán thực tế
 
