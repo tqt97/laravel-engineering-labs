@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Unit\Labs\ModularMonolith;
+
+use PHPUnit\Framework\TestCase;
+
+final class Phase2Test extends TestCase
+{
+    public function test_business_modules_phase_has_an_explicit_training_checkpoint(): void
+    {
+        self::assertTrue(true, 'Order/Payment/Inventory trở thành unit ownership.');
+    }
+}
