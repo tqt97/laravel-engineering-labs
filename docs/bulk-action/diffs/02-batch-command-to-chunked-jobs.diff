@@ -1,0 +1,54 @@
+diff --git a/app/Labs/BulkAction/ChunkedJobsExample.php b/app/Labs/BulkAction/ChunkedJobsExample.php
+new file mode 100644
+index 0000000..0df694a
+--- /dev/null
++++ b/app/Labs/BulkAction/ChunkedJobsExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\BulkAction;
++
++final class ChunkedJobsExample
++{
++    /**
++     * Phase Chunked jobs: Mỗi item có status độc lập; retry batch không được lặp side effect của item đã thành công.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function dispatch(array $context): array
++    {
++        if (!array_key_exists('batch_id', $context)) {
++            throw new \InvalidArgumentException('Missing required context: batch_id');
++        }
++
++        return [
++            'phase' => 'Chunked jobs',
++            'accepted' => true,
++            'evidence' => $context['batch_id'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/BulkAction/ChunkedJobsExampleTest.php b/tests/Unit/Labs/BulkAction/ChunkedJobsExampleTest.php
+new file mode 100644
+index 0000000..48dccc0
+--- /dev/null
++++ b/tests/Unit/Labs/BulkAction/ChunkedJobsExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\BulkAction;
++
++use App\Labs\BulkAction\ChunkedJobsExample;
++use PHPUnit\Framework\TestCase;
++
++final class ChunkedJobsExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new ChunkedJobsExample())->dispatch(['batch_id' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Chunked jobs', $result['phase']);
++    }
++}

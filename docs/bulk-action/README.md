@@ -87,3 +87,14 @@ git diff feat/bulk-action/loop-baseline..feat/bulk-action/batch-command -- app t
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/bulk-action`
+- Blade: `resources/views/bulk-action/index.blade.php`
+- CSS: `resources/css/features/bulk-action.css`
+- JavaScript: `resources/js/features/bulk-action.js`
+- Config: `config/bulk-action.php`
+- ENV prefix: `LAB_BULK_ACTION_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
