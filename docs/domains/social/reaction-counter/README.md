@@ -1,6 +1,6 @@
 # Reaction Counter
 
-> **Domain:** Social · **Mức độ:** Level 2 · **Phase:** `invariant-safe` · **Lab key:** `reaction-counter`
+> **Domain:** Social · **Mức độ:** Level 2 · **Phase:** `final` · **Lab key:** `reaction-counter`
 
 ## Bài toán thực tế
 
