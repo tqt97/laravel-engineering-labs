@@ -38,3 +38,8 @@ git diff feat/session-device/targeted-revoke..feat/session-device/security-rotat
 ```bash
 php artisan test --filter=SessionDevice
 ```
+
+## Ví dụ domain ở final phase
+
+- `SessionRevocationPolicy`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/SessionDevice/SessionRevocationPolicyTest.php`.
