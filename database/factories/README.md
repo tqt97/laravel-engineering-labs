@@ -1,3 +1,3 @@
 # Factory — Notification
 
-Phase `queue` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
+Phase `partial-failure` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
