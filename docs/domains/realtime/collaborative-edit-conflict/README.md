@@ -1,6 +1,6 @@
 # Collaborative Edit Conflict
 
-> **Domain:** Realtime · **Mức độ:** Level 3 · **Phase:** `baseline` · **Lab key:** `collaborative-edit-conflict`
+> **Domain:** Realtime · **Mức độ:** Level 3 · **Phase:** `invariant-safe` · **Lab key:** `collaborative-edit-conflict`
 
 ## Bài toán thực tế
 
