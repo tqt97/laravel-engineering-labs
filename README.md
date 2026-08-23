@@ -1,16 +1,16 @@
 # Password Reset / OTP
 
-> **Curriculum:** `password-otp` · **Phase hiện tại:** `otp-state` · **Branch:** `feat/password-otp/otp-state`
+> **Curriculum:** `password-otp` · **Phase hiện tại:** `attempt-rate-limit` · **Branch:** `feat/password-otp/attempt-rate-limit`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/password-otp/delivery-strategy`.
-- Phase tiếp theo: `feat/password-otp/attempt-rate-limit`.
+- Phase trước: `feat/password-otp/otp-state`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/password-otp/delivery-strategy..feat/password-otp/otp-state -- app tests database
+git diff feat/password-otp/otp-state..feat/password-otp/attempt-rate-limit -- app tests database
 ```
 
 ---
