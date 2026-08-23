@@ -181,3 +181,24 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Generate Invoice** không phải thuộc lòng **Builder, Strategy**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/invoice/array-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/invoice`
+- Docs: `docs/invoice/README.md`
+- Implementation: `docs/invoice/implementation-guide.md`
+- Database: `docs/invoice/database.md`
+- Deployment: `docs/invoice/deployment-guide.md`
+- Review: `docs/invoice/review-checklist.md`
