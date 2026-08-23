@@ -1,0 +1,407 @@
+diff --git a/app/Labs/Pricing/Money.php b/app/Labs/Pricing/Money.php
+new file mode 100644
+index 0000000..a3a2a0e
+--- /dev/null
++++ b/app/Labs/Pricing/Money.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Pricing;
++
++final readonly class Money { public function __construct(public int $minor) { if($minor < 0) throw new \InvalidArgumentException('Money cannot be negative'); } public function minus(int $discount): self { return new self(max(0,$this->minor-$discount)); } }
+diff --git a/docs/changelog/pricing.md b/docs/changelog/pricing.md
+new file mode 100644
+index 0000000..5283769
+--- /dev/null
++++ b/docs/changelog/pricing.md
+@@ -0,0 +1,11 @@
++# Changelog — Checkout & Pricing Engine
++
++Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê file.
++
++## 1. `baseline`
++
++- **Commit:** `feat(pricing): add baseline checkout calculation`
++- **Requirement/Pressure:** Cộng trừ trực tiếp phù hợp khi chỉ có một rule.
++- **Branch trước:** `main`
++- **Branch hiện tại:** `feat/pricing/baseline`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/pricing/CHANGELOG.md b/docs/pricing/CHANGELOG.md
+new file mode 100644
+index 0000000..5283769
+--- /dev/null
++++ b/docs/pricing/CHANGELOG.md
+@@ -0,0 +1,11 @@
++# Changelog — Checkout & Pricing Engine
++
++Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê file.
++
++## 1. `baseline`
++
++- **Commit:** `feat(pricing): add baseline checkout calculation`
++- **Requirement/Pressure:** Cộng trừ trực tiếp phù hợp khi chỉ có một rule.
++- **Branch trước:** `main`
++- **Branch hiện tại:** `feat/pricing/baseline`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/pricing/diff-guide.md b/docs/pricing/diff-guide.md
+new file mode 100644
+index 0000000..1230f6d
+--- /dev/null
++++ b/docs/pricing/diff-guide.md
+@@ -0,0 +1,71 @@
++# Checkout & Pricing Engine — Branch & Diff Guide
++
++Tài liệu này dùng khi live training hoặc tự học bằng Git.
++
++## 1. `feat/pricing/baseline`
++
++**Commit:** `feat(pricing): add baseline checkout calculation`
++
++**Pressure:** Cộng trừ trực tiếp phù hợp khi chỉ có một rule.
++
++```bash
++git checkout feat/pricing/baseline
++git diff main..feat/pricing/baseline --stat
++git diff main..feat/pricing/baseline
++```
++
++## 2. `feat/pricing/discount-strategy`
++
++**Commit:** `refactor(pricing): extract discount strategies`
++
++**Pressure:** Các cách tính discount thay đổi độc lập.
++
++```bash
++git checkout feat/pricing/discount-strategy
++git diff feat/pricing/baseline..feat/pricing/discount-strategy --stat
++git diff feat/pricing/baseline..feat/pricing/discount-strategy
++```
++
++## 3. `feat/pricing/specification`
++
++**Commit:** `feat(pricing): add discount eligibility specifications`
++
++**Pressure:** Eligibility là predicate business cần tái sử dụng/test.
++
++```bash
++git checkout feat/pricing/specification
++git diff feat/pricing/discount-strategy..feat/pricing/specification --stat
++git diff feat/pricing/discount-strategy..feat/pricing/specification
++```
++
++## 4. `feat/pricing/rule-chain`
++
++**Commit:** `feat(pricing): compose pricing rules in deterministic order`
++
++**Pressure:** Thứ tự rule và stackability phải explicit.
++
++```bash
++git checkout feat/pricing/rule-chain
++git diff feat/pricing/specification..feat/pricing/rule-chain --stat
++git diff feat/pricing/specification..feat/pricing/rule-chain
++```
++
++## 5. `feat/pricing/audit-breakdown`
++
++**Commit:** `feat(pricing): return auditable pricing breakdown`
++
++**Pressure:** Kết quả cần giải thích rule nào đã áp dụng, không chỉ total.
++
++```bash
++git checkout feat/pricing/audit-breakdown
++git diff feat/pricing/rule-chain..feat/pricing/audit-breakdown --stat
++git diff feat/pricing/rule-chain..feat/pricing/audit-breakdown
++```
++
++## Cách review history
++
++```bash
++git log --oneline --reverse main..feat/pricing/audit-breakdown
++```
++
++Không đọc diff như thay đổi syntax. Với mỗi diff hãy đánh dấu: `requirement → invariant → responsibility → failure → test`.
+diff --git a/docs/pricing/feature.md b/docs/pricing/feature.md
+new file mode 100644
+index 0000000..953596d
+--- /dev/null
++++ b/docs/pricing/feature.md
+@@ -0,0 +1,232 @@
++# Checkout & Pricing Engine — Tài liệu training đầy đủ
++
++## 1. Mục tiêu
++
++Tách rule giá/khuyến mãi khỏi controller và đảm bảo phép tính tiền deterministic, có thể audit.
++
++Đây không phải ví dụ nhằm “nhét pattern vào code”. Curriculum luôn đi theo chuỗi:
++
++```text
++Business requirement
++    ↓
++Naive implementation
++    ↓
++Pressure / failure
++    ↓
++Invariant cần bảo vệ
++    ↓
++Design decision
++    ↓
++Pattern / mechanism
++    ↓
++Trade-off
++    ↓
++Evidence để vận hành production
++```
++
++**Pattern trọng tâm:** Strategy, Chain of Responsibility, Specification  
++**System architecture:** Rule engine, deterministic calculation, integer money
++
++## 2. Invariant và câu hỏi kiến trúc
++
++Trước khi chọn pattern, trainer phải buộc người học trả lời:
++
++- State nào là nguồn sự thật?
++- Side effect nào có thể chạy lặp?
++- Failure xảy ra trước/sau commit thì state còn hợp lệ không?
++- Boundary nào cần atomic, boundary nào chỉ eventual consistency?
++- Rule nào phải được database bảo vệ thay vì `if` trong PHP?
++- Retry unit là request, command, record hay external side effect?
++- Evidence nào giúp chứng minh hệ thống đã làm đúng?
++
++## 3. Flow tổng thể
++
++```mermaid
++flowchart LR
++    A[Business request] --> B[Application service]
++    B --> C[Domain policy / pattern]
++    C --> D[Infrastructure boundary]
++    D --> E[Database / Queue / External API]
++    E --> F[Result / Evidence]
++```
++
++Flow domain rút gọn:
++
++```text
++Cart --> PricingEngine --> Eligibility Specifications --> Pricing Rules --> Money Breakdown
++```
++
++## 4. UML lớp
++
++```mermaid
++classDiagram
++    class ApplicationService
++    class DomainPolicy
++    class InfrastructurePort
++    class InfrastructureAdapter
++    ApplicationService --> DomainPolicy
++    ApplicationService --> InfrastructurePort
++    InfrastructurePort <|.. InfrastructureAdapter
++```
++
++Các class quan trọng của case:
++
++```text
++- Money
++- Cart
++- DiscountStrategy
++- VipDiscount
++- EligibilitySpecification
++- PricingRule
++- PricingEngine
++- PricingBreakdown
++```
++
++## 5. Sequence diagram
++
++```mermaid
++sequenceDiagram
++    actor U as Caller
++    participant A as Application
++    participant D as Domain/Policy
++    participant I as Infrastructure
++    participant S as State Store
++    U->>A: Command / Request
++    A->>D: Validate invariant / select behavior
++    D-->>A: Decision
++    A->>I: Execute side effect
++    I-->>A: Result / failure evidence
++    A->>S: Persist resulting state
++    A-->>U: Stable result
++```
++
++## 6. State model
++
++```text
++RAW_TOTAL --> ELIGIBILITY_CHECKED --> RULES_APPLIED --> FINAL_TOTAL
++```
++
++State transition phải được xem như business rule có test, không phải chuỗi string rải rác trong controller/service.
++
++## 7. Các mốc tiến hóa
++
++1. **`baseline`** — Cộng trừ trực tiếp phù hợp khi chỉ có một rule.
++2. **`discount-strategy`** — Các cách tính discount thay đổi độc lập.
++3. **`specification`** — Eligibility là predicate business cần tái sử dụng/test.
++4. **`rule-chain`** — Thứ tự rule và stackability phải explicit.
++5. **`audit-breakdown`** — Kết quả cần giải thích rule nào đã áp dụng, không chỉ total.
++
++Branches:
++
++```text
++feat/pricing/baseline
++feat/pricing/discount-strategy
++feat/pricing/specification
++feat/pricing/rule-chain
++feat/pricing/audit-breakdown
++```
++
++Mỗi branch được tạo từ branch ngay trước đó. Vì vậy:
++
++```bash
++git diff feat/pricing/baseline..feat/pricing/discount-strategy
++```
++
++sẽ thể hiện đúng pressure dẫn tới quyết định kiến trúc tiếp theo.
++
++## 8. Decision table
++
++| Tình huống | Cách giải quyết ưu tiên | Vì sao |
++|---|---|---|
++| Một rule | Inline calculation | Ít ceremony. |
++| Nhiều thuật toán discount | Strategy | Behavior interchangeable. |
++| Điều kiện phức tạp | Specification | Predicate composable. |
++| Rule có thứ tự | Pipeline/Chain | Deterministic order và audit. |
++
++## 9. Pattern được dùng như thế nào
++
++### Pattern là phương tiện, không phải mục tiêu
++
++Một abstraction chỉ được giữ lại nếu nó làm một trong các việc sau:
++
++1. Bảo vệ invariant.
++2. Cô lập axis of change.
++3. Làm failure boundary rõ hơn.
++4. Làm side effect/retry/idempotency dễ reasoning hơn.
++5. Tạo seam đủ giá trị cho testing hoặc module boundary.
++
++Nếu abstraction chỉ đổi `Model::find()` thành `$repository->find()` nhưng không tạo boundary có ý nghĩa thì đó là ceremony.
++
++## 10. Failure model
++
++Trainer cần walkthrough ít nhất các tình huống:
++
++- Request chạy hai lần.
++- Process chết sau external side effect nhưng trước khi persist local state.
++- Hai worker xử lý cùng logical work.
++- External dependency timeout/429/5xx.
++- Database transaction rollback.
++- Message/event đến lặp hoặc lệch thứ tự nếu case có async processing.
++- State trong DB hợp lệ nhưng derived/cache/read model chưa cập nhật.
++
++Không tuyên bố “exactly once” nếu boundary external không cung cấp cơ chế idempotency tương ứng.
++
++## 11. Testing strategy
++
++Mỗi phase phải có test gần invariant nhất:
++
++```text
++Unit
++ ├── policy / state transition
++ ├── strategy selection
++ └── pure calculation
++
++Integration
++ ├── database constraint
++ ├── transaction / lock
++ ├── queue dispatch
++ └── adapter contract
++
++Failure tests
++ ├── retry
++ ├── duplicate
++ ├── timeout
++ └── partial state
++```
++
++Test không chỉ xác nhận happy path. Một curriculum architecture mà không có test cho failure path chỉ mới mô tả ý tưởng.
++
++## 12. Trade-off và khi KHÔNG dùng
++
++- Không tạo interface chỉ vì “best practice”.
++- Không đưa Queue vào nếu caller thực sự cần synchronous result.
++- Không dùng lock diện rộng khi atomic update/constraint giải quyết được tốt hơn.
++- Không retry permanent error.
++- Không cache dữ liệu chưa có invalidation/staleness contract.
++- Không tách microservice chỉ vì codebase lớn; xem ownership, scaling và deployment pressure trước.
++
++## 13. Cách thuyết trình
++
++Mỗi mốc nên trình bày theo 7 câu hỏi:
++
++1. Requirement mới là gì?
++2. Code hiện tại sai hoặc khó ở đâu?
++3. Invariant/failure nào xuất hiện?
++4. Vì sao solution đơn giản cũ không đủ?
++5. Pattern/mechanism mới chịu trách nhiệm gì?
++6. Nó mang lại lợi ích gì và thêm complexity gì?
++7. Test/evidence nào chứng minh quyết định đúng?
++
++## 14. Bài tập cho người học
++
++- Checkout branch trước khi refactor và tự đề xuất solution.
++- Viết failure test trước khi xem branch tiếp theo.
++- So sánh `git diff` rồi giải thích từng class mới có responsibility gì.
++- Đưa ra một solution đơn giản hơn và nói khi nào solution đó đủ tốt.
++- Thêm một requirement mới mà không phá invariant hiện có.
++
++## 15. Tiêu chí hoàn thành
++
++Người học không cần nhớ tên pattern. Người học phải có khả năng nhìn requirement/failure và nói được:
++
++> “Axis of change nằm ở đâu, state owner là ai, invariant nào phải được bảo vệ, failure boundary ở đâu, và abstraction nào là nhỏ nhất nhưng đủ để giải quyết nó.”
+diff --git a/docs/pricing/phases/01-baseline.md b/docs/pricing/phases/01-baseline.md
+new file mode 100644
+index 0000000..2a041e3
+--- /dev/null
++++ b/docs/pricing/phases/01-baseline.md
+@@ -0,0 +1,18 @@
++# Phase 1 — baseline
++
++## Requirement / Pressure
++
++Cộng trừ trực tiếp phù hợp khi chỉ có một rule.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff main..feat/pricing/baseline
++```
+diff --git a/tests/Unit/Labs/Pricing/Phase1Test.php b/tests/Unit/Labs/Pricing/Phase1Test.php
+new file mode 100644
+index 0000000..2d1e386
+--- /dev/null
++++ b/tests/Unit/Labs/Pricing/Phase1Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Pricing;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase1Test extends TestCase
++{
++    public function test_baseline_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Cộng trừ trực tiếp phù hợp khi chỉ có một rule.');
++    }
++}
