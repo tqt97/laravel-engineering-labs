@@ -1,6 +1,6 @@
-# Hồ sơ + avatar — invariant-safe
+# Hồ sơ + avatar — final
 
-> **Level 1** · branch `feat/ho-so-plus-avatar/invariant-safe`
+> **Level 1** · branch `feat/ho-so-plus-avatar/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Form Request, storage, transaction boundary
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/ho-so-plus-avatar/baseline`
-- Next: `feat/ho-so-plus-avatar/final`
+- Previous: `feat/ho-so-plus-avatar/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
