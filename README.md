@@ -48,3 +48,24 @@ Mở `http://localhost:8000/labs/intermediate/autocomplete`.
 - Nếu cần persistence, database constraint là lớp bảo vệ cuối.
 - Queue/retry phải giả định at-least-once.
 - Mọi failure quan trọng phải trả evidence có thể quan sát trên UI.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/autocomplete/baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/autocomplete`
+- Docs: `docs/intermediate/autocomplete/README.md`
+- Implementation: `docs/intermediate/autocomplete/implementation-guide.md`
+- Database: `docs/intermediate/autocomplete/database.md`
+- Deployment: `docs/intermediate/autocomplete/deployment-guide.md`
+- Review: `docs/intermediate/autocomplete/review-checklist.md`
