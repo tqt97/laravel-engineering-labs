@@ -1,6 +1,6 @@
-# Anti-corruption layer — baseline
+# Anti-corruption layer — invariant-safe
 
-> **Level 4** · branch `feat/anti-corruption-layer/baseline`
+> **Level 4** · branch `feat/anti-corruption-layer/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Adapter, Mapper, ACL
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/anti-corruption-layer/invariant-safe`
+- Previous: `feat/anti-corruption-layer/baseline`
+- Next: `feat/anti-corruption-layer/final`
 
 ## Chạy
 
