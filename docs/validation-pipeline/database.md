@@ -1,3 +1,16 @@
-# Database — Validation Pipeline
+# Database — validation-pipeline
 
-Phase `validation-chain` hiện không sở hữu relational state. Đây là storage boundary có chủ ý; không tạo table/factory giả. Persistence chỉ được thêm khi requirement cần durable invariant.
+## Vai trò persistence
+
+Validation pipeline là pure/application behavior; không cần persistence riêng.
+
+## Vì sao không tạo table
+
+- Pattern/mechanism của bài không sở hữu durable business state.
+- Không tạo database chỉ để repository trông “enterprise”.
+- Nếu requirement audit/compliance/history xuất hiện, thiết kế persistence phải được thêm như một phase riêng.
+
+
+## Factory & Seeder
+
+Final branch có factory/seeder để tái lập dữ liệu demo. Chạy `php artisan migrate:fresh --seed` trước workshop. Seeder được thiết kế idempotent ở mức bootstrap (bỏ qua table đã có dữ liệu); production seeding không được dùng thay migration/backfill.

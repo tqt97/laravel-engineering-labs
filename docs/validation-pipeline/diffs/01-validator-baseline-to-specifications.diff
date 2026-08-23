@@ -1,0 +1,62 @@
+diff --git a/app/Labs/ValidationPipeline/ValidationPipelineDesign.php b/app/Labs/ValidationPipeline/ValidationPipelineDesign.php
+index 1dbb775..f58f39c 100644
+--- a/app/Labs/ValidationPipeline/ValidationPipelineDesign.php
++++ b/app/Labs/ValidationPipeline/ValidationPipelineDesign.php
+@@ -2,17 +2,37 @@
+ 
+ namespace App\Labs\ValidationPipeline;
+ 
++interface ValidationPipelineRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultValidationPipelineRule implements ValidationPipelineRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'specifications';
++        return $context;
++    }
++}
++
+ final class ValidationPipelineDesign
+ {
++    public function __construct(private ValidationPipelineRule $rule = new DefaultValidationPipelineRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'validation-pipeline',
+-            'phase' => 'validator-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/ValidationPipeline/ValidationPipelineDesignTest.php b/tests/Unit/Labs/ValidationPipeline/ValidationPipelineDesignTest.php
+index 342b993..21bd173 100644
+--- a/tests/Unit/Labs/ValidationPipeline/ValidationPipelineDesignTest.php
++++ b/tests/Unit/Labs/ValidationPipeline/ValidationPipelineDesignTest.php
+@@ -11,7 +11,7 @@ final class ValidationPipelineDesignTest extends TestCase
+     {
+         $design = new ValidationPipelineDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('validator-baseline', $result['phase']);
++        $this->assertSame('specifications', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

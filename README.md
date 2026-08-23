@@ -1,16 +1,16 @@
 # Data Validation nhiều bước
 
-> **Curriculum:** `validation-pipeline` · **Phase hiện tại:** `validation-chain` · **Branch:** `feat/validation-pipeline/validation-chain`
+> **Curriculum:** `validation-pipeline` · **Phase hiện tại:** `error-aggregation` · **Branch:** `feat/validation-pipeline/error-aggregation`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/validation-pipeline/specifications`.
-- Phase tiếp theo: `feat/validation-pipeline/error-aggregation`.
+- Phase trước: `feat/validation-pipeline/validation-chain`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/validation-pipeline/specifications..feat/validation-pipeline/validation-chain -- app tests database
+git diff feat/validation-pipeline/validation-chain..feat/validation-pipeline/error-aggregation -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Data Validation nhiều bước** không phải thuộc lòng **Chain of Responsibility, Specification**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/validation-pipeline/database.md`](docs/validation-pipeline/database.md).
+- Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/validation-pipeline`.
+
+- Controller: `app/Http/Controllers/Labs/ValidationPipelineDemoController.php`
+- View: `resources/views/validation-pipeline/index.blade.php`
+- CSS: `resources/css/features/validation-pipeline.css`
+- JavaScript: `resources/js/features/validation-pipeline.js`
+- Config: `config/validation-pipeline.php`
+- ENV prefix: `LAB_VALIDATION_PIPELINE_*`
+- Database: `docs/validation-pipeline/database.md`
+- Hướng dẫn triển khai: `docs/validation-pipeline/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/validation-pipeline/validation-chain
+git checkout feat/validation-pipeline/error-aggregation
 composer install
 npm install
 cp .env.example .env

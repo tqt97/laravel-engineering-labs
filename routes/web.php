@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\ValidationPipelineDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/validation-pipeline', \App\Http\Controllers\Labs\ValidationPipelineBranchDemoController::class)->name('labs.validation-pipeline.index');
+Route::redirect('/', '/labs/validation-pipeline');
+Route::get('/labs/validation-pipeline', ValidationPipelineDemoController::class)->name('labs.validation-pipeline.index');

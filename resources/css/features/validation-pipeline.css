@@ -1,1 +1,1 @@
-.feature-validation-pipeline{--feature-accent:#0f766e}.feature-validation-pipeline .feature-panel{border-top:3px solid var(--feature-accent)}
+:root{--feature-accent:hsl(176 80% 65%)} .validation-pipeline-hero{border-bottom:1px solid hsl(176 35% 28%);padding-bottom:24px} .validation-pipeline-demo{box-shadow:0 0 0 1px hsl(176 35% 24%) inset} code{overflow-wrap:anywhere}
