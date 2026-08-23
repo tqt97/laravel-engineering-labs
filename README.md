@@ -270,3 +270,8 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/cache/database.md`](docs/cache/database.md).
+- Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
