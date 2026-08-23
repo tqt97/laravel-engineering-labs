@@ -1,11 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\EmailVerificationDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-use App\Http\Controllers\Labs\EmailVerificationDemoController;
+Route::redirect('/', '/labs/email-verification');
 Route::get('/labs/email-verification', EmailVerificationDemoController::class)->name('labs.email-verification.index');

@@ -43,3 +43,24 @@ php artisan test --filter=EmailVerification
 
 - `VerificationTokenState`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/EmailVerification/VerificationTokenStateTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/email-verification`.
+
+- Controller: `app/Http/Controllers/Labs/EmailVerificationDemoController.php`
+- View: `resources/views/email-verification/index.blade.php`
+- CSS: `resources/css/features/email-verification.css`
+- JavaScript: `resources/js/features/email-verification.js`
+- Config: `config/email-verification.php`
+- ENV prefix: `LAB_EMAIL_VERIFICATION_*`
+- Database: `docs/email-verification/database.md`
+- Hướng dẫn triển khai: `docs/email-verification/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
