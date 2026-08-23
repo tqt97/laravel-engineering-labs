@@ -38,3 +38,8 @@ git diff feat/zero-downtime-migration/backfill..feat/zero-downtime-migration/con
 ```bash
 php artisan test --filter=ZeroDowntimeMigration
 ```
+
+## Ví dụ domain ở final phase
+
+- `CompatibleCustomerName`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/ZeroDowntimeMigration/CompatibleCustomerNameTest.php`.
