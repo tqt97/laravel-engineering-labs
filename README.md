@@ -271,3 +271,24 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/modular-monolith/baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/modular-monolith`
+- Docs: `docs/modular-monolith/README.md`
+- Implementation: `docs/modular-monolith/implementation-guide.md`
+- Database: `docs/modular-monolith/database.md`
+- Deployment: `docs/modular-monolith/deployment-guide.md`
+- Review: `docs/modular-monolith/review-checklist.md`
