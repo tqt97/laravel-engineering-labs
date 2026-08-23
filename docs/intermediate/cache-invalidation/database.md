@@ -1,8 +1,9 @@
 # Database — Cache Invalidation
 
-Phase `baseline` có relational state.
+Phase `invariant-safe` có relational state.
 
 ## Tables
+- `lab_cache_invalidation` — fixture model `LabCacheInvalidationRecord`.
 - `lab_stock_items` — fixture model `LabStockItemsRecord`.
 - `lab_idempotency_receipts` — fixture model `LabIdempotencyReceiptsRecord`.
 

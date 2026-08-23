@@ -1,6 +1,6 @@
 # Cache invalidation theo dependency
 
-> Curriculum trung cấp · `feat/cache-invalidation/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/cache-invalidation/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/cache-invalidation`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/cache-invalidation/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/cache-invalidation/invariant-safe`
+- Branch hiện tại: `feat/cache-invalidation/invariant-safe`
+- Branch trước: `feat/cache-invalidation/baseline`
+- Branch sau: `feat/cache-invalidation/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/cache-invalidation/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/cache-invalidation`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/cache-invalidation/baseline
+git checkout feat/cache-invalidation/invariant-safe
 composer install
 npm install
 cp .env.example .env
