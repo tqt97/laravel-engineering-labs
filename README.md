@@ -38,3 +38,8 @@ git diff feat/unique-slug/conflict-retry..feat/unique-slug/deterministic-suffix 
 ```bash
 php artisan test --filter=UniqueSlug
 ```
+
+## Ví dụ domain ở final phase
+
+- `SlugCandidates`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/UniqueSlug/SlugCandidatesTest.php`.
