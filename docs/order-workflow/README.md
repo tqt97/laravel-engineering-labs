@@ -1,7 +1,7 @@
 # Order Workflow
 
-Branch: `feat/order-workflow/baseline`  
-Phase: `baseline`
+Branch: `feat/order-workflow/state-machine`  
+Phase: `state-machine`
 
 ## Bài toán
 

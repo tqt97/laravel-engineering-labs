@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/order-workflow/baseline`
-- Phase: `baseline`
+- Branch: `feat/order-workflow/state-machine`
+- Phase: `state-machine`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
