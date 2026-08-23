@@ -1,0 +1,15 @@
+# Changelog — Generate Invoice
+
+## Phase 1 — `invoice/array-baseline`
+
+### Requirement
+
+Tạo invoice bằng array.
+
+### Decision
+
+Áp dụng **Array baseline** để xử lý pressure của phase này mà vẫn giữ invariant: Invoice issued phải là immutable snapshot; tổng = subtotal + tax - discount và dùng integer minor units.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
