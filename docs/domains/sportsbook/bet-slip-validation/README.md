@@ -1,6 +1,6 @@
 # Bet Slip Validation
 
-> **Domain:** Sportsbook · **Mức độ:** Level 1 · **Phase:** `baseline` · **Lab key:** `bet-slip-validation`
+> **Domain:** Sportsbook · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `bet-slip-validation`
 
 ## Bài toán thực tế
 
