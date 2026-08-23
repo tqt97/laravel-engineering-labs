@@ -9,6 +9,6 @@ final class MultiTenantBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('multi-tenant.index', ['title' => 'Multi Tenant', 'branch' => 'feat/multi-tenant/manual-filter', 'phase' => 'manual-filter', 'feature' => config('multi-tenant')]);
+        return view('multi-tenant.index', ['title' => 'Multi Tenant', 'branch' => 'feat/multi-tenant/tenant-scope', 'phase' => 'tenant-scope', 'feature' => config('multi-tenant')]);
     }
 }

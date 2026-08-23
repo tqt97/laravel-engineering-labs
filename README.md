@@ -1,6 +1,6 @@
 # Multi-tenant Data Isolation
 
-> **Curriculum:** `multi-tenant` · **Phase:** `Manual filter` · **Branch:** `feat/multi-tenant/manual-filter`
+> **Curriculum:** `multi-tenant` · **Phase:** `Tenant scope` · **Branch:** `feat/multi-tenant/tenant-scope`
 
 README này chỉ mô tả bài toán **Multi-tenant Data Isolation**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Thiếu tenant_id ở một query có thể lộ dữ liệu tenant khác.
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/multi-tenant/tenant-scope`.
+- Phase trước: `feat/multi-tenant/manual-filter`.
+- Phase tiếp theo: `feat/multi-tenant/composite-constraint`.
 
 ## Tài liệu
 
@@ -42,7 +42,7 @@ php artisan test --filter=MultiTenant
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/multi-tenant/manual-filter
+git checkout feat/multi-tenant/tenant-scope
 composer install
 npm install
 cp .env.example .env

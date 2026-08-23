@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/multi-tenant/manual-filter`
-- Phase: `manual-filter`
+- Branch: `feat/multi-tenant/tenant-scope`
+- Phase: `tenant-scope`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
