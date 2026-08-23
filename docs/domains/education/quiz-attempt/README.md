@@ -1,6 +1,6 @@
 # Quiz Attempt State
 
-> **Domain:** Education · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `quiz-attempt`
+> **Domain:** Education · **Mức độ:** Level 1 · **Phase:** `final` · **Lab key:** `quiz-attempt`
 
 ## Bài toán thực tế
 
