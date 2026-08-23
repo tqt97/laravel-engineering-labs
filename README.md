@@ -1,6 +1,6 @@
-# Lock timeout — baseline
+# Lock timeout — invariant-safe
 
-> **Level 3** · branch `feat/lock-timeout/baseline`
+> **Level 3** · branch `feat/lock-timeout/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ timeout budget, rollback
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/lock-timeout/invariant-safe`
+- Previous: `feat/lock-timeout/baseline`
+- Next: `feat/lock-timeout/final`
 
 ## Chạy
 
