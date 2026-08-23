@@ -1,7 +1,7 @@
 # Order Events
 
-Branch: `feat/order-events/domain-events`  
-Phase: `domain-events`
+Branch: `feat/order-events/queued-listeners`  
+Phase: `queued-listeners`
 
 ## Bài toán
 

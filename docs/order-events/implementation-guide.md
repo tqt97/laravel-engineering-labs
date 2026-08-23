@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/order-events/domain-events`
-- Phase: `domain-events`
+- Branch: `feat/order-events/queued-listeners`
+- Phase: `queued-listeners`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

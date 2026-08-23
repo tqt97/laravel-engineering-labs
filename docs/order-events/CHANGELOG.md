@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/order-events/baseline`
 - **Branch hiện tại:** `feat/order-events/domain-events`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 3. `queued-listeners`
+
+- **Commit:** `feat(order-events): move event consumers to queue`
+- **Requirement/Pressure:** Async giảm request latency nhưng thêm delivery semantics.
+- **Branch trước:** `feat/order-events/domain-events`
+- **Branch hiện tại:** `feat/order-events/queued-listeners`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.

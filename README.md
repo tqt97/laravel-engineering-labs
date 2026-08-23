@@ -1,16 +1,16 @@
 # README — Order Events & Outbox
 
-> **Curriculum:** `order-events` · **Phase hiện tại:** `domain-events` · **Branch:** `feat/order-events/domain-events`
+> **Curriculum:** `order-events` · **Phase hiện tại:** `queued-listeners` · **Branch:** `feat/order-events/queued-listeners`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/order-events/baseline`.
-- Phase tiếp theo: `feat/order-events/queued-listeners`.
+- Phase trước: `feat/order-events/domain-events`.
+- Phase tiếp theo: `feat/order-events/transactional-outbox`.
 
 ```bash
-git diff feat/order-events/baseline..feat/order-events/domain-events -- app tests database
+git diff feat/order-events/domain-events..feat/order-events/queued-listeners -- app tests database
 ```
 
 ---
@@ -277,7 +277,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/order-events/domain-events
+git checkout feat/order-events/queued-listeners
 composer install
 npm install
 cp .env.example .env
