@@ -1,6 +1,6 @@
-# Tamper-evident audit — invariant-safe
+# Tamper-evident audit — final
 
-> **Level 3** · branch `feat/tamper-evident-audit/invariant-safe`
+> **Level 3** · branch `feat/tamper-evident-audit/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ hash chain, append-only policy
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/tamper-evident-audit/baseline`
-- Next: `feat/tamper-evident-audit/final`
+- Previous: `feat/tamper-evident-audit/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
