@@ -1,0 +1,15 @@
+# Changelog — Search nhiều nguồn
+
+## Phase 1 — `federated-search/single-source`
+
+### Requirement
+
+Search một nguồn.
+
+### Decision
+
+Áp dụng **Single source** để xử lý pressure của phase này mà vẫn giữ invariant: Kết quả từ mọi source được normalize về canonical result trước khi merge/rank.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
