@@ -24,9 +24,6 @@ final class EmailDeduplicationLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $requests=$this->int($input,'requests',8,1,100);$key=$this->str($input,'delivery_key','invoice:1001:issued');$ev=[];$ev[]=LabEvidence::row('delivery-key','success','Tạo stable delivery identity.',['key'=>$key]);$ev[]=LabEvidence::row('duplicates','replayed','Các retry sau đọc canonical delivery result thay vì gửi lại.',['requests'=>$requests,'side_effects'=>1]);return LabEvidence::result('deduplicated',['requests'=>$requests,'side effects'=>1,'replayed'=>$requests-1],$ev);
     }
 }
