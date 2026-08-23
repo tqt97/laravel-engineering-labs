@@ -1,6 +1,6 @@
-# Tamper-evident audit — baseline
+# Tamper-evident audit — invariant-safe
 
-> **Level 3** · branch `feat/tamper-evident-audit/baseline`
+> **Level 3** · branch `feat/tamper-evident-audit/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ hash chain, append-only policy
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/tamper-evident-audit/invariant-safe`
+- Previous: `feat/tamper-evident-audit/baseline`
+- Next: `feat/tamper-evident-audit/final`
 
 ## Chạy
 
