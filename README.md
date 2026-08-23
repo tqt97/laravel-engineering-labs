@@ -1,13 +1,13 @@
 # Generate Invoice
 
-> **Curriculum:** `invoice` · **Phase hiện tại:** `array-baseline` · **Branch:** `feat/invoice/array-baseline`
+> **Curriculum:** `invoice` · **Phase hiện tại:** `invoice-builder` · **Branch:** `feat/invoice/invoice-builder`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/invoice/invoice-builder`.
+- Phase trước: `feat/invoice/array-baseline`.
+- Phase tiếp theo: `feat/invoice/calculation-strategy`.
 
 ```bash
 git diff feat/invoice/array-baseline..feat/invoice/invoice-builder -- app tests database
