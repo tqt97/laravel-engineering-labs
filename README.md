@@ -1,6 +1,6 @@
-# Cross-module transaction — invariant-safe
+# Cross-module transaction — final
 
-> **Level 4** · branch `feat/cross-module-transaction/invariant-safe`
+> **Level 4** · branch `feat/cross-module-transaction/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ module API, transaction ownership
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/cross-module-transaction/baseline`
-- Next: `feat/cross-module-transaction/final`
+- Previous: `feat/cross-module-transaction/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
