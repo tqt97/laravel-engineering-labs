@@ -43,3 +43,24 @@ php artisan test --filter=ApiVersioning
 
 - `UserResponseTransformer`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/ApiVersioning/UserResponseTransformerTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/api-versioning`.
+
+- Controller: `app/Http/Controllers/Labs/ApiVersioningDemoController.php`
+- View: `resources/views/api-versioning/index.blade.php`
+- CSS: `resources/css/features/api-versioning.css`
+- JavaScript: `resources/js/features/api-versioning.js`
+- Config: `config/api-versioning.php`
+- ENV prefix: `LAB_API_VERSIONING_*`
+- Database: `docs/api-versioning/database.md`
+- Hướng dẫn triển khai: `docs/api-versioning/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
