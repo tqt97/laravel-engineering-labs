@@ -37,3 +37,24 @@ git diff feat/multi-tenant/manual-filter..feat/multi-tenant/tenant-scope -- app 
 ```bash
 php artisan test --filter=MultiTenant
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/multi-tenant/manual-filter
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/multi-tenant`
+- Docs: `docs/multi-tenant/README.md`
+- Implementation: `docs/multi-tenant/implementation-guide.md`
+- Database: `docs/multi-tenant/database.md`
+- Deployment: `docs/multi-tenant/deployment-guide.md`
+- Review: `docs/multi-tenant/review-checklist.md`
