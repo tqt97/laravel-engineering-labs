@@ -41,6 +41,11 @@
             <div class="metrics" data-lab-metrics></div>
             <div class="evidence" data-lab-evidence></div>
         </section>
+        @if(view()->exists('labs.intermediate.features.'.$lab->key()))
+            <section class="lab-extension">
+                @include('labs.intermediate.features.'.$lab->key(), ['lab' => $lab])
+            </section>
+        @endif
         <section class="implementation-links">
             <span class="eyebrow">Tài liệu</span>
             <p>Đọc <code>docs/intermediate/{{ $lab->key() }}/README.md</code> để xem flow, UML, database, cách chạy, branch map và trade-off.</p>

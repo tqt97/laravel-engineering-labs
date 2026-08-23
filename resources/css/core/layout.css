@@ -1,0 +1,16 @@
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 12px max(20px, calc((100vw - var(--content)) / 2)); color: #fff; background: #111827; border-bottom: 1px solid #263244; }
+.brand { display: flex; gap: 10px; align-items: center; text-decoration: none; }
+.brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: #064e3b; background: #d1fae5; font-weight: 900; }
+.brand > span:last-child { display: flex; flex-direction: column; }
+.brand .eyebrow { color: #94a3b8; }
+.topbar-nav { display: flex; gap: 18px; }
+.topbar-nav a { color: #dbeafe; text-decoration: none; font-size: .9rem; }
+.shell { width: min(var(--content), calc(100% - 32px)); margin: 0 auto; padding: 42px 0 80px; }
+.site-footer { display: flex; justify-content: space-between; gap: 20px; width: min(var(--content), calc(100% - 32px)); margin: 0 auto; padding: 24px 0 48px; color: var(--muted); border-top: 1px solid var(--line); }
+.hero { max-width: 860px; margin-bottom: 28px; }
+.hero.compact { margin-bottom: 20px; }
+.hero h1 { margin: 8px 0 16px; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.05; }
+.hero.compact h1 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.lab-detail-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px; align-items: start; }
+.lab-sidebar { position: sticky; top: 86px; max-height: calc(100vh - 110px); overflow: auto; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.lab-sidebar nav { display: grid; gap: 4px; margin-top: 12px; }
