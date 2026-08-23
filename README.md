@@ -1,6 +1,6 @@
 # API Versioning & Backward Compatibility
 
-> **Curriculum:** `api-versioning` · **Phase:** `V2 adapter` · **Branch:** `feat/api-versioning/v2-adapter`
+> **Curriculum:** `api-versioning` · **Phase:** `Deprecation policy` · **Branch:** `feat/api-versioning/deprecation-policy`
 
 README này chỉ mô tả bài toán **API Versioning & Backward Compatibility**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,18 +18,19 @@ Thay response shape trực tiếp làm mobile/client cũ hỏng.
 
 ## Điều hướng
 
-- Phase trước: `feat/api-versioning/response-contract`.
-- Phase tiếp theo: `feat/api-versioning/deprecation-policy`.
+- Phase trước: `feat/api-versioning/v2-adapter`.
+- Đây là phase cuối hiện tại.
 
 ## Tài liệu
 
 - Full feature guide: [`docs/api-versioning/README.md`](docs/api-versioning/README.md).
 - Changelog: [`docs/api-versioning/CHANGELOG.md`](docs/api-versioning/CHANGELOG.md).
+- Database: [`docs/api-versioning/database.md`](docs/api-versioning/database.md)
 
 ## Diff
 
 ```bash
-git diff feat/api-versioning/response-contract..feat/api-versioning/v2-adapter -- app tests database
+git diff feat/api-versioning/v2-adapter..feat/api-versioning/deprecation-policy -- app tests database
 ```
 
 ## Test
