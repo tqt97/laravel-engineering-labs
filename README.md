@@ -1,13 +1,13 @@
 # Upload & xử lý ảnh / file
 
-> **Curriculum:** `media-upload` · **Phase hiện tại:** `local-baseline` · **Branch:** `feat/media-upload/local-baseline`
+> **Curriculum:** `media-upload` · **Phase hiện tại:** `storage-strategy` · **Branch:** `feat/media-upload/storage-strategy`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/media-upload/storage-strategy`.
+- Phase trước: `feat/media-upload/local-baseline`.
+- Phase tiếp theo: `feat/media-upload/processing-pipeline`.
 
 ```bash
 git diff feat/media-upload/local-baseline..feat/media-upload/storage-strategy -- app tests database
