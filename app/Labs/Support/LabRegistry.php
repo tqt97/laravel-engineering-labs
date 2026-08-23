@@ -4,6 +4,7 @@ namespace App\Labs\Support;
 
 use App\Labs\Contracts\ExecutableLab;
 use Illuminate\Contracts\Container\Container;
+use ReflectionClass;
 use RuntimeException;
 
 final class LabRegistry
@@ -48,6 +49,12 @@ final class LabRegistry
             if (! class_exists($class) || ! is_subclass_of($class, ExecutableLab::class)) {
                 continue;
             }
+            $reflection = new ReflectionClass($class);
+
+            if (! $reflection->isInstantiable()) {
+                continue;
+            }
+
             /** @var ExecutableLab $lab */
             $lab = $this->container->make($class);
             if (! config("lab-{$lab->key()}.enabled", true)) {
