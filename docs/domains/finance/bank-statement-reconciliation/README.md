@@ -1,6 +1,6 @@
 # Bank Reconciliation
 
-> **Domain:** Finance · **Mức độ:** Level 3 · **Phase:** `invariant-safe` · **Lab key:** `bank-statement-reconciliation`
+> **Domain:** Finance · **Mức độ:** Level 3 · **Phase:** `final` · **Lab key:** `bank-statement-reconciliation`
 
 ## Bài toán thực tế
 
