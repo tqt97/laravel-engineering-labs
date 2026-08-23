@@ -1,8 +1,9 @@
 # Database — Payment Reconciliation
 
-Phase `baseline` có relational state.
+Phase `invariant-safe` có relational state.
 
 ## Tables
+- `lab_payment_reconciliation` — fixture model `LabPaymentReconciliationRecord`.
 - `lab_stock_items` — fixture model `LabStockItemsRecord`.
 - `lab_idempotency_receipts` — fixture model `LabIdempotencyReceiptsRecord`.
 
