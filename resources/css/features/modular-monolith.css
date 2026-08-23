@@ -1,1 +1,1 @@
-.feature-modular-monolith{--feature-accent:#0f766e}.feature-modular-monolith .feature-panel{border-top:3px solid var(--feature-accent)}
+:root{--feature-accent:hsl(345 80% 65%)} .modular-monolith-hero{border-bottom:1px solid hsl(345 35% 28%);padding-bottom:24px} .modular-monolith-demo{box-shadow:0 0 0 1px hsl(345 35% 24%) inset} code{overflow-wrap:anywhere}

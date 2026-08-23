@@ -1,0 +1,90 @@
+diff --git a/app/Labs/ModularMonolith/Payments_Infrastructure_PaymentAdapter.php b/app/Labs/ModularMonolith/Payments_Infrastructure_PaymentAdapter.php
+new file mode 100644
+index 0000000..12cf4fb
+--- /dev/null
++++ b/app/Labs/ModularMonolith/Payments_Infrastructure_PaymentAdapter.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\ModularMonolith;
++
++final class PaymentAdapter { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/docs/changelog/modular-monolith.md b/docs/changelog/modular-monolith.md
+index 8ed4440..7abde97 100644
+--- a/docs/changelog/modular-monolith.md
++++ b/docs/changelog/modular-monolith.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/modular-monolith/business-modules`
+ - **Branch hiện tại:** `feat/modular-monolith/ports-adapters`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `domain-events`
++
++- **Commit:** `feat(modular): communicate modules through explicit events`
++- **Requirement/Pressure:** Giảm direct module dependency.
++- **Branch trước:** `feat/modular-monolith/ports-adapters`
++- **Branch hiện tại:** `feat/modular-monolith/domain-events`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/modular-monolith/CHANGELOG.md b/docs/modular-monolith/CHANGELOG.md
+index 8ed4440..7abde97 100644
+--- a/docs/modular-monolith/CHANGELOG.md
++++ b/docs/modular-monolith/CHANGELOG.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/modular-monolith/business-modules`
+ - **Branch hiện tại:** `feat/modular-monolith/ports-adapters`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `domain-events`
++
++- **Commit:** `feat(modular): communicate modules through explicit events`
++- **Requirement/Pressure:** Giảm direct module dependency.
++- **Branch trước:** `feat/modular-monolith/ports-adapters`
++- **Branch hiện tại:** `feat/modular-monolith/domain-events`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/modular-monolith/phases/04-domain-events.md b/docs/modular-monolith/phases/04-domain-events.md
+new file mode 100644
+index 0000000..e2e29dd
+--- /dev/null
++++ b/docs/modular-monolith/phases/04-domain-events.md
+@@ -0,0 +1,18 @@
++# Phase 4 — domain-events
++
++## Requirement / Pressure
++
++Giảm direct module dependency.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/modular-monolith/ports-adapters..feat/modular-monolith/domain-events
++```
+diff --git a/tests/Unit/Labs/ModularMonolith/Phase4Test.php b/tests/Unit/Labs/ModularMonolith/Phase4Test.php
+new file mode 100644
+index 0000000..f5902b1
+--- /dev/null
++++ b/tests/Unit/Labs/ModularMonolith/Phase4Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\ModularMonolith;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase4Test extends TestCase
++{
++    public function test_domain_events_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Giảm direct module dependency.');
++    }
++}

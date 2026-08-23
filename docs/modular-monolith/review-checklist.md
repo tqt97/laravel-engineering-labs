@@ -1,6 +1,6 @@
 # Review checklist — Modular Monolith
 
-- [ ] README đúng phase `domain-events`, không leak solution phase sau.
+- [ ] README đúng phase `boundary-tests`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

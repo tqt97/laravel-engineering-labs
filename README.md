@@ -1,16 +1,16 @@
 # README — Modular Monolith
 
-> **Curriculum:** `modular-monolith` · **Phase hiện tại:** `domain-events` · **Branch:** `feat/modular-monolith/domain-events`
+> **Curriculum:** `modular-monolith` · **Phase hiện tại:** `boundary-tests` · **Branch:** `feat/modular-monolith/boundary-tests`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/modular-monolith/ports-adapters`.
-- Phase tiếp theo: `feat/modular-monolith/boundary-tests`.
+- Phase trước: `feat/modular-monolith/domain-events`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/modular-monolith/ports-adapters..feat/modular-monolith/domain-events -- app tests database
+git diff feat/modular-monolith/domain-events..feat/modular-monolith/boundary-tests -- app tests database
 ```
 
 ---
@@ -272,11 +272,37 @@ php artisan test
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/modular-monolith/database.md`](docs/modular-monolith/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/modular-monolith`.
+
+- Controller: `app/Http/Controllers/Labs/ModularMonolithDemoController.php`
+- View: `resources/views/modular-monolith/index.blade.php`
+- CSS: `resources/css/features/modular-monolith.css`
+- JavaScript: `resources/js/features/modular-monolith.js`
+- Config: `config/modular-monolith.php`
+- ENV prefix: `LAB_MODULAR_MONOLITH_*`
+- Database: `docs/modular-monolith/database.md`
+- Hướng dẫn triển khai: `docs/modular-monolith/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/modular-monolith/domain-events
+git checkout feat/modular-monolith/boundary-tests
 composer install
 npm install
 cp .env.example .env
