@@ -38,3 +38,8 @@ git diff feat/multi-tenant/composite-constraint..feat/multi-tenant/boundary-test
 ```bash
 php artisan test --filter=MultiTenant
 ```
+
+## Ví dụ domain ở final phase
+
+- `TenantBoundary`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/MultiTenant/TenantBoundaryTest.php`.
