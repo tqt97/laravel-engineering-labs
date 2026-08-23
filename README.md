@@ -1,6 +1,6 @@
 # Read replica lag
 
-> Curriculum trung cấp · `feat/read-replica-lag/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/read-replica-lag/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/read-replica-lag`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/read-replica-lag/invariant-safe`
-- Branch trước: `feat/read-replica-lag/baseline`
-- Branch sau: `feat/read-replica-lag/final`
+- Branch hiện tại: `feat/read-replica-lag/final`
+- Branch trước: `feat/read-replica-lag/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/read-replica-lag/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/read-replica-lag`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/read-replica-lag/invariant-safe
+git checkout feat/read-replica-lag/final
 composer install
 npm install
 cp .env.example .env
