@@ -14,3 +14,10 @@
 - Code: `app/Labs/WebhookIngestion`.
 - Test: `tests/Unit/Labs/WebhookIngestion`.
 
+## Phase 3 — `feat/webhook-ingestion/idempotent-inbox`
+
+- Requirement: Idempotent inbox.
+- Invariant: Một provider event chỉ tạo side effect business một lần; signature phải được verify trước processing.
+- Code: `app/Labs/WebhookIngestion`.
+- Test: `tests/Unit/Labs/WebhookIngestion`.
+
