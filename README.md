@@ -186,3 +186,24 @@ Mục tiêu của **Data Validation nhiều bước** không phải thuộc lòn
 
 - Thiết kế persistence: [`docs/validation-pipeline/database.md`](docs/validation-pipeline/database.md).
 - Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/validation-pipeline`.
+
+- Controller: `app/Http/Controllers/Labs/ValidationPipelineDemoController.php`
+- View: `resources/views/validation-pipeline/index.blade.php`
+- CSS: `resources/css/features/validation-pipeline.css`
+- JavaScript: `resources/js/features/validation-pipeline.js`
+- Config: `config/validation-pipeline.php`
+- ENV prefix: `LAB_VALIDATION_PIPELINE_*`
+- Database: `docs/validation-pipeline/database.md`
+- Hướng dẫn triển khai: `docs/validation-pipeline/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
