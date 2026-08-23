@@ -1,4 +1,4 @@
 # Changelog — Import Preview
 
-## `feat/import-preview/baseline`
-- Hoàn thiện runtime/docs/database fixture contract cho phase `baseline`.
+## `feat/import-preview/invariant-safe`
+- Hoàn thiện runtime/docs/database fixture contract cho phase `invariant-safe`.
