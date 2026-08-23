@@ -258,3 +258,14 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/pricing`
+- Blade: `resources/views/pricing/index.blade.php`
+- CSS: `resources/css/features/pricing.css`
+- JavaScript: `resources/js/features/pricing.js`
+- Config: `config/pricing.php`
+- ENV prefix: `LAB_PRICING_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
