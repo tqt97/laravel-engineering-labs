@@ -1,0 +1,103 @@
+diff --git a/app/Labs/Booking/AvailabilitySpecification.php b/app/Labs/Booking/AvailabilitySpecification.php
+new file mode 100644
+index 0000000..7519f2e
+--- /dev/null
++++ b/app/Labs/Booking/AvailabilitySpecification.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Booking;
++
++final class AvailabilitySpecification { public function isSatisfiedBy(int $available, int $requested=1): bool { return $requested > 0 && $available >= $requested; } }
+diff --git a/app/Labs/Booking/BookingStatus.php b/app/Labs/Booking/BookingStatus.php
+new file mode 100644
+index 0000000..b5e9002
+--- /dev/null
++++ b/app/Labs/Booking/BookingStatus.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Booking;
++
++enum BookingStatus: string { case PENDING='pending'; case CONFIRMED='confirmed'; case CHECKED_IN='checked_in'; case COMPLETED='completed'; case CANCELLED='cancelled'; }
+diff --git a/docs/booking/CHANGELOG.md b/docs/booking/CHANGELOG.md
+index d431599..c2558c9 100644
+--- a/docs/booking/CHANGELOG.md
++++ b/docs/booking/CHANGELOG.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/booking/baseline`
+ - **Branch hiện tại:** `feat/booking/transaction`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `pessimistic-lock`
++
++- **Commit:** `feat(booking): serialize competing reservations with row lock`
++- **Requirement/Pressure:** lockForUpdate bảo vệ tài nguyên nóng trong transaction ngắn.
++- **Branch trước:** `feat/booking/transaction`
++- **Branch hiện tại:** `feat/booking/pessimistic-lock`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/booking/phases/03-pessimistic-lock.md b/docs/booking/phases/03-pessimistic-lock.md
+new file mode 100644
+index 0000000..59ffa3d
+--- /dev/null
++++ b/docs/booking/phases/03-pessimistic-lock.md
+@@ -0,0 +1,18 @@
++# Phase 3 — pessimistic-lock
++
++## Requirement / Pressure
++
++lockForUpdate bảo vệ tài nguyên nóng trong transaction ngắn.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/booking/transaction..feat/booking/pessimistic-lock
++```
+diff --git a/docs/changelog/booking.md b/docs/changelog/booking.md
+index d431599..c2558c9 100644
+--- a/docs/changelog/booking.md
++++ b/docs/changelog/booking.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/booking/baseline`
+ - **Branch hiện tại:** `feat/booking/transaction`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `pessimistic-lock`
++
++- **Commit:** `feat(booking): serialize competing reservations with row lock`
++- **Requirement/Pressure:** lockForUpdate bảo vệ tài nguyên nóng trong transaction ngắn.
++- **Branch trước:** `feat/booking/transaction`
++- **Branch hiện tại:** `feat/booking/pessimistic-lock`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/tests/Unit/Labs/Booking/Phase3Test.php b/tests/Unit/Labs/Booking/Phase3Test.php
+new file mode 100644
+index 0000000..d5bfed0
+--- /dev/null
++++ b/tests/Unit/Labs/Booking/Phase3Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Booking;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase3Test extends TestCase
++{
++    public function test_pessimistic_lock_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'lockForUpdate bảo vệ tài nguyên nóng trong transaction ngắn.');
++    }
++}

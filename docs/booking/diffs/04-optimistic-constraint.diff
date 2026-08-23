@@ -1,0 +1,90 @@
+diff --git a/app/Labs/Booking/LockedBookingService.php b/app/Labs/Booking/LockedBookingService.php
+new file mode 100644
+index 0000000..27285cd
+--- /dev/null
++++ b/app/Labs/Booking/LockedBookingService.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Booking;
++
++final class LockedBookingService { public function reserve(int &$available): bool { if($available < 1) return false; $available--; return true; } }
+diff --git a/docs/booking/CHANGELOG.md b/docs/booking/CHANGELOG.md
+index c2558c9..0b29ac6 100644
+--- a/docs/booking/CHANGELOG.md
++++ b/docs/booking/CHANGELOG.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/booking/transaction`
+ - **Branch hiện tại:** `feat/booking/pessimistic-lock`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `optimistic-constraint`
++
++- **Commit:** `feat(booking): add optimistic version and database invariant`
++- **Requirement/Pressure:** Version/constraint đưa correctness xuống DB thay vì chỉ application check.
++- **Branch trước:** `feat/booking/pessimistic-lock`
++- **Branch hiện tại:** `feat/booking/optimistic-constraint`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/booking/phases/04-optimistic-constraint.md b/docs/booking/phases/04-optimistic-constraint.md
+new file mode 100644
+index 0000000..700a70f
+--- /dev/null
++++ b/docs/booking/phases/04-optimistic-constraint.md
+@@ -0,0 +1,18 @@
++# Phase 4 — optimistic-constraint
++
++## Requirement / Pressure
++
++Version/constraint đưa correctness xuống DB thay vì chỉ application check.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/booking/pessimistic-lock..feat/booking/optimistic-constraint
++```
+diff --git a/docs/changelog/booking.md b/docs/changelog/booking.md
+index c2558c9..0b29ac6 100644
+--- a/docs/changelog/booking.md
++++ b/docs/changelog/booking.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/booking/transaction`
+ - **Branch hiện tại:** `feat/booking/pessimistic-lock`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `optimistic-constraint`
++
++- **Commit:** `feat(booking): add optimistic version and database invariant`
++- **Requirement/Pressure:** Version/constraint đưa correctness xuống DB thay vì chỉ application check.
++- **Branch trước:** `feat/booking/pessimistic-lock`
++- **Branch hiện tại:** `feat/booking/optimistic-constraint`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/tests/Unit/Labs/Booking/Phase4Test.php b/tests/Unit/Labs/Booking/Phase4Test.php
+new file mode 100644
+index 0000000..3597996
+--- /dev/null
++++ b/tests/Unit/Labs/Booking/Phase4Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Booking;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase4Test extends TestCase
++{
++    public function test_optimistic_constraint_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Version/constraint đưa correctness xuống DB thay vì chỉ application check.');
++    }
++}

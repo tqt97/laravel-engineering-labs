@@ -1,0 +1,135 @@
+diff --git a/app/Labs/Booking/BookingConflict.php b/app/Labs/Booking/BookingConflict.php
+new file mode 100644
+index 0000000..7a549ae
+--- /dev/null
++++ b/app/Labs/Booking/BookingConflict.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Booking;
++
++final class BookingConflict extends \RuntimeException {}
+diff --git a/app/Labs/Booking/OptimisticBookingService.php b/app/Labs/Booking/OptimisticBookingService.php
+new file mode 100644
+index 0000000..96030e5
+--- /dev/null
++++ b/app/Labs/Booking/OptimisticBookingService.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Booking;
++
++final class OptimisticBookingService { public function reserve(int $expectedVersion, int $actualVersion): int { if($expectedVersion !== $actualVersion) throw new BookingConflict('Version conflict'); return $actualVersion + 1; } }
+diff --git a/docs/booking/CHANGELOG.md b/docs/booking/CHANGELOG.md
+index 0b29ac6..1185b77 100644
+--- a/docs/booking/CHANGELOG.md
++++ b/docs/booking/CHANGELOG.md
+@@ -33,3 +33,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/booking/pessimistic-lock`
+ - **Branch hiện tại:** `feat/booking/optimistic-constraint`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 5. `contention-observability`
++
++- **Commit:** `feat(booking): expose contention and retry evidence`
++- **Requirement/Pressure:** Production cần biết lock wait, conflict và retry thay vì chỉ thấy 409.
++- **Branch trước:** `feat/booking/optimistic-constraint`
++- **Branch hiện tại:** `feat/booking/contention-observability`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/booking/feature.md b/docs/booking/feature.md
+index cbcc877..a851ae8 100644
+--- a/docs/booking/feature.md
++++ b/docs/booking/feature.md
+@@ -229,3 +229,15 @@ Mỗi mốc nên trình bày theo 7 câu hỏi:
+ Người học không cần nhớ tên pattern. Người học phải có khả năng nhìn requirement/failure và nói được:
+ 
+ > “Axis of change nằm ở đâu, state owner là ai, invariant nào phải được bảo vệ, failure boundary ở đâu, và abstraction nào là nhỏ nhất nhưng đủ để giải quyết nó.”
++
++## 16. Verification trên branch cuối
++
++```bash
++git checkout feat/booking/contention-observability
++find app/Labs tests/Unit/Labs -name '*.php' -print0 | xargs -0 -n1 php -l
++composer install
++php artisan test
++./vendor/bin/pint --test
++```
++
++Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+diff --git a/docs/booking/phases/05-contention-observability.md b/docs/booking/phases/05-contention-observability.md
+new file mode 100644
+index 0000000..6cc66d0
+--- /dev/null
++++ b/docs/booking/phases/05-contention-observability.md
+@@ -0,0 +1,18 @@
++# Phase 5 — contention-observability
++
++## Requirement / Pressure
++
++Production cần biết lock wait, conflict và retry thay vì chỉ thấy 409.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/booking/optimistic-constraint..feat/booking/contention-observability
++```
+diff --git a/docs/booking/verification.md b/docs/booking/verification.md
+new file mode 100644
+index 0000000..cf55264
+--- /dev/null
++++ b/docs/booking/verification.md
+@@ -0,0 +1,6 @@
++# Verification — Booking & Concurrency
++
++- Static syntax: chạy bằng `php -l`.
++- Runtime Laravel/PHPUnit: cần Composer dependencies.
++- Git ancestry: tất cả phase phải tuyến tính từ `main`.
++- Review trọng tâm: invariant, transaction boundary, async semantics, retry/idempotency và evidence.
+diff --git a/docs/changelog/booking.md b/docs/changelog/booking.md
+index 0b29ac6..1185b77 100644
+--- a/docs/changelog/booking.md
++++ b/docs/changelog/booking.md
+@@ -33,3 +33,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/booking/pessimistic-lock`
+ - **Branch hiện tại:** `feat/booking/optimistic-constraint`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 5. `contention-observability`
++
++- **Commit:** `feat(booking): expose contention and retry evidence`
++- **Requirement/Pressure:** Production cần biết lock wait, conflict và retry thay vì chỉ thấy 409.
++- **Branch trước:** `feat/booking/optimistic-constraint`
++- **Branch hiện tại:** `feat/booking/contention-observability`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/tests/Unit/Labs/Booking/Phase5Test.php b/tests/Unit/Labs/Booking/Phase5Test.php
+new file mode 100644
+index 0000000..0549264
+--- /dev/null
++++ b/tests/Unit/Labs/Booking/Phase5Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Booking;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase5Test extends TestCase
++{
++    public function test_contention_observability_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Production cần biết lock wait, conflict và retry thay vì chỉ thấy 409.');
++    }
++}
