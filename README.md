@@ -1,6 +1,6 @@
-# Draft/Publish bài viết — invariant-safe
+# Draft/Publish bài viết — final
 
-> **Level 1** · branch `feat/draft-publish-bai-viet/invariant-safe`
+> **Level 1** · branch `feat/draft-publish-bai-viet/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ State, policy, scheduled publish
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/draft-publish-bai-viet/baseline`
-- Next: `feat/draft-publish-bai-viet/final`
+- Previous: `feat/draft-publish-bai-viet/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
