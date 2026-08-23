@@ -23,3 +23,5 @@ Route::prefix('labs/intermediate')->name('labs.intermediate.')->group(function (
     Route::post('/{lab}/run', [IntermediateLabController::class, 'run'])->name('run');
     Route::post('/{lab}/reset', [IntermediateLabController::class, 'reset'])->name('reset');
 });
+
+Route::get('/labs/appointment-conflict', \App\Http\Controllers\Labs\AppointmentConflictBranchDemoController::class)->name('labs.appointment-conflict.index');
