@@ -25,9 +25,7 @@ final class WebhookOrderingLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $current=$this->int($input,'current_version',5,0,999);$incoming=$this->int($input,'incoming_version',4,0,999);$duplicate=$this->str($input,'duplicate','no')==='yes';$ev=[];
+        if($duplicate){$ev[]=LabEvidence::row('inbox','replayed','event_id đã tồn tại nên ack nhưng không apply lại.');$out='duplicate';$applied=$current;}elseif($incoming<=$current){$ev[]=LabEvidence::row('ordering','ignored','Event version cũ không được rollback aggregate.',['current'=>$current,'incoming'=>$incoming]);$out='ignored';$applied=$current;}else{$applied=$incoming;$ev[]=LabEvidence::row('apply','applied','Apply event version mới và persist version watermark.',['new_version'=>$applied]);$out='applied';}return LabEvidence::result($out,['before'=>$current,'incoming'=>$incoming,'after'=>$applied],$ev);
     }
 }
