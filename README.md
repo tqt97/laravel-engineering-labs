@@ -1,6 +1,6 @@
-# Event schema versioning — invariant-safe
+# Event schema versioning — final
 
-> **Level 3** · branch `feat/event-schema-versioning/invariant-safe`
+> **Level 3** · branch `feat/event-schema-versioning/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ envelope/version/upcaster
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/event-schema-versioning/baseline`
-- Next: `feat/event-schema-versioning/final`
+- Previous: `feat/event-schema-versioning/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
