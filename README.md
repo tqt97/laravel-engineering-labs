@@ -186,3 +186,24 @@ Mục tiêu của **Upload & xử lý ảnh / file** không phải thuộc lòng
 
 - Thiết kế persistence: [`docs/media-upload/database.md`](docs/media-upload/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/media-upload`.
+
+- Controller: `app/Http/Controllers/Labs/MediaUploadDemoController.php`
+- View: `resources/views/media-upload/index.blade.php`
+- CSS: `resources/css/features/media-upload.css`
+- JavaScript: `resources/js/features/media-upload.js`
+- Config: `config/media-upload.php`
+- ENV prefix: `LAB_MEDIA_UPLOAD_*`
+- Database: `docs/media-upload/database.md`
+- Hướng dẫn triển khai: `docs/media-upload/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
