@@ -9,6 +9,6 @@ final class OptimisticEditBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('optimistic-edit.index', ['title' => 'Optimistic Edit', 'branch' => 'feat/optimistic-edit/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-optimistic-edit')]);
+        return view('optimistic-edit.index', ['title' => 'Optimistic Edit', 'branch' => 'feat/optimistic-edit/final', 'phase' => 'final', 'feature' => config('lab-optimistic-edit')]);
     }
 }
