@@ -2,37 +2,34 @@
 
 namespace App\Labs\FederatedSearch;
 
-interface FederatedSearchRule
+interface FederatedSearchStep
 {
-    public function supports(array $context): bool;
-    public function apply(array $context): array;
+    public function name(): string;
+    public function process(array $context): array;
 }
 
-final class DefaultFederatedSearchRule implements FederatedSearchRule
+final class NormalizeFederatedSearchStep implements FederatedSearchStep
 {
-    public function supports(array $context): bool
+    public function name(): string { return 'normalize'; }
+    public function process(array $context): array
     {
-        return true;
-    }
-
-    public function apply(array $context): array
-    {
-        $context['handled_by'] = self::class;
-        $context['phase'] = 'source-adapters';
+        $context['normalized'] = true;
         return $context;
     }
 }
 
 final class FederatedSearchDesign
 {
-    public function __construct(private FederatedSearchRule $rule = new DefaultFederatedSearchRule()) {}
+    /** @param list<FederatedSearchStep> $steps */
+    public function __construct(private array $steps = [new NormalizeFederatedSearchStep()]) {}
 
     public function execute(array $input): array
     {
-        if (!$this->rule->supports($input)) {
-            throw new \DomainException('Context is not supported by the selected rule.');
+        foreach ($this->steps as $step) {
+            $input = $step->process($input);
         }
-        return $this->rule->apply($input);
+        $input['phase'] = 'composite-search';
+        return $input;
     }
 
     public function invariant(): string

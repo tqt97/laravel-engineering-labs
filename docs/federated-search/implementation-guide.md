@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/federated-search/source-adapters`
-- Phase: `source-adapters`
+- Branch: `feat/federated-search/composite-search`
+- Phase: `composite-search`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

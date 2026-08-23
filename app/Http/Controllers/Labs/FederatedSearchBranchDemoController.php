@@ -9,6 +9,6 @@ final class FederatedSearchBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('federated-search.index', ['title' => 'Federated Search', 'branch' => 'feat/federated-search/source-adapters', 'phase' => 'source-adapters', 'feature' => config('federated-search')]);
+        return view('federated-search.index', ['title' => 'Federated Search', 'branch' => 'feat/federated-search/composite-search', 'phase' => 'composite-search', 'feature' => config('federated-search')]);
     }
 }

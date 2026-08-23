@@ -1,16 +1,16 @@
 # Search nhiều nguồn
 
-> **Curriculum:** `federated-search` · **Phase hiện tại:** `source-adapters` · **Branch:** `feat/federated-search/source-adapters`
+> **Curriculum:** `federated-search` · **Phase hiện tại:** `composite-search` · **Branch:** `feat/federated-search/composite-search`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/federated-search/single-source`.
-- Phase tiếp theo: `feat/federated-search/composite-search`.
+- Phase trước: `feat/federated-search/source-adapters`.
+- Phase tiếp theo: `feat/federated-search/ranking-strategy`.
 
 ```bash
-git diff feat/federated-search/single-source..feat/federated-search/source-adapters -- app tests database
+git diff feat/federated-search/source-adapters..feat/federated-search/composite-search -- app tests database
 ```
 
 ---
@@ -186,7 +186,7 @@ Mục tiêu của **Search nhiều nguồn** không phải thuộc lòng **Compo
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/federated-search/source-adapters
+git checkout feat/federated-search/composite-search
 composer install
 npm install
 cp .env.example .env
