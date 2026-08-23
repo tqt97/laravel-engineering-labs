@@ -1,29 +1,101 @@
+diff --git a/app/Labs/ImportPipeline/AbstractImporter.php b/app/Labs/ImportPipeline/AbstractImporter.php
+index f9dfc2c..8700a9d 100644
+--- a/app/Labs/ImportPipeline/AbstractImporter.php
++++ b/app/Labs/ImportPipeline/AbstractImporter.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\ImportPipeline;
+-
+-abstract class AbstractImporter { final public function run(array $rows): array { return $this->transform($rows); } abstract protected function transform(array $rows): array; }
++abstract class AbstractImporter { public function __construct(private Parser $parser, private ImportPipeline $pipeline) {} final public function import(string $content): array { $out=[]; foreach($this->parser->parse($content) as $offset=>$row){ $out[$offset]=$this->pipeline->process($this->normalize($row)); } return $out; } abstract protected function normalize(array $row): array; }
+diff --git a/app/Labs/ImportPipeline/CsvImporter.php b/app/Labs/ImportPipeline/CsvImporter.php
+index 331d82d..e1c350c 100644
+--- a/app/Labs/ImportPipeline/CsvImporter.php
++++ b/app/Labs/ImportPipeline/CsvImporter.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\ImportPipeline;
+-
+-final class CsvImporter { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final class CsvImporter extends AbstractImporter { protected function normalize(array $row): array { return array_map(static fn($v)=>is_string($v)?trim($v):$v,$row); } }
+diff --git a/app/Labs/ImportPipeline/CsvParser.php b/app/Labs/ImportPipeline/CsvParser.php
+index 5f14b7e..9a49bb4 100644
+--- a/app/Labs/ImportPipeline/CsvParser.php
++++ b/app/Labs/ImportPipeline/CsvParser.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\ImportPipeline;
+-
+-final class CsvParser { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final class CsvParser implements Parser { public function parse(string $content): iterable { foreach(preg_split('/\R/',trim($content)) ?: [] as $line){ $row=str_getcsv($line); if($row!==[null] && $row!==[]) yield $row; } } }
 diff --git a/app/Labs/ImportPipeline/ImportCheckpoint.php b/app/Labs/ImportPipeline/ImportCheckpoint.php
 new file mode 100644
-index 0000000..92893cf
+index 0000000..9fc9fc3
 --- /dev/null
 +++ b/app/Labs/ImportPipeline/ImportCheckpoint.php
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,4 @@
 +<?php
-+
 +declare(strict_types=1);
-+
 +namespace App\Labs\ImportPipeline;
-+
-+final class ImportCheckpoint { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final class ImportCheckpoint { public function __construct(public string $importId, public int $lastCommittedOffset=-1) {} public function commit(int $offset): void { if($offset < $this->lastCommittedOffset) throw new \DomainException('Checkpoint cannot move backwards'); $this->lastCommittedOffset=$offset; } public function resumeFrom(): int { return $this->lastCommittedOffset+1; } }
 diff --git a/app/Labs/ImportPipeline/ImportPipeline.php b/app/Labs/ImportPipeline/ImportPipeline.php
 new file mode 100644
-index 0000000..f74553d
+index 0000000..636260a
 --- /dev/null
 +++ b/app/Labs/ImportPipeline/ImportPipeline.php
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,4 @@
 +<?php
-+
 +declare(strict_types=1);
-+
 +namespace App\Labs\ImportPipeline;
-+
-+final class ImportPipeline { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final class ImportPipeline { public function __construct(private array $steps) {} public function process(array $row): array { foreach($this->steps as $step){$row=$step->process($row);} return $row; } }
+diff --git a/app/Labs/ImportPipeline/ImportStep.php b/app/Labs/ImportPipeline/ImportStep.php
+index dc26be7..93dcd26 100644
+--- a/app/Labs/ImportPipeline/ImportStep.php
++++ b/app/Labs/ImportPipeline/ImportStep.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\ImportPipeline;
+-
+-interface ImportStep { public function handle(array $context): array; }
++interface ImportStep { public function process(array $row): array; }
+diff --git a/app/Labs/ImportPipeline/JsonParser.php b/app/Labs/ImportPipeline/JsonParser.php
+index e4485b7..e3394d3 100644
+--- a/app/Labs/ImportPipeline/JsonParser.php
++++ b/app/Labs/ImportPipeline/JsonParser.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\ImportPipeline;
+-
+-final class JsonParser { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final class JsonParser implements Parser { public function parse(string $content): iterable { $rows=json_decode($content,true,512,JSON_THROW_ON_ERROR); foreach($rows as $row) yield $row; } }
+diff --git a/app/Labs/ImportPipeline/Parser.php b/app/Labs/ImportPipeline/Parser.php
+index bb6682f..0d88018 100644
+--- a/app/Labs/ImportPipeline/Parser.php
++++ b/app/Labs/ImportPipeline/Parser.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\ImportPipeline;
+-
+-interface Parser { public function handle(array $context): array; }
++interface Parser { public function parse(string $content): iterable; }
 diff --git a/docs/changelog/import-pipeline.md b/docs/changelog/import-pipeline.md
 index 409d5d7..29f757d 100644
 --- a/docs/changelog/import-pipeline.md
@@ -112,6 +184,18 @@ index 0000000..b7ccebf
 +- Runtime Laravel/PHPUnit: cần Composer dependencies.
 +- Git ancestry: tất cả phase phải tuyến tính từ `main`.
 +- Review trọng tâm: invariant, transaction boundary, async semantics, retry/idempotency và evidence.
+diff --git a/tests/Unit/Labs/ImportPipeline/InvariantTest.php b/tests/Unit/Labs/ImportPipeline/InvariantTest.php
+new file mode 100644
+index 0000000..be43926
+--- /dev/null
++++ b/tests/Unit/Labs/ImportPipeline/InvariantTest.php
+@@ -0,0 +1,6 @@
++<?php
++declare(strict_types=1);
++namespace Tests\Unit\Labs\ImportPipeline;
++use App\Labs\ImportPipeline\ImportCheckpoint;
++use PHPUnit\Framework\TestCase;
++final class InvariantTest extends TestCase { public function test_checkpoint_never_moves_backwards(): void { $c=new ImportCheckpoint('I'); $c->commit(10); $this->expectException(\DomainException::class); $c->commit(9); } }
 diff --git a/tests/Unit/Labs/ImportPipeline/Phase5Test.php b/tests/Unit/Labs/ImportPipeline/Phase5Test.php
 new file mode 100644
 index 0000000..2253058
