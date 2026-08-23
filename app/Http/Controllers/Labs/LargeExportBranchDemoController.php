@@ -9,6 +9,6 @@ final class LargeExportBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('large-export.index', ['title' => 'Large Export', 'branch' => 'feat/large-export/generator-stream', 'phase' => 'generator-stream', 'feature' => config('large-export')]);
+        return view('large-export.index', ['title' => 'Large Export', 'branch' => 'feat/large-export/chunking', 'phase' => 'chunking', 'feature' => config('large-export')]);
     }
 }

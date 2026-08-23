@@ -1,16 +1,16 @@
 # Export dữ liệu dung lượng lớn
 
-> **Curriculum:** `large-export` · **Phase hiện tại:** `generator-stream` · **Branch:** `feat/large-export/generator-stream`
+> **Curriculum:** `large-export` · **Phase hiện tại:** `chunking` · **Branch:** `feat/large-export/chunking`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/large-export/all-baseline`.
-- Phase tiếp theo: `feat/large-export/chunking`.
+- Phase trước: `feat/large-export/generator-stream`.
+- Phase tiếp theo: `feat/large-export/queued-parts`.
 
 ```bash
-git diff feat/large-export/all-baseline..feat/large-export/generator-stream -- app tests database
+git diff feat/large-export/generator-stream..feat/large-export/chunking -- app tests database
 ```
 
 ---
@@ -186,7 +186,7 @@ Mục tiêu của **Export dữ liệu dung lượng lớn** không phải thu�
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/large-export/generator-stream
+git checkout feat/large-export/chunking
 composer install
 npm install
 cp .env.example .env

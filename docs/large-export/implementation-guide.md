@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/large-export/generator-stream`
-- Phase: `generator-stream`
+- Branch: `feat/large-export/chunking`
+- Phase: `chunking`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
