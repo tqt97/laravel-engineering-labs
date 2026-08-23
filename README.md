@@ -1243,3 +1243,24 @@ Production Evidence
 ```
 
 Đây là tư duy quan trọng nhất mà tài liệu muốn truyền đạt.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/notification/slack-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/notification`
+- Docs: `docs/notification/README.md`
+- Implementation: `docs/notification/implementation-guide.md`
+- Database: `docs/notification/database.md`
+- Deployment: `docs/notification/deployment-guide.md`
+- Review: `docs/notification/review-checklist.md`
