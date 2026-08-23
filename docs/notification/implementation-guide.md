@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/notification/registry`
-- Phase: `registry`
+- Branch: `feat/notification/multi-channel`
+- Phase: `multi-channel`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
