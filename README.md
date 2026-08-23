@@ -1243,3 +1243,8 @@ Production Evidence
 ```
 
 Đây là tư duy quan trọng nhất mà tài liệu muốn truyền đạt.
+
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/notification/database.md`](docs/notification/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
