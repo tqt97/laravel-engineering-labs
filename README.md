@@ -1,6 +1,6 @@
 # Scheduler Coordination & Distributed Lock
 
-> **Curriculum:** `scheduler-coordination` · **Phase:** `Without overlap` · **Branch:** `feat/scheduler-coordination/without-overlap`
+> **Curriculum:** `scheduler-coordination` · **Phase:** `Distributed lease` · **Branch:** `feat/scheduler-coordination/distributed-lease`
 
 README này chỉ mô tả bài toán **Scheduler Coordination & Distributed Lock**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Nhiều scheduler instance chạy cùng command gây gửi mail, billing hoặc 
 
 ## Điều hướng
 
-- Phase trước: `feat/scheduler-coordination/single-node-baseline`.
-- Phase tiếp theo: `feat/scheduler-coordination/distributed-lease`.
+- Phase trước: `feat/scheduler-coordination/without-overlap`.
+- Phase tiếp theo: `feat/scheduler-coordination/failure-recovery`.
 
 ## Tài liệu
 
@@ -29,7 +29,7 @@ Nhiều scheduler instance chạy cùng command gây gửi mail, billing hoặc 
 ## Diff
 
 ```bash
-git diff feat/scheduler-coordination/single-node-baseline..feat/scheduler-coordination/without-overlap -- app tests database
+git diff feat/scheduler-coordination/without-overlap..feat/scheduler-coordination/distributed-lease -- app tests database
 ```
 
 ## Test
