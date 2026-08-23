@@ -1,16 +1,16 @@
 # README — Payment Processing
 
-> **Curriculum:** `payment` · **Phase hiện tại:** `idempotent-webhook` · **Branch:** `feat/payment/idempotent-webhook`
+> **Curriculum:** `payment` · **Phase hiện tại:** `reconciliation` · **Branch:** `feat/payment/reconciliation`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/payment/state-machine`.
-- Phase tiếp theo: `feat/payment/reconciliation`.
+- Phase trước: `feat/payment/idempotent-webhook`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/payment/state-machine..feat/payment/idempotent-webhook -- app tests database
+git diff feat/payment/idempotent-webhook..feat/payment/reconciliation -- app tests database
 ```
 
 ---
