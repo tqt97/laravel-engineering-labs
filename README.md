@@ -181,3 +181,24 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Coupon / Promotion** không phải thuộc lòng **Strategy, Specification, Chain of Responsibility**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/promotion/coupon-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/promotion`
+- Docs: `docs/promotion/README.md`
+- Implementation: `docs/promotion/implementation-guide.md`
+- Database: `docs/promotion/database.md`
+- Deployment: `docs/promotion/deployment-guide.md`
+- Review: `docs/promotion/review-checklist.md`
