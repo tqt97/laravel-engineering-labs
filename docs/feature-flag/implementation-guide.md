@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/feature-flag/evaluation-strategy`
-- Phase: `evaluation-strategy`
+- Branch: `feat/feature-flag/target-specifications`
+- Phase: `target-specifications`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
