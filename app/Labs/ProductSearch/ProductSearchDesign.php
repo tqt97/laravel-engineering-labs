@@ -2,37 +2,34 @@
 
 namespace App\Labs\ProductSearch;
 
-interface ProductSearchRule
+interface ProductSearchStep
 {
-    public function supports(array $context): bool;
-    public function apply(array $context): array;
+    public function name(): string;
+    public function process(array $context): array;
 }
 
-final class DefaultProductSearchRule implements ProductSearchRule
+final class NormalizeProductSearchStep implements ProductSearchStep
 {
-    public function supports(array $context): bool
+    public function name(): string { return 'normalize'; }
+    public function process(array $context): array
     {
-        return true;
-    }
-
-    public function apply(array $context): array
-    {
-        $context['handled_by'] = self::class;
-        $context['phase'] = 'specifications';
+        $context['normalized'] = true;
         return $context;
     }
 }
 
 final class ProductSearchDesign
 {
-    public function __construct(private ProductSearchRule $rule = new DefaultProductSearchRule()) {}
+    /** @param list<ProductSearchStep> $steps */
+    public function __construct(private array $steps = [new NormalizeProductSearchStep()]) {}
 
     public function execute(array $input): array
     {
-        if (!$this->rule->supports($input)) {
-            throw new \DomainException('Context is not supported by the selected rule.');
+        foreach ($this->steps as $step) {
+            $input = $step->process($input);
         }
-        return $this->rule->apply($input);
+        $input['phase'] = 'query-builder';
+        return $input;
     }
 
     public function invariant(): string
