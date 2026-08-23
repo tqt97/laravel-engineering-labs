@@ -1,16 +1,16 @@
 # Feature Flag
 
-> **Curriculum:** `feature-flag` · **Phase hiện tại:** `target-specifications` · **Branch:** `feat/feature-flag/target-specifications`
+> **Curriculum:** `feature-flag` · **Phase hiện tại:** `percentage-rollout` · **Branch:** `feat/feature-flag/percentage-rollout`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/feature-flag/evaluation-strategy`.
-- Phase tiếp theo: `feat/feature-flag/percentage-rollout`.
+- Phase trước: `feat/feature-flag/target-specifications`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/feature-flag/evaluation-strategy..feat/feature-flag/target-specifications -- app tests database
+git diff feat/feature-flag/target-specifications..feat/feature-flag/percentage-rollout -- app tests database
 ```
 
 ---
