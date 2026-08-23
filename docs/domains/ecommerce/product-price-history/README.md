@@ -1,6 +1,6 @@
 # Product Price History
 
-> **Domain:** Ecommerce · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `product-price-history`
+> **Domain:** Ecommerce · **Mức độ:** Level 1 · **Phase:** `final` · **Lab key:** `product-price-history`
 
 ## Bài toán thực tế
 
