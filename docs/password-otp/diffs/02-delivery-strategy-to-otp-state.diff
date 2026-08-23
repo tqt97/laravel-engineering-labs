@@ -1,0 +1,142 @@
+diff --git a/app/Labs/PasswordOtp/PasswordOtpDesign.php b/app/Labs/PasswordOtp/PasswordOtpDesign.php
+index 49921f4..dcc1ea8 100644
+--- a/app/Labs/PasswordOtp/PasswordOtpDesign.php
++++ b/app/Labs/PasswordOtp/PasswordOtpDesign.php
+@@ -2,37 +2,34 @@
+
+ namespace App\Labs\PasswordOtp;
+
+-interface PasswordOtpRule
++interface PasswordOtpStep
+ {
+-    public function supports(array $context): bool;
+-    public function apply(array $context): array;
++    public function name(): string;
++    public function process(array $context): array;
+ }
+
+-final class DefaultPasswordOtpRule implements PasswordOtpRule
++final class NormalizePasswordOtpStep implements PasswordOtpStep
+ {
+-    public function supports(array $context): bool
++    public function name(): string { return 'normalize'; }
++    public function process(array $context): array
+     {
+-        return true;
+-    }
+-
+-    public function apply(array $context): array
+-    {
+-        $context['handled_by'] = self::class;
+-        $context['phase'] = 'delivery-strategy';
++        $context['normalized'] = true;
+         return $context;
+     }
+ }
+
+ final class PasswordOtpDesign
+ {
+-    public function __construct(private PasswordOtpRule $rule = new DefaultPasswordOtpRule()) {}
++    /** @param list<PasswordOtpStep> $steps */
++    public function __construct(private array $steps = [new NormalizePasswordOtpStep()]) {}
+
+     public function execute(array $input): array
+     {
+-        if (!$this->rule->supports($input)) {
+-            throw new \DomainException('Context is not supported by the selected rule.');
++        foreach ($this->steps as $step) {
++            $input = $step->process($input);
+         }
+-        return $this->rule->apply($input);
++        $input['phase'] = 'otp-state';
++        return $input;
+     }
+
+     public function invariant(): string
+diff --git a/docs/password-otp/CHANGELOG.md b/docs/password-otp/CHANGELOG.md
+index e2971ed..1ea629c 100644
+--- a/docs/password-otp/CHANGELOG.md
++++ b/docs/password-otp/CHANGELOG.md
+@@ -27,3 +27,17 @@ Email/SMS qua contract.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 3 — `password-otp/otp-state`
++
++### Requirement
++
++Issued → verified/expired/locked.
++
++### Decision
++
++Áp dụng **OTP State** để xử lý pressure của phase này mà vẫn giữ invariant: OTP single-use, hết hạn, giới hạn attempts; verify thành công phải consume token atomically.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/password-otp/phases/03-otp-state.md b/docs/password-otp/phases/03-otp-state.md
+new file mode 100644
+index 0000000..e8c52d1
+--- /dev/null
++++ b/docs/password-otp/phases/03-otp-state.md
+@@ -0,0 +1,46 @@
++# Phase 3 — OTP State
++
++## Requirement
++
++Issued → verified/expired/locked.
++
++## Context
++
++Bài toán: **Password Reset / OTP**.
++
++Invariant xuyên suốt:
++
++> OTP single-use, hết hạn, giới hạn attempts; verify thành công phải consume token atomically.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **OTP State**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[OTP State]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/PasswordOtp/PasswordOtpDesignTest.php b/tests/Unit/Labs/PasswordOtp/PasswordOtpDesignTest.php
+index e82ebe8..15fd2fe 100644
+--- a/tests/Unit/Labs/PasswordOtp/PasswordOtpDesignTest.php
++++ b/tests/Unit/Labs/PasswordOtp/PasswordOtpDesignTest.php
+@@ -11,7 +11,7 @@ final class PasswordOtpDesignTest extends TestCase
+     {
+         $design = new PasswordOtpDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('delivery-strategy', $result['phase']);
++        $this->assertSame('otp-state', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

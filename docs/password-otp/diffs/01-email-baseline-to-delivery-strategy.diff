@@ -1,0 +1,136 @@
+diff --git a/app/Labs/PasswordOtp/PasswordOtpDesign.php b/app/Labs/PasswordOtp/PasswordOtpDesign.php
+index 0b37a6c..49921f4 100644
+--- a/app/Labs/PasswordOtp/PasswordOtpDesign.php
++++ b/app/Labs/PasswordOtp/PasswordOtpDesign.php
+@@ -2,17 +2,37 @@
+
+ namespace App\Labs\PasswordOtp;
+
++interface PasswordOtpRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultPasswordOtpRule implements PasswordOtpRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'delivery-strategy';
++        return $context;
++    }
++}
++
+ final class PasswordOtpDesign
+ {
++    public function __construct(private PasswordOtpRule $rule = new DefaultPasswordOtpRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'password-otp',
+-            'phase' => 'email-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/password-otp/CHANGELOG.md b/docs/password-otp/CHANGELOG.md
+index 16df177..e2971ed 100644
+--- a/docs/password-otp/CHANGELOG.md
++++ b/docs/password-otp/CHANGELOG.md
+@@ -13,3 +13,17 @@ Gửi OTP email đơn giản.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 2 — `password-otp/delivery-strategy`
++
++### Requirement
++
++Email/SMS qua contract.
++
++### Decision
++
++Áp dụng **Delivery Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: OTP single-use, hết hạn, giới hạn attempts; verify thành công phải consume token atomically.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/password-otp/phases/02-delivery-strategy.md b/docs/password-otp/phases/02-delivery-strategy.md
+new file mode 100644
+index 0000000..c8103e7
+--- /dev/null
++++ b/docs/password-otp/phases/02-delivery-strategy.md
+@@ -0,0 +1,46 @@
++# Phase 2 — Delivery Strategy
++
++## Requirement
++
++Email/SMS qua contract.
++
++## Context
++
++Bài toán: **Password Reset / OTP**.
++
++Invariant xuyên suốt:
++
++> OTP single-use, hết hạn, giới hạn attempts; verify thành công phải consume token atomically.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Delivery Strategy**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Delivery Strategy]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/PasswordOtp/PasswordOtpDesignTest.php b/tests/Unit/Labs/PasswordOtp/PasswordOtpDesignTest.php
+index dca72d0..e82ebe8 100644
+--- a/tests/Unit/Labs/PasswordOtp/PasswordOtpDesignTest.php
++++ b/tests/Unit/Labs/PasswordOtp/PasswordOtpDesignTest.php
+@@ -11,7 +11,7 @@ final class PasswordOtpDesignTest extends TestCase
+     {
+         $design = new PasswordOtpDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('email-baseline', $result['phase']);
++        $this->assertSame('delivery-strategy', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
