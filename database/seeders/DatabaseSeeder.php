@@ -1,11 +1,11 @@
 <?php
 namespace Database\Seeders;
-use Database\Seeders\TrainingFixtures\LabImportPreviewRecordSeeder;
+use Database\Seeders\TrainingFixtures\LabImportRowsRecordSeeder;
 use Database\Seeders\TrainingFixtures\LabStockItemsRecordSeeder;
 use Database\Seeders\TrainingFixtures\LabIdempotencyReceiptsRecordSeeder;
 use Illuminate\Database\Seeder;
 final class DatabaseSeeder extends Seeder { public function run(): void { $this->call([
-            LabImportPreviewRecordSeeder::class,
+            LabImportRowsRecordSeeder::class,
             LabStockItemsRecordSeeder::class,
             LabIdempotencyReceiptsRecordSeeder::class,
         ]); } }
