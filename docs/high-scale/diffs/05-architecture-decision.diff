@@ -1,29 +1,75 @@
 diff --git a/app/Labs/HighScale/BackpressurePolicy.php b/app/Labs/HighScale/BackpressurePolicy.php
 new file mode 100644
-index 0000000..eb5f23b
+index 0000000..c927053
 --- /dev/null
 +++ b/app/Labs/HighScale/BackpressurePolicy.php
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,4 @@
 +<?php
-+
 +declare(strict_types=1);
-+
 +namespace App\Labs\HighScale;
-+
-+final class BackpressurePolicy { public function allows(array $context=[]): bool { return true; } }
++final readonly class BackpressurePolicy { public function __construct(private int $maxQueueDepth) {} public function shouldShed(int $queueDepth): bool { return $queueDepth >= $this->maxQueueDepth; } }
+diff --git a/app/Labs/HighScale/BottleneckEvidence.php b/app/Labs/HighScale/BottleneckEvidence.php
+index 7b10413..4277621 100644
+--- a/app/Labs/HighScale/BottleneckEvidence.php
++++ b/app/Labs/HighScale/BottleneckEvidence.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\HighScale;
+-
+-final class BottleneckEvidence { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final readonly class BottleneckEvidence { public function __construct(public float $cpu, public float $dbUtilization, public int $queueDepth, public int $p95Ms) {} public function primaryPressure(): string { if($this->dbUtilization>=0.8) return 'database'; if($this->cpu>=0.8) return 'application_cpu'; if($this->queueDepth>1000) return 'queue_backlog'; return 'unknown'; } }
+diff --git a/app/Labs/HighScale/BulkheadPolicy.php b/app/Labs/HighScale/BulkheadPolicy.php
+index 0237d44..56512d9 100644
+--- a/app/Labs/HighScale/BulkheadPolicy.php
++++ b/app/Labs/HighScale/BulkheadPolicy.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\HighScale;
+-
+-final class BulkheadPolicy { public function allows(array $context=[]): bool { return true; } }
++final class BulkheadPolicy { public function __construct(private int $limit, private int $inFlight=0) {} public function tryEnter(): bool { if($this->inFlight >= $this->limit) return false; $this->inFlight++; return true; } public function leave(): void { $this->inFlight=max(0,$this->inFlight-1); } }
+diff --git a/app/Labs/HighScale/LatencyBudget.php b/app/Labs/HighScale/LatencyBudget.php
+index 9e2eeeb..a397e34 100644
+--- a/app/Labs/HighScale/LatencyBudget.php
++++ b/app/Labs/HighScale/LatencyBudget.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\HighScale;
+-
+-final class LatencyBudget { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final readonly class LatencyBudget { public function __construct(public int $p95Ms, public int $p99Ms) { if($p95Ms<=0 || $p99Ms<$p95Ms) throw new \InvalidArgumentException('Invalid latency budget'); } public function breached(int $observedP95,int $observedP99): bool { return $observedP95>$this->p95Ms || $observedP99>$this->p99Ms; } }
+diff --git a/app/Labs/HighScale/PartitionRouter.php b/app/Labs/HighScale/PartitionRouter.php
+index 7397252..9bbb1d2 100644
+--- a/app/Labs/HighScale/PartitionRouter.php
++++ b/app/Labs/HighScale/PartitionRouter.php
+@@ -1,7 +1,4 @@
+ <?php
+-
+ declare(strict_types=1);
+-
+ namespace App\Labs\HighScale;
+-
+-final class PartitionRouter { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final readonly class PartitionRouter { public function __construct(private int $partitions) { if($partitions<1) throw new \InvalidArgumentException('Partitions must be positive'); } public function route(string $key): int { return (int)(sprintf('%u',crc32($key)) % $this->partitions); } }
 diff --git a/app/Labs/HighScale/ScalingDecision.php b/app/Labs/HighScale/ScalingDecision.php
 new file mode 100644
-index 0000000..c81104d
+index 0000000..4fc4c84
 --- /dev/null
 +++ b/app/Labs/HighScale/ScalingDecision.php
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,4 @@
 +<?php
-+
 +declare(strict_types=1);
-+
 +namespace App\Labs\HighScale;
-+
-+final class ScalingDecision { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++final class ScalingDecision { public function decide(BottleneckEvidence $evidence): string { return match($evidence->primaryPressure()){ 'database'=>'optimize_database_before_adding_app_nodes', 'application_cpu'=>'scale_application_pool', 'queue_backlog'=>'apply_backpressure_and_scale_workers', default=>'measure_more_before_scaling', }; } }
 diff --git a/docs/changelog/high-scale.md b/docs/changelog/high-scale.md
 index d4c4fe1..250942a 100644
 --- a/docs/changelog/high-scale.md
@@ -112,6 +158,18 @@ index 0000000..264b468
 +- Runtime Laravel/PHPUnit: cần Composer dependencies.
 +- Git ancestry: tất cả phase phải tuyến tính từ `main`.
 +- Review trọng tâm: invariant, transaction boundary, async semantics, retry/idempotency và evidence.
+diff --git a/tests/Unit/Labs/HighScale/DecisionTest.php b/tests/Unit/Labs/HighScale/DecisionTest.php
+new file mode 100644
+index 0000000..a5c127b
+--- /dev/null
++++ b/tests/Unit/Labs/HighScale/DecisionTest.php
+@@ -0,0 +1,6 @@
++<?php
++declare(strict_types=1);
++namespace Tests\Unit\Labs\HighScale;
++use App\Labs\HighScale\{BottleneckEvidence,ScalingDecision};
++use PHPUnit\Framework\TestCase;
++final class DecisionTest extends TestCase { public function test_database_pressure_does_not_recommend_blind_app_scaling(): void { $d=(new ScalingDecision())->decide(new BottleneckEvidence(0.3,0.95,20,400)); self::assertSame('optimize_database_before_adding_app_nodes',$d); } }
 diff --git a/tests/Unit/Labs/HighScale/Phase5Test.php b/tests/Unit/Labs/HighScale/Phase5Test.php
 new file mode 100644
 index 0000000..874b443
