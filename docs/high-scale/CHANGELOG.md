@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/high-scale/measurement`
 - **Branch hiện tại:** `feat/high-scale/partitioning`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 4. `failure-isolation`
+
+- **Commit:** `feat(scale): isolate workloads with bulkhead and backpressure`
+- **Requirement/Pressure:** Một workload xấu không được kéo sập toàn hệ thống.
+- **Branch trước:** `feat/high-scale/partitioning`
+- **Branch hiện tại:** `feat/high-scale/failure-isolation`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
