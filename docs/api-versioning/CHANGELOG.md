@@ -14,3 +14,10 @@
 - Code: `app/Labs/ApiVersioning`.
 - Test: `tests/Unit/Labs/ApiVersioning`.
 
+## Phase 3 — `feat/api-versioning/v2-adapter`
+
+- Requirement: V2 adapter.
+- Invariant: Contract v1 đã publish không được âm thầm đổi semantic; v2 có adapter/mapping rõ.
+- Code: `app/Labs/ApiVersioning`.
+- Test: `tests/Unit/Labs/ApiVersioning`.
+
