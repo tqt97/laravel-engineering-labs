@@ -2,37 +2,34 @@
 
 namespace App\Labs\AuditLog;
 
-interface AuditLogRule
+interface AuditLogStep
 {
-    public function supports(array $context): bool;
-    public function apply(array $context): array;
+    public function name(): string;
+    public function process(array $context): array;
 }
 
-final class DefaultAuditLogRule implements AuditLogRule
+final class NormalizeAuditLogStep implements AuditLogStep
 {
-    public function supports(array $context): bool
+    public function name(): string { return 'normalize'; }
+    public function process(array $context): array
     {
-        return true;
-    }
-
-    public function apply(array $context): array
-    {
-        $context['handled_by'] = self::class;
-        $context['phase'] = 'domain-observer';
+        $context['normalized'] = true;
         return $context;
     }
 }
 
 final class AuditLogDesign
 {
-    public function __construct(private AuditLogRule $rule = new DefaultAuditLogRule()) {}
+    /** @param list<AuditLogStep> $steps */
+    public function __construct(private array $steps = [new NormalizeAuditLogStep()]) {}
 
     public function execute(array $input): array
     {
-        if (!$this->rule->supports($input)) {
-            throw new \DomainException('Context is not supported by the selected rule.');
+        foreach ($this->steps as $step) {
+            $input = $step->process($input);
         }
-        return $this->rule->apply($input);
+        $input['phase'] = 'service-decorator';
+        return $input;
     }
 
     public function invariant(): string
