@@ -1,16 +1,16 @@
 # README — Multi-channel Notification
 
-> **Curriculum:** `notification` · **Phase hiện tại:** `observability` · **Branch:** `feat/notification/observability`
+> **Curriculum:** `notification` · **Phase hiện tại:** `final` · **Branch:** `feat/notification/final`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/notification/idempotency`.
-- Phase tiếp theo: `feat/notification/final`.
+- Phase trước: `feat/notification/observability`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/notification/idempotency..feat/notification/observability -- app tests database
+git diff feat/notification/observability..feat/notification/final -- app tests database
 ```
 
 ---
