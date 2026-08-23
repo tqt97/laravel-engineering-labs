@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/money-value-object/float-baseline`
-- Phase: `float-baseline`
+- Branch: `feat/money-value-object/money-value-object`
+- Phase: `money-value-object`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
