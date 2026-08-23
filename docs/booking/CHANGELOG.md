@@ -33,3 +33,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/booking/pessimistic-lock`
 - **Branch hiện tại:** `feat/booking/optimistic-constraint`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 5. `contention-observability`
+
+- **Commit:** `feat(booking): expose contention and retry evidence`
+- **Requirement/Pressure:** Production cần biết lock wait, conflict và retry thay vì chỉ thấy 409.
+- **Branch trước:** `feat/booking/optimistic-constraint`
+- **Branch hiện tại:** `feat/booking/contention-observability`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
