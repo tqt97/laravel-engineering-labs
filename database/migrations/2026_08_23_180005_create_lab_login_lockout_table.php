@@ -7,19 +7,19 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_login_lockout', function (Blueprint $table): void {
+        Schema::create('lab_login_security_events', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
-            $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->string('principal_key')->index();
+            $table->string('ip_address',45)->index();
+            $table->string('outcome')->index();
+            $table->timestamp('occurred_at')->index();
+            $table->string('correlation_id')->nullable()->index();
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_login_lockout');
+        Schema::dropIfExists('lab_login_security_events');
     }
 };

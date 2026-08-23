@@ -1,0 +1,61 @@
+diff --git a/app/Labs/Intermediate/LoginLockoutLab.php b/app/Labs/Intermediate/LoginLockoutLab.php
+index 03f866c..b2b4a32 100644
+--- a/app/Labs/Intermediate/LoginLockoutLab.php
++++ b/app/Labs/Intermediate/LoginLockoutLab.php
+@@ -24,9 +24,8 @@ final class LoginLockoutLab extends AbstractIntermediateLab
+ 
+     public function run(array $input): array
+     {
+-
+-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
+-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
+-
++        $attempts=$this->int($input,'attempts',6,0,100);$threshold=$this->int($input,'threshold',5,1,20);$locked=$attempts>=$threshold;$ev=[];
++        for($i=1;$i<=min($attempts,$threshold+1);$i++){$ev[]=LabEvidence::row('attempt-'.$i,$i>=$threshold?'blocked':'warning',$i>=$threshold?'Lockout threshold reached.':'Sai credential được ghi vào sliding window.',['attempt'=>$i]);}
++        return LabEvidence::result($locked?'locked':'allowed',['attempts'=>$attempts,'threshold'=>$threshold,'locked'=>$locked?'yes':'no'],$ev);
+     }
+ }
+diff --git a/database/migrations/2026_08_23_180005_create_lab_login_lockout_table.php b/database/migrations/2026_08_23_180005_create_lab_login_lockout_table.php
+new file mode 100644
+index 0000000..3fa91db
+--- /dev/null
++++ b/database/migrations/2026_08_23_180005_create_lab_login_lockout_table.php
+@@ -0,0 +1,25 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('lab_login_lockout', function (Blueprint $table): void {
++            $table->id();
++            $table->string('business_key')->unique();
++            $table->string('status')->index();
++            $table->unsignedBigInteger('version')->default(0);
++            $table->json('payload')->nullable();
++            $table->timestamp('expires_at')->nullable()->index();
++            $table->timestamps();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('lab_login_lockout');
++    }
++};
+diff --git a/tests/Feature/Intermediate/LoginLockoutLabTest.php b/tests/Feature/Intermediate/LoginLockoutLabTest.php
+index c682059..2a602f8 100644
+--- a/tests/Feature/Intermediate/LoginLockoutLabTest.php
++++ b/tests/Feature/Intermediate/LoginLockoutLabTest.php
+@@ -10,7 +10,7 @@ final class LoginLockoutLabTest extends TestCase
+     public function test_lab_returns_structured_evidence(): void
+     {
+         $result = $this->app->make(LoginLockoutLab::class)->run([]);
+-        $this->assertSame('baseline', $result['outcome']);
++        $this->assertNotSame('baseline', $result['outcome']);
+         $this->assertArrayHasKey('metrics', $result);
+         $this->assertArrayHasKey('evidence', $result);
+     }
