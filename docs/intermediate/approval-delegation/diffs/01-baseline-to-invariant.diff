@@ -1,0 +1,59 @@
+diff --git a/app/Labs/Intermediate/ApprovalDelegationLab.php b/app/Labs/Intermediate/ApprovalDelegationLab.php
+index 7e30a42..a51b39d 100644
+--- a/app/Labs/Intermediate/ApprovalDelegationLab.php
++++ b/app/Labs/Intermediate/ApprovalDelegationLab.php
+@@ -25,9 +25,6 @@ final class ApprovalDelegationLab extends AbstractIntermediateLab
+ 
+     public function run(array $input): array
+     {
+-
+-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
+-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
+-
++        $amount=$this->int($input,'amount',5000000,0,1000000000);$away=$this->str($input,'manager_away','yes')==='yes';$deleg=$this->str($input,'delegation_active','yes')==='yes';$actor=(!$away?'manager':($deleg?'delegate':'none'));$ev=[LabEvidence::row('resolve',$actor==='none'?'blocked':'success',$actor==='none'?'Manager vắng và không có delegation hợp lệ.':'Resolve actor thực thi nhưng giữ principal gốc trong audit.',['principal'=>'manager','actor'=>$actor,'amount'=>$amount])];return LabEvidence::result($actor==='none'?'waiting':'routed',['principal'=>'manager','actor'=>$actor],$ev);
+     }
+ }
+diff --git a/database/migrations/2026_08_23_180026_create_lab_approval_delegation_table.php b/database/migrations/2026_08_23_180026_create_lab_approval_delegation_table.php
+new file mode 100644
+index 0000000..2c8ec3f
+--- /dev/null
++++ b/database/migrations/2026_08_23_180026_create_lab_approval_delegation_table.php
+@@ -0,0 +1,25 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('lab_approval_delegation', function (Blueprint $table): void {
++            $table->id();
++            $table->string('business_key')->unique();
++            $table->string('status')->index();
++            $table->unsignedBigInteger('version')->default(0);
++            $table->json('payload')->nullable();
++            $table->timestamp('expires_at')->nullable()->index();
++            $table->timestamps();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('lab_approval_delegation');
++    }
++};
+diff --git a/tests/Feature/Intermediate/ApprovalDelegationLabTest.php b/tests/Feature/Intermediate/ApprovalDelegationLabTest.php
+index 971c291..d4c23a9 100644
+--- a/tests/Feature/Intermediate/ApprovalDelegationLabTest.php
++++ b/tests/Feature/Intermediate/ApprovalDelegationLabTest.php
+@@ -10,7 +10,7 @@ final class ApprovalDelegationLabTest extends TestCase
+     public function test_lab_returns_structured_evidence(): void
+     {
+         $result = $this->app->make(ApprovalDelegationLab::class)->run([]);
+-        $this->assertSame('baseline', $result['outcome']);
++        $this->assertNotSame('baseline', $result['outcome']);
+         $this->assertArrayHasKey('metrics', $result);
+         $this->assertArrayHasKey('evidence', $result);
+     }
