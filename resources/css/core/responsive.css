@@ -8,12 +8,18 @@
     .lab-tabs, .metrics, .concept-grid { grid-template-columns: 1fr 1fr; }
     .evidence-row { grid-template-columns: 1fr; }
     .topbar .eyebrow { display: none; }
+    .mobile-nav-toggle { display: inline-grid; }
+    .topbar-nav { position: absolute; top: calc(100% + 1px); right: 12px; display: none; width: min(280px, calc(100vw - 24px)); padding: 8px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); background: var(--panel); box-shadow: var(--shadow); }
+    .topbar-nav.is-open { display: grid; }
+    .topbar-nav a { color: var(--ink); }
+    .topbar-nav a:hover { background: var(--panel-soft); }
 }
 @media (max-width: 560px) {
     .lab-grid, .lab-tabs, .metrics, .concept-grid, .lab-sidebar nav { grid-template-columns: 1fr; }
-    .shell { width: min(100% - 20px,var(--content)); padding-top: 28px; }
-    .topbar-nav { display: none; }
+    .shell, .breadcrumb-shell { width: min(100% - 20px,var(--content)); }
+    .shell { padding-top: 28px; }
     .site-footer, .portal-actions { flex-direction: column; }
+    .footer-meta { align-self: start; }
     .portal-actions input { max-width: none; }
     .controls { display: grid; }
     .control-buttons { display: grid; grid-template-columns: 1fr 1fr; }

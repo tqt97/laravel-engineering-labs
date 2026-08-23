@@ -4,8 +4,8 @@ body { margin: 0; color: var(--ink); background: var(--bg); }
 a { color: inherit; }
 button, input, select { font: inherit; }
 button:disabled, input:disabled, select:disabled { opacity: .55; cursor: not-allowed; }
-code { padding: .15em .35em; border-radius: 4px; background: #eef2f7; overflow-wrap: anywhere; }
-:focus-visible { outline: 3px solid rgba(15, 118, 110, .28); outline-offset: 2px; }
+code { padding: .15em .35em; border-radius: 4px; background: var(--code-bg); overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 [hidden] { display: none !important; }
-.skip-link { position: fixed; z-index: 100; top: 8px; left: 8px; transform: translateY(-160%); padding: 8px 12px; border-radius: 8px; color: #fff; background: var(--ink); }
+.skip-link { position: fixed; z-index: 100; top: 8px; left: 8px; transform: translateY(-160%); padding: 8px 12px; border-radius: 8px; color: var(--topbar-ink); background: var(--topbar); }
 .skip-link:focus { transform: translateY(0); }

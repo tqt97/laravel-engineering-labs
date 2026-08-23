@@ -1,5 +1,15 @@
 # Curriculum Index
 
+## Tổng quan
+
+- **84 curriculum**.
+- 20 Everyday Laravel Patterns.
+- 14 Reliability/Architecture curricula.
+- 20 Practical Production Cases.
+- 30 Intermediate Executable Labs.
+- Mỗi feature branch có README/run/database/deployment/review docs; final branch có database fixture khi feature sở hữu relational state.
+
+
 Bản đồ đầy đủ các curriculum trong Laravel Engineering Lab. Mỗi dòng trỏ tới branch cuối và README riêng.
 
 | Priority | Curriculum | Final branch | README |

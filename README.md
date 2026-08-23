@@ -1,12 +1,29 @@
 # Laravel Engineering Lab
 
-> Học Design Pattern, Reliability và System Architecture bằng **bài toán Laravel thực tế có thể chạy**, theo chuỗi: **requirement → pressure → invariant → failure → evidence → design decision → trade-off**.
+> Học Design Pattern, Reliability và System Architecture bằng **bài toán Laravel thực tế có code, database, UI, failure evidence và Git evolution**, theo chuỗi: **requirement → pressure → invariant → failure → evidence → design decision → trade-off**.
 
-Laravel Engineering Lab là repository training dành cho developer PHP/Laravel từ Middle đến Senior/Tech Lead. Repo không tổ chức theo kiểu “một folder Strategy, một folder Factory”. Mỗi curriculum bắt đầu từ một business problem dễ hiểu, có baseline đơn giản, rồi tăng pressure để pattern và kiến trúc xuất hiện đúng lúc.
+Laravel Engineering Lab là repository training dành cho PHP/Laravel developer từ Middle đến Senior/Tech Lead. Repo không tổ chức theo kiểu “một folder Strategy, một folder Factory”. Mỗi curriculum bắt đầu từ một bài toán gần với công việc, giữ baseline đủ đơn giản để thấy pain point, rồi tiến hóa qua các branch khi requirement và failure pressure tăng lên.
 
-`main` hiện đồng thời là **Integrated Lab Portal**. Các branch `feat/*` vẫn giữ lịch sử evolution để checkout/diff khi training.
+**Tác giả:** TuanTQ
+**Email:** `quoctuanit2018@gmail.com`
 
-## Hai cách sử dụng repo
+Nếu repo hữu ích cho việc học hoặc training team, hãy **Star**, mở Issue, gửi Pull Request hoặc chia sẻ production case để cùng review reasoning.
+
+## Trạng thái repository
+
+- **84 curriculum**.
+- **330 feature branches** + `main`.
+- **68 final curriculum** có feature-owned relational migration.
+- **16 final curriculum** chủ đích stateless/cache/external-policy ở core flow.
+- Toàn bộ 330 feature branch có README, config/env, Vite, route, view, CSS/JS, tests, feature docs, implementation/database/deployment guide và changelog.
+- Branch có relational schema có Factory/Seeder fixture; branch không sở hữu DB phải giải thích rõ storage boundary thay vì tạo table giả.
+- `main` là **Integrated Lab Portal** có shared layout, theme, mobile navigation, evidence renderer và feature auto-loader.
+
+Chi tiết database: [`docs/database-coverage.md`](docs/database-coverage.md).
+Chuẩn full-stack: [`docs/full-stack-feature-standard.md`](docs/full-stack-feature-standard.md).
+Layout inheritance: [`docs/ui-layout-inheritance.md`](docs/ui-layout-inheritance.md).
+
+## Hai cách học
 
 ```text
                     Laravel Engineering Lab
@@ -17,12 +34,12 @@ Laravel Engineering Lab là repository training dành cho developer PHP/Laravel 
               │                               │
      Runnable Lab Portal              Curriculum history
               │                               │
-   final modules đã chọn lọc      baseline → pressure → final
+ final modules đã tích hợp        baseline → pressure → final
               │                               │
- UI + evidence + reset/run              git diff / review
+ UI + evidence + reset/run           checkout / git diff
 ```
 
-### 1. Muốn demo nhanh
+### 1. Demo nhanh trên `main`
 
 ```bash
 git checkout main
@@ -30,7 +47,7 @@ composer install
 npm install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate
+php artisan migrate:fresh --seed
 npm run dev
 php artisan serve
 ```
@@ -41,23 +58,132 @@ Mở:
 http://localhost:8000
 ```
 
-Portal tự discover các executable intermediate labs và nhóm theo category.
+Portal tự discover executable labs và dùng chung UI/evidence contract.
 
-### 2. Muốn training theo evolution
+### 2. Training theo Git evolution
 
 Ví dụ Coupon Concurrency:
 
 ```bash
 git checkout feat/coupon-concurrency/baseline
 
+# Đọc README của chính branch rồi chạy code.
+php artisan migrate:fresh --seed
+php artisan test
+npm run dev
+
+# Quan sát thay đổi vì invariant/concurrency pressure.
 git diff \
   feat/coupon-concurrency/baseline..feat/coupon-concurrency/invariant-safe \
-  -- app tests config database
+  -- app database tests config resources
 
+# Xem final solution.
 git checkout feat/coupon-concurrency/final
 ```
 
-Mỗi final branch có README riêng, run guide, database guide, changelog và patch transition.
+Branch trước không bị “backport” giải pháp của branch sau. Runtime/docs surface được chuẩn hóa, nhưng domain abstraction và database constraint vẫn xuất hiện đúng phase.
+
+## Learning map — 84 curriculum
+
+### A. Everyday Laravel Patterns — 20 bài
+
+Các case dễ hiểu để học pattern qua code hằng ngày:
+
+- Report export CSV/Excel/PDF.
+- Media upload & processing.
+- Product search/filter.
+- Document access control.
+- Shopping cart.
+- Coupon/promotion.
+- Shipping fee calculator.
+- Third-party data sync.
+- CSV user import.
+- Large export.
+- Federated search.
+- Feature flag.
+- Audit log.
+- Plan-based rate limit.
+- External API retry.
+- Invoice generation.
+- User onboarding.
+- Password/OTP.
+- Checkout orchestration.
+- Validation pipeline.
+
+### B. Reliability & Architecture — 14 bài
+
+- Multi-channel Notification.
+- Payment Processing.
+- Booking / Concurrency.
+- Order Workflow.
+- Pricing Engine.
+- Approval Workflow.
+- Import Pipeline.
+- Cache & Stampede.
+- External API Resilience.
+- Inventory Consistency.
+- Order Events & Transactional Outbox.
+- Modular Monolith.
+- Distributed Order / Saga.
+- High-scale Architecture Evolution.
+
+### C. Practical Production Cases — 20 bài
+
+- Money & rounding.
+- Stable pagination.
+- Soft delete lifecycle.
+- Webhook ingestion.
+- Scheduler coordination.
+- File deduplication.
+- API versioning.
+- Zero-downtime migration.
+- Unique slug under concurrency.
+- Multi-tenant isolation.
+- Bulk action.
+- Email verification.
+- Session/device security.
+- Data retention.
+- Order number allocation.
+- Notification digest.
+- Form draft/autosave conflict.
+- Low-stock alert.
+- Subscription renewal/dunning.
+- Outbound webhook.
+
+### D. Intermediate Executable Labs — 30 bài
+
+- Stock reservation TTL.
+- Appointment conflict.
+- Resumable upload.
+- Import preview.
+- Safe email change.
+- Login lockout.
+- Cart expiry.
+- Coupon concurrency.
+- Webhook replay/out-of-order.
+- Email deduplication.
+- Job progress.
+- Job cancellation.
+- Autocomplete.
+- Activity timeline.
+- Unread counter.
+- API deduplication.
+- Optimistic edit conflict.
+- Temporary private download.
+- Permission inheritance.
+- Timezone booking/DST.
+- Async search index.
+- Read replica lag.
+- Cache invalidation.
+- Tenant config rollout.
+- Sensitive CSV export.
+- Bulk delete + undo.
+- Approval delegation.
+- Payment reconciliation.
+- Inventory transfer.
+- Notification preference inheritance.
+
+Danh sách branch cuối và README của toàn bộ curriculum: [`docs/curriculum-index.md`](docs/curriculum-index.md).
 
 ## Công nghệ
 
@@ -65,14 +191,32 @@ Mỗi final branch có README riêng, run guide, database guide, changelog và p
 - PHP `^8.3`.
 - PHPUnit 12.
 - Vite 8 + `laravel-vite-plugin` 3.x.
-- SQLite cho demo local tối thiểu.
-- PostgreSQL được khuyến nghị cho concurrency/locking/exclusion/index lab.
-- Redis/Queue dùng khi curriculum cần async/cache/distributed coordination.
-- Mermaid cho flow, UML, sequence, state và ERD.
+- SQLite cho local demo tối thiểu.
+- PostgreSQL khuyến nghị cho concurrency, locking, exclusion constraint, isolation và query-plan labs.
+- Redis/Queue/Horizon phù hợp với async, retry, cache, lease và distributed coordination labs.
+- Blade + JavaScript modules + CSS tokens cho training UI.
+- Mermaid cho flow, UML, sequence, state và ERD trong docs.
 
 ## Shared Lab Portal
 
-Main sử dụng một layout/runner chung:
+`main` dùng một layout/runner chung:
+
+```text
+layouts.lab-portal
+    │
+    ├── app.css
+    │   └── tokens → base → layout → components → responsive
+    │
+    └── app.js
+        ├── layout/theme/mobile nav
+        ├── HTTP + CSRF
+        ├── evidence/metrics renderer
+        ├── portal search
+        ├── scenario runners
+        └── feature-loader
+```
+
+Executable Intermediate Lab:
 
 ```text
 ExecutableLab
@@ -82,108 +226,89 @@ AbstractIntermediateLab
 <Feature>Lab
        │
        ▼
-LabRegistry (auto discover)
+LabRegistry
        │
        ▼
 IntermediateLabController
        │
        ▼
-Shared Blade + Shared JS Evidence Renderer
+Shared Blade + Evidence UI
 ```
 
-Feature mới **không cần copy controller, route, layout hay JavaScript**. Chỉ cần tuân theo merge contract:
+Feature final không cần copy topbar/sidebar/theme/fetch/evidence code. Asset riêng được auto-load qua convention:
 
 ```text
-app/Labs/Intermediate/<Feature>Lab.php
-config/lab-<feature>.php
-database/migrations/...          # nếu cần relational state
-tests/Feature/Intermediate/...
-docs/intermediate/<feature>/...
+resources/views/labs/intermediate/features/<key>.blade.php   # optional
+resources/css/features/<key>.css                              # optional
+resources/js/features/<key>.js                               # optional
 ```
 
-Chi tiết: [`docs/intermediate/merge-contract.md`](docs/intermediate/merge-contract.md).
+Chi tiết: [`docs/ui-layout-inheritance.md`](docs/ui-layout-inheritance.md) và [`docs/intermediate/merge-contract.md`](docs/intermediate/merge-contract.md).
 
-## 30 Intermediate Executable Labs mới
+## Full-stack contract của mỗi feature branch
 
-| # | Bài toán | Final branch | UI |
-|---:|---|---|---|
-| 1 | Giữ chỗ tồn kho có thời hạn | `feat/stock-reservation/final` | `/labs/intermediate/stock-reservation` |
-| 2 | Đặt lịch tránh trùng slot | `feat/appointment-conflict/final` | `/labs/intermediate/appointment-conflict` |
-| 3 | Upload file lớn resumable | `feat/resumable-upload/final` | `/labs/intermediate/resumable-upload` |
-| 4 | Import có preview trước commit | `feat/import-preview/final` | `/labs/intermediate/import-preview` |
-| 5 | Đổi email tài khoản an toàn | `feat/email-change/final` | `/labs/intermediate/email-change` |
-| 6 | Login lockout chống brute force | `feat/login-lockout/final` | `/labs/intermediate/login-lockout` |
-| 7 | Giỏ hàng hết hạn | `feat/cart-expiry/final` | `/labs/intermediate/cart-expiry` |
-| 8 | Coupon usage limit dưới concurrency | `feat/coupon-concurrency/final` | `/labs/intermediate/coupon-concurrency` |
-| 9 | Webhook replay & out-of-order | `feat/webhook-ordering/final` | `/labs/intermediate/webhook-ordering` |
-| 10 | Gửi email tránh duplicate | `feat/email-deduplication/final` | `/labs/intermediate/email-deduplication` |
-| 11 | Job progress theo phần trăm | `feat/job-progress/final` | `/labs/intermediate/job-progress` |
-| 12 | Cancel long-running job | `feat/job-cancellation/final` | `/labs/intermediate/job-cancellation` |
-| 13 | Search autocomplete | `feat/autocomplete/final` | `/labs/intermediate/autocomplete` |
-| 14 | Recent activity / timeline | `feat/activity-timeline/final` | `/labs/intermediate/activity-timeline` |
-| 15 | Unread counter nhiều thiết bị | `feat/unread-counter/final` | `/labs/intermediate/unread-counter` |
-| 16 | API request deduplication | `feat/api-deduplication/final` | `/labs/intermediate/api-deduplication` |
-| 17 | Optimistic edit conflict | `feat/optimistic-edit/final` | `/labs/intermediate/optimistic-edit` |
-| 18 | Temporary private download URL | `feat/temporary-download/final` | `/labs/intermediate/temporary-download` |
-| 19 | Role/permission inheritance | `feat/permission-inheritance/final` | `/labs/intermediate/permission-inheritance` |
-| 20 | Timezone booking & DST | `feat/timezone-booking/final` | `/labs/intermediate/timezone-booking` |
-| 21 | Search indexing async | `feat/async-search-index/final` | `/labs/intermediate/async-search-index` |
-| 22 | Read replica lag | `feat/read-replica-lag/final` | `/labs/intermediate/read-replica-lag` |
-| 23 | Cache invalidation | `feat/cache-invalidation/final` | `/labs/intermediate/cache-invalidation` |
-| 24 | Config rollout theo tenant | `feat/tenant-config-rollout/final` | `/labs/intermediate/tenant-config-rollout` |
-| 25 | CSV export dữ liệu nhạy cảm | `feat/sensitive-export/final` | `/labs/intermediate/sensitive-export` |
-| 26 | Bulk delete có undo window | `feat/bulk-delete-undo/final` | `/labs/intermediate/bulk-delete-undo` |
-| 27 | Approval delegation | `feat/approval-delegation/final` | `/labs/intermediate/approval-delegation` |
-| 28 | Payment reconciliation | `feat/payment-reconciliation/final` | `/labs/intermediate/payment-reconciliation` |
-| 29 | Inventory transfer giữa kho | `feat/inventory-transfer/final` | `/labs/intermediate/inventory-transfer` |
-| 30 | Notification preference inheritance | `feat/notification-preference/final` | `/labs/intermediate/notification-preference` |
-
-Danh sách chi tiết và kiến thức chính: [`docs/intermediate/README.md`](docs/intermediate/README.md).
-
-## Các curriculum đã có trước đó
-
-Repo vẫn giữ các nhóm Everyday Laravel, Reliability và Architecture đã triển khai trước: Notification, Payment, Booking/Concurrency, Pricing, Approval, Import Pipeline, Cache, External API, Inventory, Outbox, Modular Monolith, Saga, High-scale; cùng các case report export, upload, search/filter, permission, cart, promotion, shipping, API sync, CSV import, large export, feature flag, audit log, rate limit, invoice, onboarding, OTP, Money, pagination, webhook ingestion, zero-downtime migration, multi-tenant, autosave, subscription renewal và nhiều case khác.
-
-Tổng hợp toàn bộ curriculum cũ nằm tại [`docs/curriculum-index.md`](docs/curriculum-index.md).
-
-## Cấu trúc tài liệu của một Intermediate Lab
+Mỗi branch phải có đủ bề mặt để đọc/chạy phase độc lập:
 
 ```text
-docs/intermediate/<feature>/
-├── README.md                  # bài học đầy đủ
-├── implementation-guide.md   # cài đặt/chạy/debug
-├── database.md               # schema/constraint/index/ERD
-├── CHANGELOG.md
-├── diff-guide.md
-├── phases/
-│   ├── 01-baseline.md
-│   └── 02-invariant-safe.md
-└── diffs/
-    ├── 01-baseline-to-invariant.diff
-    ├── 02-invariant-to-final.diff
-    └── README.md
+README.md
+.env.example
+composer.json
+package.json
+vite.config.js
+config/<feature>.php hoặc config/lab-<feature>.php
+app/
+routes/web.php
+resources/views/
+resources/css/
+resources/js/
+tests/
+docs/<feature>/README.md
+docs/<feature>/implementation-guide.md
+docs/<feature>/database.md
+docs/<feature>/deployment-guide.md
+docs/<feature>/review-checklist.md
+docs/<feature>/CHANGELOG.md
 ```
 
-## Database Philosophy
+Nếu phase có feature-owned relational state:
 
-Repo không tạo table chỉ để “trông giống enterprise”. Database được thêm khi persistence tham gia correctness.
+```text
+database/migrations/
+app/Models/TrainingFixtures/ hoặc app/Models/Labs/
+database/factories/
+database/seeders/
+```
+
+Factory/Seeder chỉ tạo workshop fixture. **Migration, constraint, transaction và domain rule mới bảo vệ correctness.**
+
+## Database philosophy
+
+Một table chỉ được thêm khi persistence tham gia vào business state hoặc operational guarantee.
+
+Ưu tiên:
+
+```text
+Application validation
+        +
+Domain invariant
+        +
+Database guarantee khi có thể
+```
 
 Ví dụ:
 
-- Stock reservation: identity + quantity + expiry.
-- Appointment: resource + time range; PostgreSQL exclusion constraint khi cần chống overlap thật.
-- Coupon: redemption identity + atomic usage guard.
-- Webhook: inbox `UNIQUE(provider,event_id)` + version watermark.
-- API dedupe: `UNIQUE(scope,idempotency_key)` + request hash.
-- Optimistic edit: `version` compare-and-swap.
-- Payment reconciliation: provider reference unique + integer minor money.
-- Inventory transfer: transfer identity + ledger/compensation semantics.
+- Booking/appointment: exclusion/unique/lock/version tùy invariant.
+- Coupon/stock: conditional update hoặc unique redemption identity.
+- Webhook/API dedupe: unique event/idempotency key.
+- Form autosave: optimistic version compare-and-swap.
+- Notification/payment: durable delivery/attempt/idempotency state.
+- Money: integer minor units, không binary floating point.
 
-Application validation giúp UX; database constraint mới là lớp bảo vệ cuối dưới concurrency.
+Shared portal table không được nhận nhầm thành schema của feature con.
 
-## Failure Evidence
+## Failure evidence contract
 
-Mọi executable lab trả về cấu trúc thống nhất:
+Executable labs trả về format thống nhất:
 
 ```json
 {
@@ -200,60 +325,76 @@ Mọi executable lab trả về cấu trúc thống nhất:
 }
 ```
 
-UI dùng evidence này để giải thích **vì sao** request thành công/thất bại, thay vì chỉ hiển thị toast.
+UI phải giải thích **vì sao** thành công/thất bại, không chỉ hiện toast.
 
-## Branch Strategy
-
-`main` = runnable integrated portal.
-
-`feat/<problem>/*` = curriculum evolution.
-
-Một curriculum trung cấp mới dùng:
+## Branch strategy
 
 ```text
-main portal base
-     │
-     └── feat/<problem>/baseline
-               ↓
-         feat/<problem>/invariant-safe
-               ↓
-         feat/<problem>/final
+feat/<problem>/<phase-1>
+        ↓
+feat/<problem>/<phase-2>
+        ↓
+...
+        ↓
+feat/<problem>/<final-phase>
 ```
 
-Không merge cơ học toàn bộ branch chain vào main. Chỉ tích hợp final module theo convention để giữ Git history dễ đọc và hạn chế conflict.
+`main` không merge cơ học toàn bộ history. Final module được tích hợp chọn lọc theo merge contract để Git history vẫn dùng làm giáo trình.
 
-## Commit Convention
+## Commit convention
+
+Ví dụ:
 
 ```text
-feat(coupon-concurrency): add naive executable baseline
-refactor(coupon-concurrency): enforce domain invariant with evidence
-docs(coupon-concurrency): complete runnable curriculum guide
-docs(coupon-concurrency): add branch transition patches
-refactor(coupon-concurrency): model domain-specific persistence contract
+feat(notification): add baseline Slack delivery
+refactor(notification): extract channel strategy contract
+feat(notification): persist partial delivery state
+test(notification): cover duplicate delivery retry
+docs(notification): document idempotency failure window
 ```
 
-Commit phải trả lời được **thay đổi gì và pressure nào khiến thay đổi đó cần thiết**.
+Commit phải trả lời được **thay đổi gì** và **pressure nào khiến thay đổi đó cần thiết**.
 
 ## Verification
 
-Static verification cho 30 intermediate labs:
+Static review trên `main`:
 
 ```bash
+bash scripts/review-repository.sh
+```
+
+Các kiểm tra riêng:
+
+```bash
+bash scripts/verify-php-syntax.sh
+bash scripts/verify-main-layout.sh
+python scripts/verify-database-fixtures.py
 bash scripts/verify-intermediate-labs.sh
 ```
 
-Sau khi có dependency:
+Sau khi cài dependency:
 
 ```bash
 composer install
 npm install
-php artisan migrate:fresh
+php artisan migrate:fresh --seed
 php artisan test
 ./vendor/bin/pint --test
 npm run build
 ```
 
-Concurrency/locking lab nên chạy trên PostgreSQL + nhiều worker; `php artisan serve` có thể serialize request và che race condition.
+Concurrency/locking labs nên chạy PostgreSQL + nhiều worker. `php artisan serve` có thể serialize request và che race condition.
+
+## Cách review một curriculum
+
+1. Đọc README branch hiện tại.
+2. Xác định invariant trước khi nhìn pattern.
+3. Chạy migration/seed/test.
+4. Reproduce failure ở baseline nếu bài cho phép.
+5. `git diff` sang phase kế tiếp.
+6. Đọc database guide và failure semantics.
+7. Review trade-off và “khi nào không dùng”.
+8. Chỉ sau đó checkout final branch.
 
 ## Contributing
 
@@ -266,18 +407,18 @@ Một bài mới nên:
 3. Có baseline đủ đơn giản để nhìn thấy pressure.
 4. Có failure path/evidence.
 5. Chỉ thêm abstraction khi có lý do.
-6. Có README tiếng Việt tự đủ, run guide, database decision và test.
-7. Dùng namespace riêng để final module merge-safe với portal.
-8. Nêu trade-off và trường hợp **không nên dùng** giải pháp.
+6. Có README tiếng Việt tự đủ, run guide, database decision, deployment note và test.
+7. Có Factory/Seeder khi feature thực sự sở hữu relational state.
+8. Dùng namespace riêng để final module merge-safe với portal.
+9. Nêu trade-off và trường hợp **không nên dùng** giải pháp.
+10. Không báo PASS cho test chưa thực sự chạy.
 
-Nếu repo hữu ích cho việc học hoặc training team, hãy **Star repository**, mở Issue, gửi Pull Request hoặc bổ sung production incident/case study để mọi người cùng học.
+Nếu repo hữu ích, hãy **Star repository**, mở Issue, gửi Pull Request hoặc bổ sung incident/case study thực tế để mọi người cùng học.
 
 ## Tác giả
 
 **TuanTQ**
 Email: `quoctuanit2018@gmail.com`
-
-Repo ưu tiên correctness, reasoning và khả năng vận hành; pattern là công cụ, không phải mục tiêu để khoe abstraction.
 
 ## License
 

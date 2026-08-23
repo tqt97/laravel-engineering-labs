@@ -4,6 +4,17 @@ Tất cả thay đổi đáng chú ý của Laravel Engineering Lab được ghi
 
 ## Unreleased
 
+### Repository-wide quality hardening — 2026-08-23
+
+- Audit và harden toàn bộ 330 feature branch thuộc 84 curriculum.
+- Chuẩn hóa README theo đúng feature/phase; bổ sung config/env/Vite/route/view/CSS/JS/test/runbook/deployment/review docs trên mọi branch.
+- Phân biệt feature-owned database với shared Lab Portal infrastructure; final coverage hiện là 68 curriculum có relational schema riêng và 16 curriculum stateless/cache/external-policy có chủ đích.
+- Bổ sung Factory/Seeder contract cho branch có feature-owned migration; không tạo persistence giả cho branch stateless.
+- Harden shared Lab Portal layout: theme system/light/dark, mobile navigation, accessibility focus/skip link, CSS tokens và merge-safe extension points.
+- Thêm reusable quality gates cho all-branch contract, main layout, database fixtures và static repository review.
+- Bổ sung full repository audit và roadmap case thực tế theo bốn cấp độ.
+
+
 ### Added
 
 - Chuẩn hóa README root thành curriculum map toàn repository.
