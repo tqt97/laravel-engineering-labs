@@ -1,6 +1,6 @@
 # Đổi email tài khoản an toàn
 
-> Curriculum trung cấp · `feat/email-change/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/email-change/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/email-change`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/email-change/invariant-safe`
-- Branch trước: `feat/email-change/baseline`
-- Branch sau: `feat/email-change/final`
+- Branch hiện tại: `feat/email-change/final`
+- Branch trước: `feat/email-change/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/email-change/README.md` trên final branch.
 
