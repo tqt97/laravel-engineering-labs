@@ -1,0 +1,35 @@
+# Database — payment
+
+## Vai trò persistence
+
+Schema ưu tiên unique/index/foreign key để database cùng tham gia bảo vệ invariant; application validation không được xem là lớp bảo vệ duy nhất.
+
+## Tables
+
+- `payments`.
+- `payment_webhook_events`.
+
+## ERD
+
+```mermaid
+erDiagram
+    payments ||--o{ payment_webhook_events : owns
+```
+
+## Invariant ở database
+
+- Unique key dùng để chặn duplicate ở race window mà application check có thể bỏ lọt.
+- Index bám theo query/routing path chính, không thêm index theo cảm tính.
+- Foreign key bảo vệ relationship khi aggregate thực sự cùng lifecycle.
+- Money lưu bằng integer minor units; không persist binary floating point.
+
+## Migration
+
+Migration mẫu nằm trong `database/migrations/` của branch cuối curriculum.
+
+## Kiểm tra production cần bổ sung
+
+- EXPLAIN/EXPLAIN ANALYZE cho query quan trọng khi có PostgreSQL runtime.
+- Migration up/down trên database sạch.
+- Concurrent invariant test cho unique/locking/overlap nếu domain có race condition.
+- Kiểm tra index bloat và write amplification trước khi thêm composite index mới.
