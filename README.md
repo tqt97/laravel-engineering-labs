@@ -1,13 +1,13 @@
 # Data Validation nhiều bước
 
-> **Curriculum:** `validation-pipeline` · **Phase hiện tại:** `validator-baseline` · **Branch:** `feat/validation-pipeline/validator-baseline`
+> **Curriculum:** `validation-pipeline` · **Phase hiện tại:** `specifications` · **Branch:** `feat/validation-pipeline/specifications`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/validation-pipeline/specifications`.
+- Phase trước: `feat/validation-pipeline/validator-baseline`.
+- Phase tiếp theo: `feat/validation-pipeline/validation-chain`.
 
 ```bash
 git diff feat/validation-pipeline/validator-baseline..feat/validation-pipeline/specifications -- app tests database
