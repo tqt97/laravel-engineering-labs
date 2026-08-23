@@ -1,0 +1,59 @@
+diff --git a/app/Labs/Intermediate/NotificationPreferenceLab.php b/app/Labs/Intermediate/NotificationPreferenceLab.php
+index e6e4e7b..edce895 100644
+--- a/app/Labs/Intermediate/NotificationPreferenceLab.php
++++ b/app/Labs/Intermediate/NotificationPreferenceLab.php
+@@ -25,9 +25,6 @@ final class NotificationPreferenceLab extends AbstractIntermediateLab
+ 
+     public function run(array $input): array
+     {
+-
+-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
+-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
+-
++        $levels=['org'=>$this->str($input,'org','inherit'),'team'=>$this->str($input,'team','inherit'),'user'=>$this->str($input,'user','inherit')];$decision='off';$source='default';$ev=[];foreach($levels as $level=>$value){$ev[]=LabEvidence::row($level,'info','Evaluate preference layer.',['value'=>$value]);if($value==='off'){$decision='off';$source=$level;}elseif($value==='on'&&$decision!=='off'){$decision='on';$source=$level;}elseif($value==='on'&&$source==='default'){$decision='on';$source=$level;}}$ev[]=LabEvidence::row('decision',$decision==='on'?'success':'blocked','Explicit off có hiệu lực khóa override theo policy.',['decision'=>$decision,'source'=>$source]);return LabEvidence::result($decision,['decision'=>$decision,'source'=>$source],$ev);
+     }
+ }
+diff --git a/database/migrations/2026_08_23_180029_create_lab_notification_preference_table.php b/database/migrations/2026_08_23_180029_create_lab_notification_preference_table.php
+new file mode 100644
+index 0000000..806987b
+--- /dev/null
++++ b/database/migrations/2026_08_23_180029_create_lab_notification_preference_table.php
+@@ -0,0 +1,25 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('lab_notification_preference', function (Blueprint $table): void {
++            $table->id();
++            $table->string('business_key')->unique();
++            $table->string('status')->index();
++            $table->unsignedBigInteger('version')->default(0);
++            $table->json('payload')->nullable();
++            $table->timestamp('expires_at')->nullable()->index();
++            $table->timestamps();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('lab_notification_preference');
++    }
++};
+diff --git a/tests/Feature/Intermediate/NotificationPreferenceLabTest.php b/tests/Feature/Intermediate/NotificationPreferenceLabTest.php
+index aa90ed8..b219e5a 100644
+--- a/tests/Feature/Intermediate/NotificationPreferenceLabTest.php
++++ b/tests/Feature/Intermediate/NotificationPreferenceLabTest.php
+@@ -10,7 +10,7 @@ final class NotificationPreferenceLabTest extends TestCase
+     public function test_lab_returns_structured_evidence(): void
+     {
+         $result = $this->app->make(NotificationPreferenceLab::class)->run([]);
+-        $this->assertSame('baseline', $result['outcome']);
++        $this->assertNotSame('baseline', $result['outcome']);
+         $this->assertArrayHasKey('metrics', $result);
+         $this->assertArrayHasKey('evidence', $result);
+     }
