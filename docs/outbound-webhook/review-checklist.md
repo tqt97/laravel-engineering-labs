@@ -1,6 +1,6 @@
 # Review checklist — Outbound Webhook
 
-- [ ] README đúng phase `direct-call`, không leak solution phase sau.
+- [ ] README đúng phase `signed-payload`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.
