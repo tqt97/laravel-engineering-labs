@@ -1,6 +1,6 @@
-# Feature flag lifecycle — invariant-safe
+# Feature flag lifecycle — final
 
-> **Level 4** · branch `feat/feature-flag-lifecycle/invariant-safe`
+> **Level 4** · branch `feat/feature-flag-lifecycle/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ ownership, expiry, cleanup
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/feature-flag-lifecycle/baseline`
-- Next: `feat/feature-flag-lifecycle/final`
+- Previous: `feat/feature-flag-lifecycle/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
