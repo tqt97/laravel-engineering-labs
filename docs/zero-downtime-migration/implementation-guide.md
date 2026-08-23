@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/zero-downtime-migration/blocking-change`
-- Phase: `blocking-change`
+- Branch: `feat/zero-downtime-migration/expand-schema`
+- Phase: `expand-schema`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
