@@ -1,0 +1,153 @@
+diff --git a/app/Labs/ApiRetry/ApiRetryDesign.php b/app/Labs/ApiRetry/ApiRetryDesign.php
+index 98af6d5..aa560be 100644
+--- a/app/Labs/ApiRetry/ApiRetryDesign.php
++++ b/app/Labs/ApiRetry/ApiRetryDesign.php
+@@ -2,34 +2,42 @@
+
+ namespace App\Labs\ApiRetry;
+
+-interface ApiRetryStep
++final readonly class ApiRetryDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+
+-final class NormalizeApiRetryStep implements ApiRetryStep
++interface ApiRetryPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): ApiRetryDecision;
++}
++
++final class SafeApiRetryPolicy implements ApiRetryPolicy
++{
++    public function decide(array $context): ApiRetryDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new ApiRetryDecision(false, 'empty_context');
++        }
++
++        return new ApiRetryDecision(true, 'circuit-breaker', [
++            'pattern' => 'Decorator, Retry, Circuit Breaker',
++            'feature' => 'api-retry',
++        ]);
+     }
+ }
+
+ final class ApiRetryDesign
+ {
+-    /** @param list<ApiRetryStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeApiRetryStep()]) {}
++    public function __construct(private ApiRetryPolicy $policy = new SafeApiRetryPolicy()) {}
+
+-    public function execute(array $input): array
++    public function execute(array $input): ApiRetryDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'retry-backoff';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/api-retry/CHANGELOG.md b/docs/api-retry/CHANGELOG.md
+index ef5fa3c..676abc9 100644
+--- a/docs/api-retry/CHANGELOG.md
++++ b/docs/api-retry/CHANGELOG.md
+@@ -41,3 +41,17 @@ Phân loại transient + bounded backoff.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 4 — `api-retry/circuit-breaker`
++
++### Requirement
++
++Fail fast khi upstream unhealthy.
++
++### Decision
++
++Áp dụng **Circuit Breaker** để xử lý pressure của phase này mà vẫn giữ invariant: Chỉ retry failure được phân loại là transient; retry phải bounded và không nhân đôi side effect không idempotent.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/api-retry/phases/04-circuit-breaker.md b/docs/api-retry/phases/04-circuit-breaker.md
+new file mode 100644
+index 0000000..92ba4be
+--- /dev/null
++++ b/docs/api-retry/phases/04-circuit-breaker.md
+@@ -0,0 +1,46 @@
++# Phase 4 — Circuit Breaker
++
++## Requirement
++
++Fail fast khi upstream unhealthy.
++
++## Context
++
++Bài toán: **Retry External API**.
++
++Invariant xuyên suốt:
++
++> Chỉ retry failure được phân loại là transient; retry phải bounded và không nhân đôi side effect không idempotent.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Circuit Breaker**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Circuit Breaker]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php b/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php
+index 62c35a7..c6bd71d 100644
+--- a/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php
++++ b/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php
+@@ -10,8 +10,9 @@ final class ApiRetryDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new ApiRetryDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('retry-backoff', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('circuit-breaker', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
