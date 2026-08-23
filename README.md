@@ -1,6 +1,6 @@
-# Tax calculation — invariant-safe
+# Tax calculation — final
 
-> **Level 2** · branch `feat/tax-calculation/invariant-safe`
+> **Level 2** · branch `feat/tax-calculation/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Strategy, Specification
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/tax-calculation/baseline`
-- Next: `feat/tax-calculation/final`
+- Previous: `feat/tax-calculation/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
