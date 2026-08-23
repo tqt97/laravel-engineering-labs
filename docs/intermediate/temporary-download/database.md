@@ -1,24 +1,49 @@
 # Database — Temporary private download URL
 
-## Storage decision
+## 1. Storage boundary
 
-Có relational state minh họa qua migration `database/migrations/2026_08_23_180017_create_lab_temporary_download_table.php` và table `lab_temporary_download`.
+**`lab_download_audits`**
 
-## Ownership
+Lab chỉ persist state khi persistence trực tiếp tham gia bảo vệ invariant. Policy/derived computation không bị ép vào relational DB.
 
-Feature sở hữu state phục vụ invariant của chính nó; không đọc/ghi table feature khác trực tiếp trong lab.
+## 2. Schema chính
 
-## Invariant ở database
+- `string('file_key')->index()`
+- `unsignedBigInteger('user_id')->index()`
+- `string('decision')->index()`
+- `timestamp('expires_at')->nullable()`
+- `timestamp('accessed_at')->nullable()`
+- `string('correlation_id')->nullable()->index()`
 
-- Business identity cần unique key khi duplicate có thể gây side effect.
-- `version` dùng cho optimistic concurrency khi update cạnh tranh.
-- `expires_at` chỉ là dữ liệu; expiration cần query/scheduler/worker rõ ràng.
-- JSON `payload` dùng để minh họa evidence, không thay schema domain production.
+## 3. Constraint và index quan trọng
 
-## Transaction boundary
+Signed URL không bắt buộc DB; table này chỉ là audit trail tùy chọn
 
-Transaction chỉ bao quanh database state cần atomic. Không giữ DB transaction mở trong lúc gọi HTTP/provider chậm.
+Các constraint trên là correctness/performance contract, không phải phần trang trí schema. Application validation vẫn hữu ích cho UX nhưng không thay database guarantee dưới concurrency.
 
-## Index review
+## 4. ERD / quan hệ khái niệm
 
-Production phải dùng `EXPLAIN (ANALYZE, BUFFERS)` trên PostgreSQL cho query nóng trước khi chốt index.
+```mermaid
+erDiagram
+    User --> PrivateFile : downloads
+```
+
+## 5. Transaction boundary
+
+- Transaction chỉ bao quanh state database cần atomic.
+- Không giữ transaction mở khi gọi HTTP, gửi mail, upload object storage hoặc chờ user.
+- Nếu có external side effect, dùng outbox/idempotency/process state phù hợp thay vì kỳ vọng `DB::transaction()` rollback được provider.
+
+## 6. Concurrency
+
+- Unique/conditional update/version/exclusion constraint được ưu tiên tùy invariant.
+- `SELECT rồi INSERT/UPDATE` không phải guarantee nếu có request cạnh tranh.
+- Production concurrency lab nên chạy PostgreSQL nhiều worker để thấy lock/constraint thật.
+
+## 7. Query & index review
+
+Trước release, chạy `EXPLAIN (ANALYZE, BUFFERS)` cho query nóng. Index phải theo predicate/order/join thật, không thêm hàng loạt index theo cảm tính.
+
+## 8. Retention
+
+Các table evidence/audit/inbox cần retention policy rõ. Idempotency/webhook record không nên xóa sớm hơn retry/replay window mà business/provider cho phép.
