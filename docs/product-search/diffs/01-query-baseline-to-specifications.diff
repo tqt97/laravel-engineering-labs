@@ -1,0 +1,62 @@
+diff --git a/app/Labs/ProductSearch/ProductSearchDesign.php b/app/Labs/ProductSearch/ProductSearchDesign.php
+index dc9d626..bd9083a 100644
+--- a/app/Labs/ProductSearch/ProductSearchDesign.php
++++ b/app/Labs/ProductSearch/ProductSearchDesign.php
+@@ -2,17 +2,37 @@
+ 
+ namespace App\Labs\ProductSearch;
+ 
++interface ProductSearchRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultProductSearchRule implements ProductSearchRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'specifications';
++        return $context;
++    }
++}
++
+ final class ProductSearchDesign
+ {
++    public function __construct(private ProductSearchRule $rule = new DefaultProductSearchRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'product-search',
+-            'phase' => 'query-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php b/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php
+index 2c5f9d7..004df4a 100644
+--- a/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php
++++ b/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php
+@@ -11,7 +11,7 @@ final class ProductSearchDesignTest extends TestCase
+     {
+         $design = new ProductSearchDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('query-baseline', $result['phase']);
++        $this->assertSame('specifications', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

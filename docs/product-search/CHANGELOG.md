@@ -41,3 +41,23 @@ Builder ghép specification và sort theo một contract.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 4 — `product-search/pagination-indexing`
+
+### Requirement
+
+Bổ sung cursor/pagination budget và metadata cho index-aware query.
+
+### Decision
+
+Áp dụng **Pagination & Indexing** để xử lý pressure của phase này mà vẫn giữ invariant: Filter nào không được yêu cầu thì không được làm thay đổi tập kết quả; các filter kết hợp theo semantics xác định.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+
+## Unreleased — Full-stack demo surface
+
+- Bổ sung Blade view, CSS/JS riêng, controller/route, config/env và feature page test.
+- Bổ sung implementation guide từ cấu trúc đến lưu ý production.

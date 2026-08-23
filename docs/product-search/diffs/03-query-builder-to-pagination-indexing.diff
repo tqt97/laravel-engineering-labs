@@ -1,0 +1,107 @@
+diff --git a/app/Labs/ProductSearch/DomainExample.php b/app/Labs/ProductSearch/DomainExample.php
+new file mode 100644
+index 0000000..4ee3239
+--- /dev/null
++++ b/app/Labs/ProductSearch/DomainExample.php
+@@ -0,0 +1,6 @@
++<?php
++namespace App\Labs\ProductSearch;
++interface ProductSpecification { public function matches(array $product): bool; }
++final readonly class PriceRangeSpec implements ProductSpecification { public function __construct(private int $min,private int $max) {} public function matches(array $p): bool { return $p['price'] >= $this->min && $p['price'] <= $this->max; } }
++final readonly class StatusSpec implements ProductSpecification { public function __construct(private string $status) {} public function matches(array $p): bool { return $p['status']===$this->status; } }
++final class ProductSearchBuilder { private array $specs=[]; public function where(ProductSpecification $s): self { $clone=clone $this; $clone->specs[]=$s; return $clone; } public function filter(array $products): array { return array_values(array_filter($products,fn($p)=>array_reduce($this->specs,fn($ok,$s)=>$ok&&$s->matches($p),true))); } public function cursor(array $products,int $afterId,int $limit): array { return array_slice(array_values(array_filter($this->filter($products),fn($p)=>$p['id']>$afterId)),0,$limit); } }
+diff --git a/app/Labs/ProductSearch/ProductSearchDesign.php b/app/Labs/ProductSearch/ProductSearchDesign.php
+index 940cd6b..edabd9e 100644
+--- a/app/Labs/ProductSearch/ProductSearchDesign.php
++++ b/app/Labs/ProductSearch/ProductSearchDesign.php
+@@ -2,34 +2,42 @@
+ 
+ namespace App\Labs\ProductSearch;
+ 
+-interface ProductSearchStep
++final readonly class ProductSearchDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+ 
+-final class NormalizeProductSearchStep implements ProductSearchStep
++interface ProductSearchPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): ProductSearchDecision;
++}
++
++final class SafeProductSearchPolicy implements ProductSearchPolicy
++{
++    public function decide(array $context): ProductSearchDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new ProductSearchDecision(false, 'empty_context');
++        }
++
++        return new ProductSearchDecision(true, 'pagination-indexing', [
++            'pattern' => 'Specification, Builder',
++            'feature' => 'product-search',
++        ]);
+     }
+ }
+ 
+ final class ProductSearchDesign
+ {
+-    /** @param list<ProductSearchStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeProductSearchStep()]) {}
++    public function __construct(private ProductSearchPolicy $policy = new SafeProductSearchPolicy()) {}
+ 
+-    public function execute(array $input): array
++    public function execute(array $input): ProductSearchDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'query-builder';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/ProductSearch/DomainExampleTest.php b/tests/Unit/Labs/ProductSearch/DomainExampleTest.php
+new file mode 100644
+index 0000000..98e8bf7
+--- /dev/null
++++ b/tests/Unit/Labs/ProductSearch/DomainExampleTest.php
+@@ -0,0 +1,10 @@
++<?php
++namespace Tests\Unit\Labs\ProductSearch;
++use App\Labs\ProductSearch\ProductSpecification;
++use App\Labs\ProductSearch\PriceRangeSpec;
++use App\Labs\ProductSearch\StatusSpec;
++use App\Labs\ProductSearch\ProductSearchBuilder;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $b=(new ProductSearchBuilder())->where(new PriceRangeSpec(100,200))->where(new StatusSpec('active')); $r=$b->filter([['id'=>1,'price'=>150,'status'=>'active'],['id'=>2,'price'=>250,'status'=>'active']]); $this->assertCount(1,$r); }
++}
+diff --git a/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php b/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php
+index acde66e..69145eb 100644
+--- a/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php
++++ b/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php
+@@ -10,8 +10,9 @@ final class ProductSearchDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new ProductSearchDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('query-builder', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('pagination-indexing', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

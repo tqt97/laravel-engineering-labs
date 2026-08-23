@@ -2,34 +2,42 @@
 
 namespace App\Labs\ProductSearch;
 
-interface ProductSearchStep
+final readonly class ProductSearchDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeProductSearchStep implements ProductSearchStep
+interface ProductSearchPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): ProductSearchDecision;
+}
+
+final class SafeProductSearchPolicy implements ProductSearchPolicy
+{
+    public function decide(array $context): ProductSearchDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new ProductSearchDecision(false, 'empty_context');
+        }
+
+        return new ProductSearchDecision(true, 'pagination-indexing', [
+            'pattern' => 'Specification, Builder',
+            'feature' => 'product-search',
+        ]);
     }
 }
 
 final class ProductSearchDesign
 {
-    /** @param list<ProductSearchStep> $steps */
-    public function __construct(private array $steps = [new NormalizeProductSearchStep()]) {}
+    public function __construct(private ProductSearchPolicy $policy = new SafeProductSearchPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): ProductSearchDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'query-builder';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string

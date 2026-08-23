@@ -1,16 +1,16 @@
 # Search + Filter sản phẩm
 
-> **Curriculum:** `product-search` · **Phase hiện tại:** `query-builder` · **Branch:** `feat/product-search/query-builder`
+> **Curriculum:** `product-search` · **Phase hiện tại:** `pagination-indexing` · **Branch:** `feat/product-search/pagination-indexing`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/product-search/specifications`.
-- Phase tiếp theo: `feat/product-search/pagination-indexing`.
+- Phase trước: `feat/product-search/query-builder`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/product-search/specifications..feat/product-search/query-builder -- app tests database
+git diff feat/product-search/query-builder..feat/product-search/pagination-indexing -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Search + Filter sản phẩm** không phải thuộc lòng **Specification, Builder**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/product-search/database.md`](docs/product-search/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/product-search`.
+
+- Controller: `app/Http/Controllers/Labs/ProductSearchDemoController.php`
+- View: `resources/views/product-search/index.blade.php`
+- CSS: `resources/css/features/product-search.css`
+- JavaScript: `resources/js/features/product-search.js`
+- Config: `config/product-search.php`
+- ENV prefix: `LAB_PRODUCT_SEARCH_*`
+- Database: `docs/product-search/database.md`
+- Hướng dẫn triển khai: `docs/product-search/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/product-search/query-builder
+git checkout feat/product-search/pagination-indexing
 composer install
 npm install
 cp .env.example .env

@@ -1,0 +1,68 @@
+diff --git a/app/Labs/ProductSearch/ProductSearchDesign.php b/app/Labs/ProductSearch/ProductSearchDesign.php
+index bd9083a..940cd6b 100644
+--- a/app/Labs/ProductSearch/ProductSearchDesign.php
++++ b/app/Labs/ProductSearch/ProductSearchDesign.php
+@@ -2,37 +2,34 @@
+ 
+ namespace App\Labs\ProductSearch;
+ 
+-interface ProductSearchRule
++interface ProductSearchStep
+ {
+-    public function supports(array $context): bool;
+-    public function apply(array $context): array;
++    public function name(): string;
++    public function process(array $context): array;
+ }
+ 
+-final class DefaultProductSearchRule implements ProductSearchRule
++final class NormalizeProductSearchStep implements ProductSearchStep
+ {
+-    public function supports(array $context): bool
++    public function name(): string { return 'normalize'; }
++    public function process(array $context): array
+     {
+-        return true;
+-    }
+-
+-    public function apply(array $context): array
+-    {
+-        $context['handled_by'] = self::class;
+-        $context['phase'] = 'specifications';
++        $context['normalized'] = true;
+         return $context;
+     }
+ }
+ 
+ final class ProductSearchDesign
+ {
+-    public function __construct(private ProductSearchRule $rule = new DefaultProductSearchRule()) {}
++    /** @param list<ProductSearchStep> $steps */
++    public function __construct(private array $steps = [new NormalizeProductSearchStep()]) {}
+ 
+     public function execute(array $input): array
+     {
+-        if (!$this->rule->supports($input)) {
+-            throw new \DomainException('Context is not supported by the selected rule.');
++        foreach ($this->steps as $step) {
++            $input = $step->process($input);
+         }
+-        return $this->rule->apply($input);
++        $input['phase'] = 'query-builder';
++        return $input;
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php b/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php
+index 004df4a..acde66e 100644
+--- a/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php
++++ b/tests/Unit/Labs/ProductSearch/ProductSearchDesignTest.php
+@@ -11,7 +11,7 @@ final class ProductSearchDesignTest extends TestCase
+     {
+         $design = new ProductSearchDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('specifications', $result['phase']);
++        $this->assertSame('query-builder', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
