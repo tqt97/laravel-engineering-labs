@@ -1,1 +1,1 @@
-.feature-checkout{--feature-accent:#0f766e}.feature-checkout .feature-panel{border-top:3px solid var(--feature-accent)}
+:root{--feature-accent:hsl(241 80% 65%)} .checkout-hero{border-bottom:1px solid hsl(241 35% 28%);padding-bottom:24px} .checkout-demo{box-shadow:0 0 0 1px hsl(241 35% 24%) inset} code{overflow-wrap:anywhere}

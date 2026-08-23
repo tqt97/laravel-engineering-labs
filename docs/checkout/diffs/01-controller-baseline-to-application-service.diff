@@ -1,0 +1,62 @@
+diff --git a/app/Labs/Checkout/CheckoutDesign.php b/app/Labs/Checkout/CheckoutDesign.php
+index 7826659..c0f59c8 100644
+--- a/app/Labs/Checkout/CheckoutDesign.php
++++ b/app/Labs/Checkout/CheckoutDesign.php
+@@ -2,17 +2,37 @@
+ 
+ namespace App\Labs\Checkout;
+ 
++interface CheckoutRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultCheckoutRule implements CheckoutRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'application-service';
++        return $context;
++    }
++}
++
+ final class CheckoutDesign
+ {
++    public function __construct(private CheckoutRule $rule = new DefaultCheckoutRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'checkout',
+-            'phase' => 'controller-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/Checkout/CheckoutDesignTest.php b/tests/Unit/Labs/Checkout/CheckoutDesignTest.php
+index cedc16d..e8bf9ec 100644
+--- a/tests/Unit/Labs/Checkout/CheckoutDesignTest.php
++++ b/tests/Unit/Labs/Checkout/CheckoutDesignTest.php
+@@ -11,7 +11,7 @@ final class CheckoutDesignTest extends TestCase
+     {
+         $design = new CheckoutDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('controller-baseline', $result['phase']);
++        $this->assertSame('application-service', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

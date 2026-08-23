@@ -1,16 +1,16 @@
 # Shopping Cart Checkout
 
-> **Curriculum:** `checkout` · **Phase hiện tại:** `provider-strategies` · **Branch:** `feat/checkout/provider-strategies`
+> **Curriculum:** `checkout` · **Phase hiện tại:** `transaction-boundary` · **Branch:** `feat/checkout/transaction-boundary`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/checkout/application-service`.
-- Phase tiếp theo: `feat/checkout/transaction-boundary`.
+- Phase trước: `feat/checkout/provider-strategies`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/checkout/application-service..feat/checkout/provider-strategies -- app tests database
+git diff feat/checkout/provider-strategies..feat/checkout/transaction-boundary -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Shopping Cart Checkout** không phải thuộc lòng **Facade/Application Service, Strategy**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/checkout/database.md`](docs/checkout/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/checkout`.
+
+- Controller: `app/Http/Controllers/Labs/CheckoutDemoController.php`
+- View: `resources/views/checkout/index.blade.php`
+- CSS: `resources/css/features/checkout.css`
+- JavaScript: `resources/js/features/checkout.js`
+- Config: `config/checkout.php`
+- ENV prefix: `LAB_CHECKOUT_*`
+- Database: `docs/checkout/database.md`
+- Hướng dẫn triển khai: `docs/checkout/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/checkout/provider-strategies
+git checkout feat/checkout/transaction-boundary
 composer install
 npm install
 cp .env.example .env
