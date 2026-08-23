@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Xuất báo cáo CSV / Excel / PDF** không phải thuộc lòng **Strategy, Factory, Template Method**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/report-export`
+- Blade: `resources/views/report-export/index.blade.php`
+- CSS: `resources/css/features/report-export.css`
+- JavaScript: `resources/js/features/report-export.js`
+- Config: `config/report-export.php`
+- ENV prefix: `LAB_REPORT_EXPORT_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
