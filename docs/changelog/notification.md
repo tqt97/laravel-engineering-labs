@@ -89,3 +89,15 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
 
 ### Boundary
 - Registry là lựa chọn có chủ đích, không phải replacement mặc định cho `match`. Với ít provider cố định, `match` vẫn đơn giản và dễ đọc hơn.
+
+## feat/notification/multi-channel
+
+### Requirement
+- Một notification có thể gửi đồng thời Slack + Chatwork.
+
+### Decision
+- Introduce `BroadcastChannel` theo Composite: một channel đơn và một nhóm channel cùng implement `NotificationChannel`.
+- Factory có `makeMany()` tạo object graph broadcast.
+
+### Trade-off
+- Nếu orchestration chỉ có một `foreach` đơn giản và không phải domain concept, Composite có thể là over-engineering. Branch này tồn tại để minh họa khi multi-channel trở thành behavior cần đóng gói.

@@ -1,7 +1,7 @@
 # Notification
 
-Branch: `feat/notification/registry`  
-Phase: `registry`
+Branch: `feat/notification/multi-channel`  
+Phase: `multi-channel`
 
 ## Bài toán
 
