@@ -1,3 +1,3 @@
 # Factory — User Onboarding
 
-Phase `linear-baseline` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
+Phase `onboarding-state` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.

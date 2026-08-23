@@ -1,6 +1,6 @@
 # Review checklist — User Onboarding
 
-- [ ] README đúng phase `linear-baseline`, không leak solution phase sau.
+- [ ] README đúng phase `onboarding-state`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

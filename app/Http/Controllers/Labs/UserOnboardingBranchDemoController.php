@@ -9,6 +9,6 @@ final class UserOnboardingBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('user-onboarding.index', ['title' => 'User Onboarding', 'branch' => 'feat/user-onboarding/linear-baseline', 'phase' => 'linear-baseline', 'feature' => config('user-onboarding')]);
+        return view('user-onboarding.index', ['title' => 'User Onboarding', 'branch' => 'feat/user-onboarding/onboarding-state', 'phase' => 'onboarding-state', 'feature' => config('user-onboarding')]);
     }
 }

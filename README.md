@@ -1,13 +1,13 @@
 # User Onboarding nhiều bước
 
-> **Curriculum:** `user-onboarding` · **Phase hiện tại:** `linear-baseline` · **Branch:** `feat/user-onboarding/linear-baseline`
+> **Curriculum:** `user-onboarding` · **Phase hiện tại:** `onboarding-state` · **Branch:** `feat/user-onboarding/onboarding-state`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/user-onboarding/onboarding-state`.
+- Phase trước: `feat/user-onboarding/linear-baseline`.
+- Phase tiếp theo: `feat/user-onboarding/step-chain`.
 
 ```bash
 git diff feat/user-onboarding/linear-baseline..feat/user-onboarding/onboarding-state -- app tests database
@@ -186,7 +186,7 @@ Mục tiêu của **User Onboarding nhiều bước** không phải thuộc lòn
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/user-onboarding/linear-baseline
+git checkout feat/user-onboarding/onboarding-state
 composer install
 npm install
 cp .env.example .env

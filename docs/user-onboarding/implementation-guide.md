@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/user-onboarding/linear-baseline`
-- Phase: `linear-baseline`
+- Branch: `feat/user-onboarding/onboarding-state`
+- Phase: `onboarding-state`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
