@@ -1,6 +1,6 @@
 # Sinh Slug duy nhất dưới concurrency
 
-> **Curriculum:** `unique-slug` · **Phase:** `Conflict retry` · **Branch:** `feat/unique-slug/conflict-retry`
+> **Curriculum:** `unique-slug` · **Phase:** `Deterministic suffix` · **Branch:** `feat/unique-slug/deterministic-suffix`
 
 README này chỉ mô tả bài toán **Sinh Slug duy nhất dưới concurrency**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,18 +18,19 @@ Check slug tồn tại rồi insert vẫn race khi hai request chạy cùng lúc
 
 ## Điều hướng
 
-- Phase trước: `feat/unique-slug/unique-constraint`.
-- Phase tiếp theo: `feat/unique-slug/deterministic-suffix`.
+- Phase trước: `feat/unique-slug/conflict-retry`.
+- Đây là phase cuối hiện tại.
 
 ## Tài liệu
 
 - Full feature guide: [`docs/unique-slug/README.md`](docs/unique-slug/README.md).
 - Changelog: [`docs/unique-slug/CHANGELOG.md`](docs/unique-slug/CHANGELOG.md).
+- Database: [`docs/unique-slug/database.md`](docs/unique-slug/database.md)
 
 ## Diff
 
 ```bash
-git diff feat/unique-slug/unique-constraint..feat/unique-slug/conflict-retry -- app tests database
+git diff feat/unique-slug/conflict-retry..feat/unique-slug/deterministic-suffix -- app tests database
 ```
 
 ## Test
