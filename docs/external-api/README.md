@@ -259,3 +259,14 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/external-api`
+- Blade: `resources/views/external-api/index.blade.php`
+- CSS: `resources/css/features/external-api.css`
+- JavaScript: `resources/js/features/external-api.js`
+- Config: `config/external-api.php`
+- ENV prefix: `LAB_EXTERNAL_API_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
