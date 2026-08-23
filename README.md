@@ -1,6 +1,6 @@
-# Zero-downtime index — baseline
+# Zero-downtime index — invariant-safe
 
-> **Level 4** · branch `feat/zero-downtime-index/baseline`
+> **Level 4** · branch `feat/zero-downtime-index/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ concurrent index/build strategy
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/zero-downtime-index/invariant-safe`
+- Previous: `feat/zero-downtime-index/baseline`
+- Next: `feat/zero-downtime-index/final`
 
 ## Chạy
 
