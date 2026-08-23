@@ -186,3 +186,24 @@ Mục tiêu của **Search nhiều nguồn** không phải thuộc lòng **Compo
 
 - Thiết kế persistence: [`docs/federated-search/database.md`](docs/federated-search/database.md).
 - Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/federated-search`.
+
+- Controller: `app/Http/Controllers/Labs/FederatedSearchDemoController.php`
+- View: `resources/views/federated-search/index.blade.php`
+- CSS: `resources/css/features/federated-search.css`
+- JavaScript: `resources/js/features/federated-search.js`
+- Config: `config/federated-search.php`
+- ENV prefix: `LAB_FEDERATED_SEARCH_*`
+- Database: `docs/federated-search/database.md`
+- Hướng dẫn triển khai: `docs/federated-search/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
