@@ -1,3 +1,3 @@
 # Factory — Promotion
 
-Phase `discount-strategy` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
+Phase `eligibility-spec` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.

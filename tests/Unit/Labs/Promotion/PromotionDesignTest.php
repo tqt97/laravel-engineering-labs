@@ -11,7 +11,7 @@ final class PromotionDesignTest extends TestCase
     {
         $design = new PromotionDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('discount-strategy', $result['phase']);
+        $this->assertSame('eligibility-spec', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }

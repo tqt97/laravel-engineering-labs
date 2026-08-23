@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/promotion/discount-strategy`
-- Phase: `discount-strategy`
+- Branch: `feat/promotion/eligibility-spec`
+- Phase: `eligibility-spec`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
