@@ -1,7 +1,7 @@
 # Payment
 
-Branch: `feat/payment/gateway-strategy`  
-Phase: `gateway-strategy`
+Branch: `feat/payment/state-machine`  
+Phase: `state-machine`
 
 ## Bài toán
 

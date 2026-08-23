@@ -9,6 +9,6 @@ final class PaymentBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('payment.index', ['title' => 'Payment', 'branch' => 'feat/payment/gateway-strategy', 'phase' => 'gateway-strategy', 'feature' => config('payment')]);
+        return view('payment.index', ['title' => 'Payment', 'branch' => 'feat/payment/state-machine', 'phase' => 'state-machine', 'feature' => config('payment')]);
     }
 }

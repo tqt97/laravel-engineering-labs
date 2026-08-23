@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/payment/gateway-strategy`
-- Phase: `gateway-strategy`
+- Branch: `feat/payment/state-machine`
+- Phase: `state-machine`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

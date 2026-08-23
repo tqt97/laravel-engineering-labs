@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/payment/vnpay-baseline`
 - **Branch hiện tại:** `feat/payment/gateway-strategy`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 3. `state-machine`
+
+- **Commit:** `feat(payment): enforce payment state transitions`
+- **Requirement/Pressure:** Payment có lifecycle và invariant; State Machine ngăn transition sai.
+- **Branch trước:** `feat/payment/gateway-strategy`
+- **Branch hiện tại:** `feat/payment/state-machine`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
