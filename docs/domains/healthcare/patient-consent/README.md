@@ -1,6 +1,6 @@
 # Patient Consent Version
 
-> **Domain:** Healthcare · **Mức độ:** Level 2 · **Phase:** `invariant-safe` · **Lab key:** `patient-consent`
+> **Domain:** Healthcare · **Mức độ:** Level 2 · **Phase:** `final` · **Lab key:** `patient-consent`
 
 ## Bài toán thực tế
 
