@@ -1,16 +1,16 @@
 # README — Order Events & Outbox
 
-> **Curriculum:** `order-events` · **Phase hiện tại:** `transactional-outbox` · **Branch:** `feat/order-events/transactional-outbox`
+> **Curriculum:** `order-events` · **Phase hiện tại:** `idempotent-consumer` · **Branch:** `feat/order-events/idempotent-consumer`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/order-events/queued-listeners`.
-- Phase tiếp theo: `feat/order-events/idempotent-consumer`.
+- Phase trước: `feat/order-events/transactional-outbox`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/order-events/queued-listeners..feat/order-events/transactional-outbox -- app tests database
+git diff feat/order-events/transactional-outbox..feat/order-events/idempotent-consumer -- app tests database
 ```
 
 ---
