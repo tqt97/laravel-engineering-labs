@@ -1,16 +1,16 @@
 # README — Approval Workflow
 
-> **Curriculum:** `approval` · **Phase hiện tại:** `approval-chain` · **Branch:** `feat/approval/approval-chain`
+> **Curriculum:** `approval` · **Phase hiện tại:** `state-machine` · **Branch:** `feat/approval/state-machine`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/approval/baseline`.
-- Phase tiếp theo: `feat/approval/state-machine`.
+- Phase trước: `feat/approval/approval-chain`.
+- Phase tiếp theo: `feat/approval/audit-trail`.
 
 ```bash
-git diff feat/approval/baseline..feat/approval/approval-chain -- app tests database
+git diff feat/approval/approval-chain..feat/approval/state-machine -- app tests database
 ```
 
 ---
