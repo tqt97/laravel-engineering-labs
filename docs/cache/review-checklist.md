@@ -1,6 +1,6 @@
 # Review checklist — Cache
 
-- [ ] README đúng phase `decorator`, không leak solution phase sau.
+- [ ] README đúng phase `cache-aside`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.
