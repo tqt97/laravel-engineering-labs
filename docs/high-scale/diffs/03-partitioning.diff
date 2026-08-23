@@ -1,0 +1,90 @@
+diff --git a/app/Labs/HighScale/PartitionRouter.php b/app/Labs/HighScale/PartitionRouter.php
+new file mode 100644
+index 0000000..7397252
+--- /dev/null
++++ b/app/Labs/HighScale/PartitionRouter.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\HighScale;
++
++final class PartitionRouter { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/docs/changelog/high-scale.md b/docs/changelog/high-scale.md
+index 90d9174..828aec9 100644
+--- a/docs/changelog/high-scale.md
++++ b/docs/changelog/high-scale.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/high-scale/baseline`
+ - **Branch hiện tại:** `feat/high-scale/measurement`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `partitioning`
++
++- **Commit:** `feat(scale): add deterministic workload partition routing`
++- **Requirement/Pressure:** Partition khi một data/workload boundary thực sự vượt khả năng single node.
++- **Branch trước:** `feat/high-scale/measurement`
++- **Branch hiện tại:** `feat/high-scale/partitioning`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/high-scale/CHANGELOG.md b/docs/high-scale/CHANGELOG.md
+index 90d9174..828aec9 100644
+--- a/docs/high-scale/CHANGELOG.md
++++ b/docs/high-scale/CHANGELOG.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/high-scale/baseline`
+ - **Branch hiện tại:** `feat/high-scale/measurement`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `partitioning`
++
++- **Commit:** `feat(scale): add deterministic workload partition routing`
++- **Requirement/Pressure:** Partition khi một data/workload boundary thực sự vượt khả năng single node.
++- **Branch trước:** `feat/high-scale/measurement`
++- **Branch hiện tại:** `feat/high-scale/partitioning`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/high-scale/phases/03-partitioning.md b/docs/high-scale/phases/03-partitioning.md
+new file mode 100644
+index 0000000..cf14a56
+--- /dev/null
++++ b/docs/high-scale/phases/03-partitioning.md
+@@ -0,0 +1,18 @@
++# Phase 3 — partitioning
++
++## Requirement / Pressure
++
++Partition khi một data/workload boundary thực sự vượt khả năng single node.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/high-scale/measurement..feat/high-scale/partitioning
++```
+diff --git a/tests/Unit/Labs/HighScale/Phase3Test.php b/tests/Unit/Labs/HighScale/Phase3Test.php
+new file mode 100644
+index 0000000..a818617
+--- /dev/null
++++ b/tests/Unit/Labs/HighScale/Phase3Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\HighScale;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase3Test extends TestCase
++{
++    public function test_partitioning_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Partition khi một data/workload boundary thực sự vượt khả năng single node.');
++    }
++}

@@ -1,0 +1,90 @@
+diff --git a/app/Labs/HighScale/BottleneckEvidence.php b/app/Labs/HighScale/BottleneckEvidence.php
+new file mode 100644
+index 0000000..7b10413
+--- /dev/null
++++ b/app/Labs/HighScale/BottleneckEvidence.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\HighScale;
++
++final class BottleneckEvidence { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/docs/changelog/high-scale.md b/docs/changelog/high-scale.md
+index 764677a..90d9174 100644
+--- a/docs/changelog/high-scale.md
++++ b/docs/changelog/high-scale.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/high-scale/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `measurement`
++
++- **Commit:** `feat(scale): define latency budget and bottleneck evidence`
++- **Requirement/Pressure:** p50/p95/p99 và saturation quyết định nơi tối ưu.
++- **Branch trước:** `feat/high-scale/baseline`
++- **Branch hiện tại:** `feat/high-scale/measurement`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/high-scale/CHANGELOG.md b/docs/high-scale/CHANGELOG.md
+index 764677a..90d9174 100644
+--- a/docs/high-scale/CHANGELOG.md
++++ b/docs/high-scale/CHANGELOG.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/high-scale/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `measurement`
++
++- **Commit:** `feat(scale): define latency budget and bottleneck evidence`
++- **Requirement/Pressure:** p50/p95/p99 và saturation quyết định nơi tối ưu.
++- **Branch trước:** `feat/high-scale/baseline`
++- **Branch hiện tại:** `feat/high-scale/measurement`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/high-scale/phases/02-measurement.md b/docs/high-scale/phases/02-measurement.md
+new file mode 100644
+index 0000000..367dbee
+--- /dev/null
++++ b/docs/high-scale/phases/02-measurement.md
+@@ -0,0 +1,18 @@
++# Phase 2 — measurement
++
++## Requirement / Pressure
++
++p50/p95/p99 và saturation quyết định nơi tối ưu.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/high-scale/baseline..feat/high-scale/measurement
++```
+diff --git a/tests/Unit/Labs/HighScale/Phase2Test.php b/tests/Unit/Labs/HighScale/Phase2Test.php
+new file mode 100644
+index 0000000..49e151c
+--- /dev/null
++++ b/tests/Unit/Labs/HighScale/Phase2Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\HighScale;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase2Test extends TestCase
++{
++    public function test_measurement_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'p50/p95/p99 và saturation quyết định nơi tối ưu.');
++    }
++}

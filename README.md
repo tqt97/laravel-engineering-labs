@@ -1,16 +1,16 @@
 # README — High-scale Architecture
 
-> **Curriculum:** `high-scale` · **Phase hiện tại:** `failure-isolation` · **Branch:** `feat/high-scale/failure-isolation`
+> **Curriculum:** `high-scale` · **Phase hiện tại:** `architecture-decision` · **Branch:** `feat/high-scale/architecture-decision`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/high-scale/partitioning`.
-- Phase tiếp theo: `feat/high-scale/architecture-decision`.
+- Phase trước: `feat/high-scale/failure-isolation`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/high-scale/partitioning..feat/high-scale/failure-isolation -- app tests database
+git diff feat/high-scale/failure-isolation..feat/high-scale/architecture-decision -- app tests database
 ```
 
 ---
@@ -271,11 +271,37 @@ php artisan test
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/high-scale/database.md`](docs/high-scale/database.md).
+- Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/high-scale`.
+
+- Controller: `app/Http/Controllers/Labs/HighScaleDemoController.php`
+- View: `resources/views/high-scale/index.blade.php`
+- CSS: `resources/css/features/high-scale.css`
+- JavaScript: `resources/js/features/high-scale.js`
+- Config: `config/high-scale.php`
+- ENV prefix: `LAB_HIGH_SCALE_*`
+- Database: `docs/high-scale/database.md`
+- Hướng dẫn triển khai: `docs/high-scale/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/high-scale/failure-isolation
+git checkout feat/high-scale/architecture-decision
 composer install
 npm install
 cp .env.example .env

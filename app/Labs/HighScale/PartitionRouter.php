@@ -1,7 +1,4 @@
 <?php
-
 declare(strict_types=1);
-
 namespace App\Labs\HighScale;
-
-final class PartitionRouter { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+final readonly class PartitionRouter { public function __construct(private int $partitions) { if($partitions<1) throw new \InvalidArgumentException('Partitions must be positive'); } public function route(string $key): int { return (int)(sprintf('%u',crc32($key)) % $this->partitions); } }
