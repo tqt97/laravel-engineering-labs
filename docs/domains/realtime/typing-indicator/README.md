@@ -1,6 +1,6 @@
 # Typing Indicator
 
-> **Domain:** Realtime · **Mức độ:** Level 1 · **Phase:** `baseline` · **Lab key:** `typing-indicator`
+> **Domain:** Realtime · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `typing-indicator`
 
 ## Bài toán thực tế
 
