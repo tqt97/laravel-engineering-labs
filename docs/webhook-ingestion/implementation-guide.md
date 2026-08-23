@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/webhook-ingestion/endpoint-baseline`
-- Phase: `endpoint-baseline`
+- Branch: `feat/webhook-ingestion/signature-verification`
+- Phase: `signature-verification`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
