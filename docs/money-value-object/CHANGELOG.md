@@ -14,3 +14,10 @@
 - Code: `app/Labs/MoneyValueObject`.
 - Test: `tests/Unit/Labs/MoneyValueObject`.
 
+## Phase 3 — `feat/money-value-object/rounding-policy`
+
+- Requirement: Rounding Policy.
+- Invariant: Tiền luôn có currency rõ ràng và được lưu/tính bằng integer minor units; phép cộng khác currency phải bị từ chối.
+- Code: `app/Labs/MoneyValueObject`.
+- Test: `tests/Unit/Labs/MoneyValueObject`.
+
