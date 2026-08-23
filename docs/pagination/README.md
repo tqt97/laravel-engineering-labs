@@ -87,3 +87,14 @@ git diff feat/pagination/offset-baseline..feat/pagination/cursor-pagination -- a
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/pagination`
+- Blade: `resources/views/pagination/index.blade.php`
+- CSS: `resources/css/features/pagination.css`
+- JavaScript: `resources/js/features/pagination.js`
+- Config: `config/pagination.php`
+- ENV prefix: `LAB_PAGINATION_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`

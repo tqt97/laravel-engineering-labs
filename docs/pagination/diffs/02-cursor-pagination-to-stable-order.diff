@@ -1,0 +1,54 @@
+diff --git a/app/Labs/Pagination/StableOrderExample.php b/app/Labs/Pagination/StableOrderExample.php
+new file mode 100644
+index 0000000..0290620
+--- /dev/null
++++ b/app/Labs/Pagination/StableOrderExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\Pagination;
++
++final class StableOrderExample
++{
++    /**
++     * Phase Stable ordering: Pagination phải có ordering deterministic; cursor không được dựa trên cột không ổn định.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function paginate(array $context): array
++    {
++        if (!array_key_exists('cursor', $context)) {
++            throw new \InvalidArgumentException('Missing required context: cursor');
++        }
++
++        return [
++            'phase' => 'Stable ordering',
++            'accepted' => true,
++            'evidence' => $context['cursor'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/Pagination/StableOrderExampleTest.php b/tests/Unit/Labs/Pagination/StableOrderExampleTest.php
+new file mode 100644
+index 0000000..37e4222
+--- /dev/null
++++ b/tests/Unit/Labs/Pagination/StableOrderExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\Pagination;
++
++use App\Labs\Pagination\StableOrderExample;
++use PHPUnit\Framework\TestCase;
++
++final class StableOrderExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new StableOrderExample())->paginate(['cursor' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Stable ordering', $result['phase']);
++    }
++}

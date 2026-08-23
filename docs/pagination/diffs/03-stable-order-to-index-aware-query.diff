@@ -1,0 +1,107 @@
+diff --git a/app/Labs/Pagination/IndexAwareQueryExample.php b/app/Labs/Pagination/IndexAwareQueryExample.php
+new file mode 100644
+index 0000000..c29116c
+--- /dev/null
++++ b/app/Labs/Pagination/IndexAwareQueryExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\Pagination;
++
++final class IndexAwareQueryExample
++{
++    /**
++     * Phase Index-aware query: Pagination phải có ordering deterministic; cursor không được dựa trên cột không ổn định.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function paginate(array $context): array
++    {
++        if (!array_key_exists('cursor', $context)) {
++            throw new \InvalidArgumentException('Missing required context: cursor');
++        }
++
++        return [
++            'phase' => 'Index-aware query',
++            'accepted' => true,
++            'evidence' => $context['cursor'],
++        ];
++    }
++}
+diff --git a/app/Labs/Pagination/StableCursor.php b/app/Labs/Pagination/StableCursor.php
+new file mode 100644
+index 0000000..0472d74
+--- /dev/null
++++ b/app/Labs/Pagination/StableCursor.php
+@@ -0,0 +1,8 @@
++<?php
++namespace App\Labs\Pagination;
++final readonly class StableCursor
++{
++    public function __construct(public string $publishedAt, public int $id) {}
++    public function encode(): string { return rtrim(strtr(base64_encode($this->publishedAt.'|'.$this->id), '+/', '-_'), '='); }
++    public static function decode(string $cursor): self { $raw=base64_decode(strtr($cursor,'-_','+/'), true); if ($raw===false || !str_contains($raw,'|')) throw new \InvalidArgumentException('Invalid cursor.'); [$ts,$id]=explode('|',$raw,2); return new self($ts,(int)$id); }
++}
+diff --git a/database/migrations/2026_08_23_100000_create_pagination_training_tables.php b/database/migrations/2026_08_23_100000_create_pagination_training_tables.php
+new file mode 100644
+index 0000000..e26ea93
+--- /dev/null
++++ b/database/migrations/2026_08_23_100000_create_pagination_training_tables.php
+@@ -0,0 +1,24 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('feed_items', function (Blueprint $table): void {
++            $table->id();
++            $table->string('type',32)->index();
++            $table->timestampTz('published_at')->index();
++            $table->jsonb('payload');
++            $table->timestampsTz();
++            $table->index(['published_at','id']);
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('feed_items');
++    }
++};
+diff --git a/tests/Unit/Labs/Pagination/IndexAwareQueryExampleTest.php b/tests/Unit/Labs/Pagination/IndexAwareQueryExampleTest.php
+new file mode 100644
+index 0000000..1f7edce
+--- /dev/null
++++ b/tests/Unit/Labs/Pagination/IndexAwareQueryExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\Pagination;
++
++use App\Labs\Pagination\IndexAwareQueryExample;
++use PHPUnit\Framework\TestCase;
++
++final class IndexAwareQueryExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new IndexAwareQueryExample())->paginate(['cursor' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Index-aware query', $result['phase']);
++    }
++}
+diff --git a/tests/Unit/Labs/Pagination/StableCursorTest.php b/tests/Unit/Labs/Pagination/StableCursorTest.php
+new file mode 100644
+index 0000000..4afbd8c
+--- /dev/null
++++ b/tests/Unit/Labs/Pagination/StableCursorTest.php
+@@ -0,0 +1,3 @@
++<?php
++namespace Tests\Unit\Labs\Pagination; use App\Labs\Pagination\StableCursor; use PHPUnit\Framework\TestCase;
++final class StableCursorTest extends TestCase { public function test_cursor_contains_unique_tie_breaker(): void { $c=new StableCursor('2026-08-23T10:00:00+00:00',42); $d=StableCursor::decode($c->encode()); self::assertSame(42,$d->id); self::assertSame($c->publishedAt,$d->publishedAt); } }
