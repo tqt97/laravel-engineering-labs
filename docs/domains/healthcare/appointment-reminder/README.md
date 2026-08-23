@@ -1,6 +1,6 @@
 # Appointment Reminder
 
-> **Domain:** Healthcare · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `appointment-reminder`
+> **Domain:** Healthcare · **Mức độ:** Level 1 · **Phase:** `final` · **Lab key:** `appointment-reminder`
 
 ## Bài toán thực tế
 
