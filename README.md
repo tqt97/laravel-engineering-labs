@@ -1,6 +1,6 @@
 # Optimistic edit conflict
 
-> Curriculum trung cấp · `feat/optimistic-edit/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/optimistic-edit/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/optimistic-edit`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/optimistic-edit/invariant-safe`
-- Branch trước: `feat/optimistic-edit/baseline`
-- Branch sau: `feat/optimistic-edit/final`
+- Branch hiện tại: `feat/optimistic-edit/final`
+- Branch trước: `feat/optimistic-edit/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/optimistic-edit/README.md` trên final branch.
 
