@@ -274,7 +274,7 @@ Nếu repo hữu ích cho việc học hoặc training team, hãy **Star reposit
 
 ## Tác giả
 
-**TuanTQ**  
+**TuanTQ**
 Email: `quoctuanit2018@gmail.com`
 
 Repo ưu tiên correctness, reasoning và khả năng vận hành; pattern là công cụ, không phải mục tiêu để khoe abstraction.
