@@ -1,6 +1,6 @@
 # Giữ chỗ tồn kho có thời hạn
 
-> Curriculum trung cấp · `feat/stock-reservation/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/stock-reservation/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/stock-reservation`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/stock-reservation/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/stock-reservation/invariant-safe`
+- Branch hiện tại: `feat/stock-reservation/invariant-safe`
+- Branch trước: `feat/stock-reservation/baseline`
+- Branch sau: `feat/stock-reservation/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/stock-reservation/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/stock-reservation`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/stock-reservation/baseline
+git checkout feat/stock-reservation/invariant-safe
 composer install
 npm install
 cp .env.example .env
