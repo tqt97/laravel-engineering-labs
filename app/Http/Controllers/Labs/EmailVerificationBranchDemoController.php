@@ -9,6 +9,6 @@ final class EmailVerificationBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('email-verification.index', ['title' => 'Email Verification', 'branch' => 'feat/email-verification/hashed-expiring-token', 'phase' => 'hashed-expiring-token', 'feature' => config('email-verification')]);
+        return view('email-verification.index', ['title' => 'Email Verification', 'branch' => 'feat/email-verification/resend-throttle', 'phase' => 'resend-throttle', 'feature' => config('email-verification')]);
     }
 }

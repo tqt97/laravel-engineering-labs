@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/email-verification/hashed-expiring-token`
-- Phase: `hashed-expiring-token`
+- Branch: `feat/email-verification/resend-throttle`
+- Phase: `resend-throttle`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

@@ -14,3 +14,10 @@
 - Code: `app/Labs/EmailVerification`.
 - Test: `tests/Unit/Labs/EmailVerification`.
 
+## Phase 3 — `feat/email-verification/resend-throttle`
+
+- Requirement: Resend throttle.
+- Invariant: Token chỉ dùng một lần, có expiry, lưu hash và resend bị throttle.
+- Code: `app/Labs/EmailVerification`.
+- Test: `tests/Unit/Labs/EmailVerification`.
+
