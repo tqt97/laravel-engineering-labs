@@ -87,3 +87,14 @@ git diff feat/zero-downtime-migration/blocking-change..feat/zero-downtime-migrat
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/zero-downtime-migration`
+- Blade: `resources/views/zero-downtime-migration/index.blade.php`
+- CSS: `resources/css/features/zero-downtime-migration.css`
+- JavaScript: `resources/js/features/zero-downtime-migration.js`
+- Config: `config/zero-downtime-migration.php`
+- ENV prefix: `LAB_ZERO_DOWNTIME_MIGRATION_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
