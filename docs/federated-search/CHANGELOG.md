@@ -13,3 +13,17 @@ Search một nguồn.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 2 — `federated-search/source-adapters`
+
+### Requirement
+
+Normalize từng nguồn.
+
+### Decision
+
+Áp dụng **Source Adapters** để xử lý pressure của phase này mà vẫn giữ invariant: Kết quả từ mọi source được normalize về canonical result trước khi merge/rank.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
