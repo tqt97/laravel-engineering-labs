@@ -1,6 +1,6 @@
-# Optimistic vs pessimistic — baseline
+# Optimistic vs pessimistic — invariant-safe
 
-> **Level 3** · branch `feat/optimistic-vs-pessimistic/baseline`
+> **Level 3** · branch `feat/optimistic-vs-pessimistic/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ versioning, lock trade-off
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/optimistic-vs-pessimistic/invariant-safe`
+- Previous: `feat/optimistic-vs-pessimistic/baseline`
+- Next: `feat/optimistic-vs-pessimistic/final`
 
 ## Chạy
 
