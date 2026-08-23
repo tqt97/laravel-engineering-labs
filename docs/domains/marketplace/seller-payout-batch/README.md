@@ -1,6 +1,6 @@
 # Seller Payout Batch
 
-> **Domain:** Marketplace · **Mức độ:** Level 4 · **Phase:** `invariant-safe` · **Lab key:** `seller-payout-batch`
+> **Domain:** Marketplace · **Mức độ:** Level 4 · **Phase:** `final` · **Lab key:** `seller-payout-batch`
 
 ## Bài toán thực tế
 
