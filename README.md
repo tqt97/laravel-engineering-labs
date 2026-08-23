@@ -1,16 +1,16 @@
 # Rate Limit theo gói user
 
-> **Curriculum:** `plan-rate-limit` · **Phase hiện tại:** `limiter-strategy` · **Branch:** `feat/plan-rate-limit/limiter-strategy`
+> **Curriculum:** `plan-rate-limit` · **Phase hiện tại:** `distributed-limit` · **Branch:** `feat/plan-rate-limit/distributed-limit`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/plan-rate-limit/plan-policy`.
-- Phase tiếp theo: `feat/plan-rate-limit/distributed-limit`.
+- Phase trước: `feat/plan-rate-limit/limiter-strategy`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/plan-rate-limit/plan-policy..feat/plan-rate-limit/limiter-strategy -- app tests database
+git diff feat/plan-rate-limit/limiter-strategy..feat/plan-rate-limit/distributed-limit -- app tests database
 ```
 
 ---
