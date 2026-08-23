@@ -1,7 +1,7 @@
 # External API
 
-Branch: `feat/external-api/retry-backoff`  
-Phase: `retry-backoff`
+Branch: `feat/external-api/circuit-breaker`  
+Phase: `circuit-breaker`
 
 ## Bài toán
 

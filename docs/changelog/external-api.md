@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/external-api/adapter`
 - **Branch hiện tại:** `feat/external-api/retry-backoff`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 4. `circuit-breaker`
+
+- **Commit:** `feat(integration): add circuit breaker state machine`
+- **Requirement/Pressure:** Provider lỗi kéo dài phải fail-fast thay vì khuếch đại.
+- **Branch trước:** `feat/external-api/retry-backoff`
+- **Branch hiện tại:** `feat/external-api/circuit-breaker`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
