@@ -1,6 +1,6 @@
 # Plan Change Proration
 
-> **Domain:** Saas · **Mức độ:** Level 2 · **Phase:** `baseline` · **Lab key:** `plan-change-proration`
+> **Domain:** Saas · **Mức độ:** Level 2 · **Phase:** `invariant-safe` · **Lab key:** `plan-change-proration`
 
 ## Bài toán thực tế
 
