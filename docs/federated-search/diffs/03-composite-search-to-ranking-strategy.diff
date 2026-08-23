@@ -1,11 +1,22 @@
+diff --git a/app/Labs/FederatedSearch/DomainExample.php b/app/Labs/FederatedSearch/DomainExample.php
+new file mode 100644
+index 0000000..3ab8e2e
+--- /dev/null
++++ b/app/Labs/FederatedSearch/DomainExample.php
+@@ -0,0 +1,5 @@
++<?php
++namespace App\Labs\FederatedSearch;
++final readonly class SearchResult { public function __construct(public string $source,public string $id,public string $title,public int $score) {} }
++interface SearchSource { public function search(string $q): array; }
++final class CompositeSearch { public function __construct(private array $sources) {} public function search(string $q): array { $all=[];foreach($this->sources as $s)$all=[...$all,...$s->search($q)]; usort($all,fn($a,$b)=>$b->score<=>$a->score); return $all; } }
 diff --git a/app/Labs/FederatedSearch/FederatedSearchDesign.php b/app/Labs/FederatedSearch/FederatedSearchDesign.php
 index b681989..4f1eaee 100644
 --- a/app/Labs/FederatedSearch/FederatedSearchDesign.php
 +++ b/app/Labs/FederatedSearch/FederatedSearchDesign.php
 @@ -2,34 +2,42 @@
-
+ 
  namespace App\Labs\FederatedSearch;
-
+ 
 -interface FederatedSearchStep
 +final readonly class FederatedSearchDecision
  {
@@ -17,7 +28,7 @@ index b681989..4f1eaee 100644
 +        public array $metadata = [],
 +    ) {}
  }
-
+ 
 -final class NormalizeFederatedSearchStep implements FederatedSearchStep
 +interface FederatedSearchPolicy
  {
@@ -42,13 +53,13 @@ index b681989..4f1eaee 100644
 +        ]);
      }
  }
-
+ 
  final class FederatedSearchDesign
  {
 -    /** @param list<FederatedSearchStep> $steps */
 -    public function __construct(private array $steps = [new NormalizeFederatedSearchStep()]) {}
 +    public function __construct(private FederatedSearchPolicy $policy = new SafeFederatedSearchPolicy()) {}
-
+ 
 -    public function execute(array $input): array
 +    public function execute(array $input): FederatedSearchDecision
      {
@@ -59,82 +70,23 @@ index b681989..4f1eaee 100644
 -        return $input;
 +        return $this->policy->decide($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/federated-search/CHANGELOG.md b/docs/federated-search/CHANGELOG.md
-index 3e3b91f..e060308 100644
---- a/docs/federated-search/CHANGELOG.md
-+++ b/docs/federated-search/CHANGELOG.md
-@@ -41,3 +41,17 @@ Fan-out/fan-in nhiều source.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 4 — `federated-search/ranking-strategy`
-+
-+### Requirement
-+
-+Tách thuật toán merge/ranking.
-+
-+### Decision
-+
-+Áp dụng **Ranking Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: Kết quả từ mọi source được normalize về canonical result trước khi merge/rank.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/federated-search/phases/04-ranking-strategy.md b/docs/federated-search/phases/04-ranking-strategy.md
+diff --git a/tests/Unit/Labs/FederatedSearch/DomainExampleTest.php b/tests/Unit/Labs/FederatedSearch/DomainExampleTest.php
 new file mode 100644
-index 0000000..5be9a85
+index 0000000..ec13312
 --- /dev/null
-+++ b/docs/federated-search/phases/04-ranking-strategy.md
-@@ -0,0 +1,46 @@
-+# Phase 4 — Ranking Strategy
-+
-+## Requirement
-+
-+Tách thuật toán merge/ranking.
-+
-+## Context
-+
-+Bài toán: **Search nhiều nguồn**.
-+
-+Invariant xuyên suốt:
-+
-+> Kết quả từ mọi source được normalize về canonical result trước khi merge/rank.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Ranking Strategy**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Ranking Strategy]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
++++ b/tests/Unit/Labs/FederatedSearch/DomainExampleTest.php
+@@ -0,0 +1,9 @@
++<?php
++namespace Tests\Unit\Labs\FederatedSearch;
++use App\Labs\FederatedSearch\SearchResult;
++use App\Labs\FederatedSearch\SearchSource;
++use App\Labs\FederatedSearch\CompositeSearch;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $a=new class implements SearchSource { public function search(string $q): array{return [new SearchResult('a','1','A',10)];}}; $b=new class implements SearchSource { public function search(string $q): array{return [new SearchResult('b','2','B',20)];}}; $r=(new CompositeSearch([$a,$b]))->search('x'); $this->assertSame('b',$r[0]->source); }
++}
 diff --git a/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php b/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php
 index 80a2238..d864441 100644
 --- a/tests/Unit/Labs/FederatedSearch/FederatedSearchDesignTest.php
