@@ -1,7 +1,7 @@
 # Booking
 
-Branch: `feat/booking/baseline`  
-Phase: `baseline`
+Branch: `feat/booking/transaction`  
+Phase: `transaction`
 
 ## Bài toán
 

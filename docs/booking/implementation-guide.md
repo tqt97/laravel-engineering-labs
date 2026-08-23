@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/booking/baseline`
-- Phase: `baseline`
+- Branch: `feat/booking/transaction`
+- Phase: `transaction`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
