@@ -181,3 +181,24 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Giỏ hàng** không phải thuộc lòng **Strategy, State, Pricing Rules**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/shopping-cart/cart-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/shopping-cart`
+- Docs: `docs/shopping-cart/README.md`
+- Implementation: `docs/shopping-cart/implementation-guide.md`
+- Database: `docs/shopping-cart/database.md`
+- Deployment: `docs/shopping-cart/deployment-guide.md`
+- Review: `docs/shopping-cart/review-checklist.md`
