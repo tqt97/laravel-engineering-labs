@@ -1,7 +1,7 @@
 # API Deduplication
 
-Branch: `feat/api-deduplication/baseline`  
-Phase: `baseline`
+Branch: `feat/api-deduplication/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 

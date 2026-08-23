@@ -1,6 +1,6 @@
 # API request deduplication
 
-> Curriculum trung cấp · `feat/api-deduplication/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/api-deduplication/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/api-deduplication`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/api-deduplication/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/api-deduplication/invariant-safe`
+- Branch hiện tại: `feat/api-deduplication/invariant-safe`
+- Branch trước: `feat/api-deduplication/baseline`
+- Branch sau: `feat/api-deduplication/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/api-deduplication/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/api-deduplication`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/api-deduplication/baseline
+git checkout feat/api-deduplication/invariant-safe
 composer install
 npm install
 cp .env.example .env
