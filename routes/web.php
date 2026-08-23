@@ -23,3 +23,5 @@ Route::prefix('labs/intermediate')->name('labs.intermediate.')->group(function (
     Route::post('/{lab}/run', [IntermediateLabController::class, 'run'])->name('run');
     Route::post('/{lab}/reset', [IntermediateLabController::class, 'reset'])->name('reset');
 });
+
+Route::get('/labs/cart-expiry', \App\Http\Controllers\Labs\CartExpiryBranchDemoController::class)->name('labs.cart-expiry.index');
