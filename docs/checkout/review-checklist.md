@@ -1,6 +1,6 @@
 # Review checklist — Checkout
 
-- [ ] README đúng phase `controller-baseline`, không leak solution phase sau.
+- [ ] README đúng phase `application-service`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

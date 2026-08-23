@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/checkout/controller-baseline`
-- Phase: `controller-baseline`
+- Branch: `feat/checkout/application-service`
+- Phase: `application-service`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

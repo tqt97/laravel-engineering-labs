@@ -1,13 +1,13 @@
 # Shopping Cart Checkout
 
-> **Curriculum:** `checkout` · **Phase hiện tại:** `controller-baseline` · **Branch:** `feat/checkout/controller-baseline`
+> **Curriculum:** `checkout` · **Phase hiện tại:** `application-service` · **Branch:** `feat/checkout/application-service`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/checkout/application-service`.
+- Phase trước: `feat/checkout/controller-baseline`.
+- Phase tiếp theo: `feat/checkout/provider-strategies`.
 
 ```bash
 git diff feat/checkout/controller-baseline..feat/checkout/application-service -- app tests database
@@ -186,7 +186,7 @@ Mục tiêu của **Shopping Cart Checkout** không phải thuộc lòng **Facad
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/checkout/controller-baseline
+git checkout feat/checkout/application-service
 composer install
 npm install
 cp .env.example .env
