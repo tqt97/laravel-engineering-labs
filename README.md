@@ -1,6 +1,6 @@
-# Referral code — baseline
+# Referral code — invariant-safe
 
-> **Level 1** · branch `feat/referral-code/baseline`
+> **Level 1** · branch `feat/referral-code/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ unique identity, immutable attribution
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/referral-code/invariant-safe`
+- Previous: `feat/referral-code/baseline`
+- Next: `feat/referral-code/final`
 
 ## Chạy
 
