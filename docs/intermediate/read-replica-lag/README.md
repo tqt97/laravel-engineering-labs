@@ -1,7 +1,7 @@
 # Read Replica Lag
 
-Branch: `feat/read-replica-lag/baseline`  
-Phase: `baseline`
+Branch: `feat/read-replica-lag/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
