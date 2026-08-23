@@ -2,17 +2,37 @@
 
 namespace App\Labs\LargeExport;
 
+interface LargeExportRule
+{
+    public function supports(array $context): bool;
+    public function apply(array $context): array;
+}
+
+final class DefaultLargeExportRule implements LargeExportRule
+{
+    public function supports(array $context): bool
+    {
+        return true;
+    }
+
+    public function apply(array $context): array
+    {
+        $context['handled_by'] = self::class;
+        $context['phase'] = 'generator-stream';
+        return $context;
+    }
+}
+
 final class LargeExportDesign
 {
+    public function __construct(private LargeExportRule $rule = new DefaultLargeExportRule()) {}
+
     public function execute(array $input): array
     {
-        // Baseline intentionally keeps the first requirement explicit and small.
-        return [
-            'feature' => 'large-export',
-            'phase' => 'all-baseline',
-            'accepted' => $input !== [],
-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
-        ];
+        if (!$this->rule->supports($input)) {
+            throw new \DomainException('Context is not supported by the selected rule.');
+        }
+        return $this->rule->apply($input);
     }
 
     public function invariant(): string
