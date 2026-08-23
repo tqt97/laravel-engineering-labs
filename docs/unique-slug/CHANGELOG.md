@@ -1,0 +1,9 @@
+# Changelog — Sinh Slug duy nhất dưới concurrency
+
+## Phase 1 — `feat/unique-slug/exists-check-baseline`
+
+- Requirement: Exists check baseline.
+- Invariant: Slug active phải unique bằng database constraint; retry chỉ xử lý conflict đã được DB xác nhận.
+- Code: `app/Labs/UniqueSlug`.
+- Test: `tests/Unit/Labs/UniqueSlug`.
+
