@@ -37,3 +37,24 @@ git diff feat/file-deduplication/upload-baseline..feat/file-deduplication/conten
 ```bash
 php artisan test --filter=FileDeduplication
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/file-deduplication/upload-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/file-deduplication`
+- Docs: `docs/file-deduplication/README.md`
+- Implementation: `docs/file-deduplication/implementation-guide.md`
+- Database: `docs/file-deduplication/database.md`
+- Deployment: `docs/file-deduplication/deployment-guide.md`
+- Review: `docs/file-deduplication/review-checklist.md`
