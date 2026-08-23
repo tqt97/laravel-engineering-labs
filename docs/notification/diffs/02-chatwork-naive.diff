@@ -1,0 +1,122 @@
+diff --git a/app/Notifications/NotificationService.php b/app/Notifications/NotificationService.php
+index ab46f30..c1f4bba 100644
+--- a/app/Notifications/NotificationService.php
++++ b/app/Notifications/NotificationService.php
+@@ -2,15 +2,29 @@
+ 
+ namespace App\Notifications;
+ 
++use InvalidArgumentException;
+ use Illuminate\Http\Client\Response;
+ use Illuminate\Support\Facades\Http;
+ 
+ final class NotificationService
+ {
+-    public function send(string $message): Response
++    public function send(string $channel, string $message): Response
+     {
+-        return Http::post((string) config('services.slack.webhook'), [
+-            'text' => $message,
+-        ]);
++        if ($channel === 'slack') {
++            return Http::post((string) config('services.slack.webhook'), [
++                'text' => $message,
++            ]);
++        }
++
++        if ($channel === 'chatwork') {
++            $roomId = (string) config('services.chatwork.room_id');
++
++            return Http::withToken((string) config('services.chatwork.token'))
++                ->post(rtrim((string) config('services.chatwork.base_url'), '/')."/rooms/{$roomId}/messages", [
++                    'body' => $message,
++                ]);
++        }
++
++        throw new InvalidArgumentException("Unsupported notification channel [{$channel}].");
+     }
+ }
+diff --git a/docs/changelog/notification.md b/docs/changelog/notification.md
+index a5ff10b..df2e393 100644
+--- a/docs/changelog/notification.md
++++ b/docs/changelog/notification.md
+@@ -20,3 +20,20 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
+ ### Training checkpoint
+ - Hỏi người học: "Nếu hệ thống chỉ có Slack, Strategy/Factory mang lại giá trị gì ngay lúc này?"
+ - Kỳ vọng: chưa có pressure đủ lớn; code đơn giản là lựa chọn phù hợp.
++
++## feat/notification/chatwork-naive
++
++### Requirement
++- Team có thể chọn Slack hoặc Chatwork.
++
++### Pressure
++- `NotificationService` bắt đầu biết authentication, endpoint và payload của nhiều provider.
++- Conditional branching tăng theo số channel.
++
++### Design
++- Cố ý giữ implementation `if` theo provider để tạo một code smell có thật trước khi refactor.
++- Đây là branch dùng để hỏi: "Nếu thêm Teams, Email thì class nào tiếp tục phình?"
++
++### Added
++- Chatwork delivery và feature test.
++- Slack test cập nhật theo runtime channel selection.
+diff --git a/tests/Feature/Notifications/ChatworkNotificationTest.php b/tests/Feature/Notifications/ChatworkNotificationTest.php
+new file mode 100644
+index 0000000..02c227d
+--- /dev/null
++++ b/tests/Feature/Notifications/ChatworkNotificationTest.php
+@@ -0,0 +1,17 @@
++<?php
++namespace Tests\Feature\Notifications;
++use App\Notifications\NotificationService;
++use Illuminate\Support\Facades\Http;
++use Tests\TestCase;
++final class ChatworkNotificationTest extends TestCase
++{
++    public function test_it_sends_a_notification_to_chatwork(): void
++    {
++        config()->set('services.chatwork.token', 'secret');
++        config()->set('services.chatwork.room_id', '42');
++        config()->set('services.chatwork.base_url', 'https://api.chatwork.test/v2');
++        Http::fake(['https://api.chatwork.test/*' => Http::response(['message_id' => 'm-1'], 200)]);
++        app(NotificationService::class)->send('chatwork', 'Database latency is high')->throw();
++        Http::assertSent(fn ($request) => str_ends_with($request->url(), '/rooms/42/messages') && $request['body'] === 'Database latency is high');
++    }
++}
+diff --git a/tests/Feature/Notifications/SlackNotificationTest.php b/tests/Feature/Notifications/SlackNotificationTest.php
+index 20b66f7..19d7a8b 100644
+--- a/tests/Feature/Notifications/SlackNotificationTest.php
++++ b/tests/Feature/Notifications/SlackNotificationTest.php
+@@ -1,28 +1,15 @@
+ <?php
+-
+ namespace Tests\Feature\Notifications;
+-
+ use App\Notifications\NotificationService;
+ use Illuminate\Support\Facades\Http;
+ use Tests\TestCase;
+-
+ final class SlackNotificationTest extends TestCase
+ {
+     public function test_it_sends_a_notification_to_slack(): void
+     {
+         config()->set('services.slack.webhook', 'https://hooks.slack.test/example');
+-
+-        Http::fake([
+-            'https://hooks.slack.test/*' => Http::response('ok', 200),
+-        ]);
+-
+-        $response = app(NotificationService::class)->send('Production deployment failed');
+-
+-        $response->throw();
+-
+-        Http::assertSent(fn ($request) =>
+-            $request->url() === 'https://hooks.slack.test/example'
+-            && $request['text'] === 'Production deployment failed'
+-        );
++        Http::fake(['https://hooks.slack.test/*' => Http::response('ok', 200)]);
++        app(NotificationService::class)->send('slack', 'Production deployment failed')->throw();
++        Http::assertSent(fn ($request) => $request->url() === 'https://hooks.slack.test/example' && $request['text'] === 'Production deployment failed');
+     }
+ }

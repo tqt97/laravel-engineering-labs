@@ -1,0 +1,154 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index b9a4516..0941fda 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -8,8 +8,3 @@ Tất cả thay đổi đáng chú ý của Laravel Engineering Lab được ghi
+ - Khởi tạo tài liệu nền cho repository training theo architecture evolution.
+ - Thêm tài liệu chuyên sâu cho case study Notification.
+ - Thêm quy ước changelog theo từng case study.
+-
+-## Curriculum Expansion
+-
+-- Bổ sung index cho 14 curriculum engineering/design-pattern/system-architecture.
+-- Chuẩn hóa quy ước mỗi curriculum có docs/changelog/diff-guide và linear branch evolution riêng.
+diff --git a/README.md b/README.md
+index 5860ca6..cc38b5a 100644
+--- a/README.md
++++ b/README.md
+@@ -507,7 +507,3 @@ Production Solution
+ Người học không chỉ checkout code để copy.
+ 
+ Họ checkout một **quá trình tư duy kỹ thuật**.
+-
+-## Curriculum mở rộng
+-
+-Danh mục tất cả case study và branch cuối được duy trì tại `docs/curriculum-index.md`. Mỗi case phải độc lập từ `main`, có feature docs, changelog và diff guide riêng.
+diff --git a/app/Notifications/NotificationService.php b/app/Notifications/NotificationService.php
+new file mode 100644
+index 0000000..ab46f30
+--- /dev/null
++++ b/app/Notifications/NotificationService.php
+@@ -0,0 +1,16 @@
++<?php
++
++namespace App\Notifications;
++
++use Illuminate\Http\Client\Response;
++use Illuminate\Support\Facades\Http;
++
++final class NotificationService
++{
++    public function send(string $message): Response
++    {
++        return Http::post((string) config('services.slack.webhook'), [
++            'text' => $message,
++        ]);
++    }
++}
+diff --git a/config/services.php b/config/services.php
+new file mode 100644
+index 0000000..b552de7
+--- /dev/null
++++ b/config/services.php
+@@ -0,0 +1,13 @@
++<?php
++
++return [
++    'slack' => [
++        'webhook' => env('SLACK_WEBHOOK_URL'),
++    ],
++
++    'chatwork' => [
++        'token' => env('CHATWORK_API_TOKEN'),
++        'room_id' => env('CHATWORK_ROOM_ID'),
++        'base_url' => env('CHATWORK_BASE_URL', 'https://api.chatwork.com/v2'),
++    ],
++];
+diff --git a/docs/changelog/notification.md b/docs/changelog/notification.md
+new file mode 100644
+index 0000000..a5ff10b
+--- /dev/null
++++ b/docs/changelog/notification.md
+@@ -0,0 +1,22 @@
++# Notification Case Study Changelog
++
++Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi lại **requirement → pressure → quyết định thiết kế → test** để history có thể dùng trực tiếp khi training.
++
++## feat/notification/slack-baseline
++
++### Requirement
++- Khi deployment production thất bại, hệ thống gửi một message tới Slack.
++
++### Design
++- Dùng `NotificationService` gọi Slack webhook trực tiếp.
++- Chưa tạo Strategy/Factory vì hiện chỉ có một behavior; abstraction ở thời điểm này sẽ là premature abstraction.
++
++### Added
++- Laravel 13 project skeleton với constraint `laravel/framework:^13.0` và PHP `^8.3`.
++- Cấu hình Slack webhook trong `config/services.php`.
++- `NotificationService` baseline.
++- Feature test dùng `Http::fake()` để không gọi Slack thật.
++
++### Training checkpoint
++- Hỏi người học: "Nếu hệ thống chỉ có Slack, Strategy/Factory mang lại giá trị gì ngay lúc này?"
++- Kỳ vọng: chưa có pressure đủ lớn; code đơn giản là lựa chọn phù hợp.
+diff --git a/docs/curriculum-index.md b/docs/curriculum-index.md
+deleted file mode 100644
+index c0aa32f..0000000
+--- a/docs/curriculum-index.md
++++ /dev/null
+@@ -1,20 +0,0 @@
+-# Curriculum Index
+-
+-Mỗi curriculum là một chuỗi branch độc lập xuất phát từ `main`.
+-
+-| Chủ đề | Branch cuối | Pattern | System architecture |
+-|---|---|---|---|
+-| Notification Gateway | `feat/notification/final` | Strategy, Factory, Composite, Adapter | Queue, retry, idempotency, observability |
+-| Payment Processing | `feat/payment/reconciliation` | Strategy, Factory, Adapter, State | Idempotency, webhook, reconciliation, eventual consistency |
+-| Booking & Concurrency | `feat/booking/contention-observability` | State, Specification, Strategy | Transaction, pessimistic lock, optimistic concurrency, database constraint |
+-| Order Workflow | `feat/order-workflow/orchestration` | State, Command, Observer | State machine, async workflow, orchestration |
+-| Checkout & Pricing Engine | `feat/pricing/audit-breakdown` | Strategy, Chain of Responsibility, Specification | Rule engine, deterministic calculation, integer money |
+-| Approval Workflow | `feat/approval/escalation` | Chain of Responsibility, State | Workflow engine, audit trail, escalation |
+-| File Import Pipeline | `feat/import-pipeline/batch-checkpoint` | Template Method, Strategy, Chain/Pipeline | Batch processing, checkpoint, retry, memory control |
+-| Cache & Stampede | `feat/cache/stale-while-revalidate` | Decorator, Proxy, Strategy | Cache-aside, stampede, consistency, TTL |
+-| External API Resilience | `feat/external-api/rate-limit-observability` | Adapter, Facade, Circuit Breaker | Timeout, retry, backoff, bulkhead, rate limiting |
+-| Inventory Consistency | `feat/inventory/concurrency-control` | Repository, Specification, State | Reservation, race condition, consistency, hot stock |
+-| Order Events & Transactional Outbox | `feat/order-events/idempotent-consumer` | Observer, Command, Outbox | Event-driven architecture, at-least-once, idempotent consumer |
+-| Modular Monolith | `feat/modular-monolith/boundary-tests` | Facade, Ports & Adapters, Domain Event | Bounded context, module dependency, architecture tests |
+-| Distributed Order Saga | `feat/distributed-order/idempotent-messages` | Saga, Process Manager, Command | Distributed transaction, compensation, eventual consistency |
+-| High-scale Architecture Evolution | `feat/high-scale/architecture-decision` | Pattern composition | Scaling, partitioning, backpressure, failure isolation, SLO |
+diff --git a/tests/Feature/Notifications/SlackNotificationTest.php b/tests/Feature/Notifications/SlackNotificationTest.php
+new file mode 100644
+index 0000000..20b66f7
+--- /dev/null
++++ b/tests/Feature/Notifications/SlackNotificationTest.php
+@@ -0,0 +1,28 @@
++<?php
++
++namespace Tests\Feature\Notifications;
++
++use App\Notifications\NotificationService;
++use Illuminate\Support\Facades\Http;
++use Tests\TestCase;
++
++final class SlackNotificationTest extends TestCase
++{
++    public function test_it_sends_a_notification_to_slack(): void
++    {
++        config()->set('services.slack.webhook', 'https://hooks.slack.test/example');
++
++        Http::fake([
++            'https://hooks.slack.test/*' => Http::response('ok', 200),
++        ]);
++
++        $response = app(NotificationService::class)->send('Production deployment failed');
++
++        $response->throw();
++
++        Http::assertSent(fn ($request) =>
++            $request->url() === 'https://hooks.slack.test/example'
++            && $request['text'] === 'Production deployment failed'
++        );
++    }
++}

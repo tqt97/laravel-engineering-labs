@@ -1,0 +1,127 @@
+diff --git a/docs/changelog/notification.md b/docs/changelog/notification.md
+index 0fe1b17..1bffde5 100644
+--- a/docs/changelog/notification.md
++++ b/docs/changelog/notification.md
+@@ -194,3 +194,10 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
+ 
+ ### Benefit
+ - Runtime evidence trở thành một phần của architecture, không phải logging bổ sung sau cùng.
++
++## feat/notification/final
++
++### Final checkpoint
++- Không thêm pattern mới.
++- Chốt branch map và cách dùng Git history như curriculum.
++- Người học phải tự giải bài cuối: thêm Teams; sau đó thiết kế critical notification `Slack + Chatwork`, chỉ fallback Email khi cả hai primary path không đạt delivery policy.
+diff --git a/docs/notification-branch-map.md b/docs/notification-branch-map.md
+new file mode 100644
+index 0000000..811578e
+--- /dev/null
++++ b/docs/notification-branch-map.md
+@@ -0,0 +1,28 @@
++# Notification Branch Map
++
++| Branch | Pressure chính | Khái niệm |
++|---|---|---|
++| `feat/notification/slack-baseline` | Một provider | Baseline / YAGNI |
++| `feat/notification/chatwork-naive` | Provider thứ hai | Conditional complexity |
++| `feat/notification/strategy` | Behavior variation | Strategy |
++| `feat/notification/factory` | Runtime selection | Factory |
++| `feat/notification/container` | Dependency graph | Laravel Container / DI |
++| `feat/notification/registry` | Plugin-like extension | Registry |
++| `feat/notification/multi-channel` | Nhiều destination | Composite / Broadcast |
++| `feat/notification/routing` | User preference | Routing Strategy |
++| `feat/notification/delivery-policy` | ALL/ANY/FALLBACK | Delivery Strategy |
++| `feat/notification/queue` | External latency | Queue / Command |
++| `feat/notification/partial-failure` | Mixed outcomes | State model |
++| `feat/notification/per-channel-job` | Retry isolation | Failure boundary |
++| `feat/notification/idempotency` | At-least-once delivery | Idempotency |
++| `feat/notification/observability` | Production debugging | Structured evidence |
++| `feat/notification/final` | Tổng hợp | Training checkpoint |
++
++## Cách sử dụng khi training
++
++```bash
++git checkout feat/notification/chatwork-naive
++git diff feat/notification/chatwork-naive..feat/notification/strategy
++```
++
++Không bắt đầu từ `final`. Hãy đi tuần tự để thấy requirement tạo pressure và pressure làm thay đổi architecture.
+diff --git a/docs/verification/notification.md b/docs/verification/notification.md
+new file mode 100644
+index 0000000..7b68015
+--- /dev/null
++++ b/docs/verification/notification.md
+@@ -0,0 +1,28 @@
++# Verification — Notification Case Study
++
++## Trạng thái trong artifact hiện tại
++
++### PASS
++- PHP 8.4 syntax lint cho toàn bộ `app/`, `tests/`, `database/`, `bootstrap/`, `config/`, `routes/`.
++- Git branch ancestry theo đúng curriculum từ `main` đến `feat/notification/final`.
++- Working tree sạch sau khi tạo artifact.
++- Mỗi pressure lớn có code/test tương ứng trong branch của phase đó.
++
++### BLOCKED trong môi trường tạo artifact
++- `composer install`: container không có Composer và không resolve được Internet để tải Composer/dependencies.
++- `php artisan test`: chưa có `vendor/` nên Laravel/PHPUnit runtime chưa thể boot.
++- `vendor/bin/pint`: chưa có dependency runtime.
++- Migration runtime test với SQLite/PostgreSQL: phụ thuộc `vendor/`.
++
++## Cách verify sau khi clone trên máy developer
++
++```bash
++composer install
++cp .env.example .env
++php artisan key:generate
++php artisan test
++./vendor/bin/pint --test
++bash scripts/verify-static.sh
++```
++
++Với các phase queue/idempotency production-like, nên chạy thêm Redis/PostgreSQL thật trước buổi training reliability để kiểm chứng shared lock, retry và migration behavior ngoài SQLite test environment.
+diff --git a/scripts/verify-static.sh b/scripts/verify-static.sh
+new file mode 100755
+index 0000000..df3d083
+--- /dev/null
++++ b/scripts/verify-static.sh
+@@ -0,0 +1,38 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
++cd "$ROOT"
++
++printf '== PHP syntax ==\n'
++find app tests database bootstrap config routes -type f -name '*.php' -print0 | xargs -0 -n1 php -l
++
++printf '\n== Git worktree ==\n'
++if [ -n "$(git status --short)" ]; then
++  git status --short
++  exit 1
++fi
++
++printf '\n== Notification branch ancestry ==\n'
++branches=(
++  main
++  feat/notification/slack-baseline
++  feat/notification/chatwork-naive
++  feat/notification/strategy
++  feat/notification/factory
++  feat/notification/container
++  feat/notification/registry
++  feat/notification/multi-channel
++  feat/notification/routing
++  feat/notification/delivery-policy
++  feat/notification/queue
++  feat/notification/partial-failure
++  feat/notification/per-channel-job
++  feat/notification/idempotency
++  feat/notification/observability
++  feat/notification/final
++)
++for ((i=0; i<${#branches[@]}-1; i++)); do
++  git merge-base --is-ancestor "${branches[$i]}" "${branches[$((i+1))]}"
++  printf 'PASS %s -> %s\n' "${branches[$i]}" "${branches[$((i+1))]}"
++done
