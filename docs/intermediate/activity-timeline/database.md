@@ -1,6 +1,6 @@
 # Database — Activity Timeline
 
-## Ownership của phase `baseline`
+## Ownership của phase `invariant-safe`
 
 Phase này **không có migration business-state thuộc riêng feature `activity-timeline`**. Nếu branch chứa `create_failure_lab_tables.php`, đó là hạ tầng dùng chung của Integrated Lab Portal (stock/idempotency failure demo), không được xem là schema của feature này.
 

@@ -1,7 +1,7 @@
 # Activity Timeline
 
-Branch: `feat/activity-timeline/baseline`  
-Phase: `baseline`
+Branch: `feat/activity-timeline/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
