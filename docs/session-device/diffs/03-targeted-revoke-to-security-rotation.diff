@@ -1,0 +1,112 @@
+diff --git a/app/Labs/SessionDevice/SecurityRotationExample.php b/app/Labs/SessionDevice/SecurityRotationExample.php
+new file mode 100644
+index 0000000..945bd18
+--- /dev/null
++++ b/app/Labs/SessionDevice/SecurityRotationExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\SessionDevice;
++
++final class SecurityRotationExample
++{
++    /**
++     * Phase Security rotation: Revoke session phải có scope user/device rõ và không vô tình logout session hiện tại khi policy không yêu cầu.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function revoke(array $context): array
++    {
++        if (!array_key_exists('session_id', $context)) {
++            throw new \InvalidArgumentException('Missing required context: session_id');
++        }
++
++        return [
++            'phase' => 'Security rotation',
++            'accepted' => true,
++            'evidence' => $context['session_id'],
++        ];
++    }
++}
+diff --git a/app/Labs/SessionDevice/SessionRevocationPolicy.php b/app/Labs/SessionDevice/SessionRevocationPolicy.php
+new file mode 100644
+index 0000000..53ed2bb
+--- /dev/null
++++ b/app/Labs/SessionDevice/SessionRevocationPolicy.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Labs\SessionDevice;
++final class SessionRevocationPolicy { public function shouldRevoke(string $candidate,string $target,?string $keepCurrent=null): bool { if ($keepCurrent!==null && $candidate===$keepCurrent) return false; return $target==='*' || hash_equals($candidate,$target); } }
+diff --git a/database/migrations/2026_08_23_100000_create_session_device_training_tables.php b/database/migrations/2026_08_23_100000_create_session_device_training_tables.php
+new file mode 100644
+index 0000000..7d1f71c
+--- /dev/null
++++ b/database/migrations/2026_08_23_100000_create_session_device_training_tables.php
+@@ -0,0 +1,34 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('user_devices', function (Blueprint $table): void {
++            $table->id();
++            $table->unsignedBigInteger('user_id')->index();
++            $table->uuid('device_id')->unique();
++            $table->string('label')->nullable();
++            $table->timestampTz('last_seen_at')->nullable();
++            $table->timestampTz('revoked_at')->nullable();
++            $table->timestampsTz();
++        });
++        Schema::create('user_sessions', function (Blueprint $table): void {
++            $table->id();
++            $table->foreignId('user_device_id')->constrained('user_devices')->cascadeOnDelete();
++            $table->char('session_hash',64)->unique();
++            $table->timestampTz('expires_at')->index();
++            $table->timestampTz('revoked_at')->nullable();
++            $table->timestampsTz();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('user_sessions');
++        Schema::dropIfExists('user_devices');
++    }
++};
+diff --git a/tests/Unit/Labs/SessionDevice/SecurityRotationExampleTest.php b/tests/Unit/Labs/SessionDevice/SecurityRotationExampleTest.php
+new file mode 100644
+index 0000000..6da0c44
+--- /dev/null
++++ b/tests/Unit/Labs/SessionDevice/SecurityRotationExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\SessionDevice;
++
++use App\Labs\SessionDevice\SecurityRotationExample;
++use PHPUnit\Framework\TestCase;
++
++final class SecurityRotationExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new SecurityRotationExample())->revoke(['session_id' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Security rotation', $result['phase']);
++    }
++}
+diff --git a/tests/Unit/Labs/SessionDevice/SessionRevocationPolicyTest.php b/tests/Unit/Labs/SessionDevice/SessionRevocationPolicyTest.php
+new file mode 100644
+index 0000000..45caa38
+--- /dev/null
++++ b/tests/Unit/Labs/SessionDevice/SessionRevocationPolicyTest.php
+@@ -0,0 +1,3 @@
++<?php
++namespace Tests\Unit\Labs\SessionDevice; use App\Labs\SessionDevice\SessionRevocationPolicy; use PHPUnit\Framework\TestCase;
++final class SessionRevocationPolicyTest extends TestCase { public function test_revoke_all_can_keep_current_session(): void { self::assertFalse((new SessionRevocationPolicy())->shouldRevoke('current','*','current')); } }

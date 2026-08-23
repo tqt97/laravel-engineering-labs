@@ -1,1 +1,1 @@
-.feature-session-device{--feature-accent:#0f766e}.feature-session-device .feature-panel{border-top:3px solid var(--feature-accent)}
+:root{--feature-accent:hsl(247 80% 65%)} .session-device-hero{border-bottom:1px solid hsl(247 35% 28%);padding-bottom:24px} .session-device-demo{box-shadow:0 0 0 1px hsl(247 35% 24%) inset} code{overflow-wrap:anywhere}

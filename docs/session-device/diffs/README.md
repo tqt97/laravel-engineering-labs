@@ -1,0 +1,5 @@
+# Diff guide — session-device
+
+- `01-session-baseline-to-device-registry.diff`: `feat/session-device/session-baseline` → `feat/session-device/device-registry`.
+- `02-device-registry-to-targeted-revoke.diff`: `feat/session-device/device-registry` → `feat/session-device/targeted-revoke`.
+- `03-targeted-revoke-to-security-rotation.diff`: `feat/session-device/targeted-revoke` → `feat/session-device/security-rotation`.

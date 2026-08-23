@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\SessionDeviceDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/session-device', \App\Http\Controllers\Labs\SessionDeviceBranchDemoController::class)->name('labs.session-device.index');
+Route::redirect('/', '/labs/session-device');
+Route::get('/labs/session-device', SessionDeviceDemoController::class)->name('labs.session-device.index');
