@@ -10,8 +10,9 @@ final class ShoppingCartDesignTest extends TestCase
     public function test_phase_contract_and_invariant_are_explicit(): void
     {
         $design = new ShoppingCartDesign();
-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('cart-state', $result['phase']);
+        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
+        $this->assertTrue($decision->allowed);
+        $this->assertSame('pricing-rules', $decision->reason);
         $this->assertNotSame('', $design->invariant());
     }
 }

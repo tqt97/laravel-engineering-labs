@@ -2,34 +2,42 @@
 
 namespace App\Labs\ShoppingCart;
 
-interface ShoppingCartStep
+final readonly class ShoppingCartDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeShoppingCartStep implements ShoppingCartStep
+interface ShoppingCartPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): ShoppingCartDecision;
+}
+
+final class SafeShoppingCartPolicy implements ShoppingCartPolicy
+{
+    public function decide(array $context): ShoppingCartDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new ShoppingCartDecision(false, 'empty_context');
+        }
+
+        return new ShoppingCartDecision(true, 'pricing-rules', [
+            'pattern' => 'Strategy, State, Pricing Rules',
+            'feature' => 'shopping-cart',
+        ]);
     }
 }
 
 final class ShoppingCartDesign
 {
-    /** @param list<ShoppingCartStep> $steps */
-    public function __construct(private array $steps = [new NormalizeShoppingCartStep()]) {}
+    public function __construct(private ShoppingCartPolicy $policy = new SafeShoppingCartPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): ShoppingCartDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'cart-state';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string
