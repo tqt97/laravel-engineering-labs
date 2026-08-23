@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/high-scale/partitioning`
-- Phase: `partitioning`
+- Branch: `feat/high-scale/failure-isolation`
+- Phase: `failure-isolation`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

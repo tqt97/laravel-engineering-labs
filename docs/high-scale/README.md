@@ -1,7 +1,7 @@
 # High Scale
 
-Branch: `feat/high-scale/partitioning`  
-Phase: `partitioning`
+Branch: `feat/high-scale/failure-isolation`  
+Phase: `failure-isolation`
 
 ## Bài toán
 

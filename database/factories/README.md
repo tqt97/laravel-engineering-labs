@@ -1,3 +1,3 @@
 # Factory — High Scale
 
-Phase `partitioning` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
+Phase `failure-isolation` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
