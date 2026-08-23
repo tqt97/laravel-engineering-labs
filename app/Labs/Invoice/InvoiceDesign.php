@@ -2,37 +2,34 @@
 
 namespace App\Labs\Invoice;
 
-interface InvoiceRule
+interface InvoiceStep
 {
-    public function supports(array $context): bool;
-    public function apply(array $context): array;
+    public function name(): string;
+    public function process(array $context): array;
 }
 
-final class DefaultInvoiceRule implements InvoiceRule
+final class NormalizeInvoiceStep implements InvoiceStep
 {
-    public function supports(array $context): bool
+    public function name(): string { return 'normalize'; }
+    public function process(array $context): array
     {
-        return true;
-    }
-
-    public function apply(array $context): array
-    {
-        $context['handled_by'] = self::class;
-        $context['phase'] = 'invoice-builder';
+        $context['normalized'] = true;
         return $context;
     }
 }
 
 final class InvoiceDesign
 {
-    public function __construct(private InvoiceRule $rule = new DefaultInvoiceRule()) {}
+    /** @param list<InvoiceStep> $steps */
+    public function __construct(private array $steps = [new NormalizeInvoiceStep()]) {}
 
     public function execute(array $input): array
     {
-        if (!$this->rule->supports($input)) {
-            throw new \DomainException('Context is not supported by the selected rule.');
+        foreach ($this->steps as $step) {
+            $input = $step->process($input);
         }
-        return $this->rule->apply($input);
+        $input['phase'] = 'calculation-strategy';
+        return $input;
     }
 
     public function invariant(): string

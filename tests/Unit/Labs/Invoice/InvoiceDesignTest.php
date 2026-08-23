@@ -11,7 +11,7 @@ final class InvoiceDesignTest extends TestCase
     {
         $design = new InvoiceDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('invoice-builder', $result['phase']);
+        $this->assertSame('calculation-strategy', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }
