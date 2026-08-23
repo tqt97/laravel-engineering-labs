@@ -1,13 +1,13 @@
 # README — Distributed Order / Saga
 
-> **Curriculum:** `distributed-order` · **Phase hiện tại:** `baseline` · **Branch:** `feat/distributed-order/baseline`
+> **Curriculum:** `distributed-order` · **Phase hiện tại:** `saga-steps` · **Branch:** `feat/distributed-order/saga-steps`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/distributed-order/saga-steps`.
+- Phase trước: `feat/distributed-order/baseline`.
+- Phase tiếp theo: `feat/distributed-order/compensation`.
 
 ```bash
 git diff feat/distributed-order/baseline..feat/distributed-order/saga-steps -- app tests database
@@ -277,7 +277,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/distributed-order/baseline
+git checkout feat/distributed-order/saga-steps
 composer install
 npm install
 cp .env.example .env

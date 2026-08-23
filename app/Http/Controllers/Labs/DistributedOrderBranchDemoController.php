@@ -9,6 +9,6 @@ final class DistributedOrderBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('distributed-order.index', ['title' => 'Distributed Order', 'branch' => 'feat/distributed-order/baseline', 'phase' => 'baseline', 'feature' => config('distributed-order')]);
+        return view('distributed-order.index', ['title' => 'Distributed Order', 'branch' => 'feat/distributed-order/saga-steps', 'phase' => 'saga-steps', 'feature' => config('distributed-order')]);
     }
 }

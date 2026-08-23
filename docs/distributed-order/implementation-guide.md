@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/distributed-order/baseline`
-- Phase: `baseline`
+- Branch: `feat/distributed-order/saga-steps`
+- Phase: `saga-steps`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

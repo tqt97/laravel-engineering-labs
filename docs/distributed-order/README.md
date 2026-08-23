@@ -1,7 +1,7 @@
 # Distributed Order
 
-Branch: `feat/distributed-order/baseline`  
-Phase: `baseline`
+Branch: `feat/distributed-order/saga-steps`  
+Phase: `saga-steps`
 
 ## Bài toán
 

@@ -1,3 +1,3 @@
 # Factory — Distributed Order
 
-Phase `baseline` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
+Phase `saga-steps` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
