@@ -1,6 +1,6 @@
 # Webhook replay & out-of-order
 
-> Curriculum trung cấp · `feat/webhook-ordering/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/webhook-ordering/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/webhook-ordering`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/webhook-ordering/invariant-safe`
-- Branch trước: `feat/webhook-ordering/baseline`
-- Branch sau: `feat/webhook-ordering/final`
+- Branch hiện tại: `feat/webhook-ordering/final`
+- Branch trước: `feat/webhook-ordering/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/webhook-ordering/README.md` trên final branch.
 
