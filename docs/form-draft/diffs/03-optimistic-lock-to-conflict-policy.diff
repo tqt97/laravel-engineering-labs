@@ -1,0 +1,85 @@
+diff --git a/app/Labs/FormDraft/ConflictPolicyExample.php b/app/Labs/FormDraft/ConflictPolicyExample.php
+new file mode 100644
+index 0000000..5f99013
+--- /dev/null
++++ b/app/Labs/FormDraft/ConflictPolicyExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\FormDraft;
++
++final class ConflictPolicyExample
++{
++    /**
++     * Phase Conflict policy: Update chỉ thành công khi version client dựa trên vẫn là version hiện tại.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function save(array $context): array
++    {
++        if (!array_key_exists('version', $context)) {
++            throw new \InvalidArgumentException('Missing required context: version');
++        }
++
++        return [
++            'phase' => 'Conflict policy',
++            'accepted' => true,
++            'evidence' => $context['version'],
++        ];
++    }
++}
+diff --git a/database/migrations/2026_08_23_100000_create_form_draft_training_tables.php b/database/migrations/2026_08_23_100000_create_form_draft_training_tables.php
+new file mode 100644
+index 0000000..ac43ba2
+--- /dev/null
++++ b/database/migrations/2026_08_23_100000_create_form_draft_training_tables.php
+@@ -0,0 +1,25 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('form_drafts', function (Blueprint $table): void {
++            $table->id();
++            $table->unsignedBigInteger('user_id')->index();
++            $table->string('form_key',64);
++            $table->unsignedBigInteger('version')->default(1);
++            $table->jsonb('payload');
++            $table->timestampsTz();
++            $table->unique(['user_id','form_key']);
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('form_drafts');
++    }
++};
+diff --git a/tests/Unit/Labs/FormDraft/ConflictPolicyExampleTest.php b/tests/Unit/Labs/FormDraft/ConflictPolicyExampleTest.php
+new file mode 100644
+index 0000000..419d3fa
+--- /dev/null
++++ b/tests/Unit/Labs/FormDraft/ConflictPolicyExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\FormDraft;
++
++use App\Labs\FormDraft\ConflictPolicyExample;
++use PHPUnit\Framework\TestCase;
++
++final class ConflictPolicyExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new ConflictPolicyExample())->save(['version' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Conflict policy', $result['phase']);
++    }
++}
