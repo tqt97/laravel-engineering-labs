@@ -1,0 +1,11 @@
+@extends('layouts.lab')
+@section('content')
+<header class="lab-header subscription-renewal-hero"><div><div class="eyebrow">Laravel 13 · Feature Lab</div><h1 class="lab-title">{{ $title }}</h1><p class="lab-lead">{{ $feature['invariant'] }}</p></div><span class="pill">{{ $branch }}</span></header>
+<section class="grid grid-3"><article class="card"><h3>Pattern / mechanism</h3><p>{{ $feature['patterns'] }}</p></article><article class="card"><h3>Database boundary</h3><p>Có relational persistence</p></article><article class="card"><h3>Runtime</h3><p><span class="metric">{{ $feature['timeout_seconds'] }}s</span><br><span class="muted">demo timeout</span></p></article></section>
+<section class="section card"><h2 class="section-title">Luồng triển khai</h2><div class="flow"><span>Request / UI</span><i>→</i><span>Application boundary</span><i>→</i><span>Subscription Renewal & Dunning</span><i>→</i><span>Invariant / IO</span></div></section>
+<section class="section grid grid-3"><article class="card"><h3>1. Cấu hình</h3><div class="code">config/subscription-renewal.php
+LAB_SUBSCRIPTION_RENEWAL_ENABLED=true
+LAB_SUBSCRIPTION_RENEWAL_DEMO_MODE=safe</div></article><article class="card"><h3>2. Code</h3><p>Đọc domain implementation trong <code>app/</code> và test invariant trong <code>tests/</code>.</p></article><article class="card"><h3>3. Database</h3><p>Chi tiết schema, index, unique/FK và transaction boundary nằm trong <code>docs/subscription-renewal/database.md</code>.</p></article></section>
+<section class="section card subscription-renewal-demo"><h2 class="section-title">Interactive training demo</h2><p class="muted">Demo client-side chỉ minh họa control flow; domain correctness vẫn được chứng minh bằng PHP tests.</p><button class="btn" type="button" data-feature-run data-lab-focus>Chạy mô phỏng</button><pre class="code demo-result" data-feature-result>Chưa chạy.</pre></section>
+<section class="section card"><h2 class="section-title">Checklist khi triển khai thật</h2><ul><li>Giữ invariant ở domain/database boundary phù hợp.</li><li>Không đưa secret vào Blade/JavaScript.</li><li>Validate input trước khi gọi IO/external provider.</li><li>Log reason/evidence đủ để debug, không log secret/PII.</li><li>Đọc <code>docs/subscription-renewal/implementation-guide.md</code> trước khi thay đổi production.</li></ul></section>
+@endsection
