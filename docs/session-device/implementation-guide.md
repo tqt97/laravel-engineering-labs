@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/session-device/session-baseline`
-- Phase: `session-baseline`
+- Branch: `feat/session-device/device-registry`
+- Phase: `device-registry`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

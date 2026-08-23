@@ -1,6 +1,6 @@
 # Quản lý Session & Thiết bị đăng nhập
 
-> **Curriculum:** `session-device` · **Phase:** `Session baseline` · **Branch:** `feat/session-device/session-baseline`
+> **Curriculum:** `session-device` · **Phase:** `Device registry` · **Branch:** `feat/session-device/device-registry`
 
 README này chỉ mô tả bài toán **Quản lý Session & Thiết bị đăng nhập**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ User muốn xem thiết bị, logout một thiết bị hoặc revoke tất cả
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/session-device/device-registry`.
+- Phase trước: `feat/session-device/session-baseline`.
+- Phase tiếp theo: `feat/session-device/targeted-revoke`.
 
 ## Tài liệu
 
@@ -42,7 +42,7 @@ php artisan test --filter=SessionDevice
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/session-device/session-baseline
+git checkout feat/session-device/device-registry
 composer install
 npm install
 cp .env.example .env

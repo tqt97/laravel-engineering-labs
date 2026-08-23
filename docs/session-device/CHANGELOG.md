@@ -7,3 +7,10 @@
 - Code: `app/Labs/SessionDevice`.
 - Test: `tests/Unit/Labs/SessionDevice`.
 
+## Phase 2 — `feat/session-device/device-registry`
+
+- Requirement: Device registry.
+- Invariant: Revoke session phải có scope user/device rõ và không vô tình logout session hiện tại khi policy không yêu cầu.
+- Code: `app/Labs/SessionDevice`.
+- Test: `tests/Unit/Labs/SessionDevice`.
+
