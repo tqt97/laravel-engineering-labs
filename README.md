@@ -1,6 +1,6 @@
 # Temporary private download URL
 
-> Curriculum trung cấp · `feat/temporary-download/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/temporary-download/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/temporary-download`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/temporary-download/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/temporary-download/invariant-safe`
+- Branch hiện tại: `feat/temporary-download/invariant-safe`
+- Branch trước: `feat/temporary-download/baseline`
+- Branch sau: `feat/temporary-download/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/temporary-download/README.md` trên final branch.
 
