@@ -1,6 +1,6 @@
 # Live Stream Session
 
-> **Domain:** Media · **Mức độ:** Level 3 · **Phase:** `invariant-safe` · **Lab key:** `live-stream-session`
+> **Domain:** Media · **Mức độ:** Level 3 · **Phase:** `final` · **Lab key:** `live-stream-session`
 
 ## Bài toán thực tế
 
