@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/pricing/baseline`
-- Phase: `baseline`
+- Branch: `feat/pricing/discount-strategy`
+- Phase: `discount-strategy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
