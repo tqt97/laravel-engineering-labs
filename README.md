@@ -181,3 +181,24 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Search nhiều nguồn** không phải thuộc lòng **Composite, Strategy, Adapter**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/federated-search/single-source
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/federated-search`
+- Docs: `docs/federated-search/README.md`
+- Implementation: `docs/federated-search/implementation-guide.md`
+- Database: `docs/federated-search/database.md`
+- Deployment: `docs/federated-search/deployment-guide.md`
+- Review: `docs/federated-search/review-checklist.md`
