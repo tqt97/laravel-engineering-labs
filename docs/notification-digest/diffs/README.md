@@ -1,4 +1,4 @@
-# Diff guide — Notification Digest & Batching
+# Diff guide — notification-digest
 
 - `01-immediate-baseline-to-digest-collector.diff`: `feat/notification-digest/immediate-baseline` → `feat/notification-digest/digest-collector`.
 - `02-digest-collector-to-window-policy.diff`: `feat/notification-digest/digest-collector` → `feat/notification-digest/window-policy`.
