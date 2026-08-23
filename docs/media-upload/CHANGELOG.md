@@ -27,3 +27,17 @@ Tách nơi lưu file khỏi orchestration.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 3 — `media-upload/processing-pipeline`
+
+### Requirement
+
+Tách validate, normalize, thumbnail thành các bước độc lập.
+
+### Decision
+
+Áp dụng **Processing Pipeline** để xử lý pressure của phase này mà vẫn giữ invariant: File chỉ được publish sau khi validation và processing bắt buộc hoàn tất; metadata phải tương ứng đúng object đã lưu.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.

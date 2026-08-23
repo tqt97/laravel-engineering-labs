@@ -1,16 +1,16 @@
 # Upload & xử lý ảnh / file
 
-> **Curriculum:** `media-upload` · **Phase hiện tại:** `storage-strategy` · **Branch:** `feat/media-upload/storage-strategy`
+> **Curriculum:** `media-upload` · **Phase hiện tại:** `processing-pipeline` · **Branch:** `feat/media-upload/processing-pipeline`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/media-upload/local-baseline`.
-- Phase tiếp theo: `feat/media-upload/processing-pipeline`.
+- Phase trước: `feat/media-upload/storage-strategy`.
+- Phase tiếp theo: `feat/media-upload/cloud-adapter`.
 
 ```bash
-git diff feat/media-upload/local-baseline..feat/media-upload/storage-strategy -- app tests database
+git diff feat/media-upload/storage-strategy..feat/media-upload/processing-pipeline -- app tests database
 ```
 
 ---
@@ -186,7 +186,7 @@ Mục tiêu của **Upload & xử lý ảnh / file** không phải thuộc lòng
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/media-upload/storage-strategy
+git checkout feat/media-upload/processing-pipeline
 composer install
 npm install
 cp .env.example .env

@@ -1,6 +1,6 @@
 # Review checklist — Media Upload
 
-- [ ] README đúng phase `storage-strategy`, không leak solution phase sau.
+- [ ] README đúng phase `processing-pipeline`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

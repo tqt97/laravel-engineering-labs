@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/media-upload/storage-strategy`
-- Phase: `storage-strategy`
+- Branch: `feat/media-upload/processing-pipeline`
+- Phase: `processing-pipeline`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
