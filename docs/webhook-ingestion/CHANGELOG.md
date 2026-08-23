@@ -1,0 +1,9 @@
+# Changelog — Webhook Ingestion an toàn
+
+## Phase 1 — `feat/webhook-ingestion/endpoint-baseline`
+
+- Requirement: Endpoint baseline.
+- Invariant: Một provider event chỉ tạo side effect business một lần; signature phải được verify trước processing.
+- Code: `app/Labs/WebhookIngestion`.
+- Test: `tests/Unit/Labs/WebhookIngestion`.
+
