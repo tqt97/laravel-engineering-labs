@@ -1,6 +1,6 @@
 # Tenant Invitation
 
-> **Domain:** Saas · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `tenant-invitation`
+> **Domain:** Saas · **Mức độ:** Level 1 · **Phase:** `final` · **Lab key:** `tenant-invitation`
 
 ## Bài toán thực tế
 
