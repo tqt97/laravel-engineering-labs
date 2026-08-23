@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/form-draft/version-column`
-- Phase: `version-column`
+- Branch: `feat/form-draft/optimistic-lock`
+- Phase: `optimistic-lock`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

@@ -1,3 +1,3 @@
 # Factory — Form Draft
 
-Phase `version-column` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
+Phase `optimistic-lock` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
