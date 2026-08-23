@@ -1,6 +1,6 @@
 # Monthly Accounting Close
 
-> **Domain:** Finance · **Mức độ:** Level 4 · **Phase:** `baseline` · **Lab key:** `monthly-closing`
+> **Domain:** Finance · **Mức độ:** Level 4 · **Phase:** `invariant-safe` · **Lab key:** `monthly-closing`
 
 ## Bài toán thực tế
 
