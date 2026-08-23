@@ -1,6 +1,6 @@
-# Circuit half-open — baseline
+# Circuit half-open — invariant-safe
 
-> **Level 3** · branch `feat/circuit-half-open/baseline`
+> **Level 3** · branch `feat/circuit-half-open/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ probe policy, state machine
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/circuit-half-open/invariant-safe`
+- Previous: `feat/circuit-half-open/baseline`
+- Next: `feat/circuit-half-open/final`
 
 ## Chạy
 
