@@ -23,3 +23,5 @@ Route::prefix('labs/intermediate')->name('labs.intermediate.')->group(function (
     Route::post('/{lab}/run', [IntermediateLabController::class, 'run'])->name('run');
     Route::post('/{lab}/reset', [IntermediateLabController::class, 'reset'])->name('reset');
 });
+
+Route::get('/labs/cache-invalidation', \App\Http\Controllers\Labs\CacheInvalidationBranchDemoController::class)->name('labs.cache-invalidation.index');
