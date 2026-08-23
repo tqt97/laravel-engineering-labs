@@ -2,37 +2,34 @@
 
 namespace App\Labs\Promotion;
 
-interface PromotionRule
+interface PromotionStep
 {
-    public function supports(array $context): bool;
-    public function apply(array $context): array;
+    public function name(): string;
+    public function process(array $context): array;
 }
 
-final class DefaultPromotionRule implements PromotionRule
+final class NormalizePromotionStep implements PromotionStep
 {
-    public function supports(array $context): bool
+    public function name(): string { return 'normalize'; }
+    public function process(array $context): array
     {
-        return true;
-    }
-
-    public function apply(array $context): array
-    {
-        $context['handled_by'] = self::class;
-        $context['phase'] = 'discount-strategy';
+        $context['normalized'] = true;
         return $context;
     }
 }
 
 final class PromotionDesign
 {
-    public function __construct(private PromotionRule $rule = new DefaultPromotionRule()) {}
+    /** @param list<PromotionStep> $steps */
+    public function __construct(private array $steps = [new NormalizePromotionStep()]) {}
 
     public function execute(array $input): array
     {
-        if (!$this->rule->supports($input)) {
-            throw new \DomainException('Context is not supported by the selected rule.');
+        foreach ($this->steps as $step) {
+            $input = $step->process($input);
         }
-        return $this->rule->apply($input);
+        $input['phase'] = 'eligibility-spec';
+        return $input;
     }
 
     public function invariant(): string
