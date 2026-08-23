@@ -24,9 +24,6 @@ final class ApiDeduplicationLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $requests=$this->int($input,'requests',6,1,100);$same=$this->str($input,'same_payload','yes')==='yes';$ev=[];if(!$same){$ev[]=LabEvidence::row('fingerprint','conflict','Cùng idempotency key nhưng payload khác → 409, không replay response cũ.');return LabEvidence::result('conflict',['executed'=>1,'conflicts'=>$requests-1],$ev);} $ev[]=LabEvidence::row('fingerprint','success','Fingerprint trùng; request đầu execute, phần còn lại replay canonical response.');return LabEvidence::result('deduplicated',['executed'=>1,'replayed'=>$requests-1],$ev);
     }
 }
