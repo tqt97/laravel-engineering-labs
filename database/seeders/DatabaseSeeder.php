@@ -28,6 +28,7 @@ use Database\Seeders\Labs\InventoryTransferRecordSeeder;
 use Database\Seeders\Labs\NotificationPreferenceRecordSeeder;
 use Database\Seeders\Labs\FailureStockItemRecordSeeder;
 use Database\Seeders\Labs\FailureIdempotencyReceiptRecordSeeder;
+use Database\Seeders\DomainDepth\Ecommerce\OrderRecordSeeder;
 use Illuminate\Database\Seeder;
 
 final class DatabaseSeeder extends Seeder
@@ -63,6 +64,7 @@ final class DatabaseSeeder extends Seeder
             FailureIdempotencyReceiptRecordSeeder::class,
             RoadmapLevelSeeder::class,
             DomainCaseSeeder::class,
+            OrderRecordSeeder::class,
         ]);
     }
 }
