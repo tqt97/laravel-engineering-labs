@@ -259,3 +259,14 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/import-pipeline`
+- Blade: `resources/views/import-pipeline/index.blade.php`
+- CSS: `resources/css/features/import-pipeline.css`
+- JavaScript: `resources/js/features/import-pipeline.js`
+- Config: `config/import-pipeline.php`
+- ENV prefix: `LAB_IMPORT_PIPELINE_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
