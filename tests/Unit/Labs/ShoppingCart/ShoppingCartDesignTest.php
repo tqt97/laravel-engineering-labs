@@ -11,7 +11,7 @@ final class ShoppingCartDesignTest extends TestCase
     {
         $design = new ShoppingCartDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('pricing-strategy', $result['phase']);
+        $this->assertSame('cart-state', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }

@@ -1,16 +1,16 @@
 # Giỏ hàng
 
-> **Curriculum:** `shopping-cart` · **Phase hiện tại:** `pricing-strategy` · **Branch:** `feat/shopping-cart/pricing-strategy`
+> **Curriculum:** `shopping-cart` · **Phase hiện tại:** `cart-state` · **Branch:** `feat/shopping-cart/cart-state`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/shopping-cart/cart-baseline`.
-- Phase tiếp theo: `feat/shopping-cart/cart-state`.
+- Phase trước: `feat/shopping-cart/pricing-strategy`.
+- Phase tiếp theo: `feat/shopping-cart/pricing-rules`.
 
 ```bash
-git diff feat/shopping-cart/cart-baseline..feat/shopping-cart/pricing-strategy -- app tests database
+git diff feat/shopping-cart/pricing-strategy..feat/shopping-cart/cart-state -- app tests database
 ```
 
 ---
@@ -186,7 +186,7 @@ Mục tiêu của **Giỏ hàng** không phải thuộc lòng **Strategy, State,
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/shopping-cart/pricing-strategy
+git checkout feat/shopping-cart/cart-state
 composer install
 npm install
 cp .env.example .env
