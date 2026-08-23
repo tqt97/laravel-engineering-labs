@@ -38,3 +38,8 @@ git diff feat/pagination/stable-order..feat/pagination/index-aware-query -- app 
 ```bash
 php artisan test --filter=Pagination
 ```
+
+## Ví dụ domain ở final phase
+
+- `StableCursor`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/Pagination/StableCursorTest.php`.
