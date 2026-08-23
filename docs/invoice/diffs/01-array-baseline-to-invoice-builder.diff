@@ -1,0 +1,62 @@
+diff --git a/app/Labs/Invoice/InvoiceDesign.php b/app/Labs/Invoice/InvoiceDesign.php
+index b7b0560..f3fe411 100644
+--- a/app/Labs/Invoice/InvoiceDesign.php
++++ b/app/Labs/Invoice/InvoiceDesign.php
+@@ -2,17 +2,37 @@
+ 
+ namespace App\Labs\Invoice;
+ 
++interface InvoiceRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultInvoiceRule implements InvoiceRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'invoice-builder';
++        return $context;
++    }
++}
++
+ final class InvoiceDesign
+ {
++    public function __construct(private InvoiceRule $rule = new DefaultInvoiceRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'invoice',
+-            'phase' => 'array-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/Invoice/InvoiceDesignTest.php b/tests/Unit/Labs/Invoice/InvoiceDesignTest.php
+index 385ba83..c4d78f5 100644
+--- a/tests/Unit/Labs/Invoice/InvoiceDesignTest.php
++++ b/tests/Unit/Labs/Invoice/InvoiceDesignTest.php
+@@ -11,7 +11,7 @@ final class InvoiceDesignTest extends TestCase
+     {
+         $design = new InvoiceDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('array-baseline', $result['phase']);
++        $this->assertSame('invoice-builder', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

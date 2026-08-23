@@ -1,0 +1,68 @@
+diff --git a/app/Labs/Invoice/InvoiceDesign.php b/app/Labs/Invoice/InvoiceDesign.php
+index f3fe411..0d9b5cc 100644
+--- a/app/Labs/Invoice/InvoiceDesign.php
++++ b/app/Labs/Invoice/InvoiceDesign.php
+@@ -2,37 +2,34 @@
+ 
+ namespace App\Labs\Invoice;
+ 
+-interface InvoiceRule
++interface InvoiceStep
+ {
+-    public function supports(array $context): bool;
+-    public function apply(array $context): array;
++    public function name(): string;
++    public function process(array $context): array;
+ }
+ 
+-final class DefaultInvoiceRule implements InvoiceRule
++final class NormalizeInvoiceStep implements InvoiceStep
+ {
+-    public function supports(array $context): bool
++    public function name(): string { return 'normalize'; }
++    public function process(array $context): array
+     {
+-        return true;
+-    }
+-
+-    public function apply(array $context): array
+-    {
+-        $context['handled_by'] = self::class;
+-        $context['phase'] = 'invoice-builder';
++        $context['normalized'] = true;
+         return $context;
+     }
+ }
+ 
+ final class InvoiceDesign
+ {
+-    public function __construct(private InvoiceRule $rule = new DefaultInvoiceRule()) {}
++    /** @param list<InvoiceStep> $steps */
++    public function __construct(private array $steps = [new NormalizeInvoiceStep()]) {}
+ 
+     public function execute(array $input): array
+     {
+-        if (!$this->rule->supports($input)) {
+-            throw new \DomainException('Context is not supported by the selected rule.');
++        foreach ($this->steps as $step) {
++            $input = $step->process($input);
+         }
+-        return $this->rule->apply($input);
++        $input['phase'] = 'calculation-strategy';
++        return $input;
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/Invoice/InvoiceDesignTest.php b/tests/Unit/Labs/Invoice/InvoiceDesignTest.php
+index c4d78f5..1d6a8ac 100644
+--- a/tests/Unit/Labs/Invoice/InvoiceDesignTest.php
++++ b/tests/Unit/Labs/Invoice/InvoiceDesignTest.php
+@@ -11,7 +11,7 @@ final class InvoiceDesignTest extends TestCase
+     {
+         $design = new InvoiceDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('invoice-builder', $result['phase']);
++        $this->assertSame('calculation-strategy', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

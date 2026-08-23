@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Generate Invoice** không phải thuộc lòng **Builder, Strategy**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/invoice`
+- Blade: `resources/views/invoice/index.blade.php`
+- CSS: `resources/css/features/invoice.css`
+- JavaScript: `resources/js/features/invoice.js`
+- Config: `config/invoice.php`
+- ENV prefix: `LAB_INVOICE_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`

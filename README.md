@@ -1,16 +1,16 @@
 # Generate Invoice
 
-> **Curriculum:** `invoice` · **Phase hiện tại:** `calculation-strategy` · **Branch:** `feat/invoice/calculation-strategy`
+> **Curriculum:** `invoice` · **Phase hiện tại:** `issued-snapshot` · **Branch:** `feat/invoice/issued-snapshot`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/invoice/invoice-builder`.
-- Phase tiếp theo: `feat/invoice/issued-snapshot`.
+- Phase trước: `feat/invoice/calculation-strategy`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/invoice/invoice-builder..feat/invoice/calculation-strategy -- app tests database
+git diff feat/invoice/calculation-strategy..feat/invoice/issued-snapshot -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Generate Invoice** không phải thuộc lòng **Builder, Strategy**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/invoice/database.md`](docs/invoice/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/invoice`.
+
+- Controller: `app/Http/Controllers/Labs/InvoiceDemoController.php`
+- View: `resources/views/invoice/index.blade.php`
+- CSS: `resources/css/features/invoice.css`
+- JavaScript: `resources/js/features/invoice.js`
+- Config: `config/invoice.php`
+- ENV prefix: `LAB_INVOICE_*`
+- Database: `docs/invoice/database.md`
+- Hướng dẫn triển khai: `docs/invoice/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/invoice/calculation-strategy
+git checkout feat/invoice/issued-snapshot
 composer install
 npm install
 cp .env.example .env

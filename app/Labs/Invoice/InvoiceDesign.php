@@ -2,34 +2,42 @@
 
 namespace App\Labs\Invoice;
 
-interface InvoiceStep
+final readonly class InvoiceDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeInvoiceStep implements InvoiceStep
+interface InvoicePolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): InvoiceDecision;
+}
+
+final class SafeInvoicePolicy implements InvoicePolicy
+{
+    public function decide(array $context): InvoiceDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new InvoiceDecision(false, 'empty_context');
+        }
+
+        return new InvoiceDecision(true, 'issued-snapshot', [
+            'pattern' => 'Builder, Strategy',
+            'feature' => 'invoice',
+        ]);
     }
 }
 
 final class InvoiceDesign
 {
-    /** @param list<InvoiceStep> $steps */
-    public function __construct(private array $steps = [new NormalizeInvoiceStep()]) {}
+    public function __construct(private InvoicePolicy $policy = new SafeInvoicePolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): InvoiceDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'calculation-strategy';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string
