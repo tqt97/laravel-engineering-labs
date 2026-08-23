@@ -33,3 +33,17 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/inventory/specification`
 - **Branch hiện tại:** `feat/inventory/reservation`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 5. `concurrency-control`
+
+- **Commit:** `feat(inventory): enforce stock concurrency invariant`
+- **Requirement/Pressure:** Atomic update/version/constraint bảo vệ oversell.
+- **Branch trước:** `feat/inventory/reservation`
+- **Branch hiện tại:** `feat/inventory/concurrency-control`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+
+## Unreleased — Full-stack demo surface
+
+- Bổ sung Blade view, CSS/JS riêng, controller/route, config/env và feature page test.
+- Bổ sung implementation guide từ cấu trúc đến lưu ý production.

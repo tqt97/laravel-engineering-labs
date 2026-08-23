@@ -1,0 +1,103 @@
+diff --git a/app/Labs/Inventory/ReservableSpecification.php b/app/Labs/Inventory/ReservableSpecification.php
+new file mode 100644
+index 0000000..facfbf3
+--- /dev/null
++++ b/app/Labs/Inventory/ReservableSpecification.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Inventory;
++
++final class ReservableSpecification { public function isSatisfiedBy(Stock $stock,int $qty): bool { return $qty>0 && $stock->available >= $qty; } }
+diff --git a/app/Labs/Inventory/Stock.php b/app/Labs/Inventory/Stock.php
+new file mode 100644
+index 0000000..b33f4d4
+--- /dev/null
++++ b/app/Labs/Inventory/Stock.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Inventory;
++
++final class Stock { public function __construct(public int $skuId, public int $available, public int $version=0) {} }
+diff --git a/docs/changelog/inventory.md b/docs/changelog/inventory.md
+index 2a2c22d..e9ea772 100644
+--- a/docs/changelog/inventory.md
++++ b/docs/changelog/inventory.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/inventory/baseline`
+ - **Branch hiện tại:** `feat/inventory/repository-boundary`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `specification`
++
++- **Commit:** `feat(inventory): model reservable stock specification`
++- **Requirement/Pressure:** Rule đủ hàng/được phép reserve trở thành domain predicate.
++- **Branch trước:** `feat/inventory/repository-boundary`
++- **Branch hiện tại:** `feat/inventory/specification`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/inventory/CHANGELOG.md b/docs/inventory/CHANGELOG.md
+index 2a2c22d..e9ea772 100644
+--- a/docs/inventory/CHANGELOG.md
++++ b/docs/inventory/CHANGELOG.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/inventory/baseline`
+ - **Branch hiện tại:** `feat/inventory/repository-boundary`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `specification`
++
++- **Commit:** `feat(inventory): model reservable stock specification`
++- **Requirement/Pressure:** Rule đủ hàng/được phép reserve trở thành domain predicate.
++- **Branch trước:** `feat/inventory/repository-boundary`
++- **Branch hiện tại:** `feat/inventory/specification`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/inventory/phases/03-specification.md b/docs/inventory/phases/03-specification.md
+new file mode 100644
+index 0000000..bc5553c
+--- /dev/null
++++ b/docs/inventory/phases/03-specification.md
+@@ -0,0 +1,18 @@
++# Phase 3 — specification
++
++## Requirement / Pressure
++
++Rule đủ hàng/được phép reserve trở thành domain predicate.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/inventory/repository-boundary..feat/inventory/specification
++```
+diff --git a/tests/Unit/Labs/Inventory/Phase3Test.php b/tests/Unit/Labs/Inventory/Phase3Test.php
+new file mode 100644
+index 0000000..8087f66
+--- /dev/null
++++ b/tests/Unit/Labs/Inventory/Phase3Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Inventory;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase3Test extends TestCase
++{
++    public function test_specification_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Rule đủ hàng/được phép reserve trở thành domain predicate.');
++    }
++}

@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\InventoryDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/inventory', \App\Http\Controllers\Labs\InventoryBranchDemoController::class)->name('labs.inventory.index');
+Route::redirect('/', '/labs/inventory');
+Route::get('/labs/inventory', InventoryDemoController::class)->name('labs.inventory.index');

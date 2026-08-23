@@ -1,16 +1,16 @@
 # README — Inventory Consistency
 
-> **Curriculum:** `inventory` · **Phase hiện tại:** `reservation` · **Branch:** `feat/inventory/reservation`
+> **Curriculum:** `inventory` · **Phase hiện tại:** `concurrency-control` · **Branch:** `feat/inventory/concurrency-control`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/inventory/specification`.
-- Phase tiếp theo: `feat/inventory/concurrency-control`.
+- Phase trước: `feat/inventory/reservation`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/inventory/specification..feat/inventory/reservation -- app tests database
+git diff feat/inventory/reservation..feat/inventory/concurrency-control -- app tests database
 ```
 
 ---
@@ -272,11 +272,37 @@ php artisan test
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/inventory/database.md`](docs/inventory/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/inventory`.
+
+- Controller: `app/Http/Controllers/Labs/InventoryDemoController.php`
+- View: `resources/views/inventory/index.blade.php`
+- CSS: `resources/css/features/inventory.css`
+- JavaScript: `resources/js/features/inventory.js`
+- Config: `config/inventory.php`
+- ENV prefix: `LAB_INVENTORY_*`
+- Database: `docs/inventory/database.md`
+- Hướng dẫn triển khai: `docs/inventory/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/inventory/reservation
+git checkout feat/inventory/concurrency-control
 composer install
 npm install
 cp .env.example .env
