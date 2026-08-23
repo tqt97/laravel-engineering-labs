@@ -1,4 +1,4 @@
-# Diff guide — Data Retention & Purge
+# Diff guide — data-retention
 
 - `01-hard-delete-baseline-to-retention-policy.diff`: `feat/data-retention/hard-delete-baseline` → `feat/data-retention/retention-policy`.
 - `02-retention-policy-to-legal-hold.diff`: `feat/data-retention/retention-policy` → `feat/data-retention/legal-hold`.
