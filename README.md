@@ -1,13 +1,13 @@
 # Import user từ CSV
 
-> **Curriculum:** `user-csv-import` · **Phase hiện tại:** `csv-baseline` · **Branch:** `feat/user-csv-import/csv-baseline`
+> **Curriculum:** `user-csv-import` · **Phase hiện tại:** `template-method` · **Branch:** `feat/user-csv-import/template-method`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/user-csv-import/template-method`.
+- Phase trước: `feat/user-csv-import/csv-baseline`.
+- Phase tiếp theo: `feat/user-csv-import/parser-strategy`.
 
 ```bash
 git diff feat/user-csv-import/csv-baseline..feat/user-csv-import/template-method -- app tests database
