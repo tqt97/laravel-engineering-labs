@@ -276,3 +276,24 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 
 - Thiết kế persistence: [`docs/booking/database.md`](docs/booking/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/booking`.
+
+- Controller: `app/Http/Controllers/Labs/BookingDemoController.php`
+- View: `resources/views/booking/index.blade.php`
+- CSS: `resources/css/features/booking.css`
+- JavaScript: `resources/js/features/booking.js`
+- Config: `config/booking.php`
+- ENV prefix: `LAB_BOOKING_*`
+- Database: `docs/booking/database.md`
+- Hướng dẫn triển khai: `docs/booking/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```

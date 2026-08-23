@@ -1,11 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\BookingDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-use App\Http\Controllers\Labs\BookingDemoController;
+Route::redirect('/', '/labs/booking');
 Route::get('/labs/booking', BookingDemoController::class)->name('labs.booking.index');
