@@ -1,6 +1,6 @@
-# Read-your-writes — baseline
+# Read-your-writes — invariant-safe
 
-> **Level 3** · branch `feat/read-your-writes/baseline`
+> **Level 3** · branch `feat/read-your-writes/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ primary stickiness, consistency policy
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/read-your-writes/invariant-safe`
+- Previous: `feat/read-your-writes/baseline`
+- Next: `feat/read-your-writes/final`
 
 ## Chạy
 
