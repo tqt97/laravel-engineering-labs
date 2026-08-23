@@ -256,3 +256,14 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/high-scale`
+- Blade: `resources/views/high-scale/index.blade.php`
+- CSS: `resources/css/features/high-scale.css`
+- JavaScript: `resources/js/features/high-scale.js`
+- Config: `config/high-scale.php`
+- ENV prefix: `LAB_HIGH_SCALE_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
