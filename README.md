@@ -1,6 +1,6 @@
-# Store credit — baseline
+# Store credit — invariant-safe
 
-> **Level 2** · branch `feat/store-credit/baseline`
+> **Level 2** · branch `feat/store-credit/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ append-only ledger, reconciliation
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/store-credit/invariant-safe`
+- Previous: `feat/store-credit/baseline`
+- Next: `feat/store-credit/final`
 
 ## Chạy
 
