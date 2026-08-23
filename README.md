@@ -1,16 +1,16 @@
 # README — Pricing Engine
 
-> **Curriculum:** `pricing` · **Phase hiện tại:** `discount-strategy` · **Branch:** `feat/pricing/discount-strategy`
+> **Curriculum:** `pricing` · **Phase hiện tại:** `specification` · **Branch:** `feat/pricing/specification`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/pricing/baseline`.
-- Phase tiếp theo: `feat/pricing/specification`.
+- Phase trước: `feat/pricing/discount-strategy`.
+- Phase tiếp theo: `feat/pricing/rule-chain`.
 
 ```bash
-git diff feat/pricing/baseline..feat/pricing/discount-strategy -- app tests database
+git diff feat/pricing/discount-strategy..feat/pricing/specification -- app tests database
 ```
 
 ---
@@ -277,7 +277,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/pricing/discount-strategy
+git checkout feat/pricing/specification
 composer install
 npm install
 cp .env.example .env

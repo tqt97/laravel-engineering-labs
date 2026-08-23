@@ -1,7 +1,7 @@
 # Pricing
 
-Branch: `feat/pricing/discount-strategy`  
-Phase: `discount-strategy`
+Branch: `feat/pricing/specification`  
+Phase: `specification`
 
 ## Bài toán
 

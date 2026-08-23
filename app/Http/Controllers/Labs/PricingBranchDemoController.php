@@ -9,6 +9,6 @@ final class PricingBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('pricing.index', ['title' => 'Pricing', 'branch' => 'feat/pricing/discount-strategy', 'phase' => 'discount-strategy', 'feature' => config('pricing')]);
+        return view('pricing.index', ['title' => 'Pricing', 'branch' => 'feat/pricing/specification', 'phase' => 'specification', 'feature' => config('pricing')]);
     }
 }
