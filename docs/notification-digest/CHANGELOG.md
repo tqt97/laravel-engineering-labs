@@ -7,3 +7,10 @@
 - Code: `app/Labs/NotificationDigest`.
 - Test: `tests/Unit/Labs/NotificationDigest`.
 
+## Phase 2 — `feat/notification-digest/digest-collector`
+
+- Requirement: Digest collector.
+- Invariant: Một item thuộc tối đa một digest delivery cho cùng policy/window.
+- Code: `app/Labs/NotificationDigest`.
+- Test: `tests/Unit/Labs/NotificationDigest`.
+
