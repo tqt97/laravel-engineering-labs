@@ -1,0 +1,15 @@
+# Changelog — Export dữ liệu dung lượng lớn
+
+## Phase 1 — `large-export/all-baseline`
+
+### Requirement
+
+Load toàn bộ records.
+
+### Decision
+
+Áp dụng **Load-all baseline** để xử lý pressure của phase này mà vẫn giữ invariant: Mỗi record phải được export đúng một lần trong snapshot logic đã chọn; memory không tăng tuyến tính theo số record.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
