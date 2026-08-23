@@ -41,3 +41,17 @@ Resolve exporter theo format tại runtime.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 4 — `report-export/template-method`
+
+### Requirement
+
+Chuẩn hóa lifecycle prepare → render → finalize mà vẫn cho từng format tùy biến.
+
+### Decision
+
+Áp dụng **Template Method** để xử lý pressure của phase này mà vẫn giữ invariant: Cùng một ReportData phải giữ nguyên ý nghĩa dữ liệu dù được render sang CSV, Excel hay PDF.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
