@@ -1,6 +1,6 @@
 # Temporary private download URL
 
-> Curriculum trung cấp · `feat/temporary-download/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/temporary-download/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/temporary-download`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/temporary-download/invariant-safe`
-- Branch trước: `feat/temporary-download/baseline`
-- Branch sau: `feat/temporary-download/final`
+- Branch hiện tại: `feat/temporary-download/final`
+- Branch trước: `feat/temporary-download/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/temporary-download/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/temporary-download`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/temporary-download/invariant-safe
+git checkout feat/temporary-download/final
 composer install
 npm install
 cp .env.example .env
