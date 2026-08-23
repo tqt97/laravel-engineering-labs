@@ -55,3 +55,19 @@ Trong browser cần CSRF token; curl production nên đi qua API route/auth phù
 - Timeout phải ngắn hơn worker timeout; retry phải bounded.
 - DB index phải bám theo query/constraint thật, không tạo index theo cảm tính.
 - Metrics/evidence phải có correlation id/business key để trace.
+
+
+## Database fixture & seed data
+
+Final branch có fixture layer chuẩn Laravel để tái lập demo/test:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+- Models: `app/Models/TrainingFixtures/`
+- Factories: `database/factories/TrainingFixtures/`
+- Seeders: `database/seeders/TrainingFixtures/`
+- Root seeder: `database/seeders/DatabaseSeeder.php`
+
+Factory/seeder chỉ phục vụ fixture và scenario bootstrap; invariant vẫn phải được bảo vệ ở domain/database constraint, không được suy ra correctness từ seed data.
