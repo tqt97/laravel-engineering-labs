@@ -1,0 +1,15 @@
+# Changelog — Password Reset / OTP
+
+## Phase 1 — `password-otp/email-baseline`
+
+### Requirement
+
+Gửi OTP email đơn giản.
+
+### Decision
+
+Áp dụng **Email baseline** để xử lý pressure của phase này mà vẫn giữ invariant: OTP single-use, hết hạn, giới hạn attempts; verify thành công phải consume token atomically.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
