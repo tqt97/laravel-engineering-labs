@@ -1,6 +1,6 @@
 # Gửi email tránh duplicate
 
-> Curriculum trung cấp · `feat/email-deduplication/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/email-deduplication/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/email-deduplication`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/email-deduplication/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/email-deduplication/invariant-safe`
+- Branch hiện tại: `feat/email-deduplication/invariant-safe`
+- Branch trước: `feat/email-deduplication/baseline`
+- Branch sau: `feat/email-deduplication/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/email-deduplication/README.md` trên final branch.
 
