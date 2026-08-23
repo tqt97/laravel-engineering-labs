@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\SoftDeleteLifecycleDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/soft-delete-lifecycle', \App\Http\Controllers\Labs\SoftDeleteLifecycleBranchDemoController::class)->name('labs.soft-delete-lifecycle.index');
+Route::redirect('/', '/labs/soft-delete-lifecycle');
+Route::get('/labs/soft-delete-lifecycle', SoftDeleteLifecycleDemoController::class)->name('labs.soft-delete-lifecycle.index');

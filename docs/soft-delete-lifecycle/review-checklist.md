@@ -1,6 +1,6 @@
 # Review checklist — Soft Delete Lifecycle
 
-- [ ] README đúng phase `restore-conflict`, không leak solution phase sau.
+- [ ] README đúng phase `retention-purge`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

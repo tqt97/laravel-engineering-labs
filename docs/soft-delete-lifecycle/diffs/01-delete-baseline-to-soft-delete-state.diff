@@ -1,0 +1,54 @@
+diff --git a/app/Labs/SoftDeleteLifecycle/SoftDeleteStateExample.php b/app/Labs/SoftDeleteLifecycle/SoftDeleteStateExample.php
+new file mode 100644
+index 0000000..8ace923
+--- /dev/null
++++ b/app/Labs/SoftDeleteLifecycle/SoftDeleteStateExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\SoftDeleteLifecycle;
++
++final class SoftDeleteStateExample
++{
++    /**
++     * Phase Soft delete state: Record active không được trùng business key; restore chỉ hợp lệ khi invariant active vẫn đúng.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function transition(array $context): array
++    {
++        if (!array_key_exists('record_id', $context)) {
++            throw new \InvalidArgumentException('Missing required context: record_id');
++        }
++
++        return [
++            'phase' => 'Soft delete state',
++            'accepted' => true,
++            'evidence' => $context['record_id'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/SoftDeleteLifecycle/SoftDeleteStateExampleTest.php b/tests/Unit/Labs/SoftDeleteLifecycle/SoftDeleteStateExampleTest.php
+new file mode 100644
+index 0000000..aa8c441
+--- /dev/null
++++ b/tests/Unit/Labs/SoftDeleteLifecycle/SoftDeleteStateExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\SoftDeleteLifecycle;
++
++use App\Labs\SoftDeleteLifecycle\SoftDeleteStateExample;
++use PHPUnit\Framework\TestCase;
++
++final class SoftDeleteStateExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new SoftDeleteStateExample())->transition(['record_id' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Soft delete state', $result['phase']);
++    }
++}

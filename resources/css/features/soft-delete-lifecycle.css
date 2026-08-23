@@ -1,1 +1,1 @@
-.feature-soft-delete-lifecycle{--feature-accent:#0f766e}.feature-soft-delete-lifecycle .feature-panel{border-top:3px solid var(--feature-accent)}
+:root{--feature-accent:hsl(354 80% 65%)} .soft-delete-lifecycle-hero{border-bottom:1px solid hsl(354 35% 28%);padding-bottom:24px} .soft-delete-lifecycle-demo{box-shadow:0 0 0 1px hsl(354 35% 24%) inset} code{overflow-wrap:anywhere}
