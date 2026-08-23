@@ -1,6 +1,6 @@
-# Multipart object upload — invariant-safe
+# Multipart object upload — final
 
-> **Level 3** · branch `feat/multipart-object-upload/invariant-safe`
+> **Level 3** · branch `feat/multipart-object-upload/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ object storage multipart
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/multipart-object-upload/baseline`
-- Next: `feat/multipart-object-upload/final`
+- Previous: `feat/multipart-object-upload/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
