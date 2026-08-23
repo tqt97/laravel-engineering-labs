@@ -1,4 +1,4 @@
-# Diff guide — Multi-tenant Data Isolation
+# Diff guide — multi-tenant
 
 - `01-manual-filter-to-tenant-scope.diff`: `feat/multi-tenant/manual-filter` → `feat/multi-tenant/tenant-scope`.
 - `02-tenant-scope-to-composite-constraint.diff`: `feat/multi-tenant/tenant-scope` → `feat/multi-tenant/composite-constraint`.

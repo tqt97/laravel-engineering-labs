@@ -29,6 +29,15 @@ index 0000000..4ab452e
 +        ];
 +    }
 +}
+diff --git a/app/Labs/MultiTenant/TenantBoundary.php b/app/Labs/MultiTenant/TenantBoundary.php
+new file mode 100644
+index 0000000..15c6f9e
+--- /dev/null
++++ b/app/Labs/MultiTenant/TenantBoundary.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Labs\MultiTenant;
++final class TenantBoundary { public function assertSameTenant(int $actorTenantId,int $resourceTenantId): void { if ($actorTenantId!==$resourceTenantId) throw new \DomainException('Cross-tenant access denied.'); } public function compositeKey(int $tenantId,string $code): string { return $tenantId.':'.$code; } }
 diff --git a/database/migrations/2026_08_23_100000_create_multi_tenant_training_tables.php b/database/migrations/2026_08_23_100000_create_multi_tenant_training_tables.php
 new file mode 100644
 index 0000000..8bd8e24
@@ -88,3 +97,12 @@ index 0000000..910e115
 +        self::assertSame('Boundary test', $result['phase']);
 +    }
 +}
+diff --git a/tests/Unit/Labs/MultiTenant/TenantBoundaryTest.php b/tests/Unit/Labs/MultiTenant/TenantBoundaryTest.php
+new file mode 100644
+index 0000000..018f04a
+--- /dev/null
++++ b/tests/Unit/Labs/MultiTenant/TenantBoundaryTest.php
+@@ -0,0 +1,3 @@
++<?php
++namespace Tests\Unit\Labs\MultiTenant; use App\Labs\MultiTenant\TenantBoundary; use PHPUnit\Framework\TestCase;
++final class TenantBoundaryTest extends TestCase { public function test_cross_tenant_access_is_rejected(): void { $this->expectException(\DomainException::class); (new TenantBoundary())->assertSameTenant(1,2); } }
