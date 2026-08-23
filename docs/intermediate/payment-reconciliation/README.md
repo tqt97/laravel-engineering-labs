@@ -1,7 +1,7 @@
 # Payment Reconciliation
 
-Branch: `feat/payment-reconciliation/baseline`  
-Phase: `baseline`
+Branch: `feat/payment-reconciliation/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 

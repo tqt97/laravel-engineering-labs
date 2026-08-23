@@ -9,6 +9,6 @@ final class PaymentReconciliationBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('payment-reconciliation.index', ['title' => 'Payment Reconciliation', 'branch' => 'feat/payment-reconciliation/baseline', 'phase' => 'baseline', 'feature' => config('lab-payment-reconciliation')]);
+        return view('payment-reconciliation.index', ['title' => 'Payment Reconciliation', 'branch' => 'feat/payment-reconciliation/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-payment-reconciliation')]);
     }
 }

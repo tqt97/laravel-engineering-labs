@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/payment-reconciliation/baseline`
-- Phase: `baseline`
+- Branch: `feat/payment-reconciliation/invariant-safe`
+- Phase: `invariant-safe`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
