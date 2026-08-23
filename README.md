@@ -1,6 +1,6 @@
 # Money & Rounding an toàn
 
-> **Curriculum:** `money-value-object` · **Phase:** `Money Value Object` · **Branch:** `feat/money-value-object/money-value-object`
+> **Curriculum:** `money-value-object` · **Phase:** `Rounding Policy` · **Branch:** `feat/money-value-object/rounding-policy`
 
 README này chỉ mô tả bài toán **Money & Rounding an toàn**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Float, rounding và currency mismatch tạo sai số tiền khó phát hiện.
 
 ## Điều hướng
 
-- Phase trước: `feat/money-value-object/float-baseline`.
-- Phase tiếp theo: `feat/money-value-object/rounding-policy`.
+- Phase trước: `feat/money-value-object/money-value-object`.
+- Phase tiếp theo: `feat/money-value-object/currency-invariant`.
 
 ## Tài liệu
 
@@ -29,7 +29,7 @@ Float, rounding và currency mismatch tạo sai số tiền khó phát hiện.
 ## Diff
 
 ```bash
-git diff feat/money-value-object/float-baseline..feat/money-value-object/money-value-object -- app tests database
+git diff feat/money-value-object/money-value-object..feat/money-value-object/rounding-policy -- app tests database
 ```
 
 ## Test
@@ -42,7 +42,7 @@ php artisan test --filter=MoneyValueObject
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/money-value-object/money-value-object
+git checkout feat/money-value-object/rounding-policy
 composer install
 npm install
 cp .env.example .env

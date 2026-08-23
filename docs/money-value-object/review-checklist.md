@@ -1,6 +1,6 @@
 # Review checklist — Money Value Object
 
-- [ ] README đúng phase `money-value-object`, không leak solution phase sau.
+- [ ] README đúng phase `rounding-policy`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

@@ -9,6 +9,6 @@ final class MoneyValueObjectBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('money-value-object.index', ['title' => 'Money Value Object', 'branch' => 'feat/money-value-object/money-value-object', 'phase' => 'money-value-object', 'feature' => config('money-value-object')]);
+        return view('money-value-object.index', ['title' => 'Money Value Object', 'branch' => 'feat/money-value-object/rounding-policy', 'phase' => 'rounding-policy', 'feature' => config('money-value-object')]);
     }
 }

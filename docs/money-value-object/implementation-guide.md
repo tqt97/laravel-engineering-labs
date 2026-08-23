@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/money-value-object/money-value-object`
-- Phase: `money-value-object`
+- Branch: `feat/money-value-object/rounding-policy`
+- Phase: `rounding-policy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
