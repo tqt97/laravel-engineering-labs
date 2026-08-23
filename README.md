@@ -1,6 +1,6 @@
-# Workflow process manager — baseline
+# Workflow process manager — invariant-safe
 
-> **Level 4** · branch `feat/workflow-process-manager/baseline`
+> **Level 4** · branch `feat/workflow-process-manager/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ durable state machine
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/workflow-process-manager/invariant-safe`
+- Previous: `feat/workflow-process-manager/baseline`
+- Next: `feat/workflow-process-manager/final`
 
 ## Chạy
 
