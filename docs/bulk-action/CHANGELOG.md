@@ -21,3 +21,10 @@
 - Code: `app/Labs/BulkAction`.
 - Test: `tests/Unit/Labs/BulkAction`.
 
+## Phase 4 — `feat/bulk-action/partial-result`
+
+- Requirement: Partial result.
+- Invariant: Mỗi item có status độc lập; retry batch không được lặp side effect của item đã thành công.
+- Code: `app/Labs/BulkAction`.
+- Test: `tests/Unit/Labs/BulkAction`.
+
