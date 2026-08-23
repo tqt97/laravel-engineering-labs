@@ -87,3 +87,14 @@ git diff feat/session-device/session-baseline..feat/session-device/device-regist
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/session-device`
+- Blade: `resources/views/session-device/index.blade.php`
+- CSS: `resources/css/features/session-device.css`
+- JavaScript: `resources/js/features/session-device.js`
+- Config: `config/session-device.php`
+- ENV prefix: `LAB_SESSION_DEVICE_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`

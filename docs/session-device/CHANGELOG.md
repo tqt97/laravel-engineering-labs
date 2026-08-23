@@ -28,3 +28,9 @@
 - Code: `app/Labs/SessionDevice`.
 - Test: `tests/Unit/Labs/SessionDevice`.
 
+
+
+## Unreleased — Full-stack demo surface
+
+- Bổ sung Blade view, CSS/JS riêng, controller/route, config/env và feature page test.
+- Bổ sung implementation guide từ cấu trúc đến lưu ý production.
