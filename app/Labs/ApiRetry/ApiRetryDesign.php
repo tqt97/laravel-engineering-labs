@@ -2,34 +2,42 @@
 
 namespace App\Labs\ApiRetry;
 
-interface ApiRetryStep
+final readonly class ApiRetryDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeApiRetryStep implements ApiRetryStep
+interface ApiRetryPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): ApiRetryDecision;
+}
+
+final class SafeApiRetryPolicy implements ApiRetryPolicy
+{
+    public function decide(array $context): ApiRetryDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new ApiRetryDecision(false, 'empty_context');
+        }
+
+        return new ApiRetryDecision(true, 'circuit-breaker', [
+            'pattern' => 'Decorator, Retry, Circuit Breaker',
+            'feature' => 'api-retry',
+        ]);
     }
 }
 
 final class ApiRetryDesign
 {
-    /** @param list<ApiRetryStep> $steps */
-    public function __construct(private array $steps = [new NormalizeApiRetryStep()]) {}
+    public function __construct(private ApiRetryPolicy $policy = new SafeApiRetryPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): ApiRetryDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'retry-backoff';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string

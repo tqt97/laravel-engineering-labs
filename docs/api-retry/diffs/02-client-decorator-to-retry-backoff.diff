@@ -1,0 +1,68 @@
+diff --git a/app/Labs/ApiRetry/ApiRetryDesign.php b/app/Labs/ApiRetry/ApiRetryDesign.php
+index e6ec1af..98af6d5 100644
+--- a/app/Labs/ApiRetry/ApiRetryDesign.php
++++ b/app/Labs/ApiRetry/ApiRetryDesign.php
+@@ -2,37 +2,34 @@
+ 
+ namespace App\Labs\ApiRetry;
+ 
+-interface ApiRetryRule
++interface ApiRetryStep
+ {
+-    public function supports(array $context): bool;
+-    public function apply(array $context): array;
++    public function name(): string;
++    public function process(array $context): array;
+ }
+ 
+-final class DefaultApiRetryRule implements ApiRetryRule
++final class NormalizeApiRetryStep implements ApiRetryStep
+ {
+-    public function supports(array $context): bool
++    public function name(): string { return 'normalize'; }
++    public function process(array $context): array
+     {
+-        return true;
+-    }
+-
+-    public function apply(array $context): array
+-    {
+-        $context['handled_by'] = self::class;
+-        $context['phase'] = 'client-decorator';
++        $context['normalized'] = true;
+         return $context;
+     }
+ }
+ 
+ final class ApiRetryDesign
+ {
+-    public function __construct(private ApiRetryRule $rule = new DefaultApiRetryRule()) {}
++    /** @param list<ApiRetryStep> $steps */
++    public function __construct(private array $steps = [new NormalizeApiRetryStep()]) {}
+ 
+     public function execute(array $input): array
+     {
+-        if (!$this->rule->supports($input)) {
+-            throw new \DomainException('Context is not supported by the selected rule.');
++        foreach ($this->steps as $step) {
++            $input = $step->process($input);
+         }
+-        return $this->rule->apply($input);
++        $input['phase'] = 'retry-backoff';
++        return $input;
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php b/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php
+index aa1c4ef..62c35a7 100644
+--- a/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php
++++ b/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php
+@@ -11,7 +11,7 @@ final class ApiRetryDesignTest extends TestCase
+     {
+         $design = new ApiRetryDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('client-decorator', $result['phase']);
++        $this->assertSame('retry-backoff', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

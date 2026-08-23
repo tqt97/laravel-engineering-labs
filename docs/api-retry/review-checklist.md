@@ -1,6 +1,6 @@
 # Review checklist — API Retry
 
-- [ ] README đúng phase `retry-backoff`, không leak solution phase sau.
+- [ ] README đúng phase `circuit-breaker`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

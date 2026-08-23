@@ -1,16 +1,16 @@
 # Retry External API
 
-> **Curriculum:** `api-retry` · **Phase hiện tại:** `retry-backoff` · **Branch:** `feat/api-retry/retry-backoff`
+> **Curriculum:** `api-retry` · **Phase hiện tại:** `circuit-breaker` · **Branch:** `feat/api-retry/circuit-breaker`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/api-retry/client-decorator`.
-- Phase tiếp theo: `feat/api-retry/circuit-breaker`.
+- Phase trước: `feat/api-retry/retry-backoff`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/api-retry/client-decorator..feat/api-retry/retry-backoff -- app tests database
+git diff feat/api-retry/retry-backoff..feat/api-retry/circuit-breaker -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Retry External API** không phải thuộc lòng **Decorator, Retry, Circuit Breaker**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/api-retry/database.md`](docs/api-retry/database.md).
+- Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/api-retry`.
+
+- Controller: `app/Http/Controllers/Labs/ApiRetryDemoController.php`
+- View: `resources/views/api-retry/index.blade.php`
+- CSS: `resources/css/features/api-retry.css`
+- JavaScript: `resources/js/features/api-retry.js`
+- Config: `config/api-retry.php`
+- ENV prefix: `LAB_API_RETRY_*`
+- Database: `docs/api-retry/database.md`
+- Hướng dẫn triển khai: `docs/api-retry/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/api-retry/retry-backoff
+git checkout feat/api-retry/circuit-breaker
 composer install
 npm install
 cp .env.example .env
