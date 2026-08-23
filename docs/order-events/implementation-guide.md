@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/order-events/baseline`
-- Phase: `baseline`
+- Branch: `feat/order-events/domain-events`
+- Phase: `domain-events`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

@@ -9,6 +9,6 @@ final class OrderEventsBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('order-events.index', ['title' => 'Order Events', 'branch' => 'feat/order-events/baseline', 'phase' => 'baseline', 'feature' => config('order-events')]);
+        return view('order-events.index', ['title' => 'Order Events', 'branch' => 'feat/order-events/domain-events', 'phase' => 'domain-events', 'feature' => config('order-events')]);
     }
 }

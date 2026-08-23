@@ -1,7 +1,7 @@
 # Order Events
 
-Branch: `feat/order-events/baseline`  
-Phase: `baseline`
+Branch: `feat/order-events/domain-events`  
+Phase: `domain-events`
 
 ## Bài toán
 

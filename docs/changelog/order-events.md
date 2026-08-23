@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `main`
 - **Branch hiện tại:** `feat/order-events/baseline`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 2. `domain-events`
+
+- **Commit:** `refactor(order-events): publish order placed domain event`
+- **Requirement/Pressure:** Observer tách side effects khỏi use case chính.
+- **Branch trước:** `feat/order-events/baseline`
+- **Branch hiện tại:** `feat/order-events/domain-events`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
