@@ -37,3 +37,24 @@ git diff feat/form-draft/autosave-baseline..feat/form-draft/version-column -- ap
 ```bash
 php artisan test --filter=FormDraft
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/form-draft/autosave-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/form-draft`
+- Docs: `docs/form-draft/README.md`
+- Implementation: `docs/form-draft/implementation-guide.md`
+- Database: `docs/form-draft/database.md`
+- Deployment: `docs/form-draft/deployment-guide.md`
+- Review: `docs/form-draft/review-checklist.md`
