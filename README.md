@@ -1,16 +1,16 @@
 # Generate Invoice
 
-> **Curriculum:** `invoice` · **Phase hiện tại:** `calculation-strategy` · **Branch:** `feat/invoice/calculation-strategy`
+> **Curriculum:** `invoice` · **Phase hiện tại:** `issued-snapshot` · **Branch:** `feat/invoice/issued-snapshot`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/invoice/invoice-builder`.
-- Phase tiếp theo: `feat/invoice/issued-snapshot`.
+- Phase trước: `feat/invoice/calculation-strategy`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/invoice/invoice-builder..feat/invoice/calculation-strategy -- app tests database
+git diff feat/invoice/calculation-strategy..feat/invoice/issued-snapshot -- app tests database
 ```
 
 ---
