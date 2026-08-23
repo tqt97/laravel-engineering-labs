@@ -9,6 +9,6 @@ final class JobCancellationBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('job-cancellation.index', ['title' => 'Job Cancellation', 'branch' => 'feat/job-cancellation/baseline', 'phase' => 'baseline', 'feature' => config('lab-job-cancellation')]);
+        return view('job-cancellation.index', ['title' => 'Job Cancellation', 'branch' => 'feat/job-cancellation/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-job-cancellation')]);
     }
 }

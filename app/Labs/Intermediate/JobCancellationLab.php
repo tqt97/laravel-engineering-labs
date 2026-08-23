@@ -24,9 +24,6 @@ final class JobCancellationLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $total=$this->int($input,'total_chunks',20,1,1000);$cancel=$this->int($input,'cancel_at',7,1,$total);$ev=[];for($i=1;$i<=$cancel;$i++){$ev[]=LabEvidence::row('chunk-'.$i,$i===$cancel?'blocked':'success',$i===$cancel?'Cancellation flag observed at safe checkpoint; stop before next chunk.':'Chunk committed.');}return LabEvidence::result('cancelled',['committed_chunks'=>$cancel-1,'remaining'=>$total-$cancel+1],$ev);
     }
 }
