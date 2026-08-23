@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/pricing/specification`
-- Phase: `specification`
+- Branch: `feat/pricing/rule-chain`
+- Phase: `rule-chain`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

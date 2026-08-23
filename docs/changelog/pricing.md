@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/pricing/discount-strategy`
 - **Branch hiện tại:** `feat/pricing/specification`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 4. `rule-chain`
+
+- **Commit:** `feat(pricing): compose pricing rules in deterministic order`
+- **Requirement/Pressure:** Thứ tự rule và stackability phải explicit.
+- **Branch trước:** `feat/pricing/specification`
+- **Branch hiện tại:** `feat/pricing/rule-chain`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.

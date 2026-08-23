@@ -1,7 +1,7 @@
 # Pricing
 
-Branch: `feat/pricing/specification`  
-Phase: `specification`
+Branch: `feat/pricing/rule-chain`  
+Phase: `rule-chain`
 
 ## Bài toán
 
