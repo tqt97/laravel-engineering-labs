@@ -1,6 +1,6 @@
-# Canary config rollout — baseline
+# Canary config rollout — invariant-safe
 
-> **Level 4** · branch `feat/canary-config-rollout/baseline`
+> **Level 4** · branch `feat/canary-config-rollout/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ feature flag, observability
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/canary-config-rollout/invariant-safe`
+- Previous: `feat/canary-config-rollout/baseline`
+- Next: `feat/canary-config-rollout/final`
 
 ## Chạy
 
