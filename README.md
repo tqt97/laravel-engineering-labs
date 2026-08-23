@@ -1,13 +1,13 @@
 # Export dữ liệu dung lượng lớn
 
-> **Curriculum:** `large-export` · **Phase hiện tại:** `all-baseline` · **Branch:** `feat/large-export/all-baseline`
+> **Curriculum:** `large-export` · **Phase hiện tại:** `generator-stream` · **Branch:** `feat/large-export/generator-stream`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/large-export/generator-stream`.
+- Phase trước: `feat/large-export/all-baseline`.
+- Phase tiếp theo: `feat/large-export/chunking`.
 
 ```bash
 git diff feat/large-export/all-baseline..feat/large-export/generator-stream -- app tests database
