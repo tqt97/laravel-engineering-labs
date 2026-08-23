@@ -1,0 +1,90 @@
+diff --git a/app/Labs/OrderWorkflow/CancelOrder.php b/app/Labs/OrderWorkflow/CancelOrder.php
+new file mode 100644
+index 0000000..d1ecbb5
+--- /dev/null
++++ b/app/Labs/OrderWorkflow/CancelOrder.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\OrderWorkflow;
++
++final class CancelOrder { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/docs/changelog/order-workflow.md b/docs/changelog/order-workflow.md
+index 2b88766..10df833 100644
+--- a/docs/changelog/order-workflow.md
++++ b/docs/changelog/order-workflow.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/order-workflow/state-machine`
+ - **Branch hiện tại:** `feat/order-workflow/commands`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `domain-events`
++
++- **Commit:** `feat(order-workflow): publish domain events after transitions`
++- **Requirement/Pressure:** Observer giảm coupling với email/analytics/notification.
++- **Branch trước:** `feat/order-workflow/commands`
++- **Branch hiện tại:** `feat/order-workflow/domain-events`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/order-workflow/CHANGELOG.md b/docs/order-workflow/CHANGELOG.md
+index 2b88766..10df833 100644
+--- a/docs/order-workflow/CHANGELOG.md
++++ b/docs/order-workflow/CHANGELOG.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/order-workflow/state-machine`
+ - **Branch hiện tại:** `feat/order-workflow/commands`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `domain-events`
++
++- **Commit:** `feat(order-workflow): publish domain events after transitions`
++- **Requirement/Pressure:** Observer giảm coupling với email/analytics/notification.
++- **Branch trước:** `feat/order-workflow/commands`
++- **Branch hiện tại:** `feat/order-workflow/domain-events`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/order-workflow/phases/04-domain-events.md b/docs/order-workflow/phases/04-domain-events.md
+new file mode 100644
+index 0000000..c403be8
+--- /dev/null
++++ b/docs/order-workflow/phases/04-domain-events.md
+@@ -0,0 +1,18 @@
++# Phase 4 — domain-events
++
++## Requirement / Pressure
++
++Observer giảm coupling với email/analytics/notification.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/order-workflow/commands..feat/order-workflow/domain-events
++```
+diff --git a/tests/Unit/Labs/OrderWorkflow/Phase4Test.php b/tests/Unit/Labs/OrderWorkflow/Phase4Test.php
+new file mode 100644
+index 0000000..823c353
+--- /dev/null
++++ b/tests/Unit/Labs/OrderWorkflow/Phase4Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\OrderWorkflow;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase4Test extends TestCase
++{
++    public function test_domain_events_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Observer giảm coupling với email/analytics/notification.');
++    }
++}

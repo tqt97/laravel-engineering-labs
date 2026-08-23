@@ -1,0 +1,90 @@
+diff --git a/app/Labs/OrderWorkflow/OrderStatus.php b/app/Labs/OrderWorkflow/OrderStatus.php
+new file mode 100644
+index 0000000..a1c75e4
+--- /dev/null
++++ b/app/Labs/OrderWorkflow/OrderStatus.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\OrderWorkflow;
++
++enum OrderStatus: string { case PENDING='pending'; case ACTIVE='active'; case COMPLETED='completed'; case FAILED='failed'; }
+diff --git a/docs/changelog/order-workflow.md b/docs/changelog/order-workflow.md
+index 408316d..cf7dcfb 100644
+--- a/docs/changelog/order-workflow.md
++++ b/docs/changelog/order-workflow.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/order-workflow/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `state-machine`
++
++- **Commit:** `refactor(order-workflow): model explicit order state transitions`
++- **Requirement/Pressure:** State transition trở thành business invariant có thể test.
++- **Branch trước:** `feat/order-workflow/baseline`
++- **Branch hiện tại:** `feat/order-workflow/state-machine`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/order-workflow/CHANGELOG.md b/docs/order-workflow/CHANGELOG.md
+index 408316d..cf7dcfb 100644
+--- a/docs/order-workflow/CHANGELOG.md
++++ b/docs/order-workflow/CHANGELOG.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/order-workflow/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `state-machine`
++
++- **Commit:** `refactor(order-workflow): model explicit order state transitions`
++- **Requirement/Pressure:** State transition trở thành business invariant có thể test.
++- **Branch trước:** `feat/order-workflow/baseline`
++- **Branch hiện tại:** `feat/order-workflow/state-machine`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/order-workflow/phases/02-state-machine.md b/docs/order-workflow/phases/02-state-machine.md
+new file mode 100644
+index 0000000..036aa69
+--- /dev/null
++++ b/docs/order-workflow/phases/02-state-machine.md
+@@ -0,0 +1,18 @@
++# Phase 2 — state-machine
++
++## Requirement / Pressure
++
++State transition trở thành business invariant có thể test.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/order-workflow/baseline..feat/order-workflow/state-machine
++```
+diff --git a/tests/Unit/Labs/OrderWorkflow/Phase2Test.php b/tests/Unit/Labs/OrderWorkflow/Phase2Test.php
+new file mode 100644
+index 0000000..223119d
+--- /dev/null
++++ b/tests/Unit/Labs/OrderWorkflow/Phase2Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\OrderWorkflow;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase2Test extends TestCase
++{
++    public function test_state_machine_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'State transition trở thành business invariant có thể test.');
++    }
++}

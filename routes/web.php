@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\OrderWorkflowDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/order-workflow', \App\Http\Controllers\Labs\OrderWorkflowBranchDemoController::class)->name('labs.order-workflow.index');
+Route::redirect('/', '/labs/order-workflow');
+Route::get('/labs/order-workflow', OrderWorkflowDemoController::class)->name('labs.order-workflow.index');
