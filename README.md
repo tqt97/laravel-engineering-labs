@@ -1,6 +1,6 @@
-# Refund idempotency — baseline
+# Refund idempotency — invariant-safe
 
-> **Level 2** · branch `feat/refund-idempotency/baseline`
+> **Level 2** · branch `feat/refund-idempotency/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ idempotency key, reconciliation
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/refund-idempotency/invariant-safe`
+- Previous: `feat/refund-idempotency/baseline`
+- Next: `feat/refund-idempotency/final`
 
 ## Chạy
 
