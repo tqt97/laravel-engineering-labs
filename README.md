@@ -48,3 +48,24 @@ Mở `http://localhost:8000/labs/intermediate/tenant-config-rollout`.
 - Nếu cần persistence, database constraint là lớp bảo vệ cuối.
 - Queue/retry phải giả định at-least-once.
 - Mọi failure quan trọng phải trả evidence có thể quan sát trên UI.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/tenant-config-rollout/baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/tenant-config-rollout`
+- Docs: `docs/intermediate/tenant-config-rollout/README.md`
+- Implementation: `docs/intermediate/tenant-config-rollout/implementation-guide.md`
+- Database: `docs/intermediate/tenant-config-rollout/database.md`
+- Deployment: `docs/intermediate/tenant-config-rollout/deployment-guide.md`
+- Review: `docs/intermediate/tenant-config-rollout/review-checklist.md`

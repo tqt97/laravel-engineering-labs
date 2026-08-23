@@ -23,3 +23,5 @@ Route::prefix('labs/intermediate')->name('labs.intermediate.')->group(function (
     Route::post('/{lab}/run', [IntermediateLabController::class, 'run'])->name('run');
     Route::post('/{lab}/reset', [IntermediateLabController::class, 'reset'])->name('reset');
 });
+
+Route::get('/labs/tenant-config-rollout', \App\Http\Controllers\Labs\TenantConfigRolloutBranchDemoController::class)->name('labs.tenant-config-rollout.index');
