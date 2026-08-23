@@ -9,6 +9,6 @@ final class CacheBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('cache.index', ['title' => 'Cache', 'branch' => 'feat/cache/baseline', 'phase' => 'baseline', 'feature' => config('cache')]);
+        return view('cache.index', ['title' => 'Cache', 'branch' => 'feat/cache/decorator', 'phase' => 'decorator', 'feature' => config('cache')]);
     }
 }

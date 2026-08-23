@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/cache/baseline`
-- Phase: `baseline`
+- Branch: `feat/cache/decorator`
+- Phase: `decorator`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

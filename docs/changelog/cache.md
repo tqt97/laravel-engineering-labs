@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `main`
 - **Branch hiện tại:** `feat/cache/baseline`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 2. `decorator`
+
+- **Commit:** `refactor(cache): add cached repository decorator`
+- **Requirement/Pressure:** Decorator thêm cache mà không đổi consumer.
+- **Branch trước:** `feat/cache/baseline`
+- **Branch hiện tại:** `feat/cache/decorator`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
