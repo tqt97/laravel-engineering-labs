@@ -65,3 +65,15 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
 ### Decision
 - Centralize selection vào `NotificationChannelFactory`.
 - Strategy trả lời **gửi như thế nào**; Factory trả lời **chọn implementation nào**.
+
+## feat/notification/container
+
+### Pressure
+- Factory không nên biết toàn bộ dependency graph khi provider bắt đầu cần HTTP client, config, logger hoặc adapter.
+
+### Decision
+- Factory giữ selection responsibility.
+- Laravel Service Container giữ construction responsibility.
+
+### Training checkpoint
+- Phân biệt `Factory = chọn object` và `Container = dựng object graph`.
