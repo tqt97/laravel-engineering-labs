@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/payment/vnpay-baseline`
-- Phase: `vnpay-baseline`
+- Branch: `feat/payment/gateway-strategy`
+- Phase: `gateway-strategy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

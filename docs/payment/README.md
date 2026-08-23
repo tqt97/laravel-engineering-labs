@@ -1,7 +1,7 @@
 # Payment
 
-Branch: `feat/payment/vnpay-baseline`  
-Phase: `vnpay-baseline`
+Branch: `feat/payment/gateway-strategy`  
+Phase: `gateway-strategy`
 
 ## Bài toán
 

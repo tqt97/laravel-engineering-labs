@@ -1,13 +1,13 @@
 # README — Payment Processing
 
-> **Curriculum:** `payment` · **Phase hiện tại:** `vnpay-baseline` · **Branch:** `feat/payment/vnpay-baseline`
+> **Curriculum:** `payment` · **Phase hiện tại:** `gateway-strategy` · **Branch:** `feat/payment/gateway-strategy`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/payment/gateway-strategy`.
+- Phase trước: `feat/payment/vnpay-baseline`.
+- Phase tiếp theo: `feat/payment/state-machine`.
 
 ```bash
 git diff feat/payment/vnpay-baseline..feat/payment/gateway-strategy -- app tests database
@@ -277,7 +277,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/payment/vnpay-baseline
+git checkout feat/payment/gateway-strategy
 composer install
 npm install
 cp .env.example .env

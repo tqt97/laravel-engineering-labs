@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `main`
 - **Branch hiện tại:** `feat/payment/vnpay-baseline`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 2. `gateway-strategy`
+
+- **Commit:** `refactor(payment): extract payment gateway strategy`
+- **Requirement/Pressure:** Nhiều gateway tạo behavior variation; Strategy cô lập từng provider.
+- **Branch trước:** `feat/payment/vnpay-baseline`
+- **Branch hiện tại:** `feat/payment/gateway-strategy`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
