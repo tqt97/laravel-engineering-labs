@@ -48,3 +48,24 @@ Mở `http://localhost:8000/labs/intermediate/permission-inheritance`.
 - Nếu cần persistence, database constraint là lớp bảo vệ cuối.
 - Queue/retry phải giả định at-least-once.
 - Mọi failure quan trọng phải trả evidence có thể quan sát trên UI.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/permission-inheritance/baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/permission-inheritance`
+- Docs: `docs/intermediate/permission-inheritance/README.md`
+- Implementation: `docs/intermediate/permission-inheritance/implementation-guide.md`
+- Database: `docs/intermediate/permission-inheritance/database.md`
+- Deployment: `docs/intermediate/permission-inheritance/deployment-guide.md`
+- Review: `docs/intermediate/permission-inheritance/review-checklist.md`
