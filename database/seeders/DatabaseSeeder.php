@@ -61,6 +61,7 @@ final class DatabaseSeeder extends Seeder
             NotificationPreferenceRecordSeeder::class,
             FailureStockItemRecordSeeder::class,
             FailureIdempotencyReceiptRecordSeeder::class,
+            RoadmapLevelSeeder::class,
         ]);
     }
 }

@@ -16,7 +16,8 @@
     <div class="lab-grid">
         @foreach($labs as $lab)
             <a class="lab-card" data-lab-card data-search="{{ strtolower($lab->title().' '.$lab->summary().' '.$lab->problem()) }}" href="{{ route('labs.intermediate.show', $lab->key()) }}">
-                <span class="status-pill">{{ $lab->category() }}</span>
+                @php($levelClass = str_starts_with($lab->category(), 'Level ') ? ' level-pill level-'.substr($lab->category(), 6, 1) : '')
+                <span class="status-pill{{ $levelClass }}">{{ $lab->category() }}</span>
                 <h3>{{ $lab->title() }}</h3>
                 <p>{{ $lab->summary() }}</p>
                 <strong>Chạy lab →</strong>

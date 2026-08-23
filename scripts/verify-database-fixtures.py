@@ -31,12 +31,16 @@ for migration in sorted((ROOT / 'database/migrations').glob('*.php')):
         required_columns[table] = columns
 
 models: dict[str, tuple[str, str]] = {}
-for model_path in sorted((ROOT / 'app/Models/Labs').glob('*.php')):
+model_paths = list((ROOT / 'app/Models/Labs').glob('*.php')) + list((ROOT / 'app/Models/Fixtures/Levels').rglob('*.php'))
+for model_path in sorted(model_paths):
     text = model_path.read_text(encoding='utf-8')
     table = re.search(r"protected \$table\s*=\s*'([^']+)'", text)
-    factory = re.search(r'use Database\\Factories\\Labs\\(\w+Factory);', text)
+    factory = re.search(r'newFactory\(\).*?\\Database\\Factories\\Levels\\(Level\d+)\\(\w+Factory)', text, re.S)
+    lab_factory = re.search(r'use Database\\Factories\\Labs\\(\w+Factory);', text)
     if table and factory:
-        models[table.group(1)] = (model_path.stem, factory.group(1))
+        models[table.group(1)] = (model_path.stem, f'Levels/{factory.group(1)}/{factory.group(2)}')
+    elif table and lab_factory:
+        models[table.group(1)] = (model_path.stem, f'Labs/{lab_factory.group(1)}')
 
 ignored_framework_tables = {'jobs', 'job_batches', 'failed_jobs'}
 errors: list[str] = []
@@ -46,7 +50,7 @@ for table, (model, factory) in models.items():
         errors.append(f'Model {model} trỏ tới table không có migration: {table}')
         continue
 
-    factory_path = ROOT / 'database/factories/Labs' / f'{factory}.php'
+    factory_path = ROOT / 'database/factories' / f'{factory}.php'
     if not factory_path.exists():
         errors.append(f'Thiếu factory {factory_path.relative_to(ROOT)}')
         continue
@@ -63,6 +67,13 @@ root_seeder = (ROOT / 'database/seeders/DatabaseSeeder.php').read_text(encoding=
 for seeder_path in sorted((ROOT / 'database/seeders/Labs').glob('*Seeder.php')):
     if f'{seeder_path.stem}::class' not in root_seeder:
         errors.append(f'Root DatabaseSeeder chưa gọi {seeder_path.stem}')
+
+if 'RoadmapLevelSeeder::class' not in root_seeder:
+    errors.append('Root DatabaseSeeder chưa gọi RoadmapLevelSeeder')
+roadmap_seeder = (ROOT / 'database/seeders/RoadmapLevelSeeder.php').read_text(encoding='utf-8')
+for seeder_path in sorted((ROOT / 'database/seeders/Levels').rglob('*Seeder.php')):
+    if f'{seeder_path.stem}::class' not in roadmap_seeder:
+        errors.append(f'RoadmapLevelSeeder chưa gọi {seeder_path.stem}')
 
 print(f'Migration tables: {len(migration_tables)}')
 print(f'Fixture models: {len(models)}')

@@ -1,0 +1,32 @@
+# Level 2 — Trung cấp, phổ biến
+
+- [Guest cart → user cart](guest-cart-user-cart/README.md) — login rồi merge giỏ — **merge policy, conflict resolution**
+- [Abandoned cart reminder](abandoned-cart-reminder/README.md) — gửi đúng một lần theo window — **scheduler, idempotency, notification**
+- [Order cancellation window](order-cancellation-window/README.md) — chỉ hủy trong N phút/trạng thái — **State, Specification, policy**
+- [Return/refund workflow](return-refund-workflow/README.md) — partial return/refund — **State machine, money, idempotency**
+- [Gift card balance](gift-card-balance/README.md) — concurrent spend — **ledger, locking, integer money**
+- [Store credit](store-credit/README.md) — credit/debit/audit — **append-only ledger, reconciliation**
+- [Loyalty points](loyalty-points/README.md) — earn/redeem/expire — **ledger, expiry policy**
+- [Flash sale stock](flash-sale-stock/README.md) — hàng ít/request lớn — **atomic update, lock, contention**
+- [Event seat reservation](event-seat-reservation/README.md) — giữ ghế có TTL — **reservation, unique/expiry**
+- [Warehouse allocation](warehouse-allocation/README.md) — chọn kho phù hợp — **Strategy, Specification**
+- [Split shipment](split-shipment/README.md) — một order nhiều shipment — **aggregate decomposition, state**
+- [Tax calculation](tax-calculation/README.md) — rule theo vùng/loại hàng — **Strategy, Specification**
+- [Credit note](credit-note/README.md) — sửa invoice không mutate lịch sử — **immutable accounting document**
+- [Refund idempotency](refund-idempotency/README.md) — retry không refund 2 lần — **idempotency key, reconciliation**
+- [Image processing jobs](image-processing-jobs/README.md) — thumbnail nhiều size — **Pipeline, job chain, failure isolation**
+- [Virus scan quarantine](virus-scan-quarantine/README.md) — file chưa an toàn không public — **State, Adapter, quarantine**
+- [Export job + signed link](export-job-plus-signed-link/README.md) — export lâu và download an toàn — **Queue, object storage, signed URL**
+- [Magic link login](magic-link-login/README.md) — passwordless link một lần — **token, expiry, replay prevention**
+- [TOTP MFA](totp-mfa/README.md) — verify window/recovery — **Strategy, secret protection**
+- [Recovery codes](recovery-codes/README.md) — code dùng một lần — **hashing, atomic consume**
+- [API token scopes](api-token-scopes/README.md) — token chỉ được quyền cần thiết — **capability/policy, rotation**
+- [API key rotation](api-key-rotation/README.md) — old/new key overlap — **key lifecycle, grace window**
+- [Comment moderation](comment-moderation/README.md) — pending/approved/rejected — **State, Policy, audit**
+- [Mention notifications](mention-notifications/README.md) — `@user` không gửi trùng — **parsing, dedupe, events**
+- [Scheduled publish](scheduled-publish/README.md) — worker chạy lặp không publish lại — **scheduler idempotency**
+- [Queue priority](queue-priority/README.md) — urgent job không bị bulk job chặn — **queue partitioning, fairness**
+- [Scheduled job dedupe](scheduled-job-dedupe/README.md) — cron nhiều node — **lock, idempotent command**
+- [Per-tenant invoice number](per-tenant-invoice-number/README.md) — unique theo tenant/year — **sequence, composite unique**
+- [Data masking](data-masking/README.md) — log/export không lộ PII — **Decorator, policy**
+- [Secret/PII encryption](secret-pii-encryption/README.md) — key rotation — **encryption boundary, versioned key**

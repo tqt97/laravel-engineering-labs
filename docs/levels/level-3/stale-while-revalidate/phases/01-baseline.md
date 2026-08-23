@@ -1,0 +1,3 @@
+# Baseline — Stale-while-revalidate
+
+Baseline ưu tiên dễ đọc và cố ý chưa xử lý đầy đủ: tránh stampede

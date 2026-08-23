@@ -13,7 +13,8 @@
     </aside>
     <article class="lab-workbench" data-intermediate-lab="{{ $lab->key() }}">
         <header class="hero compact">
-            <span class="eyebrow">{{ $lab->category() }} · Executable Lab</span>
+            @php($detailLevelClass = str_starts_with($lab->category(), 'Level ') ? ' level-pill level-'.substr($lab->category(), 6, 1) : '')
+            <span class="eyebrow{{ $detailLevelClass }}">{{ $lab->category() }} · Executable Lab</span>
             <h1>{{ $lab->title() }}</h1>
             <p>{{ $lab->summary() }}</p>
         </header>

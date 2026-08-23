@@ -11,11 +11,11 @@ Nếu repo hữu ích cho việc học hoặc training team, hãy **Star**, mở
 
 ## Trạng thái repository
 
-- **84 curriculum**.
-- **330 feature branches** + `main`.
-- **68 final curriculum** có feature-owned relational migration.
-- **16 final curriculum** chủ đích stateless/cache/external-policy ở core flow.
-- Toàn bộ 330 feature branch có README, config/env, Vite, route, view, CSS/JS, tests, feature docs, implementation/database/deployment guide và changelog.
+- **166 curriculum**.
+- **576 feature branches** + `main` (**577 branches** tổng cộng).
+- **132 final curriculum** có feature-owned relational migration.
+- **34 final curriculum** chủ đích stateless/cache/external-policy ở core flow.
+- Toàn bộ 576 feature branch có README, config/env, Vite, route, view, CSS/JS, tests, feature docs, implementation/database/deployment guide và changelog.
 - Branch có relational schema có Factory/Seeder fixture; branch không sở hữu DB phải giải thích rõ storage boundary thay vì tạo table giả.
 - `main` là **Integrated Lab Portal** có shared layout, theme, mobile navigation, evidence renderer và feature auto-loader.
 
@@ -83,7 +83,7 @@ git checkout feat/coupon-concurrency/final
 
 Branch trước không bị “backport” giải pháp của branch sau. Runtime/docs surface được chuẩn hóa, nhưng domain abstraction và database constraint vẫn xuất hiện đúng phase.
 
-## Learning map — 84 curriculum
+## Learning map — 166 curriculum
 
 ### A. Everyday Laravel Patterns — 20 bài
 
@@ -183,6 +183,107 @@ Các case dễ hiểu để học pattern qua code hằng ngày:
 - Inventory transfer.
 - Notification preference inheritance.
 
+
+### E. Level-based Learning Path — 82 bài mới
+
+Đây là learning ladder mới để phân biệt độ khó rõ ràng. Mỗi case có `baseline → invariant-safe → final`, executable UI trên `main`, docs và database decision riêng.
+
+#### Level 1 — Cơ bản, dễ demo (12 bài)
+
+- **Hồ sơ + avatar** — Form Request, storage, transaction boundary.
+- **Sổ địa chỉ** — aggregate rule, unique/default invariant.
+- **Wishlist** — composite unique, toggle command.
+- **Recently viewed** — ordered set, retention.
+- **Contact form anti-spam** — throttle, honeypot, idempotency.
+- **Draft/Publish bài viết** — State, policy, scheduled publish.
+- **Tagging bài viết** — many-to-many, unique pivot.
+- **Category tree** — tree invariant, recursive query.
+- **User locale** — Strategy/config fallback.
+- **Maintenance banner** — Feature flag, time window.
+- **Download one-time token** — signed token, expiry, consume-once.
+- **Referral code** — unique identity, immutable attribution.
+
+#### Level 2 — Trung cấp, rất thường gặp (30 bài)
+
+- **Guest cart → user cart** — merge policy, conflict resolution.
+- **Abandoned cart reminder** — scheduler, idempotency, notification.
+- **Order cancellation window** — State, Specification, policy.
+- **Return/refund workflow** — State machine, money, idempotency.
+- **Gift card balance** — ledger, locking, integer money.
+- **Store credit** — append-only ledger, reconciliation.
+- **Loyalty points** — ledger, expiry policy.
+- **Flash sale stock** — atomic update, lock, contention.
+- **Event seat reservation** — reservation, unique/expiry.
+- **Warehouse allocation** — Strategy, Specification.
+- **Split shipment** — aggregate decomposition, state.
+- **Tax calculation** — Strategy, Specification.
+- **Credit note** — immutable accounting document.
+- **Refund idempotency** — idempotency key, reconciliation.
+- **Image processing jobs** — Pipeline, job chain, failure isolation.
+- **Virus scan quarantine** — State, Adapter, quarantine.
+- **Export job + signed link** — Queue, object storage, signed URL.
+- **Magic link login** — token, expiry, replay prevention.
+- **TOTP MFA** — Strategy, secret protection.
+- **Recovery codes** — hashing, atomic consume.
+- **API token scopes** — capability/policy, rotation.
+- **API key rotation** — key lifecycle, grace window.
+- **Comment moderation** — State, Policy, audit.
+- **Mention notifications** — parsing, dedupe, events.
+- **Scheduled publish** — scheduler idempotency.
+- **Queue priority** — queue partitioning, fairness.
+- **Scheduled job dedupe** — lock, idempotent command.
+- **Per-tenant invoice number** — sequence, composite unique.
+- **Data masking** — Decorator, policy.
+- **Secret/PII encryption** — encryption boundary, versioned key.
+
+#### Level 3 — Senior / Reliability (24 bài)
+
+- **Deadlock reproduction** — lock ordering, deadlock retry.
+- **Lock timeout** — timeout budget, rollback.
+- **SKIP LOCKED worker** — queue table, work stealing.
+- **Optimistic vs pessimistic** — versioning, lock trade-off.
+- **Poison queue message** — bounded retry, DLQ/failed_jobs.
+- **Retry storm** — jitter, backoff, circuit breaker.
+- **Circuit half-open** — probe policy, state machine.
+- **Bulkhead isolation** — concurrency pool isolation.
+- **Adaptive backpressure** — admission control, concurrency limit.
+- **Cache versioning** — namespace/version key.
+- **Stale-while-revalidate** — stale serving, async refresh.
+- **Read-your-writes** — primary stickiness, consistency policy.
+- **Webhook key rotation** — multiple key verification window.
+- **Event schema versioning** — envelope/version/upcaster.
+- **Outbox cleanup** — retention, partition/archival.
+- **Saga timeout** — timeout, compensation.
+- **Compensation failure** — retry/reconcile/manual intervention.
+- **Tamper-evident audit** — hash chain, append-only policy.
+- **GDPR erase vs legal hold** — retention policy, anonymization.
+- **Multi-tenant noisy neighbor** — quota, queue/db isolation.
+- **Distributed rate limit** — Redis atomic algorithm.
+- **Lease + fencing token** — fencing token.
+- **Multipart object upload** — object storage multipart.
+- **CDN signed URL rotation** — key version/grace period.
+
+#### Level 4 — Architecture / System Design (16 bài)
+
+- **Cross-module transaction** — module API, transaction ownership.
+- **Anti-corruption layer** — Adapter, Mapper, ACL.
+- **BFF cho web/mobile** — API composition, boundary.
+- **CQRS read model** — projection, eventual consistency.
+- **Search projection** — Outbox, projection/rebuild.
+- **Event-driven reservation** — events, idempotent consumer.
+- **Workflow process manager** — durable state machine.
+- **Canary config rollout** — feature flag, observability.
+- **Zero-downtime index** — concurrent index/build strategy.
+- **Feature flag lifecycle** — ownership, expiry, cleanup.
+- **Secret rotation platform** — versioning, distribution.
+- **Trace propagation** — correlation/trace context.
+- **SLO/Error budget** — SLI, SLO, shedding.
+- **Data partitioning** — partition key, hot partition.
+- **Tenant sharding** — routing, migration, operational cost.
+- **UUIDv7/Snowflake IDs** — ordering, uniqueness, DB index.
+
+Catalog đầy đủ, branch và docs: [`docs/case-catalog.md`](docs/case-catalog.md).
+
 Danh sách branch cuối và README của toàn bộ curriculum: [`docs/curriculum-index.md`](docs/curriculum-index.md).
 
 ## Công nghệ
@@ -216,7 +317,7 @@ layouts.lab-portal
         └── feature-loader
 ```
 
-Executable Intermediate Lab:
+Executable Lab contract:
 
 ```text
 ExecutableLab

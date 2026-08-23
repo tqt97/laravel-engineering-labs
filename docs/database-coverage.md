@@ -4,10 +4,10 @@ Database trong Laravel Engineering Lab không được thêm chỉ vì “projec
 
 ## Tổng quan hiện tại
 
-- **84 curriculum**.
-- **68 final curriculum** có migration thuộc ownership của chính feature.
-- **16 final curriculum** chủ đích không sở hữu relational schema riêng ở core flow.
-- **330 feature branches** đều có `database.md`; phase chưa dùng DB phải ghi rõ vì sao và phase nào mới đưa persistence vào.
+- **166 curriculum**.
+- **132 final curriculum** có migration thuộc ownership của chính feature.
+- **34 final curriculum** chủ đích không sở hữu relational schema riêng ở core flow.
+- **576 feature branches** đều có `database.md`; phase chưa dùng DB phải ghi rõ vì sao và phase nào mới đưa persistence vào.
 - Branch có feature-owned migration phải có fixture model, Factory và Seeder phục vụ workshop/test.
 - Shared portal tables không được tính là schema của feature con.
 
@@ -90,3 +90,11 @@ Một database section đạt yêu cầu khi trả lời được:
 10. Factory/Seeder có tái lập được scenario cần test không?
 11. Test nào chứng minh invariant dưới concurrent execution?
 12. Shared portal table có bị nhận nhầm thành feature-owned table không?
+## Level 1–4 roadmap additions
+
+- **82** case mới.
+- **64** case có feature-owned relational schema + Model/Factory/Seeder fixture.
+- **18** case chủ đích stateless/policy/cache/external-boundary ở core demo.
+- Seeder tổng: `Database\Seeders\RoadmapLevelSeeder`.
+
+Mỗi case có quyết định chi tiết tại `docs/levels/level-<n>/<feature>/database.md`.

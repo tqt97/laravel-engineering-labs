@@ -1,0 +1,26 @@
+# Level 3 — Senior / Reliability
+
+- [Deadlock reproduction](deadlock-reproduction/README.md) — hai transaction lock ngược thứ tự — **lock ordering, deadlock retry**
+- [Lock timeout](lock-timeout/README.md) — transaction giữ lock quá lâu — **timeout budget, rollback**
+- [SKIP LOCKED worker](skip-locked-worker/README.md) — nhiều worker lấy cùng task — **queue table, work stealing**
+- [Optimistic vs pessimistic](optimistic-vs-pessimistic/README.md) — contention thay đổi theo workload — **versioning, lock trade-off**
+- [Poison queue message](poison-queue-message/README.md) — job fail vô hạn — **bounded retry, DLQ/failed_jobs**
+- [Retry storm](retry-storm/README.md) — provider down, mọi worker retry — **jitter, backoff, circuit breaker**
+- [Circuit half-open](circuit-half-open/README.md) — provider hồi phục — **probe policy, state machine**
+- [Bulkhead isolation](bulkhead-isolation/README.md) — API A chậm kéo sập API B — **concurrency pool isolation**
+- [Adaptive backpressure](adaptive-backpressure/README.md) — downstream chậm — **admission control, concurrency limit**
+- [Cache versioning](cache-versioning/README.md) — deploy/schema đổi làm cache cũ lỗi — **namespace/version key**
+- [Stale-while-revalidate](stale-while-revalidate/README.md) — tránh stampede — **stale serving, async refresh**
+- [Read-your-writes](read-your-writes/README.md) — replica lag sau update — **primary stickiness, consistency policy**
+- [Webhook key rotation](webhook-key-rotation/README.md) — sender đổi signing secret — **multiple key verification window**
+- [Event schema versioning](event-schema-versioning/README.md) — consumer cũ nhận event mới — **envelope/version/upcaster**
+- [Outbox cleanup](outbox-cleanup/README.md) — outbox tăng vô hạn — **retention, partition/archival**
+- [Saga timeout](saga-timeout/README.md) — step không bao giờ trả lời — **timeout, compensation**
+- [Compensation failure](compensation-failure/README.md) — rollback business cũng fail — **retry/reconcile/manual intervention**
+- [Tamper-evident audit](tamper-evident-audit/README.md) — audit record bị sửa — **hash chain, append-only policy**
+- [GDPR erase vs legal hold](gdpr-erase-vs-legal-hold/README.md) — delete nhưng phải giữ chứng từ — **retention policy, anonymization**
+- [Multi-tenant noisy neighbor](multi-tenant-noisy-neighbor/README.md) — tenant lớn chiếm resource — **quota, queue/db isolation**
+- [Distributed rate limit](distributed-rate-limit/README.md) — nhiều app node — **Redis atomic algorithm**
+- [Lease + fencing token](lease-plus-fencing-token/README.md) — lock hết hạn nhưng worker cũ vẫn chạy — **fencing token**
+- [Multipart object upload](multipart-object-upload/README.md) — upload GB, retry từng part — **object storage multipart**
+- [CDN signed URL rotation](cdn-signed-url-rotation/README.md) — key đổi nhưng link cũ còn hiệu lực — **key version/grace period**

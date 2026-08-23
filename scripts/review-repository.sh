@@ -13,6 +13,9 @@ python scripts/verify-database-fixtures.py
 printf '\n== Intermediate labs ==\n'
 bash scripts/verify-intermediate-labs.sh
 
+printf '\n== Level 1-4 curricula ==\n'
+python scripts/verify-level-curricula.py
+
 printf '\n== Git whitespace ==\n'
 git diff --check
 

@@ -1,3 +1,11 @@
+
+## 2026-08-23 — Four-level curriculum expansion
+
+- Thêm **82 case** theo 4 level và **246 feature branches** (`baseline`, `invariant-safe`, `final`).
+- Tích hợp 82 executable modules vào `main` qua recursive `LabRegistry`.
+- Thêm 64 relational demo schemas với Model/Factory/Seeder và `RoadmapLevelSeeder`; 18 case ghi rõ no-relational-storage decision.
+- Thêm feature view/CSS/JS extension, config/env, tests, README/runbook/database/deployment/review docs cho từng case.
+- Thêm `docs/case-catalog.md` và tổ chức lại README theo Level 1 → Level 4.
 # Changelog
 
 Tất cả thay đổi đáng chú ý của Laravel Engineering Lab được ghi tại đây.
