@@ -1,6 +1,6 @@
 # Webhook Ingestion an toàn
 
-> **Curriculum:** `webhook-ingestion` · **Phase:** `Endpoint baseline` · **Branch:** `feat/webhook-ingestion/endpoint-baseline`
+> **Curriculum:** `webhook-ingestion` · **Phase:** `Signature verification` · **Branch:** `feat/webhook-ingestion/signature-verification`
 
 README này chỉ mô tả bài toán **Webhook Ingestion an toàn**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Webhook có thể duplicate, forged, out-of-order và provider retry bất kỳ 
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/webhook-ingestion/signature-verification`.
+- Phase trước: `feat/webhook-ingestion/endpoint-baseline`.
+- Phase tiếp theo: `feat/webhook-ingestion/idempotent-inbox`.
 
 ## Tài liệu
 

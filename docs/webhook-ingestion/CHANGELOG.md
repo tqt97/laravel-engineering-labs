@@ -7,3 +7,10 @@
 - Code: `app/Labs/WebhookIngestion`.
 - Test: `tests/Unit/Labs/WebhookIngestion`.
 
+## Phase 2 — `feat/webhook-ingestion/signature-verification`
+
+- Requirement: Signature verification.
+- Invariant: Một provider event chỉ tạo side effect business một lần; signature phải được verify trước processing.
+- Code: `app/Labs/WebhookIngestion`.
+- Test: `tests/Unit/Labs/WebhookIngestion`.
+
