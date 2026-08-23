@@ -7,3 +7,10 @@
 - Code: `app/Labs/DataRetention`.
 - Test: `tests/Unit/Labs/DataRetention`.
 
+## Phase 2 — `feat/data-retention/retention-policy`
+
+- Requirement: Retention policy.
+- Invariant: Chỉ record vượt retention window và không có legal hold mới được purge.
+- Code: `app/Labs/DataRetention`.
+- Test: `tests/Unit/Labs/DataRetention`.
+
