@@ -1,6 +1,6 @@
-# Recovery codes — invariant-safe
+# Recovery codes — final
 
-> **Level 2** · branch `feat/recovery-codes/invariant-safe`
+> **Level 2** · branch `feat/recovery-codes/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ hashing, atomic consume
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/recovery-codes/baseline`
-- Next: `feat/recovery-codes/final`
+- Previous: `feat/recovery-codes/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
