@@ -1,6 +1,6 @@
 # Settlement Ledger
 
-> **Domain:** Sportsbook · **Mức độ:** Level 3 · **Phase:** `baseline` · **Lab key:** `settlement-ledger`
+> **Domain:** Sportsbook · **Mức độ:** Level 3 · **Phase:** `invariant-safe` · **Lab key:** `settlement-ledger`
 
 ## Bài toán thực tế
 
