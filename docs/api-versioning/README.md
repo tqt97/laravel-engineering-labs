@@ -87,3 +87,14 @@ git diff feat/api-versioning/v1-baseline..feat/api-versioning/response-contract 
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/api-versioning`
+- Blade: `resources/views/api-versioning/index.blade.php`
+- CSS: `resources/css/features/api-versioning.css`
+- JavaScript: `resources/js/features/api-versioning.js`
+- Config: `config/api-versioning.php`
+- ENV prefix: `LAB_API_VERSIONING_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`

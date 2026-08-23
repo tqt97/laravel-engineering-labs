@@ -1,6 +1,6 @@
 # API Versioning & Backward Compatibility
 
-> **Curriculum:** `api-versioning` · **Phase:** `V2 adapter` · **Branch:** `feat/api-versioning/v2-adapter`
+> **Curriculum:** `api-versioning` · **Phase:** `Deprecation policy` · **Branch:** `feat/api-versioning/deprecation-policy`
 
 README này chỉ mô tả bài toán **API Versioning & Backward Compatibility**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,18 +18,19 @@ Thay response shape trực tiếp làm mobile/client cũ hỏng.
 
 ## Điều hướng
 
-- Phase trước: `feat/api-versioning/response-contract`.
-- Phase tiếp theo: `feat/api-versioning/deprecation-policy`.
+- Phase trước: `feat/api-versioning/v2-adapter`.
+- Đây là phase cuối hiện tại.
 
 ## Tài liệu
 
 - Full feature guide: [`docs/api-versioning/README.md`](docs/api-versioning/README.md).
 - Changelog: [`docs/api-versioning/CHANGELOG.md`](docs/api-versioning/CHANGELOG.md).
+- Database: [`docs/api-versioning/database.md`](docs/api-versioning/database.md)
 
 ## Diff
 
 ```bash
-git diff feat/api-versioning/response-contract..feat/api-versioning/v2-adapter -- app tests database
+git diff feat/api-versioning/v2-adapter..feat/api-versioning/deprecation-policy -- app tests database
 ```
 
 ## Test
@@ -38,11 +39,37 @@ git diff feat/api-versioning/response-contract..feat/api-versioning/v2-adapter -
 php artisan test --filter=ApiVersioning
 ```
 
+## Ví dụ domain ở final phase
+
+- `UserResponseTransformer`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/ApiVersioning/UserResponseTransformerTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/api-versioning`.
+
+- Controller: `app/Http/Controllers/Labs/ApiVersioningDemoController.php`
+- View: `resources/views/api-versioning/index.blade.php`
+- CSS: `resources/css/features/api-versioning.css`
+- JavaScript: `resources/js/features/api-versioning.js`
+- Config: `config/api-versioning.php`
+- ENV prefix: `LAB_API_VERSIONING_*`
+- Database: `docs/api-versioning/database.md`
+- Hướng dẫn triển khai: `docs/api-versioning/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/api-versioning/v2-adapter
+git checkout feat/api-versioning/deprecation-policy
 composer install
 npm install
 cp .env.example .env

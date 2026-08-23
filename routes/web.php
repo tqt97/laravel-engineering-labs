@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\ApiVersioningDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/api-versioning', \App\Http\Controllers\Labs\ApiVersioningBranchDemoController::class)->name('labs.api-versioning.index');
+Route::redirect('/', '/labs/api-versioning');
+Route::get('/labs/api-versioning', ApiVersioningDemoController::class)->name('labs.api-versioning.index');
