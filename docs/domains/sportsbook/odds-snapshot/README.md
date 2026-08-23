@@ -1,6 +1,6 @@
 # Odds Snapshot
 
-> **Domain:** Sportsbook · **Mức độ:** Level 2 · **Phase:** `invariant-safe` · **Lab key:** `odds-snapshot`
+> **Domain:** Sportsbook · **Mức độ:** Level 2 · **Phase:** `final` · **Lab key:** `odds-snapshot`
 
 ## Bài toán thực tế
 
