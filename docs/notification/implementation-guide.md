@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/notification/factory`
-- Phase: `factory`
+- Branch: `feat/notification/container`
+- Phase: `container`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

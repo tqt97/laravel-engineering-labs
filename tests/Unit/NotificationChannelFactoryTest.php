@@ -4,13 +4,13 @@ use App\Notifications\Channels\ChatworkChannel;
 use App\Notifications\Channels\SlackChannel;
 use App\Notifications\Enums\ChannelType;
 use App\Notifications\NotificationChannelFactory;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 final class NotificationChannelFactoryTest extends TestCase
 {
-    public function test_it_resolves_channel_strategies(): void
+    public function test_it_delegates_object_construction_to_the_laravel_container(): void
     {
-        $factory = new NotificationChannelFactory();
-        self::assertInstanceOf(SlackChannel::class, $factory->make(ChannelType::SLACK));
-        self::assertInstanceOf(ChatworkChannel::class, $factory->make(ChannelType::CHATWORK));
+        $factory = app(NotificationChannelFactory::class);
+        $this->assertInstanceOf(SlackChannel::class, $factory->make(ChannelType::SLACK));
+        $this->assertInstanceOf(ChatworkChannel::class, $factory->make(ChannelType::CHATWORK));
     }
 }

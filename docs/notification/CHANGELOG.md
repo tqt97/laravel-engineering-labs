@@ -1,4 +1,4 @@
 # Changelog — Notification
 
-## `feat/notification/factory`
-- Hoàn thiện runtime/docs/database fixture contract cho phase `factory`.
+## `feat/notification/container`
+- Hoàn thiện runtime/docs/database fixture contract cho phase `container`.

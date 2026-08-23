@@ -4,13 +4,15 @@ use App\Notifications\Channels\ChatworkChannel;
 use App\Notifications\Channels\SlackChannel;
 use App\Notifications\Contracts\NotificationChannel;
 use App\Notifications\Enums\ChannelType;
-final class NotificationChannelFactory
+use Illuminate\Contracts\Container\Container;
+final readonly class NotificationChannelFactory
 {
+    public function __construct(private Container $container) {}
     public function make(ChannelType $type): NotificationChannel
     {
         return match ($type) {
-            ChannelType::SLACK => new SlackChannel(),
-            ChannelType::CHATWORK => new ChatworkChannel(),
+            ChannelType::SLACK => $this->container->make(SlackChannel::class),
+            ChannelType::CHATWORK => $this->container->make(ChatworkChannel::class),
         };
     }
 }
