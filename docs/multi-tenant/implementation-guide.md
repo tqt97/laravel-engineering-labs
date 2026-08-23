@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/multi-tenant/tenant-scope`
-- Phase: `tenant-scope`
+- Branch: `feat/multi-tenant/composite-constraint`
+- Phase: `composite-constraint`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
