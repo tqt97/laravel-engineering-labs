@@ -37,3 +37,24 @@ git diff feat/notification-digest/immediate-baseline..feat/notification-digest/d
 ```bash
 php artisan test --filter=NotificationDigest
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/notification-digest/immediate-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/notification-digest`
+- Docs: `docs/notification-digest/README.md`
+- Implementation: `docs/notification-digest/implementation-guide.md`
+- Database: `docs/notification-digest/database.md`
+- Deployment: `docs/notification-digest/deployment-guide.md`
+- Review: `docs/notification-digest/review-checklist.md`
