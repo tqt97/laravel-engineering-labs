@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/data-retention/retention-policy`
-- Phase: `retention-policy`
+- Branch: `feat/data-retention/legal-hold`
+- Phase: `legal-hold`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
