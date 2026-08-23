@@ -24,9 +24,6 @@ final class UnreadCounterLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $stored=$this->int($input,'stored',12,0,100000);$actual=$this->int($input,'actual',9,0,100000);$drift=$stored-$actual;$ev=[LabEvidence::row('materialized',$drift===0?'success':'warning','So sánh counter materialized với source of truth.',['drift'=>$drift]),LabEvidence::row('reconcile','success','Reconciliation sửa counter về giá trị nguồn.',['before'=>$stored,'after'=>$actual])];return LabEvidence::result('reconciled',['before'=>$stored,'actual'=>$actual,'drift'=>$drift,'after'=>$actual],$ev);
     }
 }

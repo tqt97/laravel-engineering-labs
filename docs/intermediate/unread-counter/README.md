@@ -1,7 +1,7 @@
 # Unread Counter
 
-Branch: `feat/unread-counter/baseline`  
-Phase: `baseline`
+Branch: `feat/unread-counter/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
