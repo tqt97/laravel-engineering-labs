@@ -37,3 +37,24 @@ git diff feat/subscription-renewal/cron-baseline..feat/subscription-renewal/rene
 ```bash
 php artisan test --filter=SubscriptionRenewal
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/subscription-renewal/cron-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/subscription-renewal`
+- Docs: `docs/subscription-renewal/README.md`
+- Implementation: `docs/subscription-renewal/implementation-guide.md`
+- Database: `docs/subscription-renewal/database.md`
+- Deployment: `docs/subscription-renewal/deployment-guide.md`
+- Review: `docs/subscription-renewal/review-checklist.md`
