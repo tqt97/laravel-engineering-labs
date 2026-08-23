@@ -1,6 +1,6 @@
-# Virus scan quarantine — invariant-safe
+# Virus scan quarantine — final
 
-> **Level 2** · branch `feat/virus-scan-quarantine/invariant-safe`
+> **Level 2** · branch `feat/virus-scan-quarantine/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ State, Adapter, quarantine
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/virus-scan-quarantine/baseline`
-- Next: `feat/virus-scan-quarantine/final`
+- Previous: `feat/virus-scan-quarantine/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
