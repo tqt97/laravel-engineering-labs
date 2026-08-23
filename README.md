@@ -1,6 +1,6 @@
-# Tagging bài viết — invariant-safe
+# Tagging bài viết — final
 
-> **Level 1** · branch `feat/tagging-bai-viet/invariant-safe`
+> **Level 1** · branch `feat/tagging-bai-viet/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ many-to-many, unique pivot
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/tagging-bai-viet/baseline`
-- Next: `feat/tagging-bai-viet/final`
+- Previous: `feat/tagging-bai-viet/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
