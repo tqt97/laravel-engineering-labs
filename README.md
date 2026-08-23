@@ -1,6 +1,6 @@
-# Store credit — invariant-safe
+# Store credit — final
 
-> **Level 2** · branch `feat/store-credit/invariant-safe`
+> **Level 2** · branch `feat/store-credit/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ append-only ledger, reconciliation
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/store-credit/baseline`
-- Next: `feat/store-credit/final`
+- Previous: `feat/store-credit/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
