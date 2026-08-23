@@ -1,6 +1,6 @@
-# Hồ sơ + avatar — baseline
+# Hồ sơ + avatar — invariant-safe
 
-> **Level 1** · branch `feat/ho-so-plus-avatar/baseline`
+> **Level 1** · branch `feat/ho-so-plus-avatar/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Form Request, storage, transaction boundary
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/ho-so-plus-avatar/invariant-safe`
+- Previous: `feat/ho-so-plus-avatar/baseline`
+- Next: `feat/ho-so-plus-avatar/final`
 
 ## Chạy
 
