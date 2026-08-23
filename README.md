@@ -181,3 +181,8 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Search nhiều nguồn** không phải thuộc lòng **Composite, Strategy, Adapter**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/federated-search/database.md`](docs/federated-search/database.md).
+- Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
