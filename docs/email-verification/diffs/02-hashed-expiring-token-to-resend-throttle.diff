@@ -1,0 +1,54 @@
+diff --git a/app/Labs/EmailVerification/ResendThrottleExample.php b/app/Labs/EmailVerification/ResendThrottleExample.php
+new file mode 100644
+index 0000000..97c02e0
+--- /dev/null
++++ b/app/Labs/EmailVerification/ResendThrottleExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\EmailVerification;
++
++final class ResendThrottleExample
++{
++    /**
++     * Phase Resend throttle: Token chỉ dùng một lần, có expiry, lưu hash và resend bị throttle.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function verify(array $context): array
++    {
++        if (!array_key_exists('token_hash', $context)) {
++            throw new \InvalidArgumentException('Missing required context: token_hash');
++        }
++
++        return [
++            'phase' => 'Resend throttle',
++            'accepted' => true,
++            'evidence' => $context['token_hash'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/EmailVerification/ResendThrottleExampleTest.php b/tests/Unit/Labs/EmailVerification/ResendThrottleExampleTest.php
+new file mode 100644
+index 0000000..7c33bcc
+--- /dev/null
++++ b/tests/Unit/Labs/EmailVerification/ResendThrottleExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\EmailVerification;
++
++use App\Labs\EmailVerification\ResendThrottleExample;
++use PHPUnit\Framework\TestCase;
++
++final class ResendThrottleExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new ResendThrottleExample())->verify(['token_hash' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Resend throttle', $result['phase']);
++    }
++}

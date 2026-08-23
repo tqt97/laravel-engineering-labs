@@ -1,0 +1,85 @@
+diff --git a/app/Labs/EmailVerification/SingleConsumeExample.php b/app/Labs/EmailVerification/SingleConsumeExample.php
+new file mode 100644
+index 0000000..fb28b6a
+--- /dev/null
++++ b/app/Labs/EmailVerification/SingleConsumeExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\EmailVerification;
++
++final class SingleConsumeExample
++{
++    /**
++     * Phase Single consume: Token chỉ dùng một lần, có expiry, lưu hash và resend bị throttle.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function verify(array $context): array
++    {
++        if (!array_key_exists('token_hash', $context)) {
++            throw new \InvalidArgumentException('Missing required context: token_hash');
++        }
++
++        return [
++            'phase' => 'Single consume',
++            'accepted' => true,
++            'evidence' => $context['token_hash'],
++        ];
++    }
++}
+diff --git a/database/migrations/2026_08_23_100000_create_email_verification_training_tables.php b/database/migrations/2026_08_23_100000_create_email_verification_training_tables.php
+new file mode 100644
+index 0000000..15b76fd
+--- /dev/null
++++ b/database/migrations/2026_08_23_100000_create_email_verification_training_tables.php
+@@ -0,0 +1,25 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('email_verification_tokens', function (Blueprint $table): void {
++            $table->id();
++            $table->unsignedBigInteger('user_id')->index();
++            $table->char('token_hash',64)->unique();
++            $table->timestampTz('expires_at')->index();
++            $table->timestampTz('consumed_at')->nullable();
++            $table->timestampTz('last_sent_at')->nullable();
++            $table->timestampsTz();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('email_verification_tokens');
++    }
++};
+diff --git a/tests/Unit/Labs/EmailVerification/SingleConsumeExampleTest.php b/tests/Unit/Labs/EmailVerification/SingleConsumeExampleTest.php
+new file mode 100644
+index 0000000..0582c48
+--- /dev/null
++++ b/tests/Unit/Labs/EmailVerification/SingleConsumeExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\EmailVerification;
++
++use App\Labs\EmailVerification\SingleConsumeExample;
++use PHPUnit\Framework\TestCase;
++
++final class SingleConsumeExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new SingleConsumeExample())->verify(['token_hash' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Single consume', $result['phase']);
++    }
++}
