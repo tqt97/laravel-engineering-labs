@@ -1,6 +1,6 @@
-# CQRS read model — baseline
+# CQRS read model — invariant-safe
 
-> **Level 4** · branch `feat/cqrs-read-model/baseline`
+> **Level 4** · branch `feat/cqrs-read-model/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ projection, eventual consistency
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/cqrs-read-model/invariant-safe`
+- Previous: `feat/cqrs-read-model/baseline`
+- Next: `feat/cqrs-read-model/final`
 
 ## Chạy
 
