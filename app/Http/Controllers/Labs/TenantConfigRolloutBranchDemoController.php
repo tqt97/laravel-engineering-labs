@@ -9,6 +9,6 @@ final class TenantConfigRolloutBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('tenant-config-rollout.index', ['title' => 'Tenant Config Rollout', 'branch' => 'feat/tenant-config-rollout/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-tenant-config-rollout')]);
+        return view('tenant-config-rollout.index', ['title' => 'Tenant Config Rollout', 'branch' => 'feat/tenant-config-rollout/final', 'phase' => 'final', 'feature' => config('lab-tenant-config-rollout')]);
     }
 }
