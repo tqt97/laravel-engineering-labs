@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/external-api/baseline`
-- Phase: `baseline`
+- Branch: `feat/external-api/adapter`
+- Phase: `adapter`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

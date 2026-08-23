@@ -1,7 +1,7 @@
 # External API
 
-Branch: `feat/external-api/baseline`  
-Phase: `baseline`
+Branch: `feat/external-api/adapter`  
+Phase: `adapter`
 
 ## Bài toán
 
