@@ -1,16 +1,16 @@
 # README — Payment Processing
 
-> **Curriculum:** `payment` · **Phase hiện tại:** `state-machine` · **Branch:** `feat/payment/state-machine`
+> **Curriculum:** `payment` · **Phase hiện tại:** `idempotent-webhook` · **Branch:** `feat/payment/idempotent-webhook`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/payment/gateway-strategy`.
-- Phase tiếp theo: `feat/payment/idempotent-webhook`.
+- Phase trước: `feat/payment/state-machine`.
+- Phase tiếp theo: `feat/payment/reconciliation`.
 
 ```bash
-git diff feat/payment/gateway-strategy..feat/payment/state-machine -- app tests database
+git diff feat/payment/state-machine..feat/payment/idempotent-webhook -- app tests database
 ```
 
 ---
@@ -277,7 +277,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/payment/state-machine
+git checkout feat/payment/idempotent-webhook
 composer install
 npm install
 cp .env.example .env

@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/payment/state-machine`
-- Phase: `state-machine`
+- Branch: `feat/payment/idempotent-webhook`
+- Phase: `idempotent-webhook`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

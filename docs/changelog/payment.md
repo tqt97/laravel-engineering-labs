@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/payment/gateway-strategy`
 - **Branch hiện tại:** `feat/payment/state-machine`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 4. `idempotent-webhook`
+
+- **Commit:** `feat(payment): handle provider webhook idempotently`
+- **Requirement/Pressure:** Webhook có thể duplicate/out-of-order; idempotency bảo vệ side effect.
+- **Branch trước:** `feat/payment/state-machine`
+- **Branch hiện tại:** `feat/payment/idempotent-webhook`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.

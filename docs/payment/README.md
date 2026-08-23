@@ -1,7 +1,7 @@
 # Payment
 
-Branch: `feat/payment/state-machine`  
-Phase: `state-machine`
+Branch: `feat/payment/idempotent-webhook`  
+Phase: `idempotent-webhook`
 
 ## Bài toán
 
