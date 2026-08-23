@@ -3,9 +3,9 @@ index e6ec1af..98af6d5 100644
 --- a/app/Labs/ApiRetry/ApiRetryDesign.php
 +++ b/app/Labs/ApiRetry/ApiRetryDesign.php
 @@ -2,37 +2,34 @@
-
+ 
  namespace App\Labs\ApiRetry;
-
+ 
 -interface ApiRetryRule
 +interface ApiRetryStep
  {
@@ -14,7 +14,7 @@ index e6ec1af..98af6d5 100644
 +    public function name(): string;
 +    public function process(array $context): array;
  }
-
+ 
 -final class DefaultApiRetryRule implements ApiRetryRule
 +final class NormalizeApiRetryStep implements ApiRetryStep
  {
@@ -33,13 +33,13 @@ index e6ec1af..98af6d5 100644
          return $context;
      }
  }
-
+ 
  final class ApiRetryDesign
  {
 -    public function __construct(private ApiRetryRule $rule = new DefaultApiRetryRule()) {}
 +    /** @param list<ApiRetryStep> $steps */
 +    public function __construct(private array $steps = [new NormalizeApiRetryStep()]) {}
-
+ 
      public function execute(array $input): array
      {
 -        if (!$this->rule->supports($input)) {
@@ -51,82 +51,8 @@ index e6ec1af..98af6d5 100644
 +        $input['phase'] = 'retry-backoff';
 +        return $input;
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/api-retry/CHANGELOG.md b/docs/api-retry/CHANGELOG.md
-index 59e9f12..ef5fa3c 100644
---- a/docs/api-retry/CHANGELOG.md
-+++ b/docs/api-retry/CHANGELOG.md
-@@ -27,3 +27,17 @@ Bao transport mà không đổi contract.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 3 — `api-retry/retry-backoff`
-+
-+### Requirement
-+
-+Phân loại transient + bounded backoff.
-+
-+### Decision
-+
-+Áp dụng **Retry & Backoff** để xử lý pressure của phase này mà vẫn giữ invariant: Chỉ retry failure được phân loại là transient; retry phải bounded và không nhân đôi side effect không idempotent.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/api-retry/phases/03-retry-backoff.md b/docs/api-retry/phases/03-retry-backoff.md
-new file mode 100644
-index 0000000..2d11167
---- /dev/null
-+++ b/docs/api-retry/phases/03-retry-backoff.md
-@@ -0,0 +1,46 @@
-+# Phase 3 — Retry & Backoff
-+
-+## Requirement
-+
-+Phân loại transient + bounded backoff.
-+
-+## Context
-+
-+Bài toán: **Retry External API**.
-+
-+Invariant xuyên suốt:
-+
-+> Chỉ retry failure được phân loại là transient; retry phải bounded và không nhân đôi side effect không idempotent.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Retry & Backoff**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Retry & Backoff]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
 diff --git a/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php b/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php
 index aa1c4ef..62c35a7 100644
 --- a/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php

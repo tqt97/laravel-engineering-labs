@@ -3,9 +3,9 @@ index 8bf1069..e6ec1af 100644
 --- a/app/Labs/ApiRetry/ApiRetryDesign.php
 +++ b/app/Labs/ApiRetry/ApiRetryDesign.php
 @@ -2,17 +2,37 @@
-
+ 
  namespace App\Labs\ApiRetry;
-
+ 
 +interface ApiRetryRule
 +{
 +    public function supports(array $context): bool;
@@ -45,82 +45,8 @@ index 8bf1069..e6ec1af 100644
 +        }
 +        return $this->rule->apply($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/api-retry/CHANGELOG.md b/docs/api-retry/CHANGELOG.md
-index e0cc391..59e9f12 100644
---- a/docs/api-retry/CHANGELOG.md
-+++ b/docs/api-retry/CHANGELOG.md
-@@ -13,3 +13,17 @@ Gọi API trực tiếp.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 2 — `api-retry/client-decorator`
-+
-+### Requirement
-+
-+Bao transport mà không đổi contract.
-+
-+### Decision
-+
-+Áp dụng **Client Decorator** để xử lý pressure của phase này mà vẫn giữ invariant: Chỉ retry failure được phân loại là transient; retry phải bounded và không nhân đôi side effect không idempotent.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/api-retry/phases/02-client-decorator.md b/docs/api-retry/phases/02-client-decorator.md
-new file mode 100644
-index 0000000..06e395b
---- /dev/null
-+++ b/docs/api-retry/phases/02-client-decorator.md
-@@ -0,0 +1,46 @@
-+# Phase 2 — Client Decorator
-+
-+## Requirement
-+
-+Bao transport mà không đổi contract.
-+
-+## Context
-+
-+Bài toán: **Retry External API**.
-+
-+Invariant xuyên suốt:
-+
-+> Chỉ retry failure được phân loại là transient; retry phải bounded và không nhân đôi side effect không idempotent.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Client Decorator**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Client Decorator]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
 diff --git a/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php b/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php
 index 3cbcb00..aa1c4ef 100644
 --- a/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php

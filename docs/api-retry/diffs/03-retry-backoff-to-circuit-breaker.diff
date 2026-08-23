@@ -3,9 +3,9 @@ index 98af6d5..aa560be 100644
 --- a/app/Labs/ApiRetry/ApiRetryDesign.php
 +++ b/app/Labs/ApiRetry/ApiRetryDesign.php
 @@ -2,34 +2,42 @@
-
+ 
  namespace App\Labs\ApiRetry;
-
+ 
 -interface ApiRetryStep
 +final readonly class ApiRetryDecision
  {
@@ -17,7 +17,7 @@ index 98af6d5..aa560be 100644
 +        public array $metadata = [],
 +    ) {}
  }
-
+ 
 -final class NormalizeApiRetryStep implements ApiRetryStep
 +interface ApiRetryPolicy
  {
@@ -42,13 +42,13 @@ index 98af6d5..aa560be 100644
 +        ]);
      }
  }
-
+ 
  final class ApiRetryDesign
  {
 -    /** @param list<ApiRetryStep> $steps */
 -    public function __construct(private array $steps = [new NormalizeApiRetryStep()]) {}
 +    public function __construct(private ApiRetryPolicy $policy = new SafeApiRetryPolicy()) {}
-
+ 
 -    public function execute(array $input): array
 +    public function execute(array $input): ApiRetryDecision
      {
@@ -59,82 +59,18 @@ index 98af6d5..aa560be 100644
 -        return $input;
 +        return $this->policy->decide($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/api-retry/CHANGELOG.md b/docs/api-retry/CHANGELOG.md
-index ef5fa3c..676abc9 100644
---- a/docs/api-retry/CHANGELOG.md
-+++ b/docs/api-retry/CHANGELOG.md
-@@ -41,3 +41,17 @@ Phân loại transient + bounded backoff.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 4 — `api-retry/circuit-breaker`
-+
-+### Requirement
-+
-+Fail fast khi upstream unhealthy.
-+
-+### Decision
-+
-+Áp dụng **Circuit Breaker** để xử lý pressure của phase này mà vẫn giữ invariant: Chỉ retry failure được phân loại là transient; retry phải bounded và không nhân đôi side effect không idempotent.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/api-retry/phases/04-circuit-breaker.md b/docs/api-retry/phases/04-circuit-breaker.md
+diff --git a/app/Labs/ApiRetry/DomainExample.php b/app/Labs/ApiRetry/DomainExample.php
 new file mode 100644
-index 0000000..92ba4be
+index 0000000..929270a
 --- /dev/null
-+++ b/docs/api-retry/phases/04-circuit-breaker.md
-@@ -0,0 +1,46 @@
-+# Phase 4 — Circuit Breaker
-+
-+## Requirement
-+
-+Fail fast khi upstream unhealthy.
-+
-+## Context
-+
-+Bài toán: **Retry External API**.
-+
-+Invariant xuyên suốt:
-+
-+> Chỉ retry failure được phân loại là transient; retry phải bounded và không nhân đôi side effect không idempotent.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Circuit Breaker**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Circuit Breaker]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
++++ b/app/Labs/ApiRetry/DomainExample.php
+@@ -0,0 +1,4 @@
++<?php
++namespace App\Labs\ApiRetry;
++interface ExternalClient { public function call(): string; }
++final class CircuitBreakerClient implements ExternalClient { private int $failures=0; private bool $open=false; public function __construct(private ExternalClient $inner,private int $threshold=3) {} public function call(): string { if($this->open) throw new \RuntimeException('circuit_open'); try{$r=$this->inner->call();$this->failures=0;return $r;}catch(\Throwable $e){$this->failures++;if($this->failures >= $this->threshold)$this->open=true;throw $e;} } public function isOpen(): bool{return $this->open;} }
 diff --git a/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php b/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php
 index 62c35a7..c6bd71d 100644
 --- a/tests/Unit/Labs/ApiRetry/ApiRetryDesignTest.php
@@ -151,3 +87,17 @@ index 62c35a7..c6bd71d 100644
          $this->assertNotSame('', $design->invariant());
      }
  }
+diff --git a/tests/Unit/Labs/ApiRetry/DomainExampleTest.php b/tests/Unit/Labs/ApiRetry/DomainExampleTest.php
+new file mode 100644
+index 0000000..31e581a
+--- /dev/null
++++ b/tests/Unit/Labs/ApiRetry/DomainExampleTest.php
+@@ -0,0 +1,8 @@
++<?php
++namespace Tests\Unit\Labs\ApiRetry;
++use App\Labs\ApiRetry\ExternalClient;
++use App\Labs\ApiRetry\CircuitBreakerClient;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $failing=new class implements ExternalClient { public function call(): string{throw new \RuntimeException('down');}}; $c=new CircuitBreakerClient($failing,2); try{$c->call();}catch(\RuntimeException){} try{$c->call();}catch(\RuntimeException){} $this->assertTrue($c->isOpen()); }
++}
