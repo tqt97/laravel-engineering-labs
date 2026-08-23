@@ -9,6 +9,6 @@ final class CheckoutBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('checkout.index', ['title' => 'Checkout', 'branch' => 'feat/checkout/application-service', 'phase' => 'application-service', 'feature' => config('checkout')]);
+        return view('checkout.index', ['title' => 'Checkout', 'branch' => 'feat/checkout/provider-strategies', 'phase' => 'provider-strategies', 'feature' => config('checkout')]);
     }
 }

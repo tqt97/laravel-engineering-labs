@@ -11,7 +11,7 @@ final class CheckoutDesignTest extends TestCase
     {
         $design = new CheckoutDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('application-service', $result['phase']);
+        $this->assertSame('provider-strategies', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }

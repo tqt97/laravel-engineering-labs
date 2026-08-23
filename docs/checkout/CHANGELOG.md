@@ -27,3 +27,17 @@ Tạo checkout use-case boundary.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 3 — `checkout/provider-strategies`
+
+### Requirement
+
+Payment/shipping qua abstractions.
+
+### Decision
+
+Áp dụng **Provider Strategies** để xử lý pressure của phase này mà vẫn giữ invariant: Một checkout chỉ tạo một order; tổng order phải dựa trên cart snapshot đã xác nhận.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
