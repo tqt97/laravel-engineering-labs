@@ -1,6 +1,6 @@
 # Email Verification Token Lifecycle
 
-> **Curriculum:** `email-verification` · **Phase:** `Resend throttle` · **Branch:** `feat/email-verification/resend-throttle`
+> **Curriculum:** `email-verification` · **Phase:** `Single consume` · **Branch:** `feat/email-verification/single-consume`
 
 README này chỉ mô tả bài toán **Email Verification Token Lifecycle**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,18 +18,19 @@ Token plaintext, không expiry hoặc resend vô hạn làm yếu security và U
 
 ## Điều hướng
 
-- Phase trước: `feat/email-verification/hashed-expiring-token`.
-- Phase tiếp theo: `feat/email-verification/single-consume`.
+- Phase trước: `feat/email-verification/resend-throttle`.
+- Đây là phase cuối hiện tại.
 
 ## Tài liệu
 
 - Full feature guide: [`docs/email-verification/README.md`](docs/email-verification/README.md).
 - Changelog: [`docs/email-verification/CHANGELOG.md`](docs/email-verification/CHANGELOG.md).
+- Database: [`docs/email-verification/database.md`](docs/email-verification/database.md)
 
 ## Diff
 
 ```bash
-git diff feat/email-verification/hashed-expiring-token..feat/email-verification/resend-throttle -- app tests database
+git diff feat/email-verification/resend-throttle..feat/email-verification/single-consume -- app tests database
 ```
 
 ## Test
