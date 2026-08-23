@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `main`
 - **Branch hiện tại:** `feat/modular-monolith/baseline`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 2. `business-modules`
+
+- **Commit:** `refactor(modular): organize code around business modules`
+- **Requirement/Pressure:** Order/Payment/Inventory trở thành unit ownership.
+- **Branch trước:** `feat/modular-monolith/baseline`
+- **Branch hiện tại:** `feat/modular-monolith/business-modules`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.

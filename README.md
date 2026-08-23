@@ -1,13 +1,13 @@
 # README — Modular Monolith
 
-> **Curriculum:** `modular-monolith` · **Phase hiện tại:** `baseline` · **Branch:** `feat/modular-monolith/baseline`
+> **Curriculum:** `modular-monolith` · **Phase hiện tại:** `business-modules` · **Branch:** `feat/modular-monolith/business-modules`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/modular-monolith/business-modules`.
+- Phase trước: `feat/modular-monolith/baseline`.
+- Phase tiếp theo: `feat/modular-monolith/ports-adapters`.
 
 ```bash
 git diff feat/modular-monolith/baseline..feat/modular-monolith/business-modules -- app tests database
@@ -276,7 +276,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/modular-monolith/baseline
+git checkout feat/modular-monolith/business-modules
 composer install
 npm install
 cp .env.example .env

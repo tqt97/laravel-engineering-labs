@@ -1,3 +1,3 @@
 # Factory — Modular Monolith
 
-Phase `baseline` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
+Phase `business-modules` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.

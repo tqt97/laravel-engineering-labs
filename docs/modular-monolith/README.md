@@ -1,7 +1,7 @@
 # Modular Monolith
 
-Branch: `feat/modular-monolith/baseline`  
-Phase: `baseline`
+Branch: `feat/modular-monolith/business-modules`  
+Phase: `business-modules`
 
 ## Bài toán
 
