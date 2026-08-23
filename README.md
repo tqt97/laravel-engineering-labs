@@ -1,16 +1,16 @@
 # Shipping Fee Calculator
 
-> **Curriculum:** `shipping-fee` · **Phase hiện tại:** `provider-factory` · **Branch:** `feat/shipping-fee/provider-factory`
+> **Curriculum:** `shipping-fee` · **Phase hiện tại:** `selection-policy` · **Branch:** `feat/shipping-fee/selection-policy`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/shipping-fee/provider-strategy`.
-- Phase tiếp theo: `feat/shipping-fee/selection-policy`.
+- Phase trước: `feat/shipping-fee/provider-factory`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/shipping-fee/provider-strategy..feat/shipping-fee/provider-factory -- app tests database
+git diff feat/shipping-fee/provider-factory..feat/shipping-fee/selection-policy -- app tests database
 ```
 
 ---
