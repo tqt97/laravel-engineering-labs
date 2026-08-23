@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/user-csv-import/template-method`
-- Phase: `template-method`
+- Branch: `feat/user-csv-import/parser-strategy`
+- Phase: `parser-strategy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
