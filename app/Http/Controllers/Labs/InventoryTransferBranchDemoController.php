@@ -9,6 +9,6 @@ final class InventoryTransferBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('inventory-transfer.index', ['title' => 'Inventory Transfer', 'branch' => 'feat/inventory-transfer/baseline', 'phase' => 'baseline', 'feature' => config('lab-inventory-transfer')]);
+        return view('inventory-transfer.index', ['title' => 'Inventory Transfer', 'branch' => 'feat/inventory-transfer/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-inventory-transfer')]);
     }
 }

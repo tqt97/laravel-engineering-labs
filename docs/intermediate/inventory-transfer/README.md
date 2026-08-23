@@ -1,7 +1,7 @@
 # Inventory Transfer
 
-Branch: `feat/inventory-transfer/baseline`  
-Phase: `baseline`
+Branch: `feat/inventory-transfer/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 

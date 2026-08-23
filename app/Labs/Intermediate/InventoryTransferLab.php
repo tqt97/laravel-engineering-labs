@@ -25,9 +25,6 @@ final class InventoryTransferLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $source=$this->int($input,'source_stock',10,0,100000);$qty=$this->int($input,'qty',4,1,100000);$fail=$this->str($input,'destination_fail','no')==='yes';$ev=[];if($qty>$source){$ev[]=LabEvidence::row('reserve','rejected','Source warehouse không đủ stock.');return LabEvidence::result('rejected',['source'=>$source],$ev);} $ev[]=LabEvidence::row('debit','success','Ledger ghi debit source.',['qty'=>$qty]);if($fail){$ev[]=LabEvidence::row('credit','failure','Destination credit thất bại; transfer giữ trạng thái pending/compensating.');$ev[]=LabEvidence::row('compensate','success','Compensation ledger trả lại source thay vì sửa số trực tiếp.');$out='compensated';}else{$ev[]=LabEvidence::row('credit','success','Destination credit thành công; ledger cân bằng.');$out='completed';}return LabEvidence::result($out,['source_after'=>$fail?$source:$source-$qty,'destination_delta'=>$fail?0:$qty,'balanced'=>'yes'],$ev);
     }
 }
