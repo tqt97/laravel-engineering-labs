@@ -1,6 +1,6 @@
-# Referral code — invariant-safe
+# Referral code — final
 
-> **Level 1** · branch `feat/referral-code/invariant-safe`
+> **Level 1** · branch `feat/referral-code/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ unique identity, immutable attribution
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/referral-code/baseline`
-- Next: `feat/referral-code/final`
+- Previous: `feat/referral-code/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
