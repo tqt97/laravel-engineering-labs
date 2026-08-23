@@ -1,6 +1,6 @@
-# Webhook key rotation — baseline
+# Webhook key rotation — invariant-safe
 
-> **Level 3** · branch `feat/webhook-key-rotation/baseline`
+> **Level 3** · branch `feat/webhook-key-rotation/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ multiple key verification window
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/webhook-key-rotation/invariant-safe`
+- Previous: `feat/webhook-key-rotation/baseline`
+- Next: `feat/webhook-key-rotation/final`
 
 ## Chạy
 
