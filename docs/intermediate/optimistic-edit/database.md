@@ -45,3 +45,8 @@ Trước release, chạy `EXPLAIN (ANALYZE, BUFFERS)` cho query nóng. Index ph�
 ## 8. Retention
 
 Các table evidence/audit/inbox cần retention policy rõ. Idempotency/webhook record không nên xóa sớm hơn retry/replay window mà business/provider cho phép.
+
+
+## Factory & Seeder
+
+Final branch có factory/seeder để tái lập dữ liệu demo. Chạy `php artisan migrate:fresh --seed` trước workshop. Seeder được thiết kế idempotent ở mức bootstrap (bỏ qua table đã có dữ liệu); production seeding không được dùng thay migration/backfill.
