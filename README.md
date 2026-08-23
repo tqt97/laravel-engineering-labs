@@ -1,6 +1,6 @@
 # Giỏ hàng hết hạn
 
-> Curriculum trung cấp · `feat/cart-expiry/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/cart-expiry/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/cart-expiry`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/cart-expiry/invariant-safe`
-- Branch trước: `feat/cart-expiry/baseline`
-- Branch sau: `feat/cart-expiry/final`
+- Branch hiện tại: `feat/cart-expiry/final`
+- Branch trước: `feat/cart-expiry/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/cart-expiry/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/cart-expiry`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/cart-expiry/invariant-safe
+git checkout feat/cart-expiry/final
 composer install
 npm install
 cp .env.example .env
