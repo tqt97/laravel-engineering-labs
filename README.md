@@ -1,6 +1,6 @@
-# Workflow process manager — invariant-safe
+# Workflow process manager — final
 
-> **Level 4** · branch `feat/workflow-process-manager/invariant-safe`
+> **Level 4** · branch `feat/workflow-process-manager/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ durable state machine
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/workflow-process-manager/baseline`
-- Next: `feat/workflow-process-manager/final`
+- Previous: `feat/workflow-process-manager/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
