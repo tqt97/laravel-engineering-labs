@@ -1,3 +1,3 @@
 # Factory — Bulk Action
 
-Phase `batch-command` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
+Phase `chunked-jobs` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.

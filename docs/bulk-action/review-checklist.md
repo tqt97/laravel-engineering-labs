@@ -1,6 +1,6 @@
 # Review checklist — Bulk Action
 
-- [ ] README đúng phase `batch-command`, không leak solution phase sau.
+- [ ] README đúng phase `chunked-jobs`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

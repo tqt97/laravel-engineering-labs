@@ -1,6 +1,6 @@
 # Bulk Action có Partial Result
 
-> **Curriculum:** `bulk-action` · **Phase:** `Batch command` · **Branch:** `feat/bulk-action/batch-command`
+> **Curriculum:** `bulk-action` · **Phase:** `Chunked jobs` · **Branch:** `feat/bulk-action/chunked-jobs`
 
 README này chỉ mô tả bài toán **Bulk Action có Partial Result**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Chọn 10.000 record rồi xử lý trong một HTTP request gây timeout và kh
 
 ## Điều hướng
 
-- Phase trước: `feat/bulk-action/loop-baseline`.
-- Phase tiếp theo: `feat/bulk-action/chunked-jobs`.
+- Phase trước: `feat/bulk-action/batch-command`.
+- Phase tiếp theo: `feat/bulk-action/partial-result`.
 
 ## Tài liệu
 
@@ -29,7 +29,7 @@ Chọn 10.000 record rồi xử lý trong một HTTP request gây timeout và kh
 ## Diff
 
 ```bash
-git diff feat/bulk-action/loop-baseline..feat/bulk-action/batch-command -- app tests database
+git diff feat/bulk-action/batch-command..feat/bulk-action/chunked-jobs -- app tests database
 ```
 
 ## Test
@@ -42,7 +42,7 @@ php artisan test --filter=BulkAction
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/bulk-action/batch-command
+git checkout feat/bulk-action/chunked-jobs
 composer install
 npm install
 cp .env.example .env

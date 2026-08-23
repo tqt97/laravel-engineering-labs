@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/bulk-action/batch-command`
-- Phase: `batch-command`
+- Branch: `feat/bulk-action/chunked-jobs`
+- Phase: `chunked-jobs`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

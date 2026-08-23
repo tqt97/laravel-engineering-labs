@@ -9,6 +9,6 @@ final class BulkActionBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('bulk-action.index', ['title' => 'Bulk Action', 'branch' => 'feat/bulk-action/batch-command', 'phase' => 'batch-command', 'feature' => config('bulk-action')]);
+        return view('bulk-action.index', ['title' => 'Bulk Action', 'branch' => 'feat/bulk-action/chunked-jobs', 'phase' => 'chunked-jobs', 'feature' => config('bulk-action')]);
     }
 }
