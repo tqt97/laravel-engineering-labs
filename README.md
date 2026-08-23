@@ -1,6 +1,6 @@
-# Data masking — invariant-safe
+# Data masking — final
 
-> **Level 2** · branch `feat/data-masking/invariant-safe`
+> **Level 2** · branch `feat/data-masking/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Decorator, policy
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/data-masking/baseline`
-- Next: `feat/data-masking/final`
+- Previous: `feat/data-masking/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
