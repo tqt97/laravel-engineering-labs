@@ -37,3 +37,24 @@ git diff feat/email-verification/token-baseline..feat/email-verification/hashed-
 ```bash
 php artisan test --filter=EmailVerification
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/email-verification/token-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/email-verification`
+- Docs: `docs/email-verification/README.md`
+- Implementation: `docs/email-verification/implementation-guide.md`
+- Database: `docs/email-verification/database.md`
+- Deployment: `docs/email-verification/deployment-guide.md`
+- Review: `docs/email-verification/review-checklist.md`
