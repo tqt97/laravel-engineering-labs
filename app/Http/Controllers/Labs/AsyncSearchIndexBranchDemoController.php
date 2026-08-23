@@ -9,6 +9,6 @@ final class AsyncSearchIndexBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('async-search-index.index', ['title' => 'Async Search Index', 'branch' => 'feat/async-search-index/baseline', 'phase' => 'baseline', 'feature' => config('lab-async-search-index')]);
+        return view('async-search-index.index', ['title' => 'Async Search Index', 'branch' => 'feat/async-search-index/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-async-search-index')]);
     }
 }

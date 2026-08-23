@@ -1,7 +1,7 @@
 # Async Search Index
 
-Branch: `feat/async-search-index/baseline`  
-Phase: `baseline`
+Branch: `feat/async-search-index/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
