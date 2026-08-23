@@ -11,7 +11,7 @@ final class UserCsvImportDesignTest extends TestCase
     {
         $design = new UserCsvImportDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('csv-baseline', $result['phase']);
+        $this->assertSame('template-method', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }
