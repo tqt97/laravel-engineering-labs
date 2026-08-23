@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `main`
 - **Branch hiện tại:** `feat/booking/baseline`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 2. `transaction`
+
+- **Commit:** `refactor(booking): wrap reservation in database transaction`
+- **Requirement/Pressure:** Transaction gom read/write nhưng chưa tự ngăn lost update.
+- **Branch trước:** `feat/booking/baseline`
+- **Branch hiện tại:** `feat/booking/transaction`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
