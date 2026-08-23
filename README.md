@@ -1,6 +1,6 @@
-# Compensation failure — invariant-safe
+# Compensation failure — final
 
-> **Level 3** · branch `feat/compensation-failure/invariant-safe`
+> **Level 3** · branch `feat/compensation-failure/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ retry/reconcile/manual intervention
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/compensation-failure/baseline`
-- Next: `feat/compensation-failure/final`
+- Previous: `feat/compensation-failure/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
