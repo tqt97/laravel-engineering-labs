@@ -1,0 +1,406 @@
+diff --git a/app/Labs/Inventory/InventoryService.php b/app/Labs/Inventory/InventoryService.php
+new file mode 100644
+index 0000000..103358c
+--- /dev/null
++++ b/app/Labs/Inventory/InventoryService.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Inventory;
++
++final class InventoryService { public function __construct(private InventoryRepository $repo, private ReservableSpecification $spec) {} public function reserve(int $skuId,int $qty): bool { $stock=$this->repo->get($skuId); if(!$this->spec->isSatisfiedBy($stock,$qty)) return false; $stock->available-=$qty; $this->repo->save($stock); return true; } }
+diff --git a/docs/changelog/inventory.md b/docs/changelog/inventory.md
+new file mode 100644
+index 0000000..f0fb74c
+--- /dev/null
++++ b/docs/changelog/inventory.md
+@@ -0,0 +1,11 @@
++# Changelog — Inventory Consistency
++
++Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê file.
++
++## 1. `baseline`
++
++- **Commit:** `feat(inventory): add naive stock decrement baseline`
++- **Requirement/Pressure:** Đọc rồi decrement dễ oversell dưới concurrency.
++- **Branch trước:** `main`
++- **Branch hiện tại:** `feat/inventory/baseline`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/inventory/CHANGELOG.md b/docs/inventory/CHANGELOG.md
+new file mode 100644
+index 0000000..f0fb74c
+--- /dev/null
++++ b/docs/inventory/CHANGELOG.md
+@@ -0,0 +1,11 @@
++# Changelog — Inventory Consistency
++
++Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê file.
++
++## 1. `baseline`
++
++- **Commit:** `feat(inventory): add naive stock decrement baseline`
++- **Requirement/Pressure:** Đọc rồi decrement dễ oversell dưới concurrency.
++- **Branch trước:** `main`
++- **Branch hiện tại:** `feat/inventory/baseline`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/inventory/diff-guide.md b/docs/inventory/diff-guide.md
+new file mode 100644
+index 0000000..ea139cc
+--- /dev/null
++++ b/docs/inventory/diff-guide.md
+@@ -0,0 +1,71 @@
++# Inventory Consistency — Branch & Diff Guide
++
++Tài liệu này dùng khi live training hoặc tự học bằng Git.
++
++## 1. `feat/inventory/baseline`
++
++**Commit:** `feat(inventory): add naive stock decrement baseline`
++
++**Pressure:** Đọc rồi decrement dễ oversell dưới concurrency.
++
++```bash
++git checkout feat/inventory/baseline
++git diff main..feat/inventory/baseline --stat
++git diff main..feat/inventory/baseline
++```
++
++## 2. `feat/inventory/repository-boundary`
++
++**Commit:** `refactor(inventory): introduce inventory persistence boundary`
++
++**Pressure:** Repository chỉ xuất hiện khi persistence boundary thực sự cần thay thế/test.
++
++```bash
++git checkout feat/inventory/repository-boundary
++git diff feat/inventory/baseline..feat/inventory/repository-boundary --stat
++git diff feat/inventory/baseline..feat/inventory/repository-boundary
++```
++
++## 3. `feat/inventory/specification`
++
++**Commit:** `feat(inventory): model reservable stock specification`
++
++**Pressure:** Rule đủ hàng/được phép reserve trở thành domain predicate.
++
++```bash
++git checkout feat/inventory/specification
++git diff feat/inventory/repository-boundary..feat/inventory/specification --stat
++git diff feat/inventory/repository-boundary..feat/inventory/specification
++```
++
++## 4. `feat/inventory/reservation`
++
++**Commit:** `feat(inventory): separate reservation from final stock deduction`
++
++**Pressure:** Reservation giảm thời gian giữ transaction và model pending stock.
++
++```bash
++git checkout feat/inventory/reservation
++git diff feat/inventory/specification..feat/inventory/reservation --stat
++git diff feat/inventory/specification..feat/inventory/reservation
++```
++
++## 5. `feat/inventory/concurrency-control`
++
++**Commit:** `feat(inventory): enforce stock concurrency invariant`
++
++**Pressure:** Atomic update/version/constraint bảo vệ oversell.
++
++```bash
++git checkout feat/inventory/concurrency-control
++git diff feat/inventory/reservation..feat/inventory/concurrency-control --stat
++git diff feat/inventory/reservation..feat/inventory/concurrency-control
++```
++
++## Cách review history
++
++```bash
++git log --oneline --reverse main..feat/inventory/concurrency-control
++```
++
++Không đọc diff như thay đổi syntax. Với mỗi diff hãy đánh dấu: `requirement → invariant → responsibility → failure → test`.
+diff --git a/docs/inventory/feature.md b/docs/inventory/feature.md
+new file mode 100644
+index 0000000..66231d6
+--- /dev/null
++++ b/docs/inventory/feature.md
+@@ -0,0 +1,231 @@
++# Inventory Consistency — Tài liệu training đầy đủ
++
++## 1. Mục tiêu
++
++Từ trừ tồn kho đơn giản đến reservation có specification, concurrency control và database invariant.
++
++Đây không phải ví dụ nhằm “nhét pattern vào code”. Curriculum luôn đi theo chuỗi:
++
++```text
++Business requirement
++    ↓
++Naive implementation
++    ↓
++Pressure / failure
++    ↓
++Invariant cần bảo vệ
++    ↓
++Design decision
++    ↓
++Pattern / mechanism
++    ↓
++Trade-off
++    ↓
++Evidence để vận hành production
++```
++
++**Pattern trọng tâm:** Repository, Specification, State  
++**System architecture:** Reservation, race condition, consistency, hot stock
++
++## 2. Invariant và câu hỏi kiến trúc
++
++Trước khi chọn pattern, trainer phải buộc người học trả lời:
++
++- State nào là nguồn sự thật?
++- Side effect nào có thể chạy lặp?
++- Failure xảy ra trước/sau commit thì state còn hợp lệ không?
++- Boundary nào cần atomic, boundary nào chỉ eventual consistency?
++- Rule nào phải được database bảo vệ thay vì `if` trong PHP?
++- Retry unit là request, command, record hay external side effect?
++- Evidence nào giúp chứng minh hệ thống đã làm đúng?
++
++## 3. Flow tổng thể
++
++```mermaid
++flowchart LR
++    A[Business request] --> B[Application service]
++    B --> C[Domain policy / pattern]
++    C --> D[Infrastructure boundary]
++    D --> E[Database / Queue / External API]
++    E --> F[Result / Evidence]
++```
++
++Flow domain rút gọn:
++
++```text
++Order --> InventoryService --> ReservableSpecification --> InventoryRepository --> StockReservation
++```
++
++## 4. UML lớp
++
++```mermaid
++classDiagram
++    class ApplicationService
++    class DomainPolicy
++    class InfrastructurePort
++    class InfrastructureAdapter
++    ApplicationService --> DomainPolicy
++    ApplicationService --> InfrastructurePort
++    InfrastructurePort <|.. InfrastructureAdapter
++```
++
++Các class quan trọng của case:
++
++```text
++- InventoryService
++- InventoryRepository
++- Stock
++- ReservableSpecification
++- StockReservation
++- ReservationStatus
++- AtomicInventoryRepository
++```
++
++## 5. Sequence diagram
++
++```mermaid
++sequenceDiagram
++    actor U as Caller
++    participant A as Application
++    participant D as Domain/Policy
++    participant I as Infrastructure
++    participant S as State Store
++    U->>A: Command / Request
++    A->>D: Validate invariant / select behavior
++    D-->>A: Decision
++    A->>I: Execute side effect
++    I-->>A: Result / failure evidence
++    A->>S: Persist resulting state
++    A-->>U: Stable result
++```
++
++## 6. State model
++
++```text
++AVAILABLE --> RESERVED --> COMMITTED; RESERVED --> RELEASED; RESERVED --> EXPIRED
++```
++
++State transition phải được xem như business rule có test, không phải chuỗi string rải rác trong controller/service.
++
++## 7. Các mốc tiến hóa
++
++1. **`baseline`** — Đọc rồi decrement dễ oversell dưới concurrency.
++2. **`repository-boundary`** — Repository chỉ xuất hiện khi persistence boundary thực sự cần thay thế/test.
++3. **`specification`** — Rule đủ hàng/được phép reserve trở thành domain predicate.
++4. **`reservation`** — Reservation giảm thời gian giữ transaction và model pending stock.
++5. **`concurrency-control`** — Atomic update/version/constraint bảo vệ oversell.
++
++Branches:
++
++```text
++feat/inventory/baseline
++feat/inventory/repository-boundary
++feat/inventory/specification
++feat/inventory/reservation
++feat/inventory/concurrency-control
++```
++
++Mỗi branch được tạo từ branch ngay trước đó. Vì vậy:
++
++```bash
++git diff feat/inventory/baseline..feat/inventory/repository-boundary
++```
++
++sẽ thể hiện đúng pressure dẫn tới quyết định kiến trúc tiếp theo.
++
++## 8. Decision table
++
++| Tình huống | Cách giải quyết ưu tiên | Vì sao |
++|---|---|---|
++| CRUD đơn giản | Eloquent trực tiếp | Không bọc Repository vô nghĩa. |
++| Boundary domain rõ | Repository | Ẩn persistence concern. |
++| Rule eligibility | Specification | Tái sử dụng predicate. |
++| Checkout dài | Reservation | Không giữ DB transaction qua network call. |
++
++## 9. Pattern được dùng như thế nào
++
++### Pattern là phương tiện, không phải mục tiêu
++
++Một abstraction chỉ được giữ lại nếu nó làm một trong các việc sau:
++
++1. Bảo vệ invariant.
++2. Cô lập axis of change.
++3. Làm failure boundary rõ hơn.
++4. Làm side effect/retry/idempotency dễ reasoning hơn.
++5. Tạo seam đủ giá trị cho testing hoặc module boundary.
++
++Nếu abstraction chỉ đổi `Model::find()` thành `$repository->find()` nhưng không tạo boundary có ý nghĩa thì đó là ceremony.
++
++## 10. Failure model
++
++Trainer cần walkthrough ít nhất các tình huống:
++
++- Request chạy hai lần.
++- Process chết sau external side effect nhưng trước khi persist local state.
++- Hai worker xử lý cùng logical work.
++- External dependency timeout/429/5xx.
++- Database transaction rollback.
++- Message/event đến lặp hoặc lệch thứ tự nếu case có async processing.
++- State trong DB hợp lệ nhưng derived/cache/read model chưa cập nhật.
++
++Không tuyên bố “exactly once” nếu boundary external không cung cấp cơ chế idempotency tương ứng.
++
++## 11. Testing strategy
++
++Mỗi phase phải có test gần invariant nhất:
++
++```text
++Unit
++ ├── policy / state transition
++ ├── strategy selection
++ └── pure calculation
++
++Integration
++ ├── database constraint
++ ├── transaction / lock
++ ├── queue dispatch
++ └── adapter contract
++
++Failure tests
++ ├── retry
++ ├── duplicate
++ ├── timeout
++ └── partial state
++```
++
++Test không chỉ xác nhận happy path. Một curriculum architecture mà không có test cho failure path chỉ mới mô tả ý tưởng.
++
++## 12. Trade-off và khi KHÔNG dùng
++
++- Không tạo interface chỉ vì “best practice”.
++- Không đưa Queue vào nếu caller thực sự cần synchronous result.
++- Không dùng lock diện rộng khi atomic update/constraint giải quyết được tốt hơn.
++- Không retry permanent error.
++- Không cache dữ liệu chưa có invalidation/staleness contract.
++- Không tách microservice chỉ vì codebase lớn; xem ownership, scaling và deployment pressure trước.
++
++## 13. Cách thuyết trình
++
++Mỗi mốc nên trình bày theo 7 câu hỏi:
++
++1. Requirement mới là gì?
++2. Code hiện tại sai hoặc khó ở đâu?
++3. Invariant/failure nào xuất hiện?
++4. Vì sao solution đơn giản cũ không đủ?
++5. Pattern/mechanism mới chịu trách nhiệm gì?
++6. Nó mang lại lợi ích gì và thêm complexity gì?
++7. Test/evidence nào chứng minh quyết định đúng?
++
++## 14. Bài tập cho người học
++
++- Checkout branch trước khi refactor và tự đề xuất solution.
++- Viết failure test trước khi xem branch tiếp theo.
++- So sánh `git diff` rồi giải thích từng class mới có responsibility gì.
++- Đưa ra một solution đơn giản hơn và nói khi nào solution đó đủ tốt.
++- Thêm một requirement mới mà không phá invariant hiện có.
++
++## 15. Tiêu chí hoàn thành
++
++Người học không cần nhớ tên pattern. Người học phải có khả năng nhìn requirement/failure và nói được:
++
++> “Axis of change nằm ở đâu, state owner là ai, invariant nào phải được bảo vệ, failure boundary ở đâu, và abstraction nào là nhỏ nhất nhưng đủ để giải quyết nó.”
+diff --git a/docs/inventory/phases/01-baseline.md b/docs/inventory/phases/01-baseline.md
+new file mode 100644
+index 0000000..a756143
+--- /dev/null
++++ b/docs/inventory/phases/01-baseline.md
+@@ -0,0 +1,18 @@
++# Phase 1 — baseline
++
++## Requirement / Pressure
++
++Đọc rồi decrement dễ oversell dưới concurrency.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff main..feat/inventory/baseline
++```
+diff --git a/tests/Unit/Labs/Inventory/Phase1Test.php b/tests/Unit/Labs/Inventory/Phase1Test.php
+new file mode 100644
+index 0000000..914a1cb
+--- /dev/null
++++ b/tests/Unit/Labs/Inventory/Phase1Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Inventory;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase1Test extends TestCase
++{
++    public function test_baseline_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Đọc rồi decrement dễ oversell dưới concurrency.');
++    }
++}

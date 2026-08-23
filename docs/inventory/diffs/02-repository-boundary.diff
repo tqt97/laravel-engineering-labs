@@ -1,0 +1,90 @@
+diff --git a/app/Labs/Inventory/InventoryRepository.php b/app/Labs/Inventory/InventoryRepository.php
+new file mode 100644
+index 0000000..909b46c
+--- /dev/null
++++ b/app/Labs/Inventory/InventoryRepository.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Inventory;
++
++interface InventoryRepository { public function get(int $skuId): Stock; public function save(Stock $stock): void; }
+diff --git a/docs/changelog/inventory.md b/docs/changelog/inventory.md
+index f0fb74c..2a2c22d 100644
+--- a/docs/changelog/inventory.md
++++ b/docs/changelog/inventory.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/inventory/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `repository-boundary`
++
++- **Commit:** `refactor(inventory): introduce inventory persistence boundary`
++- **Requirement/Pressure:** Repository chỉ xuất hiện khi persistence boundary thực sự cần thay thế/test.
++- **Branch trước:** `feat/inventory/baseline`
++- **Branch hiện tại:** `feat/inventory/repository-boundary`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/inventory/CHANGELOG.md b/docs/inventory/CHANGELOG.md
+index f0fb74c..2a2c22d 100644
+--- a/docs/inventory/CHANGELOG.md
++++ b/docs/inventory/CHANGELOG.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/inventory/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `repository-boundary`
++
++- **Commit:** `refactor(inventory): introduce inventory persistence boundary`
++- **Requirement/Pressure:** Repository chỉ xuất hiện khi persistence boundary thực sự cần thay thế/test.
++- **Branch trước:** `feat/inventory/baseline`
++- **Branch hiện tại:** `feat/inventory/repository-boundary`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/inventory/phases/02-repository-boundary.md b/docs/inventory/phases/02-repository-boundary.md
+new file mode 100644
+index 0000000..4dc919c
+--- /dev/null
++++ b/docs/inventory/phases/02-repository-boundary.md
+@@ -0,0 +1,18 @@
++# Phase 2 — repository-boundary
++
++## Requirement / Pressure
++
++Repository chỉ xuất hiện khi persistence boundary thực sự cần thay thế/test.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/inventory/baseline..feat/inventory/repository-boundary
++```
+diff --git a/tests/Unit/Labs/Inventory/Phase2Test.php b/tests/Unit/Labs/Inventory/Phase2Test.php
+new file mode 100644
+index 0000000..741687e
+--- /dev/null
++++ b/tests/Unit/Labs/Inventory/Phase2Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Inventory;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase2Test extends TestCase
++{
++    public function test_repository_boundary_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Repository chỉ xuất hiện khi persistence boundary thực sự cần thay thế/test.');
++    }
++}
