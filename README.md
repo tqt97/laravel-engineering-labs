@@ -1,6 +1,6 @@
-# Tenant sharding — invariant-safe
+# Tenant sharding — final
 
-> **Level 4** · branch `feat/tenant-sharding/invariant-safe`
+> **Level 4** · branch `feat/tenant-sharding/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ routing, migration, operational cost
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/tenant-sharding/baseline`
-- Next: `feat/tenant-sharding/final`
+- Previous: `feat/tenant-sharding/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
