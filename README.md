@@ -1,6 +1,6 @@
-# CQRS read model — invariant-safe
+# CQRS read model — final
 
-> **Level 4** · branch `feat/cqrs-read-model/invariant-safe`
+> **Level 4** · branch `feat/cqrs-read-model/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ projection, eventual consistency
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/cqrs-read-model/baseline`
-- Next: `feat/cqrs-read-model/final`
+- Previous: `feat/cqrs-read-model/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
