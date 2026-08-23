@@ -1,6 +1,6 @@
-# Scheduled publish — baseline
+# Scheduled publish — invariant-safe
 
-> **Level 2** · branch `feat/scheduled-publish/baseline`
+> **Level 2** · branch `feat/scheduled-publish/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ scheduler idempotency
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/scheduled-publish/invariant-safe`
+- Previous: `feat/scheduled-publish/baseline`
+- Next: `feat/scheduled-publish/final`
 
 ## Chạy
 
