@@ -1248,3 +1248,24 @@ Production Evidence
 
 - Thiết kế persistence: [`docs/notification/database.md`](docs/notification/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/notification`.
+
+- Controller: `app/Http/Controllers/Labs/NotificationDemoController.php`
+- View: `resources/views/notification/index.blade.php`
+- CSS: `resources/css/features/notification.css`
+- JavaScript: `resources/js/features/notification.js`
+- Config: `config/notification.php`
+- ENV prefix: `LAB_NOTIFICATION_*`
+- Database: `docs/notification/database.md`
+- Hướng dẫn triển khai: `docs/notification/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
