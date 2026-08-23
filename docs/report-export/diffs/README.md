@@ -1,6 +1,6 @@
-# Patch artifacts — Xuất báo cáo CSV / Excel / PDF
+# Patch artifacts — report-export
 
-Các file `.diff` được generate trực tiếp bằng `git diff` giữa hai branch liên tiếp.
+Patch chỉ chứa thay đổi **code + test** (`app/`, `tests/`) giữa hai branch liên tiếp để tránh self-reference từ chính file tài liệu.
 
 - `01-csv-baseline-to-format-strategy.diff`: `feat/report-export/csv-baseline` → `feat/report-export/format-strategy`
 - `02-format-strategy-to-exporter-factory.diff`: `feat/report-export/format-strategy` → `feat/report-export/exporter-factory`

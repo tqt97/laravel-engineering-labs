@@ -3,9 +3,9 @@ index 9c7af7d..88522f2 100644
 --- a/app/Labs/ReportExport/ReportExportDesign.php
 +++ b/app/Labs/ReportExport/ReportExportDesign.php
 @@ -2,37 +2,34 @@
-
+ 
  namespace App\Labs\ReportExport;
-
+ 
 -interface ReportExportRule
 +interface ReportExportStep
  {
@@ -14,7 +14,7 @@ index 9c7af7d..88522f2 100644
 +    public function name(): string;
 +    public function process(array $context): array;
  }
-
+ 
 -final class DefaultReportExportRule implements ReportExportRule
 +final class NormalizeReportExportStep implements ReportExportStep
  {
@@ -33,13 +33,13 @@ index 9c7af7d..88522f2 100644
          return $context;
      }
  }
-
+ 
  final class ReportExportDesign
  {
 -    public function __construct(private ReportExportRule $rule = new DefaultReportExportRule()) {}
 +    /** @param list<ReportExportStep> $steps */
 +    public function __construct(private array $steps = [new NormalizeReportExportStep()]) {}
-
+ 
      public function execute(array $input): array
      {
 -        if (!$this->rule->supports($input)) {
@@ -51,82 +51,8 @@ index 9c7af7d..88522f2 100644
 +        $input['phase'] = 'exporter-factory';
 +        return $input;
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/report-export/CHANGELOG.md b/docs/report-export/CHANGELOG.md
-index dee2f6e..bcbfdad 100644
---- a/docs/report-export/CHANGELOG.md
-+++ b/docs/report-export/CHANGELOG.md
-@@ -27,3 +27,17 @@ Tách thuật toán render theo format.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 3 — `report-export/exporter-factory`
-+
-+### Requirement
-+
-+Resolve exporter theo format tại runtime.
-+
-+### Decision
-+
-+Áp dụng **Exporter Factory** để xử lý pressure của phase này mà vẫn giữ invariant: Cùng một ReportData phải giữ nguyên ý nghĩa dữ liệu dù được render sang CSV, Excel hay PDF.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/report-export/phases/03-exporter-factory.md b/docs/report-export/phases/03-exporter-factory.md
-new file mode 100644
-index 0000000..f80afba
---- /dev/null
-+++ b/docs/report-export/phases/03-exporter-factory.md
-@@ -0,0 +1,46 @@
-+# Phase 3 — Exporter Factory
-+
-+## Requirement
-+
-+Resolve exporter theo format tại runtime.
-+
-+## Context
-+
-+Bài toán: **Xuất báo cáo CSV / Excel / PDF**.
-+
-+Invariant xuyên suốt:
-+
-+> Cùng một ReportData phải giữ nguyên ý nghĩa dữ liệu dù được render sang CSV, Excel hay PDF.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Exporter Factory**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Exporter Factory]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
 diff --git a/tests/Unit/Labs/ReportExport/ReportExportDesignTest.php b/tests/Unit/Labs/ReportExport/ReportExportDesignTest.php
 index e439038..1b7ee5b 100644
 --- a/tests/Unit/Labs/ReportExport/ReportExportDesignTest.php
