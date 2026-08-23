@@ -27,3 +27,17 @@ Tách thuật toán render theo format.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 3 — `report-export/exporter-factory`
+
+### Requirement
+
+Resolve exporter theo format tại runtime.
+
+### Decision
+
+Áp dụng **Exporter Factory** để xử lý pressure của phase này mà vẫn giữ invariant: Cùng một ReportData phải giữ nguyên ý nghĩa dữ liệu dù được render sang CSV, Excel hay PDF.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
