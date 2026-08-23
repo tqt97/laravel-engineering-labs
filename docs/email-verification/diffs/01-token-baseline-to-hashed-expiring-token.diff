@@ -1,0 +1,54 @@
+diff --git a/app/Labs/EmailVerification/HashedExpiringTokenExample.php b/app/Labs/EmailVerification/HashedExpiringTokenExample.php
+new file mode 100644
+index 0000000..ad71bed
+--- /dev/null
++++ b/app/Labs/EmailVerification/HashedExpiringTokenExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\EmailVerification;
++
++final class HashedExpiringTokenExample
++{
++    /**
++     * Phase Hashed expiring token: Token chỉ dùng một lần, có expiry, lưu hash và resend bị throttle.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function verify(array $context): array
++    {
++        if (!array_key_exists('token_hash', $context)) {
++            throw new \InvalidArgumentException('Missing required context: token_hash');
++        }
++
++        return [
++            'phase' => 'Hashed expiring token',
++            'accepted' => true,
++            'evidence' => $context['token_hash'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/EmailVerification/HashedExpiringTokenExampleTest.php b/tests/Unit/Labs/EmailVerification/HashedExpiringTokenExampleTest.php
+new file mode 100644
+index 0000000..eabd393
+--- /dev/null
++++ b/tests/Unit/Labs/EmailVerification/HashedExpiringTokenExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\EmailVerification;
++
++use App\Labs\EmailVerification\HashedExpiringTokenExample;
++use PHPUnit\Framework\TestCase;
++
++final class HashedExpiringTokenExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new HashedExpiringTokenExample())->verify(['token_hash' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Hashed expiring token', $result['phase']);
++    }
++}

@@ -1,6 +1,6 @@
 # Review checklist — Email Verification
 
-- [ ] README đúng phase `resend-throttle`, không leak solution phase sau.
+- [ ] README đúng phase `single-consume`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

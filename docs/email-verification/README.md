@@ -87,3 +87,14 @@ git diff feat/email-verification/token-baseline..feat/email-verification/hashed-
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/email-verification`
+- Blade: `resources/views/email-verification/index.blade.php`
+- CSS: `resources/css/features/email-verification.css`
+- JavaScript: `resources/js/features/email-verification.js`
+- Config: `config/email-verification.php`
+- ENV prefix: `LAB_EMAIL_VERIFICATION_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
