@@ -1,16 +1,16 @@
 # Data Validation nhiều bước
 
-> **Curriculum:** `validation-pipeline` · **Phase hiện tại:** `validation-chain` · **Branch:** `feat/validation-pipeline/validation-chain`
+> **Curriculum:** `validation-pipeline` · **Phase hiện tại:** `error-aggregation` · **Branch:** `feat/validation-pipeline/error-aggregation`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/validation-pipeline/specifications`.
-- Phase tiếp theo: `feat/validation-pipeline/error-aggregation`.
+- Phase trước: `feat/validation-pipeline/validation-chain`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/validation-pipeline/specifications..feat/validation-pipeline/validation-chain -- app tests database
+git diff feat/validation-pipeline/validation-chain..feat/validation-pipeline/error-aggregation -- app tests database
 ```
 
 ---
