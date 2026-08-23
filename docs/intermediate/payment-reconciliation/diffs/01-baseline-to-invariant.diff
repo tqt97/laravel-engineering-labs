@@ -1,0 +1,59 @@
+diff --git a/app/Labs/Intermediate/PaymentReconciliationLab.php b/app/Labs/Intermediate/PaymentReconciliationLab.php
+index f0f6b16..caad1d0 100644
+--- a/app/Labs/Intermediate/PaymentReconciliationLab.php
++++ b/app/Labs/Intermediate/PaymentReconciliationLab.php
+@@ -25,9 +25,6 @@ final class PaymentReconciliationLab extends AbstractIntermediateLab
+ 
+     public function run(array $input): array
+     {
+-
+-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
+-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
+-
++        $local=$this->int($input,'local_amount',150000,0,1000000000);$provider=$this->int($input,'provider_amount',150000,0,1000000000);$same=$this->str($input,'same_reference','yes')==='yes';$match=$same&&$local===$provider;$ev=[LabEvidence::row('match',$match?'success':'warning',$match?'Reference + amount match; có thể auto-reconcile.':'Không đủ confidence; đưa exception queue để review.',['local'=>$local,'provider'=>$provider,'same_reference'=>$same])];return LabEvidence::result($match?'matched':'exception',['difference'=>$provider-$local,'auto_match'=>$match?'yes':'no'],$ev);
+     }
+ }
+diff --git a/database/migrations/2026_08_23_180027_create_lab_payment_reconciliation_table.php b/database/migrations/2026_08_23_180027_create_lab_payment_reconciliation_table.php
+new file mode 100644
+index 0000000..905eee5
+--- /dev/null
++++ b/database/migrations/2026_08_23_180027_create_lab_payment_reconciliation_table.php
+@@ -0,0 +1,25 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('lab_payment_reconciliation', function (Blueprint $table): void {
++            $table->id();
++            $table->string('business_key')->unique();
++            $table->string('status')->index();
++            $table->unsignedBigInteger('version')->default(0);
++            $table->json('payload')->nullable();
++            $table->timestamp('expires_at')->nullable()->index();
++            $table->timestamps();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('lab_payment_reconciliation');
++    }
++};
+diff --git a/tests/Feature/Intermediate/PaymentReconciliationLabTest.php b/tests/Feature/Intermediate/PaymentReconciliationLabTest.php
+index 78983a0..9f578f7 100644
+--- a/tests/Feature/Intermediate/PaymentReconciliationLabTest.php
++++ b/tests/Feature/Intermediate/PaymentReconciliationLabTest.php
+@@ -10,7 +10,7 @@ final class PaymentReconciliationLabTest extends TestCase
+     public function test_lab_returns_structured_evidence(): void
+     {
+         $result = $this->app->make(PaymentReconciliationLab::class)->run([]);
+-        $this->assertSame('baseline', $result['outcome']);
++        $this->assertNotSame('baseline', $result['outcome']);
+         $this->assertArrayHasKey('metrics', $result);
+         $this->assertArrayHasKey('evidence', $result);
+     }

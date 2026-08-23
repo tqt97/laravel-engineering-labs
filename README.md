@@ -1,6 +1,6 @@
 # Payment reconciliation
 
-> Curriculum trung cấp · `feat/payment-reconciliation/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/payment-reconciliation/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/payment-reconciliation`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/payment-reconciliation/invariant-safe`
-- Branch trước: `feat/payment-reconciliation/baseline`
-- Branch sau: `feat/payment-reconciliation/final`
+- Branch hiện tại: `feat/payment-reconciliation/final`
+- Branch trước: `feat/payment-reconciliation/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/payment-reconciliation/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/payment-reconciliation`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/payment-reconciliation/invariant-safe
+git checkout feat/payment-reconciliation/final
 composer install
 npm install
 cp .env.example .env
