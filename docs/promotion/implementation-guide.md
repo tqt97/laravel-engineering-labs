@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/promotion/coupon-baseline`
-- Phase: `coupon-baseline`
+- Branch: `feat/promotion/discount-strategy`
+- Phase: `discount-strategy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
