@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/soft-delete-lifecycle/delete-baseline`
-- Phase: `delete-baseline`
+- Branch: `feat/soft-delete-lifecycle/soft-delete-state`
+- Phase: `soft-delete-state`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
