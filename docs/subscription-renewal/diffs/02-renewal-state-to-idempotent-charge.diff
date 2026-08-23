@@ -1,0 +1,54 @@
+diff --git a/app/Labs/SubscriptionRenewal/IdempotentChargeExample.php b/app/Labs/SubscriptionRenewal/IdempotentChargeExample.php
+new file mode 100644
+index 0000000..25ff5b0
+--- /dev/null
++++ b/app/Labs/SubscriptionRenewal/IdempotentChargeExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\SubscriptionRenewal;
++
++final class IdempotentChargeExample
++{
++    /**
++     * Phase Idempotent charge: Một billing period chỉ được charge thành công tối đa một lần; state transition phải monotonic theo renewal attempt.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function renew(array $context): array
++    {
++        if (!array_key_exists('period_key', $context)) {
++            throw new \InvalidArgumentException('Missing required context: period_key');
++        }
++
++        return [
++            'phase' => 'Idempotent charge',
++            'accepted' => true,
++            'evidence' => $context['period_key'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/SubscriptionRenewal/IdempotentChargeExampleTest.php b/tests/Unit/Labs/SubscriptionRenewal/IdempotentChargeExampleTest.php
+new file mode 100644
+index 0000000..30d99e2
+--- /dev/null
++++ b/tests/Unit/Labs/SubscriptionRenewal/IdempotentChargeExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\SubscriptionRenewal;
++
++use App\Labs\SubscriptionRenewal\IdempotentChargeExample;
++use PHPUnit\Framework\TestCase;
++
++final class IdempotentChargeExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new IdempotentChargeExample())->renew(['period_key' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Idempotent charge', $result['phase']);
++    }
++}

@@ -1,0 +1,113 @@
+diff --git a/app/Labs/SubscriptionRenewal/DunningPolicyExample.php b/app/Labs/SubscriptionRenewal/DunningPolicyExample.php
+new file mode 100644
+index 0000000..9636fc3
+--- /dev/null
++++ b/app/Labs/SubscriptionRenewal/DunningPolicyExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\SubscriptionRenewal;
++
++final class DunningPolicyExample
++{
++    /**
++     * Phase Dunning policy: Một billing period chỉ được charge thành công tối đa một lần; state transition phải monotonic theo renewal attempt.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function renew(array $context): array
++    {
++        if (!array_key_exists('period_key', $context)) {
++            throw new \InvalidArgumentException('Missing required context: period_key');
++        }
++
++        return [
++            'phase' => 'Dunning policy',
++            'accepted' => true,
++            'evidence' => $context['period_key'],
++        ];
++    }
++}
+diff --git a/app/Labs/SubscriptionRenewal/RenewalAttemptPolicy.php b/app/Labs/SubscriptionRenewal/RenewalAttemptPolicy.php
+new file mode 100644
+index 0000000..c770f06
+--- /dev/null
++++ b/app/Labs/SubscriptionRenewal/RenewalAttemptPolicy.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Labs\SubscriptionRenewal;
++final class RenewalAttemptPolicy { public function idempotencyKey(int $subscriptionId,string $period): string { return 'renewal:'.$subscriptionId.':'.$period; } public function nextRetry(int $attempt,\DateTimeImmutable $now): ?\DateTimeImmutable { $days=[1=>1,2=>3,3=>7]; return isset($days[$attempt]) ? $now->modify('+'.$days[$attempt].' days') : null; } }
+diff --git a/database/migrations/2026_08_23_100000_create_subscription_renewal_training_tables.php b/database/migrations/2026_08_23_100000_create_subscription_renewal_training_tables.php
+new file mode 100644
+index 0000000..07bb399
+--- /dev/null
++++ b/database/migrations/2026_08_23_100000_create_subscription_renewal_training_tables.php
+@@ -0,0 +1,35 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('subscriptions', function (Blueprint $table): void {
++            $table->id();
++            $table->unsignedBigInteger('user_id')->index();
++            $table->string('status',24)->index();
++            $table->string('plan_code',64);
++            $table->timestampTz('current_period_end')->index();
++            $table->timestampsTz();
++        });
++        Schema::create('renewal_attempts', function (Blueprint $table): void {
++            $table->id();
++            $table->foreignId('subscription_id')->constrained()->cascadeOnDelete();
++            $table->string('period_key',32);
++            $table->string('status',24)->index();
++            $table->string('idempotency_key')->unique();
++            $table->unsignedInteger('attempt_no');
++            $table->timestampsTz();
++            $table->unique(['subscription_id','period_key','attempt_no'],'renewal_attempt_unique');
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('renewal_attempts');
++        Schema::dropIfExists('subscriptions');
++    }
++};
+diff --git a/tests/Unit/Labs/SubscriptionRenewal/DunningPolicyExampleTest.php b/tests/Unit/Labs/SubscriptionRenewal/DunningPolicyExampleTest.php
+new file mode 100644
+index 0000000..e2482b4
+--- /dev/null
++++ b/tests/Unit/Labs/SubscriptionRenewal/DunningPolicyExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\SubscriptionRenewal;
++
++use App\Labs\SubscriptionRenewal\DunningPolicyExample;
++use PHPUnit\Framework\TestCase;
++
++final class DunningPolicyExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new DunningPolicyExample())->renew(['period_key' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Dunning policy', $result['phase']);
++    }
++}
+diff --git a/tests/Unit/Labs/SubscriptionRenewal/RenewalAttemptPolicyTest.php b/tests/Unit/Labs/SubscriptionRenewal/RenewalAttemptPolicyTest.php
+new file mode 100644
+index 0000000..f81fef9
+--- /dev/null
++++ b/tests/Unit/Labs/SubscriptionRenewal/RenewalAttemptPolicyTest.php
+@@ -0,0 +1,3 @@
++<?php
++namespace Tests\Unit\Labs\SubscriptionRenewal; use App\Labs\SubscriptionRenewal\RenewalAttemptPolicy; use PHPUnit\Framework\TestCase;
++final class RenewalAttemptPolicyTest extends TestCase { public function test_period_key_is_idempotent(): void { self::assertSame('renewal:7:2026-08',(new RenewalAttemptPolicy())->idempotencyKey(7,'2026-08')); } }

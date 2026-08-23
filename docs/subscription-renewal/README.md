@@ -87,3 +87,14 @@ git diff feat/subscription-renewal/cron-baseline..feat/subscription-renewal/rene
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/subscription-renewal`
+- Blade: `resources/views/subscription-renewal/index.blade.php`
+- CSS: `resources/css/features/subscription-renewal.css`
+- JavaScript: `resources/js/features/subscription-renewal.js`
+- Config: `config/subscription-renewal.php`
+- ENV prefix: `LAB_SUBSCRIPTION_RENEWAL_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
