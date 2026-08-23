@@ -1,0 +1,22 @@
+# Notification Case Study Changelog
+
+Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi lại **requirement → pressure → quyết định thiết kế → test** để history có thể dùng trực tiếp khi training.
+
+## feat/notification/slack-baseline
+
+### Requirement
+- Khi deployment production thất bại, hệ thống gửi một message tới Slack.
+
+### Design
+- Dùng `NotificationService` gọi Slack webhook trực tiếp.
+- Chưa tạo Strategy/Factory vì hiện chỉ có một behavior; abstraction ở thời điểm này sẽ là premature abstraction.
+
+### Added
+- Laravel 13 project skeleton với constraint `laravel/framework:^13.0` và PHP `^8.3`.
+- Cấu hình Slack webhook trong `config/services.php`.
+- `NotificationService` baseline.
+- Feature test dùng `Http::fake()` để không gọi Slack thật.
+
+### Training checkpoint
+- Hỏi người học: "Nếu hệ thống chỉ có Slack, Strategy/Factory mang lại giá trị gì ngay lúc này?"
+- Kỳ vọng: chưa có pressure đủ lớn; code đơn giản là lựa chọn phù hợp.
