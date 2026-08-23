@@ -1,6 +1,6 @@
-# Deadlock reproduction — invariant-safe
+# Deadlock reproduction — final
 
-> **Level 3** · branch `feat/deadlock-reproduction/invariant-safe`
+> **Level 3** · branch `feat/deadlock-reproduction/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ lock ordering, deadlock retry
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/deadlock-reproduction/baseline`
-- Next: `feat/deadlock-reproduction/final`
+- Previous: `feat/deadlock-reproduction/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
