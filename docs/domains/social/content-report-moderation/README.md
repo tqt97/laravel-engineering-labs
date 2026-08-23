@@ -1,6 +1,6 @@
 # Content Report Moderation
 
-> **Domain:** Social · **Mức độ:** Level 2 · **Phase:** `invariant-safe` · **Lab key:** `content-report-moderation`
+> **Domain:** Social · **Mức độ:** Level 2 · **Phase:** `final` · **Lab key:** `content-report-moderation`
 
 ## Bài toán thực tế
 
