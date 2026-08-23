@@ -1,6 +1,6 @@
 # Recent activity / timeline ổn định
 
-> Curriculum trung cấp · `feat/activity-timeline/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/activity-timeline/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/activity-timeline`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/activity-timeline/invariant-safe`
-- Branch trước: `feat/activity-timeline/baseline`
-- Branch sau: `feat/activity-timeline/final`
+- Branch hiện tại: `feat/activity-timeline/final`
+- Branch trước: `feat/activity-timeline/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/activity-timeline/README.md` trên final branch.
 
