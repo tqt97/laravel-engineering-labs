@@ -1,16 +1,16 @@
 # User Onboarding nhiều bước
 
-> **Curriculum:** `user-onboarding` · **Phase hiện tại:** `step-chain` · **Branch:** `feat/user-onboarding/step-chain`
+> **Curriculum:** `user-onboarding` · **Phase hiện tại:** `resume-checkpoint` · **Branch:** `feat/user-onboarding/resume-checkpoint`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/user-onboarding/onboarding-state`.
-- Phase tiếp theo: `feat/user-onboarding/resume-checkpoint`.
+- Phase trước: `feat/user-onboarding/step-chain`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/user-onboarding/onboarding-state..feat/user-onboarding/step-chain -- app tests database
+git diff feat/user-onboarding/step-chain..feat/user-onboarding/resume-checkpoint -- app tests database
 ```
 
 ---
