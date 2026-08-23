@@ -48,3 +48,24 @@ Mở `http://localhost:8000/labs/intermediate/unread-counter`.
 - Nếu cần persistence, database constraint là lớp bảo vệ cuối.
 - Queue/retry phải giả định at-least-once.
 - Mọi failure quan trọng phải trả evidence có thể quan sát trên UI.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/unread-counter/baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/unread-counter`
+- Docs: `docs/intermediate/unread-counter/README.md`
+- Implementation: `docs/intermediate/unread-counter/implementation-guide.md`
+- Database: `docs/intermediate/unread-counter/database.md`
+- Deployment: `docs/intermediate/unread-counter/deployment-guide.md`
+- Review: `docs/intermediate/unread-counter/review-checklist.md`
