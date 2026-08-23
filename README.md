@@ -1,6 +1,6 @@
-# Anti-corruption layer — invariant-safe
+# Anti-corruption layer — final
 
-> **Level 4** · branch `feat/anti-corruption-layer/invariant-safe`
+> **Level 4** · branch `feat/anti-corruption-layer/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Adapter, Mapper, ACL
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/anti-corruption-layer/baseline`
-- Next: `feat/anti-corruption-layer/final`
+- Previous: `feat/anti-corruption-layer/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
