@@ -13,3 +13,17 @@ Chạy các bước tuần tự.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 2 — `user-onboarding/onboarding-state`
+
+### Requirement
+
+Mô hình hóa lifecycle.
+
+### Decision
+
+Áp dụng **Onboarding State** để xử lý pressure của phase này mà vẫn giữ invariant: Không được đánh dấu completed nếu còn required step; resume phải tiếp tục từ state đã persist.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.

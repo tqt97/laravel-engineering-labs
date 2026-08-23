@@ -11,7 +11,7 @@ final class UserOnboardingDesignTest extends TestCase
     {
         $design = new UserOnboardingDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('linear-baseline', $result['phase']);
+        $this->assertSame('onboarding-state', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }
