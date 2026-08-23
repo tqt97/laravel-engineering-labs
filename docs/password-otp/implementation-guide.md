@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/password-otp/delivery-strategy`
-- Phase: `delivery-strategy`
+- Branch: `feat/password-otp/otp-state`
+- Phase: `otp-state`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

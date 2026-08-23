@@ -1,6 +1,6 @@
 # Review checklist — Password OTP
 
-- [ ] README đúng phase `delivery-strategy`, không leak solution phase sau.
+- [ ] README đúng phase `otp-state`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.
