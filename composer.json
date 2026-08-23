@@ -3,21 +3,26 @@
     "name": "training/laravel-engineering-lab",
     "type": "project",
     "description": "Laravel 13 engineering pattern and architecture training lab.",
-    "keywords": ["laravel", "training", "design-patterns", "architecture"],
+    "keywords": [
+        "laravel",
+        "training",
+        "design-patterns",
+        "architecture"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.3",
-        "laravel/framework": "^13.0",
-        "laravel/tinker": "^2.10.1"
+        "laravel/framework": "^13.8",
+        "laravel/tinker": "^3.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.24",
-        "laravel/pail": "^1.2.2",
-        "laravel/pint": "^1.24",
+        "laravel/pail": "^1.2.5",
+        "laravel/pint": "^1.27",
         "laravel/sail": "^1.41",
         "mockery/mockery": "^1.6.12",
         "nunomaduro/collision": "^8.6",
-        "phpunit/phpunit": "^12.0"
+        "phpunit/phpunit": "^12.5.12"
     },
     "autoload": {
         "psr-4": {
