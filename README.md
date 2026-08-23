@@ -1,6 +1,6 @@
 # Coupon usage limit dưới concurrency
 
-> Curriculum trung cấp · `feat/coupon-concurrency/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/coupon-concurrency/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/coupon-concurrency`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/coupon-concurrency/invariant-safe`
-- Branch trước: `feat/coupon-concurrency/baseline`
-- Branch sau: `feat/coupon-concurrency/final`
+- Branch hiện tại: `feat/coupon-concurrency/final`
+- Branch trước: `feat/coupon-concurrency/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/coupon-concurrency/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/coupon-concurrency`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/coupon-concurrency/invariant-safe
+git checkout feat/coupon-concurrency/final
 composer install
 npm install
 cp .env.example .env
