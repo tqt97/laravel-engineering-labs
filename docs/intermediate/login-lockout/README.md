@@ -1,7 +1,7 @@
 # Login Lockout
 
-Branch: `feat/login-lockout/baseline`  
-Phase: `baseline`
+Branch: `feat/login-lockout/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
