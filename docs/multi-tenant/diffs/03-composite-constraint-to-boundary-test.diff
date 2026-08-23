@@ -1,0 +1,90 @@
+diff --git a/app/Labs/MultiTenant/BoundaryTestExample.php b/app/Labs/MultiTenant/BoundaryTestExample.php
+new file mode 100644
+index 0000000..4ab452e
+--- /dev/null
++++ b/app/Labs/MultiTenant/BoundaryTestExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\MultiTenant;
++
++final class BoundaryTestExample
++{
++    /**
++     * Phase Boundary test: Mọi business row thuộc đúng một tenant và business unique key phải scoped theo tenant.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function scope(array $context): array
++    {
++        if (!array_key_exists('tenant_id', $context)) {
++            throw new \InvalidArgumentException('Missing required context: tenant_id');
++        }
++
++        return [
++            'phase' => 'Boundary test',
++            'accepted' => true,
++            'evidence' => $context['tenant_id'],
++        ];
++    }
++}
+diff --git a/database/migrations/2026_08_23_100000_create_multi_tenant_training_tables.php b/database/migrations/2026_08_23_100000_create_multi_tenant_training_tables.php
+new file mode 100644
+index 0000000..8bd8e24
+--- /dev/null
++++ b/database/migrations/2026_08_23_100000_create_multi_tenant_training_tables.php
+@@ -0,0 +1,30 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('tenants', function (Blueprint $table): void {
++            $table->id();
++            $table->string('key')->unique();
++            $table->timestampsTz();
++        });
++        Schema::create('tenant_projects', function (Blueprint $table): void {
++            $table->id();
++            $table->foreignId('tenant_id')->constrained()->cascadeOnDelete();
++            $table->string('code');
++            $table->string('name');
++            $table->timestampsTz();
++            $table->unique(['tenant_id','code']);
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('tenant_projects');
++        Schema::dropIfExists('tenants');
++    }
++};
+diff --git a/tests/Unit/Labs/MultiTenant/BoundaryTestExampleTest.php b/tests/Unit/Labs/MultiTenant/BoundaryTestExampleTest.php
+new file mode 100644
+index 0000000..910e115
+--- /dev/null
++++ b/tests/Unit/Labs/MultiTenant/BoundaryTestExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\MultiTenant;
++
++use App\Labs\MultiTenant\BoundaryTestExample;
++use PHPUnit\Framework\TestCase;
++
++final class BoundaryTestExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new BoundaryTestExample())->scope(['tenant_id' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Boundary test', $result['phase']);
++    }
++}
