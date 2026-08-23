@@ -1,0 +1,15 @@
+/.env
+/.phpunit.cache
+/.phpunit.result.cache
+/vendor
+/node_modules
+/public/build
+/storage/*.key
+/storage/pail
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+.DS_Store
+.idea
+.vscode
