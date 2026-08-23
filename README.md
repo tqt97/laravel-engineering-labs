@@ -1,6 +1,6 @@
-# Feature flag lifecycle — baseline
+# Feature flag lifecycle — invariant-safe
 
-> **Level 4** · branch `feat/feature-flag-lifecycle/baseline`
+> **Level 4** · branch `feat/feature-flag-lifecycle/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ ownership, expiry, cleanup
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/feature-flag-lifecycle/invariant-safe`
+- Previous: `feat/feature-flag-lifecycle/baseline`
+- Next: `feat/feature-flag-lifecycle/final`
 
 ## Chạy
 
