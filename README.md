@@ -1,6 +1,6 @@
-# Lease + fencing token — invariant-safe
+# Lease + fencing token — final
 
-> **Level 3** · branch `feat/lease-plus-fencing-token/invariant-safe`
+> **Level 3** · branch `feat/lease-plus-fencing-token/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ fencing token
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/lease-plus-fencing-token/baseline`
-- Next: `feat/lease-plus-fencing-token/final`
+- Previous: `feat/lease-plus-fencing-token/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
