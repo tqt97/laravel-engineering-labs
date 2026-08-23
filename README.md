@@ -1,509 +1,1245 @@
-# Laravel Engineering Lab
+# README — Multi-channel Notification
 
-Laravel Engineering Lab là repository dùng để training, demo và nghiên cứu các bài toán kỹ thuật thực tế trong PHP/Laravel.
+> **Curriculum:** `notification` · **Phase hiện tại:** `slack-baseline` · **Branch:** `feat/notification/slack-baseline`
 
-Repo không được tổ chức theo kiểu mỗi pattern là một folder độc lập rồi đặt code mẫu tĩnh bên trong. Thay vào đó, mỗi **bài toán kỹ thuật** được phát triển trên một chuỗi branch và commit thể hiện quá trình kiến trúc tiến hóa từ implementation đơn giản đến solution production-like.
+README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
-Mục tiêu là để người học có thể checkout từng mốc, đọc code trước/sau, xem diff và hiểu **vì sao kiến trúc phải thay đổi**.
+## Điều hướng Git của phase hiện tại
 
----
-
-## Triết lý của repository
-
-```text
-Không bắt đầu bằng Pattern.
-
-Business Problem
-      ↓
-Naive Solution
-      ↓
-Change / Failure Pressure
-      ↓
-Code Smell / Coupling
-      ↓
-Design Decision
-      ↓
-Pattern / Mechanism
-      ↓
-Trade-off
-      ↓
-Production Architecture
-```
-
-Một pattern chỉ được đưa vào khi nó giải quyết một vấn đề thực tế.
-
----
-
-## Công nghệ
-
-- Laravel 13.x.
-- PHP 8.3+.
-- PostgreSQL cho các bài cần database/concurrency.
-- Redis cho Queue/Cache/Lock khi phù hợp.
-- Laravel Queue/Horizon khi bài toán cần async processing.
-- Pest/PHPUnit cho test.
-- Docker/Sail cho môi trường reproducible nếu project con cần.
-
-Laravel 13 được phát hành ngày 17/03/2026; repo sử dụng constraint `^13.0` và tại mỗi thời điểm triển khai sẽ kiểm tra lại source/docs nhánh Laravel 13.x mới nhất.
-
----
-
-# Branch Strategy
-
-Repository này ưu tiên branch như một phần của tài liệu học tập.
-
-Không coi branch chỉ là workflow Git tạm thời.
-
-## 1. Main branch
-
-```text
-main
-```
-
-`main` chỉ chứa:
-
-- README tổng.
-- Quy ước repo.
-- Documentation index.
-- Shared tooling tối thiểu nếu thật sự cần.
-
-`main` không chứa implementation cuối của mọi bài toán để tránh các demo chồng chéo nhau.
-
----
-
-## 2. Mỗi bài toán có một namespace branch riêng
-
-Ví dụ:
-
-```text
-feat/notification/*
-feat/idempotency/*
-feat/concurrency/*
-feat/booking/*
-feat/queue/*
-feat/cache/*
-feat/locking/*
-feat/outbox/*
-```
-
-Mỗi nhóm branch đại diện cho **một case study hoàn chỉnh**.
-
----
-
-# Notification Case Study
-
-Case đầu tiên:
-
-> Multi-channel Notification System — Factory, Strategy và Architecture Evolution.
-
-Tài liệu đầy đủ:
-
-```text
-docs/notification-pattern-training.md
-```
-
----
-
-## Notification branch evolution
-
-Không nên chỉ có:
-
-```text
-feat/notification
-```
-
-mà nên có các branch nhỏ theo từng pressure của bài toán.
-
-Đề xuất:
-
-```text
-feat/notification/slack-baseline
-
-feat/notification/chatwork-naive
-
-feat/notification/strategy
-
-feat/notification/factory
-
-feat/notification/container
-
-feat/notification/registry
-
-feat/notification/multi-channel
-
-feat/notification/routing
-
-feat/notification/delivery-policy
-
-feat/notification/queue
-
-feat/notification/partial-failure
-
-feat/notification/per-channel-job
-
-feat/notification/idempotency
-
-feat/notification/observability
-
-feat/notification/final
-```
-
----
-
-## Branch dependency
-
-```text
-main
-  │
-  └── feat/notification/slack-baseline
-          │
-          └── feat/notification/chatwork-naive
-                  │
-                  └── feat/notification/strategy
-                          │
-                          └── feat/notification/factory
-                                  │
-                                  └── feat/notification/container
-                                          │
-                                          └── ...
-                                                  │
-                                                  └── feat/notification/final
-```
-
-Mỗi branch phải được tạo từ branch ngay trước nó để Git history thể hiện đúng evolution.
-
----
-
-# Vì sao không dùng branch kiểu `feat/notification/slack` và `feat/notification/chatwork` như hai feature song song?
-
-Có thể dùng cách đó nếu Slack và Chatwork là hai feature độc lập.
-
-Nhưng với repository training này, mục tiêu là thể hiện **evolution story**.
-
-Do đó branch nên mô tả trạng thái kiến trúc:
-
-```text
-slack-baseline
-chatwork-naive
-strategy
-factory
-queue
-idempotency
-```
-
-thay vì chỉ mô tả provider.
-
-Người học sẽ hiểu được:
-
-```text
-Requirement changed
-      ↓
-Architecture changed
-```
-
----
-
-# Commit Strategy
-
-Mỗi branch phải có nhiều commit nhỏ, có chủ đích và đọc được như lịch sử thiết kế.
-
-Không commit một lần toàn bộ solution.
-
-## Commit message convention
-
-Sử dụng Conventional Commits theo hướng semantic và chuyên nghiệp:
-
-```text
-feat(notification): add baseline Slack delivery
-
-feat(notification): add naive Chatwork branching
-
-refactor(notification): extract channel strategy contract
-
-feat(notification): add Slack channel strategy
-
-feat(notification): add Chatwork channel strategy
-
-refactor(notification): centralize channel resolution in factory
-
-refactor(notification): delegate object construction to Laravel container
-
-feat(notification): support multi-channel broadcast delivery
-
-feat(notification): add user preference routing policy
-
-feat(notification): introduce delivery policy strategies
-
-feat(notification): dispatch notification delivery asynchronously
-
-refactor(notification): isolate retries per delivery channel
-
-feat(notification): persist delivery and attempt states
-
-feat(notification): add idempotent delivery handling
-
-feat(notification): add notification delivery observability
-
-test(notification): cover partial delivery failure
-
-docs(notification): document architecture evolution
-```
-
----
-
-## Commit rules
-
-Mỗi commit phải:
-
-1. Chỉ giải quyết một ý chính.
-2. Build/test được nếu có thể.
-3. Không trộn refactor lớn với feature khác.
-4. Có message mô tả intent thay vì mô tả file thay đổi.
-5. Cho phép trainer dùng `git show` để giải thích một design decision.
-
----
-
-# Cách học bằng Git
-
-Ví dụ xem code trước Strategy:
+- Đây là phase baseline của curriculum.
+- Phase tiếp theo: `feat/notification/chatwork-naive`.
 
 ```bash
-git checkout feat/notification/chatwork-naive
+git diff feat/notification/slack-baseline..feat/notification/chatwork-naive -- app tests database
 ```
 
-Xem code sau Strategy:
+---
+> README độc lập của curriculum. Checkout branch cuối: `feat/notification/final`.
+
+## Cách học bằng Git
 
 ```bash
-git checkout feat/notification/strategy
+git checkout feat/notification/final
 ```
 
-So sánh:
-
-```bash
-git diff \
-    feat/notification/chatwork-naive \
-    feat/notification/strategy
-```
-
-Xem riêng commit quyết định kiến trúc:
-
-```bash
-git log --oneline --decorate --graph
-```
-
-```bash
-git show <commit-hash>
-```
-
-Đây là một phần chính thức của learning workflow.
+Xem `diff-guide.md`, `phases/` và `diffs/` để theo evolution. README này được đặt ngay trong feature để người học không cần quay về root README.
 
 ---
 
-# Notification Roadmap
+## Tài liệu thiết kế đầy đủ
 
-| Level | Branch | Vấn đề | Giải pháp |
-|---|---|---|---|
-| 0 | `slack-baseline` | Chỉ Slack | Simple implementation |
-| 1 | `chatwork-naive` | Provider thứ hai | Expose code smell |
-| 2 | `strategy` | Behavior variation | Strategy |
-| 3 | `factory` | Runtime selection | Factory |
-| 4 | `container` | Dependency graph | Laravel Container |
-| 5 | `registry` | Plugin-like extensibility | Registry |
-| 6 | `multi-channel` | Nhiều destination | Composite/Broadcast |
-| 7 | `routing` | User preference | Routing Strategy |
-| 8 | `delivery-policy` | ALL/ANY/FALLBACK | Delivery Strategy |
-| 9 | `queue` | External latency | Queue |
-| 10 | `partial-failure` | Distributed state | Delivery model |
-| 11 | `per-channel-job` | Failure isolation | Job per channel |
-| 12 | `idempotency` | Duplicate retry | Idempotency |
-| 13 | `observability` | Production debugging | Logs/Metrics/Audit |
-| 14 | `final` | Reference state | Final architecture |
+# Notification Pattern Training — Factory, Strategy và Architecture Evolution trong Laravel 13
 
----
+## 1. Mục tiêu tài liệu
 
-# Quy tắc cho các case study tương lai
+Tài liệu này được thiết kế để có thể dùng độc lập làm tài liệu tự học, tài liệu thuyết trình hoặc tài liệu training nội bộ cho đội ngũ PHP/Laravel.
 
-Mỗi bài toán mới phải trả lời được:
+Mục tiêu không phải là học thuộc định nghĩa Design Pattern. Mục tiêu là hiểu:
 
-1. Business problem là gì?
-2. Baseline đơn giản nhất là gì?
-3. Change axis nằm ở đâu?
-4. Coupling nào xuất hiện?
-5. Failure mode nào đáng quan tâm?
-6. State nào cần model?
-7. Pattern có thật sự cần không?
-8. Runtime mechanism nào của Laravel được sử dụng?
-9. Trade-off là gì?
-10. Production evidence dùng để debug là gì?
+- Một pattern xuất hiện từ vấn đề gì.
+- Dấu hiệu nào cho thấy thiết kế hiện tại bắt đầu không còn phù hợp.
+- Vì sao một cách giải quyết được chọn thay vì cách khác.
+- Pattern giải quyết loại coupling hoặc change axis nào.
+- Khi nào không nên dùng pattern.
+- Laravel Service Container, Queue, Retry, Idempotency và Observability liên quan tới pattern như thế nào.
+- Một kiến trúc đi từ code đơn giản tới production-like system ra sao.
+
+Case study xuyên suốt là **Multi-channel Notification System** với Slack, Chatwork và Email.
+
+> Nguyên tắc xuyên suốt: Không bắt đầu bằng pattern. Bắt đầu bằng business requirement và áp lực thay đổi.
 
 ---
 
-# Case study dự kiến
+## 2. Mục tiêu cuối khóa
 
-## Notification
+Sau khi hoàn thành toàn bộ series, người học phải trả lời được các câu hỏi sau:
 
-```text
-Factory
-Strategy
-Composite
-Routing
-Queue
-Retry
-Idempotency
-Observability
-```
-
-## Idempotency
-
-Các case có thể gồm:
-
-```text
-Payment callback
-Webhook processing
-Queue retry
-API command
-External provider timeout
-```
-
-## Concurrency
-
-```text
-Race condition
-Lost update
-Database lock
-Atomic update
-Redis lock
-Optimistic locking
-```
-
-## Booking
-
-```text
-Seat/room availability
-Double booking
-Transaction boundary
-Pessimistic locking
-Idempotent reservation
-Expiration
-Queue/event integration
-```
-
-## Outbox
-
-```text
-Database commit + event publication
-Dual-write problem
-Outbox table
-Publisher worker
-Retry
-Idempotent consumer
-```
-
-Các case study không bắt buộc dùng cùng một pattern. Pattern phải xuất hiện từ problem pressure.
+1. Strategy Pattern giải quyết behavior variation như thế nào?
+2. Factory Pattern giải quyết selection/creation problem như thế nào?
+3. Factory khác Service Container ở điểm nào?
+4. Khi nào một `match` đơn giản tốt hơn Registry?
+5. Khi nào multi-channel chỉ cần `foreach`, khi nào Composite có ý nghĩa?
+6. Routing Policy khác Factory như thế nào?
+7. Vì sao ALL, ANY và FALLBACK là các delivery semantics khác nhau?
+8. Vì sao Queue nên tách theo failure boundary?
+9. Vì sao retry mà không có idempotency là nguy hiểm?
+10. Làm sao debug khi người dùng nói: "Tôi không nhận được notification"?
 
 ---
 
-# Documentation Rule
+# Phần I — Bắt đầu từ bài toán đơn giản
 
-Mỗi case study phải có tài liệu tiếng Việt hoàn chỉnh theo template:
+## 3. Phase 0 — Slack only: Make It Work
+
+### 3.1 Business requirement
+
+> Khi deployment production thất bại, hệ thống gửi thông báo lên Slack.
+
+### 3.2 Implementation đơn giản
+
+```php
+<?php
+
+namespace App\Notifications;
+
+use Illuminate\Support\Facades\Http;
+
+final class NotificationService
+{
+    public function send(string $message): void
+    {
+        Http::post(config('services.slack.webhook'), [
+            'text' => $message,
+        ]);
+    }
+}
+```
+
+### 3.3 Runtime flow
+
+```mermaid
+flowchart LR
+    A[Deployment Failed] --> B[NotificationService]
+    B --> C[Slack API]
+```
+
+### 3.4 Vì sao chưa dùng pattern?
+
+Vì hệ thống hiện chỉ có một behavior duy nhất.
+
+Nếu ngay lập tức tạo:
+
+- `NotificationStrategyInterface`
+- `SlackNotificationStrategy`
+- `NotificationFactoryInterface`
+- `NotificationFactory`
+- `NotificationManager`
+
+thì abstraction đang đi trước requirement.
+
+### 3.5 Bài học
+
+> Thiết kế tốt không đồng nghĩa với nhiều abstraction.
+
+Pattern chỉ có giá trị khi nó giải quyết một áp lực thay đổi thực tế.
+
+---
+
+# Phần II — Behavior bắt đầu thay đổi
+
+## 4. Phase 1 — Thêm Chatwork: Strategy Pattern
+
+### 4.1 Requirement mới
+
+> Team A dùng Slack, Team B dùng Chatwork.
+
+Implementation tự nhiên ban đầu:
+
+```php
+public function send(string $channel, string $message): void
+{
+    if ($channel === 'slack') {
+        // Slack API
+    }
+
+    if ($channel === 'chatwork') {
+        // Chatwork API
+    }
+}
+```
+
+### 4.2 Vấn đề xuất hiện
+
+`NotificationService` bắt đầu biết:
+
+- Slack authentication.
+- Slack payload.
+- Chatwork token.
+- Chatwork room ID.
+- Chatwork payload.
+- Provider-specific error.
+
+```mermaid
+flowchart TD
+    A[NotificationService] --> B[Slack Knowledge]
+    A --> C[Chatwork Knowledge]
+    A --> D[Conditional Branching]
+```
+
+Change axis đã xuất hiện:
+
+> **Cách gửi notification thay đổi theo provider.**
+
+### 4.3 Design decision
+
+Tách behavior thay đổi ra sau một contract ổn định.
+
+```php
+interface NotificationChannel
+{
+    public function send(NotificationMessage $message): SendResult;
+}
+```
+
+```php
+final class SlackChannel implements NotificationChannel
+{
+    public function send(NotificationMessage $message): SendResult
+    {
+        // Slack-specific behavior.
+    }
+}
+```
+
+```php
+final class ChatworkChannel implements NotificationChannel
+{
+    public function send(NotificationMessage $message): SendResult
+    {
+        // Chatwork-specific behavior.
+    }
+}
+```
+
+### 4.4 UML
+
+```mermaid
+classDiagram
+    class NotificationChannel {
+        <<interface>>
+        +send(NotificationMessage) SendResult
+    }
+
+    class SlackChannel
+    class ChatworkChannel
+
+    NotificationChannel <|.. SlackChannel
+    NotificationChannel <|.. ChatworkChannel
+```
+
+### 4.5 Vì sao đây là Strategy?
+
+Strategy Pattern phù hợp khi:
+
+- Có nhiều behavior cùng mục đích.
+- Các behavior có thể thay thế nhau.
+- Caller không nên biết chi tiết implementation.
+
+Stable abstraction:
+
+```text
+NotificationChannel
+```
+
+Interchangeable behaviors:
+
+```text
+SlackChannel
+ChatworkChannel
+EmailChannel
+```
+
+### 4.6 Tác dụng
+
+- Giảm provider-specific knowledge khỏi orchestration.
+- Dễ unit test từng provider.
+- Thêm provider mới không cần sửa logic gửi chính.
+- Áp dụng Dependency Inversion tự nhiên.
+
+### 4.7 Khi nào không cần Strategy?
+
+Nếu hệ thống chỉ có một provider cố định và gần như không có khả năng thay đổi, Strategy có thể chỉ làm tăng ceremony.
+
+---
+
+## 5. Phase 2 — Chọn provider runtime: Factory Pattern
+
+### 5.1 Vấn đề mới
+
+Sau khi có Strategy, code vẫn có thể là:
+
+```php
+if ($channel === 'slack') {
+    $strategy = new SlackChannel();
+}
+
+if ($channel === 'chatwork') {
+    $strategy = new ChatworkChannel();
+}
+
+$strategy->send($message);
+```
+
+Strategy đã giải quyết behavior variation nhưng chưa giải quyết **selection problem**.
+
+### 5.2 Factory
+
+```php
+final class NotificationChannelFactory
+{
+    public function make(ChannelType $type): NotificationChannel
+    {
+        return match ($type) {
+            ChannelType::SLACK => new SlackChannel(),
+            ChannelType::CHATWORK => new ChatworkChannel(),
+        };
+    }
+}
+```
+
+### 5.3 Flow
+
+```mermaid
+flowchart LR
+    A[Application] --> B[ChannelFactory]
+    B -->|slack| C[SlackChannel]
+    B -->|chatwork| D[ChatworkChannel]
+```
+
+### 5.4 Strategy và Factory khác nhau thế nào?
+
+| Câu hỏi | Pattern |
+|---|---|
+| Gửi như thế nào? | Strategy |
+| Chọn implementation nào? | Factory |
+
+### 5.5 Tác dụng
+
+- Selection logic tập trung một chỗ.
+- Caller không cần biết class concrete.
+- Giảm `if/elseif` phân tán trong application.
+
+---
+
+# Phần III — Laravel Container và object construction
+
+## 6. Phase 3 — Factory bắt đầu biết quá nhiều dependency
+
+### 6.1 Requirement thực tế
+
+`SlackChannel` cần:
+
+```text
+SlackClient
+Http Client
+Logger
+Config
+Metrics
+```
+
+Nếu Factory tự `new`:
+
+```php
+new SlackChannel(
+    new SlackClient(...),
+    new Logger(...),
+);
+```
+
+Factory bắt đầu chịu trách nhiệm build dependency graph.
+
+### 6.2 Boundary cần tách
+
+```text
+Factory    = Chọn implementation.
+Container  = Build dependency graph.
+```
+
+### 6.3 Laravel Service Container
+
+```php
+final class NotificationChannelFactory
+{
+    public function __construct(
+        private Container $container,
+    ) {
+    }
+
+    public function make(ChannelType $type): NotificationChannel
+    {
+        return match ($type) {
+            ChannelType::SLACK => $this->container->make(SlackChannel::class),
+            ChannelType::CHATWORK => $this->container->make(ChatworkChannel::class),
+        };
+    }
+}
+```
+
+### 6.4 UML dependency
+
+```mermaid
+classDiagram
+    NotificationChannelFactory --> Container
+    Container --> SlackChannel
+    Container --> ChatworkChannel
+    SlackChannel --> SlackClient
+    ChatworkChannel --> ChatworkClient
+```
+
+### 6.5 Bài học
+
+Factory và DI Container không cạnh tranh nhau.
+
+Chúng giải quyết hai trách nhiệm khác nhau.
+
+---
+
+# Phần IV — Extensibility
+
+## 7. Phase 4 — Provider tăng nhiều: Có cần Registry không?
+
+Provider tăng thành:
+
+```text
+Slack
+Chatwork
+Email
+Teams
+Telegram
+Line
+```
+
+Một `match` lớn chưa chắc là sai.
+
+### 7.1 Khi vẫn giữ Factory + match
+
+Chọn cách này khi:
+
+- Số provider ít.
+- Danh sách provider thay đổi không thường xuyên.
+- Explicit mapping giúp đọc code dễ hơn.
+
+### 7.2 Khi dùng Registry
+
+Dùng Registry khi provider có tính plugin-like hoặc module tự đăng ký.
+
+```php
+final class NotificationChannelRegistry
+{
+    private array $channels = [];
+
+    public function register(ChannelType $type, NotificationChannel $channel): void
+    {
+        $this->channels[$type->value] = $channel;
+    }
+
+    public function get(ChannelType $type): NotificationChannel
+    {
+        return $this->channels[$type->value];
+    }
+}
+```
+
+### 7.3 Bài học
+
+> Registry không phải phiên bản "xịn hơn" của Factory.
+
+Nó chỉ phù hợp khi extensibility requirement thực sự tồn tại.
+
+---
+
+# Phần V — Multi-channel
+
+## 8. Phase 5 — User chọn nhiều channel: Composite / Broadcast
+
+### 8.1 Requirement
+
+```json
+{
+    "channels": ["slack", "chatwork", "email"]
+}
+```
+
+### 8.2 Cách đơn giản nhất
+
+```php
+foreach ($channels as $channel) {
+    $factory->make($channel)->send($message);
+}
+```
+
+Cách này hoàn toàn hợp lệ nếu orchestration đơn giản.
+
+### 8.3 Khi multi-channel trở thành domain concept
+
+Nếu code thường xuyên cần đối xử một nhóm channel như một destination duy nhất, ta có thể dùng Composite.
+
+```php
+final class BroadcastChannel implements NotificationChannel
+{
+    /** @param NotificationChannel[] $channels */
+    public function __construct(
+        private array $channels,
+    ) {
+    }
+
+    public function send(NotificationMessage $message): SendResult
+    {
+        $results = [];
+
+        foreach ($this->channels as $channel) {
+            $results[] = $channel->send($message);
+        }
+
+        return SendResult::fromMultiple($results);
+    }
+}
+```
+
+### 8.4 UML Composite
+
+```mermaid
+classDiagram
+    class NotificationChannel {
+        <<interface>>
+        +send(NotificationMessage) SendResult
+    }
+
+    class SlackChannel
+    class ChatworkChannel
+    class EmailChannel
+    class BroadcastChannel {
+        -NotificationChannel[] channels
+    }
+
+    NotificationChannel <|.. SlackChannel
+    NotificationChannel <|.. ChatworkChannel
+    NotificationChannel <|.. EmailChannel
+    NotificationChannel <|.. BroadcastChannel
+    BroadcastChannel o-- NotificationChannel
+```
+
+### 8.5 Vì sao gọi `BroadcastChannel` thay vì `CompositeNotificationStrategy`?
+
+Tên production nên phản ánh domain behavior.
+
+Pattern là cách thiết kế, không nhất thiết phải xuất hiện trong tên class.
+
+---
+
+# Phần VI — Routing là business decision
+
+## 9. Phase 6 — User Preference: Routing Strategy
+
+### 9.1 Requirement
+
+User cấu hình:
+
+```text
+Deployment failure
+- Slack: ON
+- Chatwork: ON
+- Email: OFF
+
+Daily report
+- Slack: OFF
+- Chatwork: ON
+- Email: ON
+```
+
+### 9.2 Database concept
+
+```text
+notification_preferences
+------------------------
+user_id
+event_type
+channel
+enabled
+```
+
+### 9.3 Không để Factory xử lý routing
+
+Sai boundary:
+
+```php
+$factory->makeForUser($user, $event);
+```
+
+Nếu Factory phải:
+
+- đọc database,
+- kiểm tra severity,
+- kiểm tra user preference,
+- kiểm tra tenant,
+- chọn channel,
+- rồi build channel,
+
+thì Factory đã bị trộn business policy với object creation.
+
+### 9.4 Routing contract
+
+```php
+interface NotificationRoutingStrategy
+{
+    /** @return ChannelType[] */
+    public function channelsFor(NotificationContext $context): array;
+}
+```
+
+Implementations:
+
+```text
+UserPreferenceRoutingStrategy
+SeverityRoutingStrategy
+DepartmentRoutingStrategy
+```
+
+### 9.5 Flow
+
+```mermaid
+flowchart TD
+    A[Notification] --> B[Notification Router]
+    B --> C[User Preference]
+    C --> D[Slack]
+    C --> E[Chatwork]
+    D --> F[Factory]
+    E --> F
+```
+
+### 9.6 Lesson
+
+```text
+Routing Strategy = WHERE should it go?
+Provider Strategy = HOW should it be sent?
+Factory = WHICH implementation should be resolved?
+```
+
+---
+
+# Phần VII — Delivery semantics
+
+## 10. Phase 7 — ALL, ANY và FALLBACK
+
+`channels[]` chưa mô tả đủ behavior.
+
+### 10.1 Delivery Policy
+
+```php
+enum DeliveryPolicy: string
+{
+    case ALL = 'all';
+    case ANY = 'any';
+    case FALLBACK = 'fallback';
+}
+```
+
+### 10.2 ALL
+
+Tất cả channel đều được gửi.
+
+```mermaid
+flowchart TD
+    N[Notification] --> S[Slack]
+    N --> C[Chatwork]
+    N --> E[Email]
+```
+
+Phù hợp với:
+
+- Critical announcement.
+- Compliance notification.
+- Multi-team broadcast.
+
+### 10.3 ANY / First Success
+
+```mermaid
+flowchart TD
+    A[Slack] -->|Success| Z[Stop]
+    A -->|Fail| B[Chatwork]
+    B -->|Success| Z
+    B -->|Fail| C[Email]
+```
+
+Phù hợp khi chỉ cần ít nhất một đường truyền thành công.
+
+### 10.4 FALLBACK
+
+Có primary/secondary rõ ràng.
+
+```text
+Slack -> Chatwork -> Email
+```
+
+Phù hợp khi:
+
+- Có provider chính.
+- Provider phụ chỉ được dùng khi provider trước thất bại.
+- Chi phí hoặc semantics giữa provider khác nhau.
+
+### 10.5 Delivery Strategy
+
+```php
+interface DeliveryStrategy
+{
+    public function deliver(
+        NotificationMessage $message,
+        array $channels,
+    ): NotificationSendResult;
+}
+```
+
+Implementations:
+
+```text
+BroadcastDeliveryStrategy
+FirstSuccessDeliveryStrategy
+FallbackDeliveryStrategy
+```
+
+### 10.6 Bài học
+
+Hai Strategy khác nhau cùng tồn tại:
+
+```text
+Provider Strategy  -> Cách giao tiếp với provider.
+Delivery Strategy  -> Cách phối hợp nhiều provider.
+```
+
+---
+
+# Phần VIII — Async architecture
+
+## 11. Phase 8 — Queue
+
+### 11.1 Problem
+
+Nếu request gọi tuần tự external API:
+
+```text
+Slack     200 ms
+Chatwork  800 ms
+Email     3 s
+```
+
+HTTP latency bị external system quyết định.
+
+### 11.2 Async flow
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant A as Laravel API
+    participant Q as Queue
+    participant W as Worker
+    participant P as Provider API
+
+    U->>A: POST /notifications
+    A->>Q: Dispatch job
+    A-->>U: 202 Accepted
+    Q->>W: Consume job
+    W->>P: Send notification
+    P-->>W: Response
+```
+
+### 11.3 Tác dụng
+
+- HTTP request không bị block.
+- Có retry/backoff.
+- Tách business request khỏi provider availability.
+
+---
+
+# Phần IX — Partial Failure
+
+## 12. Phase 9 — Boolean success không đủ
+
+### 12.1 Scenario
+
+```text
+Slack      SUCCESS
+Chatwork   FAILED
+Email      SUCCESS
+```
+
+Notification không thể chỉ có `true/false`.
+
+### 12.2 State model
+
+Notification:
+
+```text
+PENDING
+PROCESSING
+SUCCESS
+PARTIAL_SUCCESS
+FAILED
+```
+
+Delivery:
+
+```text
+PENDING
+SENDING
+SENT
+FAILED
+RETRYING
+```
+
+### 12.3 Data model
+
+```mermaid
+erDiagram
+    NOTIFICATIONS ||--o{ NOTIFICATION_DELIVERIES : has
+    NOTIFICATION_DELIVERIES ||--o{ DELIVERY_ATTEMPTS : has
+
+    NOTIFICATIONS {
+        uuid id
+        string type
+        string status
+    }
+
+    NOTIFICATION_DELIVERIES {
+        uuid id
+        uuid notification_id
+        string channel
+        string status
+        int attempts
+        string external_id
+    }
+
+    DELIVERY_ATTEMPTS {
+        uuid id
+        uuid delivery_id
+        int attempt_no
+        string result
+        string error_code
+    }
+```
+
+### 12.4 Tác dụng
+
+- Quan sát được partial success.
+- Retry đúng delivery.
+- Audit được lịch sử từng attempt.
+
+---
+
+# Phần X — Failure isolation
+
+## 13. Phase 10 — Queue per channel
+
+### 13.1 Anti-pattern ban đầu
+
+```text
+SendNotificationJob
+  -> Slack
+  -> Chatwork
+  -> Email
+```
+
+Nếu Chatwork fail và job retry:
+
+```text
+Slack lần 1: SENT
+Chatwork: FAIL
+
+Retry job:
+Slack lần 2: SENT AGAIN
+```
+
+### 13.2 Refactor
+
+```mermaid
+flowchart TD
+    N[Notification] --> D[Dispatcher]
+    D --> S[Slack Delivery Job]
+    D --> C[Chatwork Delivery Job]
+    D --> E[Email Delivery Job]
+```
+
+### 13.3 Principle
+
+> Retry boundary nên gần failure boundary.
+
+Mỗi provider có thể có:
+
+- timeout riêng,
+- retry riêng,
+- backoff riêng,
+- rate limit riêng,
+- queue riêng.
+
+---
+
+# Phần XI — Idempotency
+
+## 14. Phase 11 — Retry có thể tạo duplicate
+
+### 14.1 Failure scenario
+
+```mermaid
+sequenceDiagram
+    participant W as Worker
+    participant S as Slack
+
+    W->>S: Send message
+    S-->>S: Message created
+    S--xW: Network timeout
+    Note over W: Worker nghĩ request thất bại
+    W->>S: Retry
+    S-->>S: Duplicate message
+```
+
+### 14.2 Idempotency key
+
+Có thể dùng:
+
+```text
+delivery_uuid
+```
+
+hoặc:
+
+```text
+notification_id + channel
+```
+
+Tùy semantics business.
+
+### 14.3 Rule
+
+```text
+Same logical delivery + retry = không tạo duplicate side effect.
+```
+
+### 14.4 Lesson
+
+Retry và idempotency phải được thiết kế cùng nhau.
+
+---
+
+# Phần XII — Production readiness
+
+## 15. Phase 12 — Observability và Audit
+
+### 15.1 Production question
+
+Người dùng báo:
+
+> Tôi không nhận notification.
+
+Developer cần tìm được:
+
+1. Notification có được tạo không?
+2. Router chọn channel nào?
+3. Delivery có được tạo không?
+4. Job có dispatch không?
+5. Worker có consume không?
+6. Provider request là gì?
+7. Provider trả lỗi gì?
+8. Retry bao nhiêu lần?
+9. External ID là gì?
+
+### 15.2 Correlation identifiers
+
+```text
+notification_id
+delivery_id
+attempt_id
+correlation_id
+```
+
+### 15.3 Event/log vocabulary
+
+```text
+notification.created
+notification.routed
+delivery.created
+delivery.queued
+delivery.started
+provider.request
+provider.response
+delivery.retry
+delivery.sent
+delivery.failed
+```
+
+### 15.4 Metrics
+
+```text
+notification_delivery_total
+notification_delivery_failure_total
+notification_delivery_duration_ms
+notification_retry_total
+```
+
+### 15.5 Operational rule
+
+> Hệ thống chưa production-ready nếu chạy được nhưng không giải thích được nó đã chạy như thế nào.
+
+---
+
+# Phần XIII — Kiến trúc cuối cùng
+
+## 16. Final architecture
+
+```mermaid
+flowchart TD
+    BE[Business Event] --> AS[Notification Application Service]
+    AS --> N[Create Notification]
+    N --> R[Notification Router]
+    R --> RP[Routing Policy]
+    RP --> CH[Resolved Channels]
+    CH --> DP[Delivery Policy]
+    DP --> DD[Delivery Dispatcher]
+
+    DD --> SJ[Slack Job]
+    DD --> CJ[Chatwork Job]
+    DD --> EJ[Email Job]
+
+    SJ --> F1[Channel Factory]
+    CJ --> F2[Channel Factory]
+    EJ --> F3[Channel Factory]
+
+    F1 --> SC[Slack Channel]
+    F2 --> CC[Chatwork Channel]
+    F3 --> EC[Email Channel]
+
+    SC --> SA[Slack Adapter/Client]
+    CC --> CA[Chatwork Adapter/Client]
+    EC --> EA[Email Adapter/Client]
+```
+
+---
+
+## 17. Final domain model
+
+```mermaid
+classDiagram
+    class Notification {
+        +UUID id
+        +NotificationStatus status
+    }
+
+    class NotificationDelivery {
+        +UUID id
+        +ChannelType channel
+        +DeliveryStatus status
+    }
+
+    class DeliveryAttempt {
+        +int attemptNo
+        +string result
+    }
+
+    class NotificationChannel {
+        <<interface>>
+        +send(NotificationMessage) SendResult
+    }
+
+    class DeliveryStrategy {
+        <<interface>>
+        +deliver()
+    }
+
+    Notification "1" --> "many" NotificationDelivery
+    NotificationDelivery "1" --> "many" DeliveryAttempt
+    NotificationDelivery --> NotificationChannel
+    Notification --> DeliveryStrategy
+```
+
+---
+
+# Phần XIV — Decision Guide
+
+## 18. Case nào chọn cách nào?
+
+| Tình huống | Cách nên ưu tiên | Lý do |
+|---|---|---|
+| Chỉ một Slack provider | Code trực tiếp | Pattern chưa tạo giá trị |
+| Slack + Chatwork có behavior khác nhau | Strategy | Tách behavior variation |
+| Provider được chọn runtime | Factory | Tập trung selection |
+| Concrete class có nhiều dependency | Laravel Container | Container build object graph |
+| Provider ít và ổn định | `match` | Explicit, đơn giản |
+| Provider plugin-like | Registry | Dynamic registration |
+| Chỉ cần loop nhiều channel một chỗ | `foreach` | Không cần abstraction thêm |
+| Multi-channel là domain concept | Composite/Broadcast | Single và group cùng contract |
+| Channel phụ thuộc user preference | Routing Strategy | Routing là business policy |
+| Gửi tất cả | ALL/Broadcast | Tất cả destination phải chạy |
+| Chỉ cần một success | ANY/First Success | Dừng khi đạt mục tiêu |
+| Có primary/secondary | FALLBACK | Thứ tự provider có ý nghĩa |
+| External API chậm | Queue | Tách latency khỏi HTTP request |
+| Một provider fail độc lập | Job per channel | Failure isolation |
+| Retry external call | Idempotency | Tránh duplicate side effect |
+| Production support | Observability/Audit | Debug bằng evidence |
+
+---
+
+# Phần XV — Anti-pattern cần thảo luận
+
+## 19. Những lỗi thiết kế thường gặp
+
+### 19.1 Factory làm routing
+
+Factory đọc DB, user preference, severity và tenant.
+
+**Vấn đề:** Trộn business policy với object construction.
+
+### 19.2 Strategy trở thành God Object
+
+`SlackChannel` tự:
+
+- validate,
+- build domain message,
+- call API,
+- log,
+- retry,
+- metrics,
+- save DB.
+
+**Vấn đề:** Strategy không còn chỉ chịu trách nhiệm provider behavior.
+
+### 19.3 Dùng pattern để trang trí
+
+Thêm Factory, Adapter, Repository, Manager dù không có pressure.
+
+**Vấn đề:** Complexity không có giá trị tương ứng.
+
+### 19.4 Retry cả workflow
+
+Một provider fail khiến provider đã success chạy lại.
+
+**Vấn đề:** Sai retry boundary.
+
+### 19.5 Boolean result
+
+`true/false` không mô tả partial failure.
+
+**Vấn đề:** Mất thông tin trạng thái distributed workflow.
+
+---
+
+# Phần XVI — Cách dùng cho training
+
+## 20. Cấu trúc một buổi học
+
+Mỗi phase nên đi theo cùng một format:
+
+1. Business Requirement.
+2. Current Code.
+3. What Changed?
+4. Pain Point.
+5. Why Current Design Fails.
+6. Design Decision.
+7. Pattern / Concept.
+8. Refactoring.
+9. Runtime Flow.
+10. UML / Sequence Diagram.
+11. Tests.
+12. Trade-offs.
+13. When NOT To Use It.
+14. Production Considerations.
+15. Questions For Team.
+
+---
+
+## 21. Câu hỏi gợi mở cho trainer
+
+### Trước Strategy
+
+> Nếu ngày mai thêm Teams, class nào phải sửa?
+
+### Trước Factory
+
+> Ai chịu trách nhiệm chọn concrete implementation?
+
+### Trước Composite
+
+> Một destination và một nhóm destination có thể dùng cùng abstraction không?
+
+### Trước Routing Strategy
+
+> Factory có nên đọc user preference không?
+
+### Trước Queue
+
+> Nếu Chatwork timeout 5 giây, HTTP request của chúng ta chịu ảnh hưởng thế nào?
+
+### Trước Job per channel
+
+> Slack đã thành công, Chatwork fail. Retry cái gì?
+
+### Trước Idempotency
+
+> Provider đã xử lý nhưng client timeout. Retry có an toàn không?
+
+### Trước Observability
+
+> Nếu người dùng báo không nhận được message, evidence đầu tiên bạn xem là gì?
+
+---
+
+# Phần XVII — Validation cuối khóa
+
+## 22. Bài tập 1 — Thêm Microsoft Teams
+
+Người học phải trả lời:
+
+- Class nào thêm?
+- Class nào sửa?
+- Factory/Registry thay đổi gì?
+- Router có cần đổi không?
+- Database có cần đổi không?
+- Tests nào cần thêm?
+- Metrics/log có tự hoạt động không?
+
+## 23. Bài tập 2 — Critical alert
+
+Requirement:
+
+> Slack và Chatwork phải cùng được gửi. SMS chỉ được fallback khi cả hai channel chính đều thất bại.
+
+Người học phải tự xác định:
+
+- Routing Policy.
+- Delivery Policy.
+- Failure state.
+- Retry boundary.
+- Idempotency boundary.
+
+Nếu người học giải thích được **vì sao** thiết kế như vậy, thay vì chỉ code ra được, training đạt mục tiêu.
+
+---
+
+# Phần XVIII — Phiên bản kỹ thuật
+
+## 24. Laravel 13
+
+Project sử dụng Laravel 13.x và theo dõi minor/patch mới nhất của nhánh 13.x thay vì khóa cứng vào một patch cụ thể.
+
+Laravel 13 được phát hành ngày 17/03/2026 và yêu cầu tối thiểu PHP 8.3. Repo demo nên dùng constraint framework kiểu `^13.0` để có thể nhận minor/patch compatible trong major 13.
+
+Mọi claim liên quan runtime/framework API trong từng bài demo cần được đối chiếu lại với source/docs Laravel 13 tại thời điểm triển khai branch đó.
+
+---
+
+# Kết luận
+
+Series này không dạy Design Pattern theo kiểu:
+
+```text
+Đây là Strategy.
+Đây là Factory.
+Hãy ghi nhớ UML.
+```
+
+Mà theo cách:
 
 ```text
 Business Requirement
-Current Architecture
-What Changed?
-Pain Point
-Failure Mode
-Design Decision
-Pattern / Mechanism
-Code Before
-Code After
-Runtime Flow
-UML
-Sequence Diagram
-State Model
-Tests
-Trade-offs
-When NOT To Use It
-Production Considerations
-Questions For Team
+        ↓
+Change Axis
+        ↓
+Coupling / Failure / State Pressure
+        ↓
+Stable Abstraction
+        ↓
+Pattern hoặc Runtime Mechanism
+        ↓
+Trade-off
+        ↓
+Production Evidence
 ```
 
-Tài liệu phải đủ rõ để người đọc không cần trainer đứng cạnh vẫn hiểu được bài toán.
-
----
-
-# Coding Rule
-
-- Ưu tiên code rõ ràng trước clever code.
-- Không dùng pattern chỉ để chứng minh pattern tồn tại.
-- Không tạo interface nếu không có boundary hợp lý.
-- Không dùng Repository mặc định cho mọi persistence.
-- Tách business policy khỏi infrastructure mechanism.
-- Tách provider behavior khỏi routing decision.
-- Retry boundary phải gần failure boundary.
-- Retry external side effect phải xem xét idempotency.
-- Production feature phải có evidence để debug.
-- Mọi behavior quan trọng phải có test.
-
----
-
-# Testing Rule
-
-Các branch nâng cấp phải có test cho behavior mới hoặc failure mode mới.
-
-Ví dụ Notification:
-
-```text
-sends notification through Slack
-sends notification through Chatwork
-resolves provider through factory
-supports multiple channels
-routes by user preference
-supports ALL delivery
-supports FALLBACK delivery
-records partial failure
-retries only failed channel
-prevents duplicate delivery on retry
-records observable delivery attempts
-```
-
----
-
-# Laravel Version Policy
-
-Repository theo Laravel 13.x.
-
-Không phụ thuộc một patch cố định trong tài liệu lâu dài.
-
-Mỗi lần bắt đầu hoặc cập nhật case study:
-
-1. Kiểm tra official Laravel 13 documentation.
-2. Kiểm tra framework 13.x source/changelog.
-3. Xác nhận API đang dùng vẫn tồn tại.
-4. Ghi lại version đã test trong branch/tag nếu cần reproducibility.
-
----
-
-# Mục tiêu dài hạn
-
-Repository này hướng tới trở thành một **Laravel Engineering Architecture Lab**, nơi mỗi branch kể một câu chuyện kỹ thuật thực tế:
-
-```text
-Problem
-  ↓
-Naive Implementation
-  ↓
-Pressure
-  ↓
-Architecture Decision
-  ↓
-Refactor
-  ↓
-Failure
-  ↓
-Production Solution
-```
-
-Người học không chỉ checkout code để copy.
-
-Họ checkout một **quá trình tư duy kỹ thuật**.
+Đây là tư duy quan trọng nhất mà tài liệu muốn truyền đạt.
