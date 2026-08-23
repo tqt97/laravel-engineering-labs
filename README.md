@@ -1,6 +1,6 @@
-# API key rotation — invariant-safe
+# API key rotation — final
 
-> **Level 2** · branch `feat/api-key-rotation/invariant-safe`
+> **Level 2** · branch `feat/api-key-rotation/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ key lifecycle, grace window
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/api-key-rotation/baseline`
-- Next: `feat/api-key-rotation/final`
+- Previous: `feat/api-key-rotation/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
