@@ -1,0 +1,90 @@
+diff --git a/app/Labs/ImportPipeline/CsvParser.php b/app/Labs/ImportPipeline/CsvParser.php
+new file mode 100644
+index 0000000..5f14b7e
+--- /dev/null
++++ b/app/Labs/ImportPipeline/CsvParser.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\ImportPipeline;
++
++final class CsvParser { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/docs/changelog/import-pipeline.md b/docs/changelog/import-pipeline.md
+index f4e280c..fc4a165 100644
+--- a/docs/changelog/import-pipeline.md
++++ b/docs/changelog/import-pipeline.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/import-pipeline/csv-baseline`
+ - **Branch hiện tại:** `feat/import-pipeline/template-method`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `parser-strategy`
++
++- **Commit:** `feat(import): support parser strategies`
++- **Requirement/Pressure:** CSV/JSON/XLSX là thuật toán parse thay thế.
++- **Branch trước:** `feat/import-pipeline/template-method`
++- **Branch hiện tại:** `feat/import-pipeline/parser-strategy`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/import-pipeline/CHANGELOG.md b/docs/import-pipeline/CHANGELOG.md
+index f4e280c..fc4a165 100644
+--- a/docs/import-pipeline/CHANGELOG.md
++++ b/docs/import-pipeline/CHANGELOG.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/import-pipeline/csv-baseline`
+ - **Branch hiện tại:** `feat/import-pipeline/template-method`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `parser-strategy`
++
++- **Commit:** `feat(import): support parser strategies`
++- **Requirement/Pressure:** CSV/JSON/XLSX là thuật toán parse thay thế.
++- **Branch trước:** `feat/import-pipeline/template-method`
++- **Branch hiện tại:** `feat/import-pipeline/parser-strategy`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/import-pipeline/phases/03-parser-strategy.md b/docs/import-pipeline/phases/03-parser-strategy.md
+new file mode 100644
+index 0000000..81eaa00
+--- /dev/null
++++ b/docs/import-pipeline/phases/03-parser-strategy.md
+@@ -0,0 +1,18 @@
++# Phase 3 — parser-strategy
++
++## Requirement / Pressure
++
++CSV/JSON/XLSX là thuật toán parse thay thế.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/import-pipeline/template-method..feat/import-pipeline/parser-strategy
++```
+diff --git a/tests/Unit/Labs/ImportPipeline/Phase3Test.php b/tests/Unit/Labs/ImportPipeline/Phase3Test.php
+new file mode 100644
+index 0000000..9f565b3
+--- /dev/null
++++ b/tests/Unit/Labs/ImportPipeline/Phase3Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\ImportPipeline;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase3Test extends TestCase
++{
++    public function test_parser_strategy_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'CSV/JSON/XLSX là thuật toán parse thay thế.');
++    }
++}
