@@ -1,7 +1,7 @@
 # Notification
 
-Branch: `feat/notification/slack-baseline`  
-Phase: `slack-baseline`
+Branch: `feat/notification/chatwork-naive`  
+Phase: `chatwork-naive`
 
 ## Bài toán
 
