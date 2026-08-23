@@ -1,0 +1,136 @@
+diff --git a/app/Labs/ShoppingCart/ShoppingCartDesign.php b/app/Labs/ShoppingCart/ShoppingCartDesign.php
+index a3666c4..0ddd15f 100644
+--- a/app/Labs/ShoppingCart/ShoppingCartDesign.php
++++ b/app/Labs/ShoppingCart/ShoppingCartDesign.php
+@@ -2,17 +2,37 @@
+
+ namespace App\Labs\ShoppingCart;
+
++interface ShoppingCartRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultShoppingCartRule implements ShoppingCartRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'pricing-strategy';
++        return $context;
++    }
++}
++
+ final class ShoppingCartDesign
+ {
++    public function __construct(private ShoppingCartRule $rule = new DefaultShoppingCartRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'shopping-cart',
+-            'phase' => 'cart-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/shopping-cart/CHANGELOG.md b/docs/shopping-cart/CHANGELOG.md
+index c5b6a7c..fd7c6e1 100644
+--- a/docs/shopping-cart/CHANGELOG.md
++++ b/docs/shopping-cart/CHANGELOG.md
+@@ -13,3 +13,17 @@ Cộng subtotal trực tiếp.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 2 — `shopping-cart/pricing-strategy`
++
++### Requirement
++
++Tách cách tính giá line/cart.
++
++### Decision
++
++Áp dụng **Pricing Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: Tổng tiền bằng tổng line item sau rule hợp lệ; cart đã checked-out không được mutate. Tiền dùng integer minor units.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/shopping-cart/phases/02-pricing-strategy.md b/docs/shopping-cart/phases/02-pricing-strategy.md
+new file mode 100644
+index 0000000..38839ad
+--- /dev/null
++++ b/docs/shopping-cart/phases/02-pricing-strategy.md
+@@ -0,0 +1,46 @@
++# Phase 2 — Pricing Strategy
++
++## Requirement
++
++Tách cách tính giá line/cart.
++
++## Context
++
++Bài toán: **Giỏ hàng**.
++
++Invariant xuyên suốt:
++
++> Tổng tiền bằng tổng line item sau rule hợp lệ; cart đã checked-out không được mutate. Tiền dùng integer minor units.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Pricing Strategy**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Pricing Strategy]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/ShoppingCart/ShoppingCartDesignTest.php b/tests/Unit/Labs/ShoppingCart/ShoppingCartDesignTest.php
+index 4ab2feb..2bca097 100644
+--- a/tests/Unit/Labs/ShoppingCart/ShoppingCartDesignTest.php
++++ b/tests/Unit/Labs/ShoppingCart/ShoppingCartDesignTest.php
+@@ -11,7 +11,7 @@ final class ShoppingCartDesignTest extends TestCase
+     {
+         $design = new ShoppingCartDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('cart-baseline', $result['phase']);
++        $this->assertSame('pricing-strategy', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

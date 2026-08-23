@@ -1,0 +1,153 @@
+diff --git a/app/Labs/ShoppingCart/ShoppingCartDesign.php b/app/Labs/ShoppingCart/ShoppingCartDesign.php
+index bed1132..831a7ac 100644
+--- a/app/Labs/ShoppingCart/ShoppingCartDesign.php
++++ b/app/Labs/ShoppingCart/ShoppingCartDesign.php
+@@ -2,34 +2,42 @@
+
+ namespace App\Labs\ShoppingCart;
+
+-interface ShoppingCartStep
++final readonly class ShoppingCartDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+
+-final class NormalizeShoppingCartStep implements ShoppingCartStep
++interface ShoppingCartPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): ShoppingCartDecision;
++}
++
++final class SafeShoppingCartPolicy implements ShoppingCartPolicy
++{
++    public function decide(array $context): ShoppingCartDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new ShoppingCartDecision(false, 'empty_context');
++        }
++
++        return new ShoppingCartDecision(true, 'pricing-rules', [
++            'pattern' => 'Strategy, State, Pricing Rules',
++            'feature' => 'shopping-cart',
++        ]);
+     }
+ }
+
+ final class ShoppingCartDesign
+ {
+-    /** @param list<ShoppingCartStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeShoppingCartStep()]) {}
++    public function __construct(private ShoppingCartPolicy $policy = new SafeShoppingCartPolicy()) {}
+
+-    public function execute(array $input): array
++    public function execute(array $input): ShoppingCartDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'cart-state';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/shopping-cart/CHANGELOG.md b/docs/shopping-cart/CHANGELOG.md
+index e30a4b8..3cf1c2b 100644
+--- a/docs/shopping-cart/CHANGELOG.md
++++ b/docs/shopping-cart/CHANGELOG.md
+@@ -41,3 +41,17 @@ Khóa mutation theo lifecycle.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 4 — `shopping-cart/pricing-rules`
++
++### Requirement
++
++Ghép rule deterministic và tạo pricing breakdown.
++
++### Decision
++
++Áp dụng **Pricing Rules** để xử lý pressure của phase này mà vẫn giữ invariant: Tổng tiền bằng tổng line item sau rule hợp lệ; cart đã checked-out không được mutate. Tiền dùng integer minor units.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/shopping-cart/phases/04-pricing-rules.md b/docs/shopping-cart/phases/04-pricing-rules.md
+new file mode 100644
+index 0000000..8f574b0
+--- /dev/null
++++ b/docs/shopping-cart/phases/04-pricing-rules.md
+@@ -0,0 +1,46 @@
++# Phase 4 — Pricing Rules
++
++## Requirement
++
++Ghép rule deterministic và tạo pricing breakdown.
++
++## Context
++
++Bài toán: **Giỏ hàng**.
++
++Invariant xuyên suốt:
++
++> Tổng tiền bằng tổng line item sau rule hợp lệ; cart đã checked-out không được mutate. Tiền dùng integer minor units.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Pricing Rules**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Pricing Rules]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/ShoppingCart/ShoppingCartDesignTest.php b/tests/Unit/Labs/ShoppingCart/ShoppingCartDesignTest.php
+index 2799046..1a12820 100644
+--- a/tests/Unit/Labs/ShoppingCart/ShoppingCartDesignTest.php
++++ b/tests/Unit/Labs/ShoppingCart/ShoppingCartDesignTest.php
+@@ -10,8 +10,9 @@ final class ShoppingCartDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new ShoppingCartDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('cart-state', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('pricing-rules', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
