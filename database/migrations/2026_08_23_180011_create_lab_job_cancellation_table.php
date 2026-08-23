@@ -7,19 +7,20 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_job_cancellation', function (Blueprint $table): void {
+        Schema::create('lab_job_controls', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
+            $table->uuid('job_key')->unique();
             $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->boolean('cancel_requested')->default(false);
+            $table->unsignedBigInteger('checkpoint')->default(0);
+            $table->timestamp('cancel_requested_at')->nullable();
+            $table->timestamp('stopped_at')->nullable();
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_job_cancellation');
+        Schema::dropIfExists('lab_job_controls');
     }
 };
