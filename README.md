@@ -1,6 +1,6 @@
-# Per-tenant invoice number — invariant-safe
+# Per-tenant invoice number — final
 
-> **Level 2** · branch `feat/per-tenant-invoice-number/invariant-safe`
+> **Level 2** · branch `feat/per-tenant-invoice-number/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ sequence, composite unique
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/per-tenant-invoice-number/baseline`
-- Next: `feat/per-tenant-invoice-number/final`
+- Previous: `feat/per-tenant-invoice-number/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
