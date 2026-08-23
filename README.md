@@ -1,6 +1,6 @@
-# API token scopes — invariant-safe
+# API token scopes — final
 
-> **Level 2** · branch `feat/api-token-scopes/invariant-safe`
+> **Level 2** · branch `feat/api-token-scopes/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ capability/policy, rotation
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/api-token-scopes/baseline`
-- Next: `feat/api-token-scopes/final`
+- Previous: `feat/api-token-scopes/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
