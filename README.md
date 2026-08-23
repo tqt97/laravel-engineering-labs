@@ -1,6 +1,6 @@
-# Download one-time token — invariant-safe
+# Download one-time token — final
 
-> **Level 1** · branch `feat/download-one-time-token/invariant-safe`
+> **Level 1** · branch `feat/download-one-time-token/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ signed token, expiry, consume-once
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/download-one-time-token/baseline`
-- Next: `feat/download-one-time-token/final`
+- Previous: `feat/download-one-time-token/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
