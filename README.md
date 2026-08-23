@@ -1,6 +1,6 @@
-# Queue priority — invariant-safe
+# Queue priority — final
 
-> **Level 2** · branch `feat/queue-priority/invariant-safe`
+> **Level 2** · branch `feat/queue-priority/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ queue partitioning, fairness
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/queue-priority/baseline`
-- Next: `feat/queue-priority/final`
+- Previous: `feat/queue-priority/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
