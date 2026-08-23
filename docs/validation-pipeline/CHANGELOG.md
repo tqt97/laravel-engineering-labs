@@ -13,3 +13,17 @@ Validation trong một service.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 2 — `validation-pipeline/specifications`
+
+### Requirement
+
+Mỗi business invariant thành specification.
+
+### Decision
+
+Áp dụng **Specifications** để xử lý pressure của phase này mà vẫn giữ invariant: Dữ liệu chỉ được xử lý khi tất cả invariant bắt buộc pass; lỗi phải giữ field/rule/reason rõ.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.

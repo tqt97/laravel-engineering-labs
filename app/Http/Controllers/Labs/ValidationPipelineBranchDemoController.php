@@ -9,6 +9,6 @@ final class ValidationPipelineBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('validation-pipeline.index', ['title' => 'Validation Pipeline', 'branch' => 'feat/validation-pipeline/validator-baseline', 'phase' => 'validator-baseline', 'feature' => config('validation-pipeline')]);
+        return view('validation-pipeline.index', ['title' => 'Validation Pipeline', 'branch' => 'feat/validation-pipeline/specifications', 'phase' => 'specifications', 'feature' => config('validation-pipeline')]);
     }
 }

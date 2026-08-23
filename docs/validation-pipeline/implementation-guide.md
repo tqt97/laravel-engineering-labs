@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/validation-pipeline/validator-baseline`
-- Phase: `validator-baseline`
+- Branch: `feat/validation-pipeline/specifications`
+- Phase: `specifications`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
