@@ -1,0 +1,103 @@
+diff --git a/app/Labs/ExternalApi/GhnAdapter.php b/app/Labs/ExternalApi/GhnAdapter.php
+new file mode 100644
+index 0000000..51bb108
+--- /dev/null
++++ b/app/Labs/ExternalApi/GhnAdapter.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\ExternalApi;
++
++final class GhnAdapter implements ShippingProvider { public function create(string $orderId): ProviderResult { return new ProviderResult(true,'ghn-'.$orderId); } }
+diff --git a/app/Labs/ExternalApi/GhtkAdapter.php b/app/Labs/ExternalApi/GhtkAdapter.php
+new file mode 100644
+index 0000000..10d7744
+--- /dev/null
++++ b/app/Labs/ExternalApi/GhtkAdapter.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\ExternalApi;
++
++final class GhtkAdapter implements ShippingProvider { public function create(string $orderId): ProviderResult { return new ProviderResult(true,'ghtk-'.$orderId); } }
+diff --git a/docs/changelog/external-api.md b/docs/changelog/external-api.md
+index e7dcbdd..003cc23 100644
+--- a/docs/changelog/external-api.md
++++ b/docs/changelog/external-api.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/external-api/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `adapter`
++
++- **Commit:** `refactor(integration): normalize providers behind shipping adapter`
++- **Requirement/Pressure:** Adapter chống rò schema/provider vào application.
++- **Branch trước:** `feat/external-api/baseline`
++- **Branch hiện tại:** `feat/external-api/adapter`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/external-api/CHANGELOG.md b/docs/external-api/CHANGELOG.md
+index e7dcbdd..003cc23 100644
+--- a/docs/external-api/CHANGELOG.md
++++ b/docs/external-api/CHANGELOG.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/external-api/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `adapter`
++
++- **Commit:** `refactor(integration): normalize providers behind shipping adapter`
++- **Requirement/Pressure:** Adapter chống rò schema/provider vào application.
++- **Branch trước:** `feat/external-api/baseline`
++- **Branch hiện tại:** `feat/external-api/adapter`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/external-api/phases/02-adapter.md b/docs/external-api/phases/02-adapter.md
+new file mode 100644
+index 0000000..6e1b400
+--- /dev/null
++++ b/docs/external-api/phases/02-adapter.md
+@@ -0,0 +1,18 @@
++# Phase 2 — adapter
++
++## Requirement / Pressure
++
++Adapter chống rò schema/provider vào application.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/external-api/baseline..feat/external-api/adapter
++```
+diff --git a/tests/Unit/Labs/ExternalApi/Phase2Test.php b/tests/Unit/Labs/ExternalApi/Phase2Test.php
+new file mode 100644
+index 0000000..0ac2a38
+--- /dev/null
++++ b/tests/Unit/Labs/ExternalApi/Phase2Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\ExternalApi;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase2Test extends TestCase
++{
++    public function test_adapter_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Adapter chống rò schema/provider vào application.');
++    }
++}

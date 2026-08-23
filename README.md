@@ -1,16 +1,16 @@
 # README — External API Resilience
 
-> **Curriculum:** `external-api` · **Phase hiện tại:** `circuit-breaker` · **Branch:** `feat/external-api/circuit-breaker`
+> **Curriculum:** `external-api` · **Phase hiện tại:** `rate-limit-observability` · **Branch:** `feat/external-api/rate-limit-observability`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/external-api/retry-backoff`.
-- Phase tiếp theo: `feat/external-api/rate-limit-observability`.
+- Phase trước: `feat/external-api/circuit-breaker`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/external-api/retry-backoff..feat/external-api/circuit-breaker -- app tests database
+git diff feat/external-api/circuit-breaker..feat/external-api/rate-limit-observability -- app tests database
 ```
 
 ---
@@ -274,11 +274,37 @@ php artisan test
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/external-api/database.md`](docs/external-api/database.md).
+- Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/external-api`.
+
+- Controller: `app/Http/Controllers/Labs/ExternalApiDemoController.php`
+- View: `resources/views/external-api/index.blade.php`
+- CSS: `resources/css/features/external-api.css`
+- JavaScript: `resources/js/features/external-api.js`
+- Config: `config/external-api.php`
+- ENV prefix: `LAB_EXTERNAL_API_*`
+- Database: `docs/external-api/database.md`
+- Hướng dẫn triển khai: `docs/external-api/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/external-api/circuit-breaker
+git checkout feat/external-api/rate-limit-observability
 composer install
 npm install
 cp .env.example .env

@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\ExternalApiDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/external-api', \App\Http\Controllers\Labs\ExternalApiBranchDemoController::class)->name('labs.external-api.index');
+Route::redirect('/', '/labs/external-api');
+Route::get('/labs/external-api', ExternalApiDemoController::class)->name('labs.external-api.index');
