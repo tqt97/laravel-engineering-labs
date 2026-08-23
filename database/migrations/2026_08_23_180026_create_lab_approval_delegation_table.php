@@ -7,19 +7,20 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_approval_delegation', function (Blueprint $table): void {
+        Schema::create('lab_approval_delegations', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
-            $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->unsignedBigInteger('principal_id')->index();
+            $table->unsignedBigInteger('delegate_id')->index();
+            $table->timestamp('starts_at')->index();
+            $table->timestamp('ends_at')->index();
+            $table->string('scope')->index();
+            $table->boolean('active')->default(true);
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_approval_delegation');
+        Schema::dropIfExists('lab_approval_delegations');
     }
 };

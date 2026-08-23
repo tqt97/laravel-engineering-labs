@@ -9,6 +9,6 @@ final class ApprovalDelegationBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('approval-delegation.index', ['title' => 'Approval Delegation', 'branch' => 'feat/approval-delegation/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-approval-delegation')]);
+        return view('approval-delegation.index', ['title' => 'Approval Delegation', 'branch' => 'feat/approval-delegation/final', 'phase' => 'final', 'feature' => config('lab-approval-delegation')]);
     }
 }
