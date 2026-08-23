@@ -24,9 +24,6 @@ final class OptimisticEditLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $server=$this->int($input,'server_version',7,0,999999);$client=$this->int($input,'client_version',6,0,999999);$match=$server===$client;$ev=[LabEvidence::row('compare',$match?'success':'conflict',$match?'Version match; UPDATE ... WHERE version=? được phép.':'Stale client; trả 409 cùng current representation.',['server'=>$server,'client'=>$client])];return LabEvidence::result($match?'updated':'conflict',['server_version'=>$server,'client_version'=>$client,'next_version'=>$match?$server+1:$server],$ev);
     }
 }
