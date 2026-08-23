@@ -29,6 +29,15 @@ index 0000000..1ff7c26
 +        ];
 +    }
 +}
+diff --git a/app/Labs/UniqueSlug/SlugCandidates.php b/app/Labs/UniqueSlug/SlugCandidates.php
+new file mode 100644
+index 0000000..53e31c8
+--- /dev/null
++++ b/app/Labs/UniqueSlug/SlugCandidates.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Labs\UniqueSlug;
++final class SlugCandidates { public function candidates(string $base,int $limit=5): array { $result=[$base]; for($i=2;$i<=$limit;$i++) $result[]=$base.'-'.$i; return $result; } }
 diff --git a/database/migrations/2026_08_23_100000_create_unique_slug_training_tables.php b/database/migrations/2026_08_23_100000_create_unique_slug_training_tables.php
 new file mode 100644
 index 0000000..a5ba2e5
@@ -80,3 +89,12 @@ index 0000000..005db1a
 +        self::assertSame('Deterministic suffix', $result['phase']);
 +    }
 +}
+diff --git a/tests/Unit/Labs/UniqueSlug/SlugCandidatesTest.php b/tests/Unit/Labs/UniqueSlug/SlugCandidatesTest.php
+new file mode 100644
+index 0000000..2dc2e5a
+--- /dev/null
++++ b/tests/Unit/Labs/UniqueSlug/SlugCandidatesTest.php
+@@ -0,0 +1,3 @@
++<?php
++namespace Tests\Unit\Labs\UniqueSlug; use App\Labs\UniqueSlug\SlugCandidates; use PHPUnit\Framework\TestCase;
++final class SlugCandidatesTest extends TestCase { public function test_retry_candidates_are_deterministic(): void { self::assertSame(['hello','hello-2','hello-3'],(new SlugCandidates())->candidates('hello',3)); } }
