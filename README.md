@@ -1,6 +1,6 @@
-# Distributed rate limit — baseline
+# Distributed rate limit — invariant-safe
 
-> **Level 3** · branch `feat/distributed-rate-limit/baseline`
+> **Level 3** · branch `feat/distributed-rate-limit/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Redis atomic algorithm
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/distributed-rate-limit/invariant-safe`
+- Previous: `feat/distributed-rate-limit/baseline`
+- Next: `feat/distributed-rate-limit/final`
 
 ## Chạy
 
