@@ -1,6 +1,6 @@
-# Optimistic vs pessimistic — invariant-safe
+# Optimistic vs pessimistic — final
 
-> **Level 3** · branch `feat/optimistic-vs-pessimistic/invariant-safe`
+> **Level 3** · branch `feat/optimistic-vs-pessimistic/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ versioning, lock trade-off
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/optimistic-vs-pessimistic/baseline`
-- Next: `feat/optimistic-vs-pessimistic/final`
+- Previous: `feat/optimistic-vs-pessimistic/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
