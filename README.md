@@ -43,3 +43,24 @@ php artisan test --filter=NotificationDigest
 
 - `DigestWindow`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/NotificationDigest/DigestWindowTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/notification-digest`.
+
+- Controller: `app/Http/Controllers/Labs/NotificationDigestDemoController.php`
+- View: `resources/views/notification-digest/index.blade.php`
+- CSS: `resources/css/features/notification-digest.css`
+- JavaScript: `resources/js/features/notification-digest.js`
+- Config: `config/notification-digest.php`
+- ENV prefix: `LAB_NOTIFICATION_DIGEST_*`
+- Database: `docs/notification-digest/database.md`
+- Hướng dẫn triển khai: `docs/notification-digest/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
