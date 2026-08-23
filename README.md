@@ -37,3 +37,24 @@ git diff feat/bulk-action/loop-baseline..feat/bulk-action/batch-command -- app t
 ```bash
 php artisan test --filter=BulkAction
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/bulk-action/loop-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/bulk-action`
+- Docs: `docs/bulk-action/README.md`
+- Implementation: `docs/bulk-action/implementation-guide.md`
+- Database: `docs/bulk-action/database.md`
+- Deployment: `docs/bulk-action/deployment-guide.md`
+- Review: `docs/bulk-action/review-checklist.md`
