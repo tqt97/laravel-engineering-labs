@@ -43,3 +43,24 @@ php artisan test --filter=FormDraft
 
 - `DraftVersion`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/FormDraft/DraftVersionTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/form-draft`.
+
+- Controller: `app/Http/Controllers/Labs/FormDraftDemoController.php`
+- View: `resources/views/form-draft/index.blade.php`
+- CSS: `resources/css/features/form-draft.css`
+- JavaScript: `resources/js/features/form-draft.js`
+- Config: `config/form-draft.php`
+- ENV prefix: `LAB_FORM_DRAFT_*`
+- Database: `docs/form-draft/database.md`
+- Hướng dẫn triển khai: `docs/form-draft/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
