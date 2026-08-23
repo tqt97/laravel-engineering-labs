@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/distributed-order/baseline`
 - **Branch hiện tại:** `feat/distributed-order/saga-steps`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 3. `compensation`
+
+- **Commit:** `feat(saga): add compensation path for failed checkout`
+- **Requirement/Pressure:** Failure sau một phần thành công cần semantic undo.
+- **Branch trước:** `feat/distributed-order/saga-steps`
+- **Branch hiện tại:** `feat/distributed-order/compensation`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
