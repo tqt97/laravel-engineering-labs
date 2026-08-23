@@ -1,6 +1,6 @@
-# Cache versioning — invariant-safe
+# Cache versioning — final
 
-> **Level 3** · branch `feat/cache-versioning/invariant-safe`
+> **Level 3** · branch `feat/cache-versioning/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ namespace/version key
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/cache-versioning/baseline`
-- Next: `feat/cache-versioning/final`
+- Previous: `feat/cache-versioning/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
