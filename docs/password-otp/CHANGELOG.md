@@ -13,3 +13,17 @@ Gửi OTP email đơn giản.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 2 — `password-otp/delivery-strategy`
+
+### Requirement
+
+Email/SMS qua contract.
+
+### Decision
+
+Áp dụng **Delivery Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: OTP single-use, hết hạn, giới hạn attempts; verify thành công phải consume token atomically.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
