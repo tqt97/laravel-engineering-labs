@@ -48,3 +48,24 @@ Mở `http://localhost:8000/labs/intermediate/resumable-upload`.
 - Nếu cần persistence, database constraint là lớp bảo vệ cuối.
 - Queue/retry phải giả định at-least-once.
 - Mọi failure quan trọng phải trả evidence có thể quan sát trên UI.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/resumable-upload/baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/resumable-upload`
+- Docs: `docs/intermediate/resumable-upload/README.md`
+- Implementation: `docs/intermediate/resumable-upload/implementation-guide.md`
+- Database: `docs/intermediate/resumable-upload/database.md`
+- Deployment: `docs/intermediate/resumable-upload/deployment-guide.md`
+- Review: `docs/intermediate/resumable-upload/review-checklist.md`
