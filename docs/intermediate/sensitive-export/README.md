@@ -1,7 +1,7 @@
 # Sensitive Export
 
-Branch: `feat/sensitive-export/baseline`  
-Phase: `baseline`
+Branch: `feat/sensitive-export/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 

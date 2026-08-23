@@ -1,4 +1,4 @@
 # Changelog — Sensitive Export
 
-## `feat/sensitive-export/baseline`
-- Hoàn thiện runtime/docs/database fixture contract cho phase `baseline`.
+## `feat/sensitive-export/invariant-safe`
+- Hoàn thiện runtime/docs/database fixture contract cho phase `invariant-safe`.

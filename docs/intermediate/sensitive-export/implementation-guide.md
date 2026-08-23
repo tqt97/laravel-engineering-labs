@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/sensitive-export/baseline`
-- Phase: `baseline`
+- Branch: `feat/sensitive-export/invariant-safe`
+- Phase: `invariant-safe`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
