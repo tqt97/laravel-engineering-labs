@@ -1,7 +1,7 @@
 # Optimistic Edit
 
-Branch: `feat/optimistic-edit/baseline`  
-Phase: `baseline`
+Branch: `feat/optimistic-edit/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
