@@ -1,4 +1,4 @@
 # Changelog — Coupon Concurrency
 
-## `feat/coupon-concurrency/baseline`
-- Hoàn thiện runtime/docs/database fixture contract cho phase `baseline`.
+## `feat/coupon-concurrency/invariant-safe`
+- Hoàn thiện runtime/docs/database fixture contract cho phase `invariant-safe`.

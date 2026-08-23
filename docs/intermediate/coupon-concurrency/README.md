@@ -1,7 +1,7 @@
 # Coupon Concurrency
 
-Branch: `feat/coupon-concurrency/baseline`  
-Phase: `baseline`
+Branch: `feat/coupon-concurrency/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
