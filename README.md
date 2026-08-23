@@ -48,3 +48,24 @@ Mở `http://localhost:8000/labs/intermediate/optimistic-edit`.
 - Nếu cần persistence, database constraint là lớp bảo vệ cuối.
 - Queue/retry phải giả định at-least-once.
 - Mọi failure quan trọng phải trả evidence có thể quan sát trên UI.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/optimistic-edit/baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/optimistic-edit`
+- Docs: `docs/intermediate/optimistic-edit/README.md`
+- Implementation: `docs/intermediate/optimistic-edit/implementation-guide.md`
+- Database: `docs/intermediate/optimistic-edit/database.md`
+- Deployment: `docs/intermediate/optimistic-edit/deployment-guide.md`
+- Review: `docs/intermediate/optimistic-edit/review-checklist.md`
