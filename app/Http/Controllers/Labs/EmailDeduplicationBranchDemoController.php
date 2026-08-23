@@ -9,6 +9,6 @@ final class EmailDeduplicationBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('email-deduplication.index', ['title' => 'Email Deduplication', 'branch' => 'feat/email-deduplication/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-email-deduplication')]);
+        return view('email-deduplication.index', ['title' => 'Email Deduplication', 'branch' => 'feat/email-deduplication/final', 'phase' => 'final', 'feature' => config('lab-email-deduplication')]);
     }
 }
