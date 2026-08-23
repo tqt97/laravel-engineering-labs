@@ -87,3 +87,14 @@ git diff feat/soft-delete-lifecycle/delete-baseline..feat/soft-delete-lifecycle/
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/soft-delete-lifecycle`
+- Blade: `resources/views/soft-delete-lifecycle/index.blade.php`
+- CSS: `resources/css/features/soft-delete-lifecycle.css`
+- JavaScript: `resources/js/features/soft-delete-lifecycle.js`
+- Config: `config/soft-delete-lifecycle.php`
+- ENV prefix: `LAB_SOFT_DELETE_LIFECYCLE_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
