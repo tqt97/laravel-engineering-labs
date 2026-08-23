@@ -21,3 +21,10 @@
 - Code: `app/Labs/FormDraft`.
 - Test: `tests/Unit/Labs/FormDraft`.
 
+## Phase 4 — `feat/form-draft/conflict-policy`
+
+- Requirement: Conflict policy.
+- Invariant: Update chỉ thành công khi version client dựa trên vẫn là version hiện tại.
+- Code: `app/Labs/FormDraft`.
+- Test: `tests/Unit/Labs/FormDraft`.
+
