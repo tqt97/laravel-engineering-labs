@@ -1,6 +1,6 @@
 # Pagination ổn định cho dữ liệu lớn
 
-> **Curriculum:** `pagination` · **Phase:** `Stable ordering` · **Branch:** `feat/pagination/stable-order`
+> **Curriculum:** `pagination` · **Phase:** `Index-aware query` · **Branch:** `feat/pagination/index-aware-query`
 
 README này chỉ mô tả bài toán **Pagination ổn định cho dữ liệu lớn**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,18 +18,19 @@ OFFSET lớn chậm và dữ liệu thay đổi làm duplicate/missing item gi�
 
 ## Điều hướng
 
-- Phase trước: `feat/pagination/cursor-pagination`.
-- Phase tiếp theo: `feat/pagination/index-aware-query`.
+- Phase trước: `feat/pagination/stable-order`.
+- Đây là phase cuối hiện tại.
 
 ## Tài liệu
 
 - Full feature guide: [`docs/pagination/README.md`](docs/pagination/README.md).
 - Changelog: [`docs/pagination/CHANGELOG.md`](docs/pagination/CHANGELOG.md).
+- Database: [`docs/pagination/database.md`](docs/pagination/database.md)
 
 ## Diff
 
 ```bash
-git diff feat/pagination/cursor-pagination..feat/pagination/stable-order -- app tests database
+git diff feat/pagination/stable-order..feat/pagination/index-aware-query -- app tests database
 ```
 
 ## Test
