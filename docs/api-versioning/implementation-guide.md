@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/api-versioning/v1-baseline`
-- Phase: `v1-baseline`
+- Branch: `feat/api-versioning/response-contract`
+- Phase: `response-contract`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

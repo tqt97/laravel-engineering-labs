@@ -7,3 +7,10 @@
 - Code: `app/Labs/ApiVersioning`.
 - Test: `tests/Unit/Labs/ApiVersioning`.
 
+## Phase 2 — `feat/api-versioning/response-contract`
+
+- Requirement: Response contract.
+- Invariant: Contract v1 đã publish không được âm thầm đổi semantic; v2 có adapter/mapping rõ.
+- Code: `app/Labs/ApiVersioning`.
+- Test: `tests/Unit/Labs/ApiVersioning`.
+
