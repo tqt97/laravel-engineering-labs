@@ -1,6 +1,6 @@
-# SLO/Error budget — baseline
+# SLO/Error budget — invariant-safe
 
-> **Level 4** · branch `feat/slo-error-budget/baseline`
+> **Level 4** · branch `feat/slo-error-budget/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ SLI, SLO, shedding
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/slo-error-budget/invariant-safe`
+- Previous: `feat/slo-error-budget/baseline`
+- Next: `feat/slo-error-budget/final`
 
 ## Chạy
 
