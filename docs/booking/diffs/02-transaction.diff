@@ -1,0 +1,90 @@
+diff --git a/app/Labs/Booking/BookingRequest.php b/app/Labs/Booking/BookingRequest.php
+new file mode 100644
+index 0000000..3864c9c
+--- /dev/null
++++ b/app/Labs/Booking/BookingRequest.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Booking;
++
++final readonly class BookingRequest { public function __construct(public int $resourceId, public string $from, public string $to) {} }
+diff --git a/docs/booking/CHANGELOG.md b/docs/booking/CHANGELOG.md
+index b758dbb..d431599 100644
+--- a/docs/booking/CHANGELOG.md
++++ b/docs/booking/CHANGELOG.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/booking/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `transaction`
++
++- **Commit:** `refactor(booking): wrap reservation in database transaction`
++- **Requirement/Pressure:** Transaction gom read/write nhưng chưa tự ngăn lost update.
++- **Branch trước:** `feat/booking/baseline`
++- **Branch hiện tại:** `feat/booking/transaction`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/booking/phases/02-transaction.md b/docs/booking/phases/02-transaction.md
+new file mode 100644
+index 0000000..056502d
+--- /dev/null
++++ b/docs/booking/phases/02-transaction.md
+@@ -0,0 +1,18 @@
++# Phase 2 — transaction
++
++## Requirement / Pressure
++
++Transaction gom read/write nhưng chưa tự ngăn lost update.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/booking/baseline..feat/booking/transaction
++```
+diff --git a/docs/changelog/booking.md b/docs/changelog/booking.md
+index b758dbb..d431599 100644
+--- a/docs/changelog/booking.md
++++ b/docs/changelog/booking.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/booking/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `transaction`
++
++- **Commit:** `refactor(booking): wrap reservation in database transaction`
++- **Requirement/Pressure:** Transaction gom read/write nhưng chưa tự ngăn lost update.
++- **Branch trước:** `feat/booking/baseline`
++- **Branch hiện tại:** `feat/booking/transaction`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/tests/Unit/Labs/Booking/Phase2Test.php b/tests/Unit/Labs/Booking/Phase2Test.php
+new file mode 100644
+index 0000000..6b5e6a1
+--- /dev/null
++++ b/tests/Unit/Labs/Booking/Phase2Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Booking;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase2Test extends TestCase
++{
++    public function test_transaction_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Transaction gom read/write nhưng chưa tự ngăn lost update.');
++    }
++}

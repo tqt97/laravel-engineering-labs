@@ -1,16 +1,16 @@
 # README — Booking / Concurrency
 
-> **Curriculum:** `booking` · **Phase hiện tại:** `optimistic-constraint` · **Branch:** `feat/booking/optimistic-constraint`
+> **Curriculum:** `booking` · **Phase hiện tại:** `contention-observability` · **Branch:** `feat/booking/contention-observability`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/booking/pessimistic-lock`.
-- Phase tiếp theo: `feat/booking/contention-observability`.
+- Phase trước: `feat/booking/optimistic-constraint`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/booking/pessimistic-lock..feat/booking/optimistic-constraint -- app tests database
+git diff feat/booking/optimistic-constraint..feat/booking/contention-observability -- app tests database
 ```
 
 ---
@@ -272,11 +272,37 @@ php artisan test
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/booking/database.md`](docs/booking/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/booking`.
+
+- Controller: `app/Http/Controllers/Labs/BookingDemoController.php`
+- View: `resources/views/booking/index.blade.php`
+- CSS: `resources/css/features/booking.css`
+- JavaScript: `resources/js/features/booking.js`
+- Config: `config/booking.php`
+- ENV prefix: `LAB_BOOKING_*`
+- Database: `docs/booking/database.md`
+- Hướng dẫn triển khai: `docs/booking/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/booking/optimistic-constraint
+git checkout feat/booking/contention-observability
 composer install
 npm install
 cp .env.example .env
