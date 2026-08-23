@@ -1,6 +1,6 @@
 # Outbound Webhook Delivery
 
-> **Curriculum:** `outbound-webhook` · **Phase:** `Delivery outbox` · **Branch:** `feat/outbound-webhook/delivery-outbox`
+> **Curriculum:** `outbound-webhook` · **Phase:** `Retry policy` · **Branch:** `feat/outbound-webhook/retry-policy`
 
 README này chỉ mô tả bài toán **Outbound Webhook Delivery**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,18 +18,19 @@ Gọi webhook client trong transaction làm request chậm và mất event khi e
 
 ## Điều hướng
 
-- Phase trước: `feat/outbound-webhook/signed-payload`.
-- Phase tiếp theo: `feat/outbound-webhook/retry-policy`.
+- Phase trước: `feat/outbound-webhook/delivery-outbox`.
+- Đây là phase cuối hiện tại.
 
 ## Tài liệu
 
 - Full feature guide: [`docs/outbound-webhook/README.md`](docs/outbound-webhook/README.md).
 - Changelog: [`docs/outbound-webhook/CHANGELOG.md`](docs/outbound-webhook/CHANGELOG.md).
+- Database: [`docs/outbound-webhook/database.md`](docs/outbound-webhook/database.md)
 
 ## Diff
 
 ```bash
-git diff feat/outbound-webhook/signed-payload..feat/outbound-webhook/delivery-outbox -- app tests database
+git diff feat/outbound-webhook/delivery-outbox..feat/outbound-webhook/retry-policy -- app tests database
 ```
 
 ## Test

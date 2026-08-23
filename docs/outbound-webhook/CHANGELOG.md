@@ -21,3 +21,10 @@
 - Code: `app/Labs/OutboundWebhook`.
 - Test: `tests/Unit/Labs/OutboundWebhook`.
 
+## Phase 4 — `feat/outbound-webhook/retry-policy`
+
+- Requirement: Retry policy.
+- Invariant: Mỗi delivery có identity, payload immutable, signature reproducible và retry bounded.
+- Code: `app/Labs/OutboundWebhook`.
+- Test: `tests/Unit/Labs/OutboundWebhook`.
+
