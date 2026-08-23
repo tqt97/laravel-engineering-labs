@@ -1,0 +1,103 @@
+diff --git a/app/Labs/LargeExport/DomainExample.php b/app/Labs/LargeExport/DomainExample.php
+new file mode 100644
+index 0000000..0a30d43
+--- /dev/null
++++ b/app/Labs/LargeExport/DomainExample.php
+@@ -0,0 +1,4 @@
++<?php
++namespace App\Labs\LargeExport;
++final class RecordStream { public function rows(iterable $records): \Generator { foreach($records as $record) yield $record; } public function chunks(iterable $records,int $size): \Generator { $chunk=[]; foreach($this->rows($records) as $r){$chunk[]=$r;if(count($chunk)===$size){yield $chunk;$chunk=[];}} if($chunk) yield $chunk; } }
++final class ExportManifest { private array $parts=[]; public function addPart(int $index,int $count): void { if(isset($this->parts[$index])) throw new \DomainException('duplicate_part'); $this->parts[$index]=$count; } public function totalRows(): int { return array_sum($this->parts); } }
+diff --git a/app/Labs/LargeExport/LargeExportDesign.php b/app/Labs/LargeExport/LargeExportDesign.php
+index 90706ae..69466cf 100644
+--- a/app/Labs/LargeExport/LargeExportDesign.php
++++ b/app/Labs/LargeExport/LargeExportDesign.php
+@@ -2,34 +2,42 @@
+ 
+ namespace App\Labs\LargeExport;
+ 
+-interface LargeExportStep
++final readonly class LargeExportDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+ 
+-final class NormalizeLargeExportStep implements LargeExportStep
++interface LargeExportPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): LargeExportDecision;
++}
++
++final class SafeLargeExportPolicy implements LargeExportPolicy
++{
++    public function decide(array $context): LargeExportDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new LargeExportDecision(false, 'empty_context');
++        }
++
++        return new LargeExportDecision(true, 'queued-parts', [
++            'pattern' => 'Iterator/Generator, Chunking, Queue',
++            'feature' => 'large-export',
++        ]);
+     }
+ }
+ 
+ final class LargeExportDesign
+ {
+-    /** @param list<LargeExportStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeLargeExportStep()]) {}
++    public function __construct(private LargeExportPolicy $policy = new SafeLargeExportPolicy()) {}
+ 
+-    public function execute(array $input): array
++    public function execute(array $input): LargeExportDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'chunking';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/LargeExport/DomainExampleTest.php b/tests/Unit/Labs/LargeExport/DomainExampleTest.php
+new file mode 100644
+index 0000000..19a3737
+--- /dev/null
++++ b/tests/Unit/Labs/LargeExport/DomainExampleTest.php
+@@ -0,0 +1,8 @@
++<?php
++namespace Tests\Unit\Labs\LargeExport;
++use App\Labs\LargeExport\RecordStream;
++use App\Labs\LargeExport\ExportManifest;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $s=new RecordStream(); $chunks=iterator_to_array($s->chunks(range(1,5),2)); $this->assertSame([[1,2],[3,4],[5]],$chunks); }
++}
+diff --git a/tests/Unit/Labs/LargeExport/LargeExportDesignTest.php b/tests/Unit/Labs/LargeExport/LargeExportDesignTest.php
+index 2a46629..3c4ab85 100644
+--- a/tests/Unit/Labs/LargeExport/LargeExportDesignTest.php
++++ b/tests/Unit/Labs/LargeExport/LargeExportDesignTest.php
+@@ -10,8 +10,9 @@ final class LargeExportDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new LargeExportDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('chunking', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('queued-parts', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

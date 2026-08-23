@@ -1,16 +1,16 @@
 # Export dữ liệu dung lượng lớn
 
-> **Curriculum:** `large-export` · **Phase hiện tại:** `chunking` · **Branch:** `feat/large-export/chunking`
+> **Curriculum:** `large-export` · **Phase hiện tại:** `queued-parts` · **Branch:** `feat/large-export/queued-parts`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/large-export/generator-stream`.
-- Phase tiếp theo: `feat/large-export/queued-parts`.
+- Phase trước: `feat/large-export/chunking`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/large-export/generator-stream..feat/large-export/chunking -- app tests database
+git diff feat/large-export/chunking..feat/large-export/queued-parts -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Export dữ liệu dung lượng lớn** không phải thuộc lòng **Iterator/Generator, Chunking, Queue**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/large-export/database.md`](docs/large-export/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/large-export`.
+
+- Controller: `app/Http/Controllers/Labs/LargeExportDemoController.php`
+- View: `resources/views/large-export/index.blade.php`
+- CSS: `resources/css/features/large-export.css`
+- JavaScript: `resources/js/features/large-export.js`
+- Config: `config/large-export.php`
+- ENV prefix: `LAB_LARGE_EXPORT_*`
+- Database: `docs/large-export/database.md`
+- Hướng dẫn triển khai: `docs/large-export/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/large-export/chunking
+git checkout feat/large-export/queued-parts
 composer install
 npm install
 cp .env.example .env

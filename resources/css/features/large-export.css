@@ -1,1 +1,1 @@
-.feature-large-export{--feature-accent:#0f766e}.feature-large-export .feature-panel{border-top:3px solid var(--feature-accent)}
+:root{--feature-accent:hsl(16 80% 65%)} .large-export-hero{border-bottom:1px solid hsl(16 35% 28%);padding-bottom:24px} .large-export-demo{box-shadow:0 0 0 1px hsl(16 35% 24%) inset} code{overflow-wrap:anywhere}

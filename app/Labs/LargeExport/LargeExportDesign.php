@@ -2,34 +2,42 @@
 
 namespace App\Labs\LargeExport;
 
-interface LargeExportStep
+final readonly class LargeExportDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeLargeExportStep implements LargeExportStep
+interface LargeExportPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): LargeExportDecision;
+}
+
+final class SafeLargeExportPolicy implements LargeExportPolicy
+{
+    public function decide(array $context): LargeExportDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new LargeExportDecision(false, 'empty_context');
+        }
+
+        return new LargeExportDecision(true, 'queued-parts', [
+            'pattern' => 'Iterator/Generator, Chunking, Queue',
+            'feature' => 'large-export',
+        ]);
     }
 }
 
 final class LargeExportDesign
 {
-    /** @param list<LargeExportStep> $steps */
-    public function __construct(private array $steps = [new NormalizeLargeExportStep()]) {}
+    public function __construct(private LargeExportPolicy $policy = new SafeLargeExportPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): LargeExportDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'chunking';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string

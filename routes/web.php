@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\LargeExportDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/large-export', \App\Http\Controllers\Labs\LargeExportBranchDemoController::class)->name('labs.large-export.index');
+Route::redirect('/', '/labs/large-export');
+Route::get('/labs/large-export', LargeExportDemoController::class)->name('labs.large-export.index');

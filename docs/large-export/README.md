@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Export dữ liệu dung lượng lớn** không phải thuộc lòng **Iterator/Generator, Chunking, Queue**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/large-export`
+- Blade: `resources/views/large-export/index.blade.php`
+- CSS: `resources/css/features/large-export.css`
+- JavaScript: `resources/js/features/large-export.js`
+- Config: `config/large-export.php`
+- ENV prefix: `LAB_LARGE_EXPORT_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`

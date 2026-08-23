@@ -1,0 +1,62 @@
+diff --git a/app/Labs/LargeExport/LargeExportDesign.php b/app/Labs/LargeExport/LargeExportDesign.php
+index 63b29bd..0e8a2d6 100644
+--- a/app/Labs/LargeExport/LargeExportDesign.php
++++ b/app/Labs/LargeExport/LargeExportDesign.php
+@@ -2,17 +2,37 @@
+ 
+ namespace App\Labs\LargeExport;
+ 
++interface LargeExportRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultLargeExportRule implements LargeExportRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'generator-stream';
++        return $context;
++    }
++}
++
+ final class LargeExportDesign
+ {
++    public function __construct(private LargeExportRule $rule = new DefaultLargeExportRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'large-export',
+-            'phase' => 'all-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/LargeExport/LargeExportDesignTest.php b/tests/Unit/Labs/LargeExport/LargeExportDesignTest.php
+index 47dc085..c9a5382 100644
+--- a/tests/Unit/Labs/LargeExport/LargeExportDesignTest.php
++++ b/tests/Unit/Labs/LargeExport/LargeExportDesignTest.php
+@@ -11,7 +11,7 @@ final class LargeExportDesignTest extends TestCase
+     {
+         $design = new LargeExportDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('all-baseline', $result['phase']);
++        $this->assertSame('generator-stream', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
