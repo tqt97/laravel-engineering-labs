@@ -1,7 +1,7 @@
 # Inventory
 
-Branch: `feat/inventory/specification`  
-Phase: `specification`
+Branch: `feat/inventory/reservation`  
+Phase: `reservation`
 
 ## Bài toán
 

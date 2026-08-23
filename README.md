@@ -1,16 +1,16 @@
 # README — Inventory Consistency
 
-> **Curriculum:** `inventory` · **Phase hiện tại:** `specification` · **Branch:** `feat/inventory/specification`
+> **Curriculum:** `inventory` · **Phase hiện tại:** `reservation` · **Branch:** `feat/inventory/reservation`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/inventory/repository-boundary`.
-- Phase tiếp theo: `feat/inventory/reservation`.
+- Phase trước: `feat/inventory/specification`.
+- Phase tiếp theo: `feat/inventory/concurrency-control`.
 
 ```bash
-git diff feat/inventory/repository-boundary..feat/inventory/specification -- app tests database
+git diff feat/inventory/specification..feat/inventory/reservation -- app tests database
 ```
 
 ---
@@ -276,7 +276,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/inventory/specification
+git checkout feat/inventory/reservation
 composer install
 npm install
 cp .env.example .env

@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/inventory/specification`
-- Phase: `specification`
+- Branch: `feat/inventory/reservation`
+- Phase: `reservation`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

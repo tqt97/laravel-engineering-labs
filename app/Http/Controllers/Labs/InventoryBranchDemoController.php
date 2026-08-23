@@ -9,6 +9,6 @@ final class InventoryBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('inventory.index', ['title' => 'Inventory', 'branch' => 'feat/inventory/specification', 'phase' => 'specification', 'feature' => config('inventory')]);
+        return view('inventory.index', ['title' => 'Inventory', 'branch' => 'feat/inventory/reservation', 'phase' => 'reservation', 'feature' => config('inventory')]);
     }
 }
