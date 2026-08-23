@@ -257,3 +257,14 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/modular-monolith`
+- Blade: `resources/views/modular-monolith/index.blade.php`
+- CSS: `resources/css/features/modular-monolith.css`
+- JavaScript: `resources/js/features/modular-monolith.js`
+- Config: `config/modular-monolith.php`
+- ENV prefix: `LAB_MODULAR_MONOLITH_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
