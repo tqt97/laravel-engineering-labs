@@ -186,3 +186,24 @@ Mục tiêu của **Audit Log** không phải thuộc lòng **Observer, Decorato
 
 - Thiết kế persistence: [`docs/audit-log/database.md`](docs/audit-log/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/audit-log`.
+
+- Controller: `app/Http/Controllers/Labs/AuditLogDemoController.php`
+- View: `resources/views/audit-log/index.blade.php`
+- CSS: `resources/css/features/audit-log.css`
+- JavaScript: `resources/js/features/audit-log.js`
+- Config: `config/audit-log.php`
+- ENV prefix: `LAB_AUDIT_LOG_*`
+- Database: `docs/audit-log/database.md`
+- Hướng dẫn triển khai: `docs/audit-log/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```

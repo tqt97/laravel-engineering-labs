@@ -1,11 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\AuditLogDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-use App\Http\Controllers\Labs\AuditLogDemoController;
+Route::redirect('/', '/labs/audit-log');
 Route::get('/labs/audit-log', AuditLogDemoController::class)->name('labs.audit-log.index');
