@@ -1,4 +1,11 @@
 
+## 2026-08-23 — Executable Domain Depth foundation
+
+- Định nghĩa contract cho E-commerce, Realtime, Marketplace và Finance cross-capability labs.
+- Chốt aggregate + transactional outbox + projection + external attempt + reconciliation làm evidence model chung.
+- Giữ bốn implementation trên bốn nhánh độc lập để dễ training/diff.
+
+
 ## 2026-08-23 — Four-level curriculum expansion
 
 - Thêm **82 case** theo 4 level và **246 feature branches** (`baseline`, `invariant-safe`, `final`).

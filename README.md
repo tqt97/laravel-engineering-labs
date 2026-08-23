@@ -531,6 +531,18 @@ Email: `quoctuanit2018@gmail.com`
 
 MIT.
 
+
+## Executable Domain Depth
+
+Bốn nhánh chuyên sâu nối nhiều capability thành transaction/outbox/projection/external-provider flow thật:
+
+- `feat/domain-depth/ecommerce-executable`
+- `feat/domain-depth/realtime-executable`
+- `feat/domain-depth/marketplace-executable`
+- `feat/domain-depth/finance-executable`
+
+Xem `docs/domains/executable-depth/README.md`.
+
 ## Domain Depth — học cách kết hợp capability
 
 Ngoài các case độc lập, repo có tầng **Domain Depth** để ghép nhiều bài thành product journey thực tế. Mỗi domain có architecture map, integration guide và trainer guide; mục tiêu là học ownership, transaction boundary, event/outbox, idempotency, projection, reconciliation và failure evidence xuyên nhiều capability.
