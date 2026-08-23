@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Search + Filter sản phẩm** không phải thuộc lòng **Specification, Builder**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/product-search`
+- Blade: `resources/views/product-search/index.blade.php`
+- CSS: `resources/css/features/product-search.css`
+- JavaScript: `resources/js/features/product-search.js`
+- Config: `config/product-search.php`
+- ENV prefix: `LAB_PRODUCT_SEARCH_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
