@@ -1,6 +1,6 @@
-# Bulkhead isolation — baseline
+# Bulkhead isolation — invariant-safe
 
-> **Level 3** · branch `feat/bulkhead-isolation/baseline`
+> **Level 3** · branch `feat/bulkhead-isolation/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ concurrency pool isolation
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/bulkhead-isolation/invariant-safe`
+- Previous: `feat/bulkhead-isolation/baseline`
+- Next: `feat/bulkhead-isolation/final`
 
 ## Chạy
 
