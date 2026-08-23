@@ -27,3 +27,17 @@ Mỗi business invariant thành specification.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 3 — `validation-pipeline/validation-chain`
+
+### Requirement
+
+Chạy rules theo chain có short-circuit policy.
+
+### Decision
+
+Áp dụng **Validation Chain** để xử lý pressure của phase này mà vẫn giữ invariant: Dữ liệu chỉ được xử lý khi tất cả invariant bắt buộc pass; lỗi phải giữ field/rule/reason rõ.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
