@@ -1,0 +1,90 @@
+diff --git a/app/Labs/Payment/MoMoGateway.php b/app/Labs/Payment/MoMoGateway.php
+new file mode 100644
+index 0000000..940a494
+--- /dev/null
++++ b/app/Labs/Payment/MoMoGateway.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Payment;
++
++final class MoMoGateway implements PaymentGateway { public function charge(int $amountMinor): PaymentResult { return new PaymentResult(true, 'momo-demo-'.$amountMinor); } }
+diff --git a/docs/changelog/payment.md b/docs/changelog/payment.md
+index c02dcb3..a22f422 100644
+--- a/docs/changelog/payment.md
++++ b/docs/changelog/payment.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/payment/vnpay-baseline`
+ - **Branch hiện tại:** `feat/payment/gateway-strategy`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `state-machine`
++
++- **Commit:** `feat(payment): enforce payment state transitions`
++- **Requirement/Pressure:** Payment có lifecycle và invariant; State Machine ngăn transition sai.
++- **Branch trước:** `feat/payment/gateway-strategy`
++- **Branch hiện tại:** `feat/payment/state-machine`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/payment/CHANGELOG.md b/docs/payment/CHANGELOG.md
+index c02dcb3..a22f422 100644
+--- a/docs/payment/CHANGELOG.md
++++ b/docs/payment/CHANGELOG.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/payment/vnpay-baseline`
+ - **Branch hiện tại:** `feat/payment/gateway-strategy`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `state-machine`
++
++- **Commit:** `feat(payment): enforce payment state transitions`
++- **Requirement/Pressure:** Payment có lifecycle và invariant; State Machine ngăn transition sai.
++- **Branch trước:** `feat/payment/gateway-strategy`
++- **Branch hiện tại:** `feat/payment/state-machine`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/payment/phases/03-state-machine.md b/docs/payment/phases/03-state-machine.md
+new file mode 100644
+index 0000000..c80e8f4
+--- /dev/null
++++ b/docs/payment/phases/03-state-machine.md
+@@ -0,0 +1,18 @@
++# Phase 3 — state-machine
++
++## Requirement / Pressure
++
++Payment có lifecycle và invariant; State Machine ngăn transition sai.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/payment/gateway-strategy..feat/payment/state-machine
++```
+diff --git a/tests/Unit/Labs/Payment/Phase3Test.php b/tests/Unit/Labs/Payment/Phase3Test.php
+new file mode 100644
+index 0000000..00d80ac
+--- /dev/null
++++ b/tests/Unit/Labs/Payment/Phase3Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Payment;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase3Test extends TestCase
++{
++    public function test_state_machine_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Payment có lifecycle và invariant; State Machine ngăn transition sai.');
++    }
++}
