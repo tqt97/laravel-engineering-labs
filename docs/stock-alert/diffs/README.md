@@ -1,4 +1,4 @@
-# Diff guide — Low-stock Alert chống spam
+# Diff guide — stock-alert
 
 - `01-inline-baseline-to-threshold-event.diff`: `feat/stock-alert/inline-baseline` → `feat/stock-alert/threshold-event`.
 - `02-threshold-event-to-debounce-state.diff`: `feat/stock-alert/threshold-event` → `feat/stock-alert/debounce-state`.
