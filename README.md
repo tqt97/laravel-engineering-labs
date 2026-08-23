@@ -1,6 +1,6 @@
-# Multipart object upload — baseline
+# Multipart object upload — invariant-safe
 
-> **Level 3** · branch `feat/multipart-object-upload/baseline`
+> **Level 3** · branch `feat/multipart-object-upload/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ object storage multipart
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/multipart-object-upload/invariant-safe`
+- Previous: `feat/multipart-object-upload/baseline`
+- Next: `feat/multipart-object-upload/final`
 
 ## Chạy
 
