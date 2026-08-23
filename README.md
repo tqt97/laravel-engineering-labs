@@ -1,6 +1,6 @@
-# Mention notifications — baseline
+# Mention notifications — invariant-safe
 
-> **Level 2** · branch `feat/mention-notifications/baseline`
+> **Level 2** · branch `feat/mention-notifications/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ parsing, dedupe, events
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/mention-notifications/invariant-safe`
+- Previous: `feat/mention-notifications/baseline`
+- Next: `feat/mention-notifications/final`
 
 ## Chạy
 
