@@ -3,9 +3,9 @@ index 90e3a48..59759a0 100644
 --- a/app/Labs/UserOnboarding/UserOnboardingDesign.php
 +++ b/app/Labs/UserOnboarding/UserOnboardingDesign.php
 @@ -2,37 +2,34 @@
-
+ 
  namespace App\Labs\UserOnboarding;
-
+ 
 -interface UserOnboardingRule
 +interface UserOnboardingStep
  {
@@ -14,7 +14,7 @@ index 90e3a48..59759a0 100644
 +    public function name(): string;
 +    public function process(array $context): array;
  }
-
+ 
 -final class DefaultUserOnboardingRule implements UserOnboardingRule
 +final class NormalizeUserOnboardingStep implements UserOnboardingStep
  {
@@ -33,13 +33,13 @@ index 90e3a48..59759a0 100644
          return $context;
      }
  }
-
+ 
  final class UserOnboardingDesign
  {
 -    public function __construct(private UserOnboardingRule $rule = new DefaultUserOnboardingRule()) {}
 +    /** @param list<UserOnboardingStep> $steps */
 +    public function __construct(private array $steps = [new NormalizeUserOnboardingStep()]) {}
-
+ 
      public function execute(array $input): array
      {
 -        if (!$this->rule->supports($input)) {
@@ -51,82 +51,8 @@ index 90e3a48..59759a0 100644
 +        $input['phase'] = 'step-chain';
 +        return $input;
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/user-onboarding/CHANGELOG.md b/docs/user-onboarding/CHANGELOG.md
-index 21e8f35..6668396 100644
---- a/docs/user-onboarding/CHANGELOG.md
-+++ b/docs/user-onboarding/CHANGELOG.md
-@@ -27,3 +27,17 @@ Mô hình hóa lifecycle.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 3 — `user-onboarding/step-chain`
-+
-+### Requirement
-+
-+Mỗi bước thành handler.
-+
-+### Decision
-+
-+Áp dụng **Step Chain** để xử lý pressure của phase này mà vẫn giữ invariant: Không được đánh dấu completed nếu còn required step; resume phải tiếp tục từ state đã persist.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/user-onboarding/phases/03-step-chain.md b/docs/user-onboarding/phases/03-step-chain.md
-new file mode 100644
-index 0000000..3962fab
---- /dev/null
-+++ b/docs/user-onboarding/phases/03-step-chain.md
-@@ -0,0 +1,46 @@
-+# Phase 3 — Step Chain
-+
-+## Requirement
-+
-+Mỗi bước thành handler.
-+
-+## Context
-+
-+Bài toán: **User Onboarding nhiều bước**.
-+
-+Invariant xuyên suốt:
-+
-+> Không được đánh dấu completed nếu còn required step; resume phải tiếp tục từ state đã persist.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Step Chain**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Step Chain]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
 diff --git a/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php b/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php
 index 5c026fc..9e09010 100644
 --- a/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php

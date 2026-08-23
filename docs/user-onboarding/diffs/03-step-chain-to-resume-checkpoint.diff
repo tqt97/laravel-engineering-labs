@@ -1,11 +1,21 @@
+diff --git a/app/Labs/UserOnboarding/DomainExample.php b/app/Labs/UserOnboarding/DomainExample.php
+new file mode 100644
+index 0000000..a2fa7da
+--- /dev/null
++++ b/app/Labs/UserOnboarding/DomainExample.php
+@@ -0,0 +1,4 @@
++<?php
++namespace App\Labs\UserOnboarding;
++enum OnboardingStep:string { case PROFILE='profile'; case SECURITY='security'; case PREFERENCES='preferences'; case COMPLETED='completed'; }
++final class OnboardingProgress { public function __construct(private OnboardingStep $step=OnboardingStep::PROFILE) {} public function current(): OnboardingStep{return $this->step;} public function complete(OnboardingStep $step): void { if($step!==$this->step) throw new \DomainException('out_of_order'); $this->step=match($step){OnboardingStep::PROFILE=>OnboardingStep::SECURITY,OnboardingStep::SECURITY=>OnboardingStep::PREFERENCES,OnboardingStep::PREFERENCES=>OnboardingStep::COMPLETED,OnboardingStep::COMPLETED=>OnboardingStep::COMPLETED}; } }
 diff --git a/app/Labs/UserOnboarding/UserOnboardingDesign.php b/app/Labs/UserOnboarding/UserOnboardingDesign.php
 index 59759a0..183f165 100644
 --- a/app/Labs/UserOnboarding/UserOnboardingDesign.php
 +++ b/app/Labs/UserOnboarding/UserOnboardingDesign.php
 @@ -2,34 +2,42 @@
-
+ 
  namespace App\Labs\UserOnboarding;
-
+ 
 -interface UserOnboardingStep
 +final readonly class UserOnboardingDecision
  {
@@ -17,7 +27,7 @@ index 59759a0..183f165 100644
 +        public array $metadata = [],
 +    ) {}
  }
-
+ 
 -final class NormalizeUserOnboardingStep implements UserOnboardingStep
 +interface UserOnboardingPolicy
  {
@@ -42,13 +52,13 @@ index 59759a0..183f165 100644
 +        ]);
      }
  }
-
+ 
  final class UserOnboardingDesign
  {
 -    /** @param list<UserOnboardingStep> $steps */
 -    public function __construct(private array $steps = [new NormalizeUserOnboardingStep()]) {}
 +    public function __construct(private UserOnboardingPolicy $policy = new SafeUserOnboardingPolicy()) {}
-
+ 
 -    public function execute(array $input): array
 +    public function execute(array $input): UserOnboardingDecision
      {
@@ -59,82 +69,22 @@ index 59759a0..183f165 100644
 -        return $input;
 +        return $this->policy->decide($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/user-onboarding/CHANGELOG.md b/docs/user-onboarding/CHANGELOG.md
-index 6668396..a472f76 100644
---- a/docs/user-onboarding/CHANGELOG.md
-+++ b/docs/user-onboarding/CHANGELOG.md
-@@ -41,3 +41,17 @@ Mỗi bước thành handler.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 4 — `user-onboarding/resume-checkpoint`
-+
-+### Requirement
-+
-+Persist progress và idempotent step completion.
-+
-+### Decision
-+
-+Áp dụng **Resume Checkpoint** để xử lý pressure của phase này mà vẫn giữ invariant: Không được đánh dấu completed nếu còn required step; resume phải tiếp tục từ state đã persist.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/user-onboarding/phases/04-resume-checkpoint.md b/docs/user-onboarding/phases/04-resume-checkpoint.md
+diff --git a/tests/Unit/Labs/UserOnboarding/DomainExampleTest.php b/tests/Unit/Labs/UserOnboarding/DomainExampleTest.php
 new file mode 100644
-index 0000000..51c535d
+index 0000000..b9f84f0
 --- /dev/null
-+++ b/docs/user-onboarding/phases/04-resume-checkpoint.md
-@@ -0,0 +1,46 @@
-+# Phase 4 — Resume Checkpoint
-+
-+## Requirement
-+
-+Persist progress và idempotent step completion.
-+
-+## Context
-+
-+Bài toán: **User Onboarding nhiều bước**.
-+
-+Invariant xuyên suốt:
-+
-+> Không được đánh dấu completed nếu còn required step; resume phải tiếp tục từ state đã persist.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Resume Checkpoint**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Resume Checkpoint]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
++++ b/tests/Unit/Labs/UserOnboarding/DomainExampleTest.php
+@@ -0,0 +1,8 @@
++<?php
++namespace Tests\Unit\Labs\UserOnboarding;
++use App\Labs\UserOnboarding\OnboardingStep;
++use App\Labs\UserOnboarding\OnboardingProgress;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $p=new OnboardingProgress(); $p->complete(OnboardingStep::PROFILE); $this->assertSame(OnboardingStep::SECURITY,$p->current()); }
++}
 diff --git a/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php b/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php
 index 9e09010..06214c4 100644
 --- a/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php

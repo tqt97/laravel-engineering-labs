@@ -3,9 +3,9 @@ index baa9eec..90e3a48 100644
 --- a/app/Labs/UserOnboarding/UserOnboardingDesign.php
 +++ b/app/Labs/UserOnboarding/UserOnboardingDesign.php
 @@ -2,17 +2,37 @@
-
+ 
  namespace App\Labs\UserOnboarding;
-
+ 
 +interface UserOnboardingRule
 +{
 +    public function supports(array $context): bool;
@@ -45,82 +45,8 @@ index baa9eec..90e3a48 100644
 +        }
 +        return $this->rule->apply($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/user-onboarding/CHANGELOG.md b/docs/user-onboarding/CHANGELOG.md
-index 6f09088..21e8f35 100644
---- a/docs/user-onboarding/CHANGELOG.md
-+++ b/docs/user-onboarding/CHANGELOG.md
-@@ -13,3 +13,17 @@ Chạy các bước tuần tự.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 2 — `user-onboarding/onboarding-state`
-+
-+### Requirement
-+
-+Mô hình hóa lifecycle.
-+
-+### Decision
-+
-+Áp dụng **Onboarding State** để xử lý pressure của phase này mà vẫn giữ invariant: Không được đánh dấu completed nếu còn required step; resume phải tiếp tục từ state đã persist.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/user-onboarding/phases/02-onboarding-state.md b/docs/user-onboarding/phases/02-onboarding-state.md
-new file mode 100644
-index 0000000..e4ea90f
---- /dev/null
-+++ b/docs/user-onboarding/phases/02-onboarding-state.md
-@@ -0,0 +1,46 @@
-+# Phase 2 — Onboarding State
-+
-+## Requirement
-+
-+Mô hình hóa lifecycle.
-+
-+## Context
-+
-+Bài toán: **User Onboarding nhiều bước**.
-+
-+Invariant xuyên suốt:
-+
-+> Không được đánh dấu completed nếu còn required step; resume phải tiếp tục từ state đã persist.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Onboarding State**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Onboarding State]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
 diff --git a/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php b/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php
 index 0b064a8..5c026fc 100644
 --- a/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php
