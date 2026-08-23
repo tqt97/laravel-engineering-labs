@@ -41,3 +41,23 @@ Target user/tenant/plan.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 4 — `feature-flag/percentage-rollout`
+
+### Requirement
+
+Deterministic hashing + reason code.
+
+### Decision
+
+Áp dụng **Percentage Rollout** để xử lý pressure của phase này mà vẫn giữ invariant: Cùng flag + actor + configuration phải cho quyết định deterministic trong cùng version cấu hình.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+
+## Unreleased — Full-stack demo surface
+
+- Bổ sung Blade view, CSS/JS riêng, controller/route, config/env và feature page test.
+- Bổ sung implementation guide từ cấu trúc đến lưu ý production.

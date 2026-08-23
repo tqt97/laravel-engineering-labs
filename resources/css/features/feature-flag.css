@@ -1,1 +1,1 @@
-.feature-feature-flag{--feature-accent:#0f766e}.feature-feature-flag .feature-panel{border-top:3px solid var(--feature-accent)}
+:root{--feature-accent:hsl(8 80% 65%)} .feature-flag-hero{border-bottom:1px solid hsl(8 35% 28%);padding-bottom:24px} .feature-flag-demo{box-shadow:0 0 0 1px hsl(8 35% 24%) inset} code{overflow-wrap:anywhere}

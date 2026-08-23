@@ -1,16 +1,16 @@
 # Feature Flag
 
-> **Curriculum:** `feature-flag` · **Phase hiện tại:** `target-specifications` · **Branch:** `feat/feature-flag/target-specifications`
+> **Curriculum:** `feature-flag` · **Phase hiện tại:** `percentage-rollout` · **Branch:** `feat/feature-flag/percentage-rollout`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/feature-flag/evaluation-strategy`.
-- Phase tiếp theo: `feat/feature-flag/percentage-rollout`.
+- Phase trước: `feat/feature-flag/target-specifications`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/feature-flag/evaluation-strategy..feat/feature-flag/target-specifications -- app tests database
+git diff feat/feature-flag/target-specifications..feat/feature-flag/percentage-rollout -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Feature Flag** không phải thuộc lòng **Strategy, Specification**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/feature-flag/database.md`](docs/feature-flag/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/feature-flag`.
+
+- Controller: `app/Http/Controllers/Labs/FeatureFlagDemoController.php`
+- View: `resources/views/feature-flag/index.blade.php`
+- CSS: `resources/css/features/feature-flag.css`
+- JavaScript: `resources/js/features/feature-flag.js`
+- Config: `config/feature-flag.php`
+- ENV prefix: `LAB_FEATURE_FLAG_*`
+- Database: `docs/feature-flag/database.md`
+- Hướng dẫn triển khai: `docs/feature-flag/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/feature-flag/target-specifications
+git checkout feat/feature-flag/percentage-rollout
 composer install
 npm install
 cp .env.example .env
