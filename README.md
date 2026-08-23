@@ -270,3 +270,24 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/cache/baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/cache`
+- Docs: `docs/cache/README.md`
+- Implementation: `docs/cache/implementation-guide.md`
+- Database: `docs/cache/database.md`
+- Deployment: `docs/cache/deployment-guide.md`
+- Review: `docs/cache/review-checklist.md`
