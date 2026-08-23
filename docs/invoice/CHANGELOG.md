@@ -41,3 +41,17 @@ Tách tax/rounding strategy.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 4 — `invoice/issued-snapshot`
+
+### Requirement
+
+Freeze invoice + audit calculation breakdown.
+
+### Decision
+
+Áp dụng **Issued Snapshot** để xử lý pressure của phase này mà vẫn giữ invariant: Invoice issued phải là immutable snapshot; tổng = subtotal + tax - discount và dùng integer minor units.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
