@@ -37,3 +37,24 @@ git diff feat/data-retention/hard-delete-baseline..feat/data-retention/retention
 ```bash
 php artisan test --filter=DataRetention
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/data-retention/hard-delete-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/data-retention`
+- Docs: `docs/data-retention/README.md`
+- Implementation: `docs/data-retention/implementation-guide.md`
+- Database: `docs/data-retention/database.md`
+- Deployment: `docs/data-retention/deployment-guide.md`
+- Review: `docs/data-retention/review-checklist.md`
