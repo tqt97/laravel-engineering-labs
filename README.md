@@ -1,6 +1,6 @@
-# Poison queue message — invariant-safe
+# Poison queue message — final
 
-> **Level 3** · branch `feat/poison-queue-message/invariant-safe`
+> **Level 3** · branch `feat/poison-queue-message/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ bounded retry, DLQ/failed_jobs
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/poison-queue-message/baseline`
-- Next: `feat/poison-queue-message/final`
+- Previous: `feat/poison-queue-message/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
