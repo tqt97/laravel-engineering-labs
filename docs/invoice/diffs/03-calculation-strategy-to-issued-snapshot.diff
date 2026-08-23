@@ -1,0 +1,153 @@
+diff --git a/app/Labs/Invoice/InvoiceDesign.php b/app/Labs/Invoice/InvoiceDesign.php
+index 0d9b5cc..205100a 100644
+--- a/app/Labs/Invoice/InvoiceDesign.php
++++ b/app/Labs/Invoice/InvoiceDesign.php
+@@ -2,34 +2,42 @@
+
+ namespace App\Labs\Invoice;
+
+-interface InvoiceStep
++final readonly class InvoiceDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+
+-final class NormalizeInvoiceStep implements InvoiceStep
++interface InvoicePolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): InvoiceDecision;
++}
++
++final class SafeInvoicePolicy implements InvoicePolicy
++{
++    public function decide(array $context): InvoiceDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new InvoiceDecision(false, 'empty_context');
++        }
++
++        return new InvoiceDecision(true, 'issued-snapshot', [
++            'pattern' => 'Builder, Strategy',
++            'feature' => 'invoice',
++        ]);
+     }
+ }
+
+ final class InvoiceDesign
+ {
+-    /** @param list<InvoiceStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeInvoiceStep()]) {}
++    public function __construct(private InvoicePolicy $policy = new SafeInvoicePolicy()) {}
+
+-    public function execute(array $input): array
++    public function execute(array $input): InvoiceDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'calculation-strategy';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/invoice/CHANGELOG.md b/docs/invoice/CHANGELOG.md
+index 065254b..3c20da1 100644
+--- a/docs/invoice/CHANGELOG.md
++++ b/docs/invoice/CHANGELOG.md
+@@ -41,3 +41,17 @@ Tách tax/rounding strategy.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 4 — `invoice/issued-snapshot`
++
++### Requirement
++
++Freeze invoice + audit calculation breakdown.
++
++### Decision
++
++Áp dụng **Issued Snapshot** để xử lý pressure của phase này mà vẫn giữ invariant: Invoice issued phải là immutable snapshot; tổng = subtotal + tax - discount và dùng integer minor units.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/invoice/phases/04-issued-snapshot.md b/docs/invoice/phases/04-issued-snapshot.md
+new file mode 100644
+index 0000000..943d4c3
+--- /dev/null
++++ b/docs/invoice/phases/04-issued-snapshot.md
+@@ -0,0 +1,46 @@
++# Phase 4 — Issued Snapshot
++
++## Requirement
++
++Freeze invoice + audit calculation breakdown.
++
++## Context
++
++Bài toán: **Generate Invoice**.
++
++Invariant xuyên suốt:
++
++> Invoice issued phải là immutable snapshot; tổng = subtotal + tax - discount và dùng integer minor units.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Issued Snapshot**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Issued Snapshot]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/Invoice/InvoiceDesignTest.php b/tests/Unit/Labs/Invoice/InvoiceDesignTest.php
+index 1d6a8ac..aed4aed 100644
+--- a/tests/Unit/Labs/Invoice/InvoiceDesignTest.php
++++ b/tests/Unit/Labs/Invoice/InvoiceDesignTest.php
+@@ -10,8 +10,9 @@ final class InvoiceDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new InvoiceDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('calculation-strategy', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('issued-snapshot', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
