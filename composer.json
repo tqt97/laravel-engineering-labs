@@ -3,25 +3,33 @@
     "name": "training/laravel-engineering-lab",
     "type": "project",
     "description": "Laravel 13 engineering pattern and architecture training lab.",
-    "keywords": ["laravel", "training", "design-patterns", "architecture"],
+    "keywords": [
+        "laravel",
+        "training",
+        "design-patterns",
+        "architecture"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.3",
-        "laravel/framework": "^13.0",
-        "laravel/tinker": "^2.10.1"
+        "laravel/framework": "^13.8",
+        "laravel/tinker": "^3.0"
     },
     "require-dev": {
-        "fakerphp/faker": "^1.24",
-        "laravel/pail": "^1.2.2",
-        "laravel/pint": "^1.24",
+        "fakerphp/faker": "^1.23",
+        "laravel/pail": "^1.2.5",
+        "laravel/pint": "^1.27",
         "laravel/sail": "^1.41",
         "mockery/mockery": "^1.6.12",
         "nunomaduro/collision": "^8.6",
-        "phpunit/phpunit": "^12.0"
+        "phpunit/phpunit": "^12.5.12",
+        "laravel/pao": "^1.0.6"
     },
     "autoload": {
         "psr-4": {
-            "App\\": "app/"
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
         }
     },
     "autoload-dev": {
@@ -45,7 +53,17 @@
             "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\""
         ],
         "test": [
+            "@php artisan config:clear --ansi @no_additional_args",
             "@php artisan test"
+        ],
+        "setup": [
+            "composer install",
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php artisan key:generate",
+            "@php artisan migrate --force",
+            "@php artisan db:seed --force",
+            "npm install --ignore-scripts",
+            "npm run build"
         ]
     },
     "config": {

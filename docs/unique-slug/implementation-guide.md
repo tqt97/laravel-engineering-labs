@@ -83,3 +83,19 @@ Static checks có thể chạy bằng script của repo; runtime checks cần Co
 ## 9. Khi review PR
 
 Review theo thứ tự: invariant → validation/auth → transaction/concurrency → IO failure → config/env → view state → JS behavior → CSS responsive → tests → docs/changelog.
+
+
+## Database fixture & seed data
+
+Final branch có fixture layer chuẩn Laravel để tái lập demo/test:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+- Models: `app/Models/TrainingFixtures/`
+- Factories: `database/factories/TrainingFixtures/`
+- Seeders: `database/seeders/TrainingFixtures/`
+- Root seeder: `database/seeders/DatabaseSeeder.php`
+
+Factory/seeder chỉ phục vụ fixture và scenario bootstrap; invariant vẫn phải được bảo vệ ở domain/database constraint, không được suy ra correctness từ seed data.
