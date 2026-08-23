@@ -1,6 +1,6 @@
 # Giữ chỗ tồn kho có thời hạn
 
-> Curriculum trung cấp · `feat/stock-reservation/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/stock-reservation/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/stock-reservation`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/stock-reservation/invariant-safe`
-- Branch trước: `feat/stock-reservation/baseline`
-- Branch sau: `feat/stock-reservation/final`
+- Branch hiện tại: `feat/stock-reservation/final`
+- Branch trước: `feat/stock-reservation/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/stock-reservation/README.md` trên final branch.
 
