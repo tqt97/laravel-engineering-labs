@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/approval/baseline`
 - **Branch hiện tại:** `feat/approval/approval-chain`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 3. `state-machine`
+
+- **Commit:** `feat(approval): enforce approval request lifecycle`
+- **Requirement/Pressure:** Không cho approve/reject từ state không hợp lệ.
+- **Branch trước:** `feat/approval/approval-chain`
+- **Branch hiện tại:** `feat/approval/state-machine`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
