@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/import-pipeline/csv-baseline`
-- Phase: `csv-baseline`
+- Branch: `feat/import-pipeline/template-method`
+- Phase: `template-method`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

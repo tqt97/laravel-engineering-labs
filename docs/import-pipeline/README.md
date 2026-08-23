@@ -1,7 +1,7 @@
 # Import Pipeline
 
-Branch: `feat/import-pipeline/csv-baseline`  
-Phase: `csv-baseline`
+Branch: `feat/import-pipeline/template-method`  
+Phase: `template-method`
 
 ## Bài toán
 

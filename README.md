@@ -1,13 +1,13 @@
 # README — Import Pipeline
 
-> **Curriculum:** `import-pipeline` · **Phase hiện tại:** `csv-baseline` · **Branch:** `feat/import-pipeline/csv-baseline`
+> **Curriculum:** `import-pipeline` · **Phase hiện tại:** `template-method` · **Branch:** `feat/import-pipeline/template-method`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/import-pipeline/template-method`.
+- Phase trước: `feat/import-pipeline/csv-baseline`.
+- Phase tiếp theo: `feat/import-pipeline/parser-strategy`.
 
 ```bash
 git diff feat/import-pipeline/csv-baseline..feat/import-pipeline/template-method -- app tests database
@@ -278,7 +278,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/import-pipeline/csv-baseline
+git checkout feat/import-pipeline/template-method
 composer install
 npm install
 cp .env.example .env

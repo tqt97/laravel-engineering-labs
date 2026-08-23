@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `main`
 - **Branch hiện tại:** `feat/import-pipeline/csv-baseline`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 2. `template-method`
+
+- **Commit:** `refactor(import): extract reusable import template`
+- **Requirement/Pressure:** Các import cùng lifecycle nhưng hook khác nhau.
+- **Branch trước:** `feat/import-pipeline/csv-baseline`
+- **Branch hiện tại:** `feat/import-pipeline/template-method`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
