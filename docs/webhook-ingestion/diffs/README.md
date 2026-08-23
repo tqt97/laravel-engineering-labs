@@ -1,4 +1,4 @@
-# Diff guide — Webhook Ingestion an toàn
+# Diff guide — webhook-ingestion
 
 - `01-endpoint-baseline-to-signature-verification.diff`: `feat/webhook-ingestion/endpoint-baseline` → `feat/webhook-ingestion/signature-verification`.
 - `02-signature-verification-to-idempotent-inbox.diff`: `feat/webhook-ingestion/signature-verification` → `feat/webhook-ingestion/idempotent-inbox`.
