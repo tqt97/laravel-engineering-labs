@@ -1,16 +1,16 @@
 # README — Import Pipeline
 
-> **Curriculum:** `import-pipeline` · **Phase hiện tại:** `parser-strategy` · **Branch:** `feat/import-pipeline/parser-strategy`
+> **Curriculum:** `import-pipeline` · **Phase hiện tại:** `processing-pipeline` · **Branch:** `feat/import-pipeline/processing-pipeline`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/import-pipeline/template-method`.
-- Phase tiếp theo: `feat/import-pipeline/processing-pipeline`.
+- Phase trước: `feat/import-pipeline/parser-strategy`.
+- Phase tiếp theo: `feat/import-pipeline/batch-checkpoint`.
 
 ```bash
-git diff feat/import-pipeline/template-method..feat/import-pipeline/parser-strategy -- app tests database
+git diff feat/import-pipeline/parser-strategy..feat/import-pipeline/processing-pipeline -- app tests database
 ```
 
 ---
@@ -278,7 +278,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/import-pipeline/parser-strategy
+git checkout feat/import-pipeline/processing-pipeline
 composer install
 npm install
 cp .env.example .env

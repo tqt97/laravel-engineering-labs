@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/import-pipeline/template-method`
 - **Branch hiện tại:** `feat/import-pipeline/parser-strategy`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 4. `processing-pipeline`
+
+- **Commit:** `feat(import): compose validation normalization pipeline`
+- **Requirement/Pressure:** Các processing step độc lập và có thứ tự.
+- **Branch trước:** `feat/import-pipeline/parser-strategy`
+- **Branch hiện tại:** `feat/import-pipeline/processing-pipeline`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.

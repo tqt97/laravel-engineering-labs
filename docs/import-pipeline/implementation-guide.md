@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/import-pipeline/parser-strategy`
-- Phase: `parser-strategy`
+- Branch: `feat/import-pipeline/processing-pipeline`
+- Phase: `processing-pipeline`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

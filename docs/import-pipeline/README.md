@@ -1,7 +1,7 @@
 # Import Pipeline
 
-Branch: `feat/import-pipeline/parser-strategy`  
-Phase: `parser-strategy`
+Branch: `feat/import-pipeline/processing-pipeline`  
+Phase: `processing-pipeline`
 
 ## Bài toán
 
