@@ -186,3 +186,24 @@ Mục tiêu của **Xuất báo cáo CSV / Excel / PDF** không phải thuộc l
 
 - Thiết kế persistence: [`docs/report-export/database.md`](docs/report-export/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/report-export`.
+
+- Controller: `app/Http/Controllers/Labs/ReportExportDemoController.php`
+- View: `resources/views/report-export/index.blade.php`
+- CSS: `resources/css/features/report-export.css`
+- JavaScript: `resources/js/features/report-export.js`
+- Config: `config/report-export.php`
+- ENV prefix: `LAB_REPORT_EXPORT_*`
+- Database: `docs/report-export/database.md`
+- Hướng dẫn triển khai: `docs/report-export/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
