@@ -41,3 +41,17 @@ Dùng branch này để so sánh với phase trước và thảo luận vì sao 
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 4 — `large-export/queued-parts`
+
+### Requirement
+
+Chia export thành part jobs và manifest hợp nhất.
+
+### Decision
+
+Áp dụng **Queued Parts** để xử lý pressure của phase này mà vẫn giữ invariant: Mỗi record phải được export đúng một lần trong snapshot logic đã chọn; memory không tăng tuyến tính theo số record.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
