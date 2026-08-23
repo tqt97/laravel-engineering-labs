@@ -1,16 +1,16 @@
 # Import user từ CSV
 
-> **Curriculum:** `user-csv-import` · **Phase hiện tại:** `parser-strategy` · **Branch:** `feat/user-csv-import/parser-strategy`
+> **Curriculum:** `user-csv-import` · **Phase hiện tại:** `row-pipeline` · **Branch:** `feat/user-csv-import/row-pipeline`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/user-csv-import/template-method`.
-- Phase tiếp theo: `feat/user-csv-import/row-pipeline`.
+- Phase trước: `feat/user-csv-import/parser-strategy`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/user-csv-import/template-method..feat/user-csv-import/parser-strategy -- app tests database
+git diff feat/user-csv-import/parser-strategy..feat/user-csv-import/row-pipeline -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Import user từ CSV** không phải thuộc lòng **Template Method, Strategy, Pipeline**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/user-csv-import/database.md`](docs/user-csv-import/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/user-csv-import`.
+
+- Controller: `app/Http/Controllers/Labs/UserCsvImportDemoController.php`
+- View: `resources/views/user-csv-import/index.blade.php`
+- CSS: `resources/css/features/user-csv-import.css`
+- JavaScript: `resources/js/features/user-csv-import.js`
+- Config: `config/user-csv-import.php`
+- ENV prefix: `LAB_USER_CSV_IMPORT_*`
+- Database: `docs/user-csv-import/database.md`
+- Hướng dẫn triển khai: `docs/user-csv-import/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/user-csv-import/parser-strategy
+git checkout feat/user-csv-import/row-pipeline
 composer install
 npm install
 cp .env.example .env

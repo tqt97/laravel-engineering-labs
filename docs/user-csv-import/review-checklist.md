@@ -1,6 +1,6 @@
 # Review checklist — User CSV Import
 
-- [ ] README đúng phase `parser-strategy`, không leak solution phase sau.
+- [ ] README đúng phase `row-pipeline`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

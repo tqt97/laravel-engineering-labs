@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Import user từ CSV** không phải thuộc lòng **Template Method, Strategy, Pipeline**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/user-csv-import`
+- Blade: `resources/views/user-csv-import/index.blade.php`
+- CSS: `resources/css/features/user-csv-import.css`
+- JavaScript: `resources/js/features/user-csv-import.js`
+- Config: `config/user-csv-import.php`
+- ENV prefix: `LAB_USER_CSV_IMPORT_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`

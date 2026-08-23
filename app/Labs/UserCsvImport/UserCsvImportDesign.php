@@ -2,34 +2,42 @@
 
 namespace App\Labs\UserCsvImport;
 
-interface UserCsvImportStep
+final readonly class UserCsvImportDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeUserCsvImportStep implements UserCsvImportStep
+interface UserCsvImportPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): UserCsvImportDecision;
+}
+
+final class SafeUserCsvImportPolicy implements UserCsvImportPolicy
+{
+    public function decide(array $context): UserCsvImportDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new UserCsvImportDecision(false, 'empty_context');
+        }
+
+        return new UserCsvImportDecision(true, 'row-pipeline', [
+            'pattern' => 'Template Method, Strategy, Pipeline',
+            'feature' => 'user-csv-import',
+        ]);
     }
 }
 
 final class UserCsvImportDesign
 {
-    /** @param list<UserCsvImportStep> $steps */
-    public function __construct(private array $steps = [new NormalizeUserCsvImportStep()]) {}
+    public function __construct(private UserCsvImportPolicy $policy = new SafeUserCsvImportPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): UserCsvImportDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'parser-strategy';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string

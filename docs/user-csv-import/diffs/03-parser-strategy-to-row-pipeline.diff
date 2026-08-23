@@ -1,0 +1,109 @@
+diff --git a/app/Labs/UserCsvImport/DomainExample.php b/app/Labs/UserCsvImport/DomainExample.php
+new file mode 100644
+index 0000000..de053c3
+--- /dev/null
++++ b/app/Labs/UserCsvImport/DomainExample.php
+@@ -0,0 +1,7 @@
++<?php
++namespace App\Labs\UserCsvImport;
++final readonly class ImportResult { public function __construct(public int $row,public bool $ok,public ?string $error=null) {} }
++interface RowStage { public function process(array $row): array; }
++final class NormalizeEmailStage implements RowStage { public function process(array $row): array { $row['email']=strtolower(trim((string)($row['email']??''))); return $row; } }
++final class RequireEmailStage implements RowStage { public function process(array $row): array { if(!filter_var($row['email']??'',FILTER_VALIDATE_EMAIL)) throw new \DomainException('invalid_email'); return $row; } }
++final class UserImportPipeline { public function __construct(private array $stages) {} public function import(array $rows): array { $out=[]; foreach($rows as $i=>$row){try{foreach($this->stages as $s)$row=$s->process($row);$out[]=new ImportResult($i+1,true);}catch(\Throwable $e){$out[]=new ImportResult($i+1,false,$e->getMessage());}} return $out; } }
+diff --git a/app/Labs/UserCsvImport/UserCsvImportDesign.php b/app/Labs/UserCsvImport/UserCsvImportDesign.php
+index 5777bfb..158de71 100644
+--- a/app/Labs/UserCsvImport/UserCsvImportDesign.php
++++ b/app/Labs/UserCsvImport/UserCsvImportDesign.php
+@@ -2,34 +2,42 @@
+ 
+ namespace App\Labs\UserCsvImport;
+ 
+-interface UserCsvImportStep
++final readonly class UserCsvImportDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+ 
+-final class NormalizeUserCsvImportStep implements UserCsvImportStep
++interface UserCsvImportPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): UserCsvImportDecision;
++}
++
++final class SafeUserCsvImportPolicy implements UserCsvImportPolicy
++{
++    public function decide(array $context): UserCsvImportDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new UserCsvImportDecision(false, 'empty_context');
++        }
++
++        return new UserCsvImportDecision(true, 'row-pipeline', [
++            'pattern' => 'Template Method, Strategy, Pipeline',
++            'feature' => 'user-csv-import',
++        ]);
+     }
+ }
+ 
+ final class UserCsvImportDesign
+ {
+-    /** @param list<UserCsvImportStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeUserCsvImportStep()]) {}
++    public function __construct(private UserCsvImportPolicy $policy = new SafeUserCsvImportPolicy()) {}
+ 
+-    public function execute(array $input): array
++    public function execute(array $input): UserCsvImportDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'parser-strategy';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/UserCsvImport/DomainExampleTest.php b/tests/Unit/Labs/UserCsvImport/DomainExampleTest.php
+new file mode 100644
+index 0000000..5d72fb5
+--- /dev/null
++++ b/tests/Unit/Labs/UserCsvImport/DomainExampleTest.php
+@@ -0,0 +1,11 @@
++<?php
++namespace Tests\Unit\Labs\UserCsvImport;
++use App\Labs\UserCsvImport\ImportResult;
++use App\Labs\UserCsvImport\RowStage;
++use App\Labs\UserCsvImport\NormalizeEmailStage;
++use App\Labs\UserCsvImport\RequireEmailStage;
++use App\Labs\UserCsvImport\UserImportPipeline;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $p=new UserImportPipeline([new NormalizeEmailStage(),new RequireEmailStage()]); $r=$p->import([['email'=>' A@EXAMPLE.COM '],['email'=>'bad']]); $this->assertTrue($r[0]->ok); $this->assertFalse($r[1]->ok); }
++}
+diff --git a/tests/Unit/Labs/UserCsvImport/UserCsvImportDesignTest.php b/tests/Unit/Labs/UserCsvImport/UserCsvImportDesignTest.php
+index 1b00a19..a05b14f 100644
+--- a/tests/Unit/Labs/UserCsvImport/UserCsvImportDesignTest.php
++++ b/tests/Unit/Labs/UserCsvImport/UserCsvImportDesignTest.php
+@@ -10,8 +10,9 @@ final class UserCsvImportDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new UserCsvImportDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('parser-strategy', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('row-pipeline', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

@@ -1,1 +1,1 @@
-.feature-user-csv-import{--feature-accent:#0f766e}.feature-user-csv-import .feature-panel{border-top:3px solid var(--feature-accent)}
+:root{--feature-accent:hsl(249 80% 65%)} .user-csv-import-hero{border-bottom:1px solid hsl(249 35% 28%);padding-bottom:24px} .user-csv-import-demo{box-shadow:0 0 0 1px hsl(249 35% 24%) inset} code{overflow-wrap:anywhere}
