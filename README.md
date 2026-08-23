@@ -1,6 +1,6 @@
-# Warehouse allocation — baseline
+# Warehouse allocation — invariant-safe
 
-> **Level 2** · branch `feat/warehouse-allocation/baseline`
+> **Level 2** · branch `feat/warehouse-allocation/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ Strategy, Specification
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/warehouse-allocation/invariant-safe`
+- Previous: `feat/warehouse-allocation/baseline`
+- Next: `feat/warehouse-allocation/final`
 
 ## Chạy
 
