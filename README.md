@@ -1,16 +1,16 @@
 # Xuất báo cáo CSV / Excel / PDF
 
-> **Curriculum:** `report-export` · **Phase hiện tại:** `format-strategy` · **Branch:** `feat/report-export/format-strategy`
+> **Curriculum:** `report-export` · **Phase hiện tại:** `exporter-factory` · **Branch:** `feat/report-export/exporter-factory`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/report-export/csv-baseline`.
-- Phase tiếp theo: `feat/report-export/exporter-factory`.
+- Phase trước: `feat/report-export/format-strategy`.
+- Phase tiếp theo: `feat/report-export/template-method`.
 
 ```bash
-git diff feat/report-export/csv-baseline..feat/report-export/format-strategy -- app tests database
+git diff feat/report-export/format-strategy..feat/report-export/exporter-factory -- app tests database
 ```
 
 ---
