@@ -87,3 +87,14 @@ git diff feat/data-retention/hard-delete-baseline..feat/data-retention/retention
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/data-retention`
+- Blade: `resources/views/data-retention/index.blade.php`
+- CSS: `resources/css/features/data-retention.css`
+- JavaScript: `resources/js/features/data-retention.js`
+- Config: `config/data-retention.php`
+- ENV prefix: `LAB_DATA_RETENTION_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
