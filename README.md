@@ -1,6 +1,6 @@
-# Sổ địa chỉ — baseline
+# Sổ địa chỉ — invariant-safe
 
-> **Level 1** · branch `feat/so-ia-chi/baseline`
+> **Level 1** · branch `feat/so-ia-chi/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ aggregate rule, unique/default invariant
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/so-ia-chi/invariant-safe`
+- Previous: `feat/so-ia-chi/baseline`
+- Next: `feat/so-ia-chi/final`
 
 ## Chạy
 
