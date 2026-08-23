@@ -48,3 +48,24 @@ Mở `http://localhost:8000/labs/intermediate/bulk-delete-undo`.
 - Nếu cần persistence, database constraint là lớp bảo vệ cuối.
 - Queue/retry phải giả định at-least-once.
 - Mọi failure quan trọng phải trả evidence có thể quan sát trên UI.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/bulk-delete-undo/baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/bulk-delete-undo`
+- Docs: `docs/intermediate/bulk-delete-undo/README.md`
+- Implementation: `docs/intermediate/bulk-delete-undo/implementation-guide.md`
+- Database: `docs/intermediate/bulk-delete-undo/database.md`
+- Deployment: `docs/intermediate/bulk-delete-undo/deployment-guide.md`
+- Review: `docs/intermediate/bulk-delete-undo/review-checklist.md`
