@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/autocomplete/baseline`
-- Phase: `baseline`
+- Branch: `feat/autocomplete/invariant-safe`
+- Phase: `invariant-safe`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

@@ -9,6 +9,6 @@ final class AutocompleteBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('autocomplete.index', ['title' => 'Autocomplete', 'branch' => 'feat/autocomplete/baseline', 'phase' => 'baseline', 'feature' => config('lab-autocomplete')]);
+        return view('autocomplete.index', ['title' => 'Autocomplete', 'branch' => 'feat/autocomplete/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-autocomplete')]);
     }
 }
