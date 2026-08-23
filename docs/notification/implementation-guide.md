@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/notification/routing`
-- Phase: `routing`
+- Branch: `feat/notification/delivery-policy`
+- Phase: `delivery-policy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

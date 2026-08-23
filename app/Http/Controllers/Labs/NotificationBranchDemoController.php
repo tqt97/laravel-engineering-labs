@@ -9,6 +9,6 @@ final class NotificationBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('notification.index', ['title' => 'Notification', 'branch' => 'feat/notification/routing', 'phase' => 'routing', 'feature' => config('notification')]);
+        return view('notification.index', ['title' => 'Notification', 'branch' => 'feat/notification/delivery-policy', 'phase' => 'delivery-policy', 'feature' => config('notification')]);
     }
 }
