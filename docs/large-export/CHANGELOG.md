@@ -27,3 +27,17 @@ Yield từng record.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 3 — `large-export/chunking`
+
+### Requirement
+
+Đọc theo batch ổn định.
+
+### Decision
+
+Áp dụng **Chunking** để xử lý pressure của phase này mà vẫn giữ invariant: Mỗi record phải được export đúng một lần trong snapshot logic đã chọn; memory không tăng tuyến tính theo số record.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.

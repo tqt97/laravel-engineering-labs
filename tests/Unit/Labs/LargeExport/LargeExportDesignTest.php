@@ -11,7 +11,7 @@ final class LargeExportDesignTest extends TestCase
     {
         $design = new LargeExportDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('generator-stream', $result['phase']);
+        $this->assertSame('chunking', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }
