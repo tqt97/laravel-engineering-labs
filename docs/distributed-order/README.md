@@ -258,3 +258,14 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/distributed-order`
+- Blade: `resources/views/distributed-order/index.blade.php`
+- CSS: `resources/css/features/distributed-order.css`
+- JavaScript: `resources/js/features/distributed-order.js`
+- Config: `config/distributed-order.php`
+- ENV prefix: `LAB_DISTRIBUTED_ORDER_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
