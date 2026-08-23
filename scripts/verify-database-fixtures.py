@@ -31,16 +31,19 @@ for migration in sorted((ROOT / 'database/migrations').glob('*.php')):
         required_columns[table] = columns
 
 models: dict[str, tuple[str, str]] = {}
-model_paths = list((ROOT / 'app/Models/Labs').glob('*.php')) + list((ROOT / 'app/Models/Fixtures/Levels').rglob('*.php'))
+model_paths = list((ROOT / 'app/Models/Labs').glob('*.php')) + list((ROOT / 'app/Models/Fixtures/Levels').rglob('*.php')) + list((ROOT / 'app/Models/Fixtures/Domains').rglob('*.php'))
 for model_path in sorted(model_paths):
     text = model_path.read_text(encoding='utf-8')
     table = re.search(r"protected \$table\s*=\s*'([^']+)'", text)
     factory = re.search(r'newFactory\(\).*?\\Database\\Factories\\Levels\\(Level\d+)\\(\w+Factory)', text, re.S)
     lab_factory = re.search(r'use Database\\Factories\\Labs\\(\w+Factory);', text)
+    domain_factory = re.search(r'use Database\\Factories\\Domains\\(\w+)\\(\w+Factory);', text)
     if table and factory:
         models[table.group(1)] = (model_path.stem, f'Levels/{factory.group(1)}/{factory.group(2)}')
     elif table and lab_factory:
         models[table.group(1)] = (model_path.stem, f'Labs/{lab_factory.group(1)}')
+    elif table and domain_factory:
+        models[table.group(1)] = (model_path.stem, f'Domains/{domain_factory.group(1)}/{domain_factory.group(2)}')
 
 ignored_framework_tables = {'jobs', 'job_batches', 'failed_jobs'}
 errors: list[str] = []
@@ -67,6 +70,9 @@ root_seeder = (ROOT / 'database/seeders/DatabaseSeeder.php').read_text(encoding=
 for seeder_path in sorted((ROOT / 'database/seeders/Labs').glob('*Seeder.php')):
     if f'{seeder_path.stem}::class' not in root_seeder:
         errors.append(f'Root DatabaseSeeder chưa gọi {seeder_path.stem}')
+
+if 'DomainCaseSeeder::class' not in root_seeder:
+    errors.append('Root DatabaseSeeder chưa gọi DomainCaseSeeder')
 
 if 'RoadmapLevelSeeder::class' not in root_seeder:
     errors.append('Root DatabaseSeeder chưa gọi RoadmapLevelSeeder')
