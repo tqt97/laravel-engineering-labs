@@ -1,16 +1,16 @@
 # Audit Log
 
-> **Curriculum:** `audit-log` · **Phase hiện tại:** `domain-observer` · **Branch:** `feat/audit-log/domain-observer`
+> **Curriculum:** `audit-log` · **Phase hiện tại:** `service-decorator` · **Branch:** `feat/audit-log/service-decorator`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/audit-log/inline-baseline`.
-- Phase tiếp theo: `feat/audit-log/service-decorator`.
+- Phase trước: `feat/audit-log/domain-observer`.
+- Phase tiếp theo: `feat/audit-log/correlation-context`.
 
 ```bash
-git diff feat/audit-log/inline-baseline..feat/audit-log/domain-observer -- app tests database
+git diff feat/audit-log/domain-observer..feat/audit-log/service-decorator -- app tests database
 ```
 
 ---
