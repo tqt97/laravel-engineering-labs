@@ -53,3 +53,15 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
 ### Benefit
 - Provider-specific auth/payload/error boundary không còn nằm trong orchestration service.
 - Test từng behavior độc lập hơn.
+
+## feat/notification/factory
+
+### Requirement
+- Channel được chọn runtime từ một identifier ổn định.
+
+### Pressure
+- Sau Strategy, conditional selection vẫn có thể bị rải rác ở controller/job/service.
+
+### Decision
+- Centralize selection vào `NotificationChannelFactory`.
+- Strategy trả lời **gửi như thế nào**; Factory trả lời **chọn implementation nào**.
