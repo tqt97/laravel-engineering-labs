@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/media-upload/local-baseline`
-- Phase: `local-baseline`
+- Branch: `feat/media-upload/storage-strategy`
+- Phase: `storage-strategy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
