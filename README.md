@@ -37,3 +37,24 @@ git diff feat/order-number/count-baseline..feat/order-number/sequence-row -- app
 ```bash
 php artisan test --filter=OrderNumber
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/order-number/count-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/order-number`
+- Docs: `docs/order-number/README.md`
+- Implementation: `docs/order-number/implementation-guide.md`
+- Database: `docs/order-number/database.md`
+- Deployment: `docs/order-number/deployment-guide.md`
+- Review: `docs/order-number/review-checklist.md`
