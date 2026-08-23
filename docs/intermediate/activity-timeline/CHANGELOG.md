@@ -1,4 +1,12 @@
-# Changelog — Activity Timeline
+# Changelog — Recent activity / timeline ổn định
 
-## `feat/activity-timeline/invariant-safe`
-- Hoàn thiện runtime/docs/database fixture contract cho phase `invariant-safe`.
+## Final
+- Hoàn thiện executable lab, UI evidence, test, config/env và run guide.
+- Ghi rõ invariant, storage decision và production trade-off.
+
+## Invariant phase
+- Thêm mechanism bảo vệ: Cursor pagination, stable ordering.
+- Bổ sung database/runtime note cho failure chính.
+
+## Baseline
+- Tạo implementation tối thiểu để quan sát pressure: Offset pagination bị skip/duplicate khi event mới chèn vào đầu feed.
