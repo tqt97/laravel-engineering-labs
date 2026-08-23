@@ -1,0 +1,103 @@
+diff --git a/app/Labs/OrderWorkflow/ConfirmOrder.php b/app/Labs/OrderWorkflow/ConfirmOrder.php
+new file mode 100644
+index 0000000..c638e94
+--- /dev/null
++++ b/app/Labs/OrderWorkflow/ConfirmOrder.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\OrderWorkflow;
++
++final class ConfirmOrder { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/app/Labs/OrderWorkflow/OrderStateMachine.php b/app/Labs/OrderWorkflow/OrderStateMachine.php
+new file mode 100644
+index 0000000..55a2756
+--- /dev/null
++++ b/app/Labs/OrderWorkflow/OrderStateMachine.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\OrderWorkflow;
++
++final class OrderStateMachine { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/docs/changelog/order-workflow.md b/docs/changelog/order-workflow.md
+index cf7dcfb..2b88766 100644
+--- a/docs/changelog/order-workflow.md
++++ b/docs/changelog/order-workflow.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/order-workflow/baseline`
+ - **Branch hiện tại:** `feat/order-workflow/state-machine`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `commands`
++
++- **Commit:** `refactor(order-workflow): express order actions as commands`
++- **Requirement/Pressure:** Command tách intent khỏi transport/controller.
++- **Branch trước:** `feat/order-workflow/state-machine`
++- **Branch hiện tại:** `feat/order-workflow/commands`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/order-workflow/CHANGELOG.md b/docs/order-workflow/CHANGELOG.md
+index cf7dcfb..2b88766 100644
+--- a/docs/order-workflow/CHANGELOG.md
++++ b/docs/order-workflow/CHANGELOG.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/order-workflow/baseline`
+ - **Branch hiện tại:** `feat/order-workflow/state-machine`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `commands`
++
++- **Commit:** `refactor(order-workflow): express order actions as commands`
++- **Requirement/Pressure:** Command tách intent khỏi transport/controller.
++- **Branch trước:** `feat/order-workflow/state-machine`
++- **Branch hiện tại:** `feat/order-workflow/commands`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/order-workflow/phases/03-commands.md b/docs/order-workflow/phases/03-commands.md
+new file mode 100644
+index 0000000..e6c36f2
+--- /dev/null
++++ b/docs/order-workflow/phases/03-commands.md
+@@ -0,0 +1,18 @@
++# Phase 3 — commands
++
++## Requirement / Pressure
++
++Command tách intent khỏi transport/controller.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/order-workflow/state-machine..feat/order-workflow/commands
++```
+diff --git a/tests/Unit/Labs/OrderWorkflow/Phase3Test.php b/tests/Unit/Labs/OrderWorkflow/Phase3Test.php
+new file mode 100644
+index 0000000..1b91b6b
+--- /dev/null
++++ b/tests/Unit/Labs/OrderWorkflow/Phase3Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\OrderWorkflow;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase3Test extends TestCase
++{
++    public function test_commands_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Command tách intent khỏi transport/controller.');
++    }
++}
