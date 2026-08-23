@@ -1,0 +1,15 @@
+# Changelog — Retry External API
+
+## Phase 1 — `api-retry/direct-client`
+
+### Requirement
+
+Gọi API trực tiếp.
+
+### Decision
+
+Áp dụng **Direct client** để xử lý pressure của phase này mà vẫn giữ invariant: Chỉ retry failure được phân loại là transient; retry phải bounded và không nhân đôi side effect không idempotent.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
