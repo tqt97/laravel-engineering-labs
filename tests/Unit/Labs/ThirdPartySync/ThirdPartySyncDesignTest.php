@@ -11,7 +11,7 @@ final class ThirdPartySyncDesignTest extends TestCase
     {
         $design = new ThirdPartySyncDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('raw-api', $result['phase']);
+        $this->assertSame('vendor-adapter', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }

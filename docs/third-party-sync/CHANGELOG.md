@@ -13,3 +13,17 @@ Application dùng payload vendor trực tiếp.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 2 — `third-party-sync/vendor-adapter`
+
+### Requirement
+
+Ẩn transport/API specifics.
+
+### Decision
+
+Áp dụng **Vendor Adapter** để xử lý pressure của phase này mà vẫn giữ invariant: Domain model nội bộ không phụ thuộc field name, enum hay lỗi đặc thù của vendor.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
