@@ -1,16 +1,16 @@
 # Rate Limit theo gói user
 
-> **Curriculum:** `plan-rate-limit` · **Phase hiện tại:** `plan-policy` · **Branch:** `feat/plan-rate-limit/plan-policy`
+> **Curriculum:** `plan-rate-limit` · **Phase hiện tại:** `limiter-strategy` · **Branch:** `feat/plan-rate-limit/limiter-strategy`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/plan-rate-limit/fixed-baseline`.
-- Phase tiếp theo: `feat/plan-rate-limit/limiter-strategy`.
+- Phase trước: `feat/plan-rate-limit/plan-policy`.
+- Phase tiếp theo: `feat/plan-rate-limit/distributed-limit`.
 
 ```bash
-git diff feat/plan-rate-limit/fixed-baseline..feat/plan-rate-limit/plan-policy -- app tests database
+git diff feat/plan-rate-limit/plan-policy..feat/plan-rate-limit/limiter-strategy -- app tests database
 ```
 
 ---
@@ -186,7 +186,7 @@ Mục tiêu của **Rate Limit theo gói user** không phải thuộc lòng **St
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/plan-rate-limit/plan-policy
+git checkout feat/plan-rate-limit/limiter-strategy
 composer install
 npm install
 cp .env.example .env

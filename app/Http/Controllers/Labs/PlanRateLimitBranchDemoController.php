@@ -9,6 +9,6 @@ final class PlanRateLimitBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('plan-rate-limit.index', ['title' => 'Plan Rate Limit', 'branch' => 'feat/plan-rate-limit/plan-policy', 'phase' => 'plan-policy', 'feature' => config('plan-rate-limit')]);
+        return view('plan-rate-limit.index', ['title' => 'Plan Rate Limit', 'branch' => 'feat/plan-rate-limit/limiter-strategy', 'phase' => 'limiter-strategy', 'feature' => config('plan-rate-limit')]);
     }
 }

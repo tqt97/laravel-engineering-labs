@@ -2,37 +2,34 @@
 
 namespace App\Labs\PlanRateLimit;
 
-interface PlanRateLimitRule
+interface PlanRateLimitStep
 {
-    public function supports(array $context): bool;
-    public function apply(array $context): array;
+    public function name(): string;
+    public function process(array $context): array;
 }
 
-final class DefaultPlanRateLimitRule implements PlanRateLimitRule
+final class NormalizePlanRateLimitStep implements PlanRateLimitStep
 {
-    public function supports(array $context): bool
+    public function name(): string { return 'normalize'; }
+    public function process(array $context): array
     {
-        return true;
-    }
-
-    public function apply(array $context): array
-    {
-        $context['handled_by'] = self::class;
-        $context['phase'] = 'plan-policy';
+        $context['normalized'] = true;
         return $context;
     }
 }
 
 final class PlanRateLimitDesign
 {
-    public function __construct(private PlanRateLimitRule $rule = new DefaultPlanRateLimitRule()) {}
+    /** @param list<PlanRateLimitStep> $steps */
+    public function __construct(private array $steps = [new NormalizePlanRateLimitStep()]) {}
 
     public function execute(array $input): array
     {
-        if (!$this->rule->supports($input)) {
-            throw new \DomainException('Context is not supported by the selected rule.');
+        foreach ($this->steps as $step) {
+            $input = $step->process($input);
         }
-        return $this->rule->apply($input);
+        $input['phase'] = 'limiter-strategy';
+        return $input;
     }
 
     public function invariant(): string

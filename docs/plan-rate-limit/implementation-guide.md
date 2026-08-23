@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/plan-rate-limit/plan-policy`
-- Phase: `plan-policy`
+- Branch: `feat/plan-rate-limit/limiter-strategy`
+- Phase: `limiter-strategy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
