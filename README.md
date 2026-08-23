@@ -43,3 +43,24 @@ php artisan test --filter=BulkAction
 
 - `BulkResult`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/BulkAction/BulkResultTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/bulk-action`.
+
+- Controller: `app/Http/Controllers/Labs/BulkActionDemoController.php`
+- View: `resources/views/bulk-action/index.blade.php`
+- CSS: `resources/css/features/bulk-action.css`
+- JavaScript: `resources/js/features/bulk-action.js`
+- Config: `config/bulk-action.php`
+- ENV prefix: `LAB_BULK_ACTION_*`
+- Database: `docs/bulk-action/database.md`
+- Hướng dẫn triển khai: `docs/bulk-action/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
