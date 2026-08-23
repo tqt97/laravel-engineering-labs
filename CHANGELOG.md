@@ -5,6 +5,12 @@
 - Static verification PASS; framework/runtime tests vẫn BLOCKED do môi trường build artifact thiếu Composer/vendor/node_modules.
 
 
+## 2026-08-23 — Finance Cross-Capability System executable depth
+
+- Cross-capability transaction + Outbox + Projection + fake Bank provider + reconciliation.
+- Failure injection cho timeout/duplicate/provider unknown/projection gap.
+
+
 ## 2026-08-23 — Executable Domain Depth foundation
 
 - Định nghĩa contract cho E-commerce, Realtime, Marketplace và Finance cross-capability labs.
