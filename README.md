@@ -43,3 +43,24 @@ php artisan test --filter=SessionDevice
 
 - `SessionRevocationPolicy`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/SessionDevice/SessionRevocationPolicyTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/session-device`.
+
+- Controller: `app/Http/Controllers/Labs/SessionDeviceDemoController.php`
+- View: `resources/views/session-device/index.blade.php`
+- CSS: `resources/css/features/session-device.css`
+- JavaScript: `resources/js/features/session-device.js`
+- Config: `config/session-device.php`
+- ENV prefix: `LAB_SESSION_DEVICE_*`
+- Database: `docs/session-device/database.md`
+- Hướng dẫn triển khai: `docs/session-device/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
