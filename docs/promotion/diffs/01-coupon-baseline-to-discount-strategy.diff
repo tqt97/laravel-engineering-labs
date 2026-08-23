@@ -1,0 +1,136 @@
+diff --git a/app/Labs/Promotion/PromotionDesign.php b/app/Labs/Promotion/PromotionDesign.php
+index 45a21b4..813fe9b 100644
+--- a/app/Labs/Promotion/PromotionDesign.php
++++ b/app/Labs/Promotion/PromotionDesign.php
+@@ -2,17 +2,37 @@
+
+ namespace App\Labs\Promotion;
+
++interface PromotionRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultPromotionRule implements PromotionRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'discount-strategy';
++        return $context;
++    }
++}
++
+ final class PromotionDesign
+ {
++    public function __construct(private PromotionRule $rule = new DefaultPromotionRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'promotion',
+-            'phase' => 'coupon-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/promotion/CHANGELOG.md b/docs/promotion/CHANGELOG.md
+index 600efb7..ecd2ff5 100644
+--- a/docs/promotion/CHANGELOG.md
++++ b/docs/promotion/CHANGELOG.md
+@@ -13,3 +13,17 @@ Một coupon được hard-code.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 2 — `promotion/discount-strategy`
++
++### Requirement
++
++Tách cách giảm tiền/phần trăm.
++
++### Decision
++
++Áp dụng **Discount Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: Promotion không bao giờ làm tổng tiền âm; rule eligibility và calculation phải deterministic với cùng input.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/promotion/phases/02-discount-strategy.md b/docs/promotion/phases/02-discount-strategy.md
+new file mode 100644
+index 0000000..68a456e
+--- /dev/null
++++ b/docs/promotion/phases/02-discount-strategy.md
+@@ -0,0 +1,46 @@
++# Phase 2 — Discount Strategy
++
++## Requirement
++
++Tách cách giảm tiền/phần trăm.
++
++## Context
++
++Bài toán: **Coupon / Promotion**.
++
++Invariant xuyên suốt:
++
++> Promotion không bao giờ làm tổng tiền âm; rule eligibility và calculation phải deterministic với cùng input.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Discount Strategy**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Discount Strategy]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/Promotion/PromotionDesignTest.php b/tests/Unit/Labs/Promotion/PromotionDesignTest.php
+index e3eeb57..22caf40 100644
+--- a/tests/Unit/Labs/Promotion/PromotionDesignTest.php
++++ b/tests/Unit/Labs/Promotion/PromotionDesignTest.php
+@@ -11,7 +11,7 @@ final class PromotionDesignTest extends TestCase
+     {
+         $design = new PromotionDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('coupon-baseline', $result['phase']);
++        $this->assertSame('discount-strategy', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

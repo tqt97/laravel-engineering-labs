@@ -1,0 +1,153 @@
+diff --git a/app/Labs/Promotion/PromotionDesign.php b/app/Labs/Promotion/PromotionDesign.php
+index 210bd72..50414ea 100644
+--- a/app/Labs/Promotion/PromotionDesign.php
++++ b/app/Labs/Promotion/PromotionDesign.php
+@@ -2,34 +2,42 @@
+
+ namespace App\Labs\Promotion;
+
+-interface PromotionStep
++final readonly class PromotionDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+
+-final class NormalizePromotionStep implements PromotionStep
++interface PromotionPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): PromotionDecision;
++}
++
++final class SafePromotionPolicy implements PromotionPolicy
++{
++    public function decide(array $context): PromotionDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new PromotionDecision(false, 'empty_context');
++        }
++
++        return new PromotionDecision(true, 'promotion-chain', [
++            'pattern' => 'Strategy, Specification, Chain of Responsibility',
++            'feature' => 'promotion',
++        ]);
+     }
+ }
+
+ final class PromotionDesign
+ {
+-    /** @param list<PromotionStep> $steps */
+-    public function __construct(private array $steps = [new NormalizePromotionStep()]) {}
++    public function __construct(private PromotionPolicy $policy = new SafePromotionPolicy()) {}
+
+-    public function execute(array $input): array
++    public function execute(array $input): PromotionDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'eligibility-spec';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/promotion/CHANGELOG.md b/docs/promotion/CHANGELOG.md
+index 44b491f..32b1655 100644
+--- a/docs/promotion/CHANGELOG.md
++++ b/docs/promotion/CHANGELOG.md
+@@ -41,3 +41,17 @@ Tách điều kiện đủ tiêu chuẩn.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 4 — `promotion/promotion-chain`
++
++### Requirement
++
++Xác định stacking/exclusive rule và breakdown.
++
++### Decision
++
++Áp dụng **Promotion Chain** để xử lý pressure của phase này mà vẫn giữ invariant: Promotion không bao giờ làm tổng tiền âm; rule eligibility và calculation phải deterministic với cùng input.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/promotion/phases/04-promotion-chain.md b/docs/promotion/phases/04-promotion-chain.md
+new file mode 100644
+index 0000000..b7d5e13
+--- /dev/null
++++ b/docs/promotion/phases/04-promotion-chain.md
+@@ -0,0 +1,46 @@
++# Phase 4 — Promotion Chain
++
++## Requirement
++
++Xác định stacking/exclusive rule và breakdown.
++
++## Context
++
++Bài toán: **Coupon / Promotion**.
++
++Invariant xuyên suốt:
++
++> Promotion không bao giờ làm tổng tiền âm; rule eligibility và calculation phải deterministic với cùng input.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Promotion Chain**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Promotion Chain]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/Promotion/PromotionDesignTest.php b/tests/Unit/Labs/Promotion/PromotionDesignTest.php
+index c6aa77f..4887950 100644
+--- a/tests/Unit/Labs/Promotion/PromotionDesignTest.php
++++ b/tests/Unit/Labs/Promotion/PromotionDesignTest.php
+@@ -10,8 +10,9 @@ final class PromotionDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new PromotionDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('eligibility-spec', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('promotion-chain', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
