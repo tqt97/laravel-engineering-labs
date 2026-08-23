@@ -2,17 +2,37 @@
 
 namespace App\Labs\ShoppingCart;
 
+interface ShoppingCartRule
+{
+    public function supports(array $context): bool;
+    public function apply(array $context): array;
+}
+
+final class DefaultShoppingCartRule implements ShoppingCartRule
+{
+    public function supports(array $context): bool
+    {
+        return true;
+    }
+
+    public function apply(array $context): array
+    {
+        $context['handled_by'] = self::class;
+        $context['phase'] = 'pricing-strategy';
+        return $context;
+    }
+}
+
 final class ShoppingCartDesign
 {
+    public function __construct(private ShoppingCartRule $rule = new DefaultShoppingCartRule()) {}
+
     public function execute(array $input): array
     {
-        // Baseline intentionally keeps the first requirement explicit and small.
-        return [
-            'feature' => 'shopping-cart',
-            'phase' => 'cart-baseline',
-            'accepted' => $input !== [],
-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
-        ];
+        if (!$this->rule->supports($input)) {
+            throw new \DomainException('Context is not supported by the selected rule.');
+        }
+        return $this->rule->apply($input);
     }
 
     public function invariant(): string
