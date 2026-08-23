@@ -1,6 +1,6 @@
 # Search indexing async
 
-> Curriculum trung cấp · `feat/async-search-index/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/async-search-index/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/async-search-index`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/async-search-index/invariant-safe`
-- Branch trước: `feat/async-search-index/baseline`
-- Branch sau: `feat/async-search-index/final`
+- Branch hiện tại: `feat/async-search-index/final`
+- Branch trước: `feat/async-search-index/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/async-search-index/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/async-search-index`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/async-search-index/invariant-safe
+git checkout feat/async-search-index/final
 composer install
 npm install
 cp .env.example .env

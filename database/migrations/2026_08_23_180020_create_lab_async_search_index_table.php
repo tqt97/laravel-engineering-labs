@@ -7,19 +7,20 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_async_search_index', function (Blueprint $table): void {
+        Schema::create('lab_search_outbox', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
-            $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->uuid('event_id')->unique();
+            $table->string('aggregate_key')->index();
+            $table->unsignedBigInteger('aggregate_version');
+            $table->string('event_type')->index();
+            $table->json('payload');
+            $table->timestamp('published_at')->nullable()->index();
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_async_search_index');
+        Schema::dropIfExists('lab_search_outbox');
     }
 };
