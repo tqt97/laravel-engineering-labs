@@ -1,0 +1,90 @@
+diff --git a/app/Labs/OrderEvents/OutboxPublisher.php b/app/Labs/OrderEvents/OutboxPublisher.php
+new file mode 100644
+index 0000000..b6530f3
+--- /dev/null
++++ b/app/Labs/OrderEvents/OutboxPublisher.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\OrderEvents;
++
++final class OutboxPublisher { public function publish(OutboxMessage $message, callable $send): void { if($message->published) return; $send($message); $message->published=true; } }
+diff --git a/docs/changelog/order-events.md b/docs/changelog/order-events.md
+index c027c74..0e12978 100644
+--- a/docs/changelog/order-events.md
++++ b/docs/changelog/order-events.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/order-events/domain-events`
+ - **Branch hiện tại:** `feat/order-events/queued-listeners`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `transactional-outbox`
++
++- **Commit:** `feat(order-events): persist outbox message with order transaction`
++- **Requirement/Pressure:** Outbox đóng atomicity gap DB commit vs publish.
++- **Branch trước:** `feat/order-events/queued-listeners`
++- **Branch hiện tại:** `feat/order-events/transactional-outbox`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/order-events/CHANGELOG.md b/docs/order-events/CHANGELOG.md
+index c027c74..0e12978 100644
+--- a/docs/order-events/CHANGELOG.md
++++ b/docs/order-events/CHANGELOG.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/order-events/domain-events`
+ - **Branch hiện tại:** `feat/order-events/queued-listeners`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `transactional-outbox`
++
++- **Commit:** `feat(order-events): persist outbox message with order transaction`
++- **Requirement/Pressure:** Outbox đóng atomicity gap DB commit vs publish.
++- **Branch trước:** `feat/order-events/queued-listeners`
++- **Branch hiện tại:** `feat/order-events/transactional-outbox`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/order-events/phases/04-transactional-outbox.md b/docs/order-events/phases/04-transactional-outbox.md
+new file mode 100644
+index 0000000..b3c8a16
+--- /dev/null
++++ b/docs/order-events/phases/04-transactional-outbox.md
+@@ -0,0 +1,18 @@
++# Phase 4 — transactional-outbox
++
++## Requirement / Pressure
++
++Outbox đóng atomicity gap DB commit vs publish.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/order-events/queued-listeners..feat/order-events/transactional-outbox
++```
+diff --git a/tests/Unit/Labs/OrderEvents/Phase4Test.php b/tests/Unit/Labs/OrderEvents/Phase4Test.php
+new file mode 100644
+index 0000000..1f5fe3a
+--- /dev/null
++++ b/tests/Unit/Labs/OrderEvents/Phase4Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\OrderEvents;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase4Test extends TestCase
++{
++    public function test_transactional_outbox_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Outbox đóng atomicity gap DB commit vs publish.');
++    }
++}

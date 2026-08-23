@@ -1,6 +1,6 @@
 # Review checklist — Order Events
 
-- [ ] README đúng phase `transactional-outbox`, không leak solution phase sau.
+- [ ] README đúng phase `idempotent-consumer`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

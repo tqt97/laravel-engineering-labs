@@ -1,0 +1,103 @@
+diff --git a/app/Labs/OrderEvents/OrderEventListener.php b/app/Labs/OrderEvents/OrderEventListener.php
+new file mode 100644
+index 0000000..257cdfe
+--- /dev/null
++++ b/app/Labs/OrderEvents/OrderEventListener.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\OrderEvents;
++
++final class OrderEventListener { public array $handled=[]; public function handle(OrderPlaced $event): void { $this->handled[]=$event->orderId; } }
+diff --git a/app/Labs/OrderEvents/OutboxMessage.php b/app/Labs/OrderEvents/OutboxMessage.php
+new file mode 100644
+index 0000000..e2235df
+--- /dev/null
++++ b/app/Labs/OrderEvents/OutboxMessage.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\OrderEvents;
++
++final class OutboxMessage { public function __construct(public string $id, public string $type, public array $payload, public bool $published=false) {} }
+diff --git a/docs/changelog/order-events.md b/docs/changelog/order-events.md
+index a558f69..c027c74 100644
+--- a/docs/changelog/order-events.md
++++ b/docs/changelog/order-events.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/order-events/baseline`
+ - **Branch hiện tại:** `feat/order-events/domain-events`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `queued-listeners`
++
++- **Commit:** `feat(order-events): move event consumers to queue`
++- **Requirement/Pressure:** Async giảm request latency nhưng thêm delivery semantics.
++- **Branch trước:** `feat/order-events/domain-events`
++- **Branch hiện tại:** `feat/order-events/queued-listeners`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/order-events/CHANGELOG.md b/docs/order-events/CHANGELOG.md
+index a558f69..c027c74 100644
+--- a/docs/order-events/CHANGELOG.md
++++ b/docs/order-events/CHANGELOG.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/order-events/baseline`
+ - **Branch hiện tại:** `feat/order-events/domain-events`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `queued-listeners`
++
++- **Commit:** `feat(order-events): move event consumers to queue`
++- **Requirement/Pressure:** Async giảm request latency nhưng thêm delivery semantics.
++- **Branch trước:** `feat/order-events/domain-events`
++- **Branch hiện tại:** `feat/order-events/queued-listeners`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/order-events/phases/03-queued-listeners.md b/docs/order-events/phases/03-queued-listeners.md
+new file mode 100644
+index 0000000..32e1ea5
+--- /dev/null
++++ b/docs/order-events/phases/03-queued-listeners.md
+@@ -0,0 +1,18 @@
++# Phase 3 — queued-listeners
++
++## Requirement / Pressure
++
++Async giảm request latency nhưng thêm delivery semantics.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/order-events/domain-events..feat/order-events/queued-listeners
++```
+diff --git a/tests/Unit/Labs/OrderEvents/Phase3Test.php b/tests/Unit/Labs/OrderEvents/Phase3Test.php
+new file mode 100644
+index 0000000..d73b996
+--- /dev/null
++++ b/tests/Unit/Labs/OrderEvents/Phase3Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\OrderEvents;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase3Test extends TestCase
++{
++    public function test_queued_listeners_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Async giảm request latency nhưng thêm delivery semantics.');
++    }
++}

@@ -1,16 +1,16 @@
 # README — Order Events & Outbox
 
-> **Curriculum:** `order-events` · **Phase hiện tại:** `transactional-outbox` · **Branch:** `feat/order-events/transactional-outbox`
+> **Curriculum:** `order-events` · **Phase hiện tại:** `idempotent-consumer` · **Branch:** `feat/order-events/idempotent-consumer`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/order-events/queued-listeners`.
-- Phase tiếp theo: `feat/order-events/idempotent-consumer`.
+- Phase trước: `feat/order-events/transactional-outbox`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/order-events/queued-listeners..feat/order-events/transactional-outbox -- app tests database
+git diff feat/order-events/transactional-outbox..feat/order-events/idempotent-consumer -- app tests database
 ```
 
 ---
@@ -273,11 +273,37 @@ php artisan test
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/order-events/database.md`](docs/order-events/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/order-events`.
+
+- Controller: `app/Http/Controllers/Labs/OrderEventsDemoController.php`
+- View: `resources/views/order-events/index.blade.php`
+- CSS: `resources/css/features/order-events.css`
+- JavaScript: `resources/js/features/order-events.js`
+- Config: `config/order-events.php`
+- ENV prefix: `LAB_ORDER_EVENTS_*`
+- Database: `docs/order-events/database.md`
+- Hướng dẫn triển khai: `docs/order-events/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/order-events/transactional-outbox
+git checkout feat/order-events/idempotent-consumer
 composer install
 npm install
 cp .env.example .env
