@@ -1,16 +1,16 @@
 # Export dữ liệu dung lượng lớn
 
-> **Curriculum:** `large-export` · **Phase hiện tại:** `chunking` · **Branch:** `feat/large-export/chunking`
+> **Curriculum:** `large-export` · **Phase hiện tại:** `queued-parts` · **Branch:** `feat/large-export/queued-parts`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/large-export/generator-stream`.
-- Phase tiếp theo: `feat/large-export/queued-parts`.
+- Phase trước: `feat/large-export/chunking`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/large-export/generator-stream..feat/large-export/chunking -- app tests database
+git diff feat/large-export/chunking..feat/large-export/queued-parts -- app tests database
 ```
 
 ---
