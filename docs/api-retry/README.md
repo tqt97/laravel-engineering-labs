@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Retry External API** không phải thuộc lòng **Decorator, Retry, Circuit Breaker**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/api-retry`
+- Blade: `resources/views/api-retry/index.blade.php`
+- CSS: `resources/css/features/api-retry.css`
+- JavaScript: `resources/js/features/api-retry.js`
+- Config: `config/api-retry.php`
+- ENV prefix: `LAB_API_RETRY_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
