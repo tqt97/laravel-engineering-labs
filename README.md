@@ -1,6 +1,6 @@
 # Notification Digest & Batching
 
-> **Curriculum:** `notification-digest` · **Phase:** `Digest collector` · **Branch:** `feat/notification-digest/digest-collector`
+> **Curriculum:** `notification-digest` · **Phase:** `Window policy` · **Branch:** `feat/notification-digest/window-policy`
 
 README này chỉ mô tả bài toán **Notification Digest & Batching**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Gửi từng email cho mọi event gây spam; digest phải gom đúng window v�
 
 ## Điều hướng
 
-- Phase trước: `feat/notification-digest/immediate-baseline`.
-- Phase tiếp theo: `feat/notification-digest/window-policy`.
+- Phase trước: `feat/notification-digest/digest-collector`.
+- Phase tiếp theo: `feat/notification-digest/idempotent-batch`.
 
 ## Tài liệu
 
@@ -29,7 +29,7 @@ Gửi từng email cho mọi event gây spam; digest phải gom đúng window v�
 ## Diff
 
 ```bash
-git diff feat/notification-digest/immediate-baseline..feat/notification-digest/digest-collector -- app tests database
+git diff feat/notification-digest/digest-collector..feat/notification-digest/window-policy -- app tests database
 ```
 
 ## Test
@@ -42,7 +42,7 @@ php artisan test --filter=NotificationDigest
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/notification-digest/digest-collector
+git checkout feat/notification-digest/window-policy
 composer install
 npm install
 cp .env.example .env

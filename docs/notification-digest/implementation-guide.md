@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/notification-digest/digest-collector`
-- Phase: `digest-collector`
+- Branch: `feat/notification-digest/window-policy`
+- Phase: `window-policy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

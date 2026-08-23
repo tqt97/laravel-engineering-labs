@@ -1,3 +1,3 @@
 # Factory — Notification Digest
 
-Phase `digest-collector` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
+Phase `window-policy` không có relational aggregate cần Eloquent factory. Không tạo factory giả chỉ để đủ cấu trúc.
