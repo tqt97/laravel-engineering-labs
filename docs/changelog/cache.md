@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/cache/baseline`
 - **Branch hiện tại:** `feat/cache/decorator`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 3. `cache-aside`
+
+- **Commit:** `feat(cache): define cache aside invalidation policy`
+- **Requirement/Pressure:** Cache hit/miss/invalidation phải explicit.
+- **Branch trước:** `feat/cache/decorator`
+- **Branch hiện tại:** `feat/cache/cache-aside`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
