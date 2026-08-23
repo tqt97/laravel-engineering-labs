@@ -42,8 +42,9 @@ final class LabRegistry
         }
 
         $classes = [];
-        foreach (glob(app_path('Labs/Intermediate/*Lab.php')) ?: [] as $file) {
-            $class = 'App\\Labs\\Intermediate\\'.pathinfo($file, PATHINFO_FILENAME);
+        foreach ($this->labFiles() as $file) {
+            $relative = str_replace([app_path().DIRECTORY_SEPARATOR, '.php'], '', $file);
+            $class = 'App\\'.str_replace(DIRECTORY_SEPARATOR, '\\', $relative);
             if (! class_exists($class) || ! is_subclass_of($class, ExecutableLab::class)) {
                 continue;
             }
@@ -56,5 +57,19 @@ final class LabRegistry
         }
 
         return $this->classes = $classes;
+    }
+
+    /** @return array<int, string> */
+    private function labFiles(): array
+    {
+        $files = [];
+        $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(app_path('Labs')));
+        foreach ($iterator as $file) {
+            if (! $file->isFile() || ! str_ends_with($file->getFilename(), 'Lab.php')) { continue; }
+            if (str_contains($file->getPathname(), DIRECTORY_SEPARATOR.'Support'.DIRECTORY_SEPARATOR)) { continue; }
+            $files[] = $file->getPathname();
+        }
+        sort($files);
+        return $files;
     }
 }

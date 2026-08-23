@@ -48,7 +48,8 @@
         @endif
         <section class="implementation-links">
             <span class="eyebrow">Tài liệu</span>
-            <p>Đọc <code>docs/intermediate/{{ $lab->key() }}/README.md</code> để xem flow, UML, database, cách chạy, branch map và trade-off.</p>
+            @php($docPath = str_starts_with($lab->category(), 'Level ') ? 'docs/levels/level-'.substr($lab->category(), 6, 1).'/'.$lab->key().'/README.md' : 'docs/intermediate/'.$lab->key().'/README.md')
+            <p>Đọc <code>{{ $docPath }}</code> để xem flow, UML, database, cách chạy, branch map và trade-off.</p>
         </section>
     </article>
 </div>
