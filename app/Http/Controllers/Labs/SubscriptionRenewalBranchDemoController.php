@@ -9,6 +9,6 @@ final class SubscriptionRenewalBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('subscription-renewal.index', ['title' => 'Subscription Renewal', 'branch' => 'feat/subscription-renewal/cron-baseline', 'phase' => 'cron-baseline', 'feature' => config('subscription-renewal')]);
+        return view('subscription-renewal.index', ['title' => 'Subscription Renewal', 'branch' => 'feat/subscription-renewal/renewal-state', 'phase' => 'renewal-state', 'feature' => config('subscription-renewal')]);
     }
 }

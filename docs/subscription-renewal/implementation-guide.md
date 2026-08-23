@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/subscription-renewal/cron-baseline`
-- Phase: `cron-baseline`
+- Branch: `feat/subscription-renewal/renewal-state`
+- Phase: `renewal-state`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
