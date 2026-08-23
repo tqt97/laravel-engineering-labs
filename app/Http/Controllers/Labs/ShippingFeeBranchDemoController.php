@@ -9,6 +9,6 @@ final class ShippingFeeBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('shipping-fee.index', ['title' => 'Shipping Fee', 'branch' => 'feat/shipping-fee/single-provider', 'phase' => 'single-provider', 'feature' => config('shipping-fee')]);
+        return view('shipping-fee.index', ['title' => 'Shipping Fee', 'branch' => 'feat/shipping-fee/provider-strategy', 'phase' => 'provider-strategy', 'feature' => config('shipping-fee')]);
     }
 }

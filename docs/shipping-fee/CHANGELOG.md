@@ -13,3 +13,17 @@ Tính phí một hãng.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 2 — `shipping-fee/provider-strategy`
+
+### Requirement
+
+Chuẩn hóa calculator contract.
+
+### Decision
+
+Áp dụng **Provider Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: Cùng shipment input, mỗi provider quote theo contract thống nhất; lựa chọn provider không làm thay đổi quote gốc.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.

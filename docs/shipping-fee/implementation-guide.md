@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/shipping-fee/single-provider`
-- Phase: `single-provider`
+- Branch: `feat/shipping-fee/provider-strategy`
+- Phase: `provider-strategy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
