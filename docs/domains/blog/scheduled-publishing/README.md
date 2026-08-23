@@ -1,6 +1,6 @@
 # Scheduled Publishing
 
-> **Domain:** Blog · **Mức độ:** Level 2 · **Phase:** `baseline` · **Lab key:** `scheduled-publishing`
+> **Domain:** Blog · **Mức độ:** Level 2 · **Phase:** `invariant-safe` · **Lab key:** `scheduled-publishing`
 
 ## Bài toán thực tế
 
