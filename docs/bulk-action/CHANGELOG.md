@@ -14,3 +14,10 @@
 - Code: `app/Labs/BulkAction`.
 - Test: `tests/Unit/Labs/BulkAction`.
 
+## Phase 3 — `feat/bulk-action/chunked-jobs`
+
+- Requirement: Chunked jobs.
+- Invariant: Mỗi item có status độc lập; retry batch không được lặp side effect của item đã thành công.
+- Code: `app/Labs/BulkAction`.
+- Test: `tests/Unit/Labs/BulkAction`.
+
