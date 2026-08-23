@@ -181,3 +181,8 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Shipping Fee Calculator** không phải thuộc lòng **Strategy, Factory, Selection Policy**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/shipping-fee/database.md`](docs/shipping-fee/database.md).
+- Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
