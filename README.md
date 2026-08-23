@@ -1,6 +1,6 @@
-# Cache versioning — baseline
+# Cache versioning — invariant-safe
 
-> **Level 3** · branch `feat/cache-versioning/baseline`
+> **Level 3** · branch `feat/cache-versioning/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ namespace/version key
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/cache-versioning/invariant-safe`
+- Previous: `feat/cache-versioning/baseline`
+- Next: `feat/cache-versioning/final`
 
 ## Chạy
 
