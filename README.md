@@ -1,6 +1,6 @@
 # Sinh Slug duy nhất dưới concurrency
 
-> **Curriculum:** `unique-slug` · **Phase:** `Unique constraint` · **Branch:** `feat/unique-slug/unique-constraint`
+> **Curriculum:** `unique-slug` · **Phase:** `Conflict retry` · **Branch:** `feat/unique-slug/conflict-retry`
 
 README này chỉ mô tả bài toán **Sinh Slug duy nhất dưới concurrency**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Check slug tồn tại rồi insert vẫn race khi hai request chạy cùng lúc
 
 ## Điều hướng
 
-- Phase trước: `feat/unique-slug/exists-check-baseline`.
-- Phase tiếp theo: `feat/unique-slug/conflict-retry`.
+- Phase trước: `feat/unique-slug/unique-constraint`.
+- Phase tiếp theo: `feat/unique-slug/deterministic-suffix`.
 
 ## Tài liệu
 
@@ -29,7 +29,7 @@ Check slug tồn tại rồi insert vẫn race khi hai request chạy cùng lúc
 ## Diff
 
 ```bash
-git diff feat/unique-slug/exists-check-baseline..feat/unique-slug/unique-constraint -- app tests database
+git diff feat/unique-slug/unique-constraint..feat/unique-slug/conflict-retry -- app tests database
 ```
 
 ## Test
