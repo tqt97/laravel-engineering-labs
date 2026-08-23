@@ -1,6 +1,6 @@
-# Secret/PII encryption — invariant-safe
+# Secret/PII encryption — final
 
-> **Level 2** · branch `feat/secret-pii-encryption/invariant-safe`
+> **Level 2** · branch `feat/secret-pii-encryption/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ encryption boundary, versioned key
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/secret-pii-encryption/baseline`
-- Next: `feat/secret-pii-encryption/final`
+- Previous: `feat/secret-pii-encryption/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
