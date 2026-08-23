@@ -38,3 +38,8 @@ git diff feat/order-number/atomic-allocation..feat/order-number/format-strategy 
 ```bash
 php artisan test --filter=OrderNumber
 ```
+
+## Ví dụ domain ở final phase
+
+- `OrderNumberFormatter`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/OrderNumber/OrderNumberFormatterTest.php`.
