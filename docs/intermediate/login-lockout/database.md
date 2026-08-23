@@ -1,8 +1,9 @@
 # Database — Login Lockout
 
-Phase `baseline` có relational state.
+Phase `invariant-safe` có relational state.
 
 ## Tables
+- `lab_login_lockout` — fixture model `LabLoginLockoutRecord`.
 - `lab_stock_items` — fixture model `LabStockItemsRecord`.
 - `lab_idempotency_receipts` — fixture model `LabIdempotencyReceiptsRecord`.
 

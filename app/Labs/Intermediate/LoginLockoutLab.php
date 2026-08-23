@@ -24,9 +24,8 @@ final class LoginLockoutLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $attempts=$this->int($input,'attempts',6,0,100);$threshold=$this->int($input,'threshold',5,1,20);$locked=$attempts>=$threshold;$ev=[];
+        for($i=1;$i<=min($attempts,$threshold+1);$i++){$ev[]=LabEvidence::row('attempt-'.$i,$i>=$threshold?'blocked':'warning',$i>=$threshold?'Lockout threshold reached.':'Sai credential được ghi vào sliding window.',['attempt'=>$i]);}
+        return LabEvidence::result($locked?'locked':'allowed',['attempts'=>$attempts,'threshold'=>$threshold,'locked'=>$locked?'yes':'no'],$ev);
     }
 }

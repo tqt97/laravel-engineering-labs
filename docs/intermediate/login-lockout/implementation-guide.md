@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/login-lockout/baseline`
-- Phase: `baseline`
+- Branch: `feat/login-lockout/invariant-safe`
+- Phase: `invariant-safe`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
