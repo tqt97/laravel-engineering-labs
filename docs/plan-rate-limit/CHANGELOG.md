@@ -27,3 +27,17 @@ Resolve quota theo plan.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 3 — `plan-rate-limit/limiter-strategy`
+
+### Requirement
+
+Tách fixed/sliding/token semantics.
+
+### Decision
+
+Áp dụng **Limiter Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: Một actor không được vượt quota của window; quyết định limit phải nhất quán giữa nhiều application instance.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
