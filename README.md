@@ -1,6 +1,6 @@
-# Loyalty points — baseline
+# Loyalty points — invariant-safe
 
-> **Level 2** · branch `feat/loyalty-points/baseline`
+> **Level 2** · branch `feat/loyalty-points/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ ledger, expiry policy
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/loyalty-points/invariant-safe`
+- Previous: `feat/loyalty-points/baseline`
+- Next: `feat/loyalty-points/final`
 
 ## Chạy
 
