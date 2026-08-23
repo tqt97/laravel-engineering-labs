@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/plan-rate-limit/fixed-baseline`
-- Phase: `fixed-baseline`
+- Branch: `feat/plan-rate-limit/plan-policy`
+- Phase: `plan-policy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

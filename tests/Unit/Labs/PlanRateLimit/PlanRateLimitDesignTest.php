@@ -11,7 +11,7 @@ final class PlanRateLimitDesignTest extends TestCase
     {
         $design = new PlanRateLimitDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('fixed-baseline', $result['phase']);
+        $this->assertSame('plan-policy', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }
