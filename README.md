@@ -186,3 +186,24 @@ Mục tiêu của **Rate Limit theo gói user** không phải thuộc lòng **St
 
 - Thiết kế persistence: [`docs/plan-rate-limit/database.md`](docs/plan-rate-limit/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/plan-rate-limit`.
+
+- Controller: `app/Http/Controllers/Labs/PlanRateLimitDemoController.php`
+- View: `resources/views/plan-rate-limit/index.blade.php`
+- CSS: `resources/css/features/plan-rate-limit.css`
+- JavaScript: `resources/js/features/plan-rate-limit.js`
+- Config: `config/plan-rate-limit.php`
+- ENV prefix: `LAB_PLAN_RATE_LIMIT_*`
+- Database: `docs/plan-rate-limit/database.md`
+- Hướng dẫn triển khai: `docs/plan-rate-limit/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
