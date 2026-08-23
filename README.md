@@ -38,3 +38,8 @@ git diff feat/outbound-webhook/delivery-outbox..feat/outbound-webhook/retry-poli
 ```bash
 php artisan test --filter=OutboundWebhook
 ```
+
+## Ví dụ domain ở final phase
+
+- `WebhookDeliveryPolicy`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/OutboundWebhook/WebhookDeliveryPolicyTest.php`.
