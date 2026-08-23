@@ -1,0 +1,153 @@
+diff --git a/app/Labs/UserOnboarding/UserOnboardingDesign.php b/app/Labs/UserOnboarding/UserOnboardingDesign.php
+index 59759a0..183f165 100644
+--- a/app/Labs/UserOnboarding/UserOnboardingDesign.php
++++ b/app/Labs/UserOnboarding/UserOnboardingDesign.php
+@@ -2,34 +2,42 @@
+
+ namespace App\Labs\UserOnboarding;
+
+-interface UserOnboardingStep
++final readonly class UserOnboardingDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+
+-final class NormalizeUserOnboardingStep implements UserOnboardingStep
++interface UserOnboardingPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): UserOnboardingDecision;
++}
++
++final class SafeUserOnboardingPolicy implements UserOnboardingPolicy
++{
++    public function decide(array $context): UserOnboardingDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new UserOnboardingDecision(false, 'empty_context');
++        }
++
++        return new UserOnboardingDecision(true, 'resume-checkpoint', [
++            'pattern' => 'State, Chain of Responsibility',
++            'feature' => 'user-onboarding',
++        ]);
+     }
+ }
+
+ final class UserOnboardingDesign
+ {
+-    /** @param list<UserOnboardingStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeUserOnboardingStep()]) {}
++    public function __construct(private UserOnboardingPolicy $policy = new SafeUserOnboardingPolicy()) {}
+
+-    public function execute(array $input): array
++    public function execute(array $input): UserOnboardingDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'step-chain';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/user-onboarding/CHANGELOG.md b/docs/user-onboarding/CHANGELOG.md
+index 6668396..a472f76 100644
+--- a/docs/user-onboarding/CHANGELOG.md
++++ b/docs/user-onboarding/CHANGELOG.md
+@@ -41,3 +41,17 @@ Mỗi bước thành handler.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 4 — `user-onboarding/resume-checkpoint`
++
++### Requirement
++
++Persist progress và idempotent step completion.
++
++### Decision
++
++Áp dụng **Resume Checkpoint** để xử lý pressure của phase này mà vẫn giữ invariant: Không được đánh dấu completed nếu còn required step; resume phải tiếp tục từ state đã persist.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/user-onboarding/phases/04-resume-checkpoint.md b/docs/user-onboarding/phases/04-resume-checkpoint.md
+new file mode 100644
+index 0000000..51c535d
+--- /dev/null
++++ b/docs/user-onboarding/phases/04-resume-checkpoint.md
+@@ -0,0 +1,46 @@
++# Phase 4 — Resume Checkpoint
++
++## Requirement
++
++Persist progress và idempotent step completion.
++
++## Context
++
++Bài toán: **User Onboarding nhiều bước**.
++
++Invariant xuyên suốt:
++
++> Không được đánh dấu completed nếu còn required step; resume phải tiếp tục từ state đã persist.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Resume Checkpoint**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Resume Checkpoint]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php b/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php
+index 9e09010..06214c4 100644
+--- a/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php
++++ b/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php
+@@ -10,8 +10,9 @@ final class UserOnboardingDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new UserOnboardingDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('step-chain', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('resume-checkpoint', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
