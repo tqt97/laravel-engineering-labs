@@ -1,6 +1,6 @@
-# Event schema versioning — baseline
+# Event schema versioning — invariant-safe
 
-> **Level 3** · branch `feat/event-schema-versioning/baseline`
+> **Level 3** · branch `feat/event-schema-versioning/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ envelope/version/upcaster
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/event-schema-versioning/invariant-safe`
+- Previous: `feat/event-schema-versioning/baseline`
+- Next: `feat/event-schema-versioning/final`
 
 ## Chạy
 
