@@ -1,6 +1,6 @@
 # Low-stock Alert chống spam
 
-> **Curriculum:** `stock-alert` · **Phase:** `Inline baseline` · **Branch:** `feat/stock-alert/inline-baseline`
+> **Curriculum:** `stock-alert` · **Phase:** `Threshold event` · **Branch:** `feat/stock-alert/threshold-event`
 
 README này chỉ mô tả bài toán **Low-stock Alert chống spam**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Mỗi lần stock thay đổi dưới threshold đều gửi alert làm spam hà
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/stock-alert/threshold-event`.
+- Phase trước: `feat/stock-alert/inline-baseline`.
+- Phase tiếp theo: `feat/stock-alert/debounce-state`.
 
 ## Tài liệu
 

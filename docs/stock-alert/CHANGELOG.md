@@ -7,3 +7,10 @@
 - Code: `app/Labs/StockAlert`.
 - Test: `tests/Unit/Labs/StockAlert`.
 
+## Phase 2 — `feat/stock-alert/threshold-event`
+
+- Requirement: Threshold event.
+- Invariant: Một threshold crossing chỉ tạo một alert cho đến khi stock recovery rồi crossing lại.
+- Code: `app/Labs/StockAlert`.
+- Test: `tests/Unit/Labs/StockAlert`.
+
