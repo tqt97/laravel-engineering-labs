@@ -9,6 +9,6 @@ final class SchedulerCoordinationBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('scheduler-coordination.index', ['title' => 'Scheduler Coordination', 'branch' => 'feat/scheduler-coordination/without-overlap', 'phase' => 'without-overlap', 'feature' => config('scheduler-coordination')]);
+        return view('scheduler-coordination.index', ['title' => 'Scheduler Coordination', 'branch' => 'feat/scheduler-coordination/distributed-lease', 'phase' => 'distributed-lease', 'feature' => config('scheduler-coordination')]);
     }
 }

@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/scheduler-coordination/without-overlap`
-- Phase: `without-overlap`
+- Branch: `feat/scheduler-coordination/distributed-lease`
+- Phase: `distributed-lease`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
