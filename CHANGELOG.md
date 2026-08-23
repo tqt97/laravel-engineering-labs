@@ -14,3 +14,8 @@ Tất cả thay đổi đáng chú ý của Laravel Engineering Lab được ghi
 
 - Bổ sung hướng dẫn checkout, compare branch, contribution và author metadata.
 - Bổ sung curriculum index theo cấp độ P0/P1/P2 và nhóm nâng cao.
+
+## 2026-08-23 — Practical case expansion
+
+- Bổ sung 20 curriculum thực tế: money-value-object, pagination, soft-delete-lifecycle, webhook-ingestion, scheduler-coordination, file-deduplication, api-versioning, zero-downtime-migration, unique-slug, multi-tenant, bulk-action, email-verification, session-device, data-retention, order-number, notification-digest, form-draft, stock-alert, subscription-renewal, outbound-webhook.
+- Chuẩn hóa README riêng, database contract và code-only diff guide cho từng curriculum mới.

@@ -106,6 +106,33 @@ Tiếp tục với Notification, Payment, Booking, Cache, Inventory và Order Ev
 
 Cuối cùng học Modular Monolith, Saga và High-scale Architecture để hiểu module boundary, eventual consistency, compensation và scaling dựa trên evidence.
 
+## Case thực tế bổ sung
+
+| Level | Bài toán | Branch cuối |
+|---|---|---|
+| P0 | **Money & Rounding an toàn** | `feat/money-value-object/currency-invariant` |
+| P0 | **Pagination ổn định cho dữ liệu lớn** | `feat/pagination/index-aware-query` |
+| P0 | **Soft Delete, Restore & Retention** | `feat/soft-delete-lifecycle/retention-purge` |
+| P0 | **Webhook Ingestion an toàn** | `feat/webhook-ingestion/async-processing` |
+| P0 | **Scheduler Coordination & Distributed Lock** | `feat/scheduler-coordination/failure-recovery` |
+| P0 | **File Deduplication & Content Addressing** | `feat/file-deduplication/reference-counting` |
+| P0 | **API Versioning & Backward Compatibility** | `feat/api-versioning/deprecation-policy` |
+| P1 | **Zero-downtime Database Migration** | `feat/zero-downtime-migration/contract-schema` |
+| P0 | **Sinh Slug duy nhất dưới concurrency** | `feat/unique-slug/deterministic-suffix` |
+| P1 | **Multi-tenant Data Isolation** | `feat/multi-tenant/boundary-test` |
+| P1 | **Bulk Action có Partial Result** | `feat/bulk-action/partial-result` |
+| P0 | **Email Verification Token Lifecycle** | `feat/email-verification/single-consume` |
+| P1 | **Quản lý Session & Thiết bị đăng nhập** | `feat/session-device/security-rotation` |
+| P1 | **Data Retention & Purge** | `feat/data-retention/audited-purge` |
+| P0 | **Sinh mã đơn hàng an toàn** | `feat/order-number/format-strategy` |
+| P1 | **Notification Digest & Batching** | `feat/notification-digest/idempotent-batch` |
+| P1 | **Autosave Form Draft & Optimistic Concurrency** | `feat/form-draft/conflict-policy` |
+| P1 | **Low-stock Alert chống spam** | `feat/stock-alert/recovery-reset` |
+| P2 | **Subscription Renewal & Dunning** | `feat/subscription-renewal/dunning-policy` |
+| P2 | **Outbound Webhook Delivery** | `feat/outbound-webhook/retry-policy` |
+
+Các case này ưu tiên lỗi vận hành và invariant rất thường gặp trong dự án Laravel thực tế: race condition, duplicate side effect, token lifecycle, data isolation, pagination drift, zero-downtime schema change và scheduled-job coordination.
+
 ## Branch Strategy
 
 `main` là **documentation/index branch**. Mỗi bài toán có namespace riêng và chuỗi branch tuyến tính:
