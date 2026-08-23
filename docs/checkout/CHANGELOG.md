@@ -41,3 +41,17 @@ Payment/shipping qua abstractions.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 4 — `checkout/transaction-boundary`
+
+### Requirement
+
+Chốt local atomicity + explicit external side effects.
+
+### Decision
+
+Áp dụng **Transaction Boundary** để xử lý pressure của phase này mà vẫn giữ invariant: Một checkout chỉ tạo một order; tổng order phải dựa trên cart snapshot đã xác nhận.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.

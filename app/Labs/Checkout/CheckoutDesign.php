@@ -2,34 +2,42 @@
 
 namespace App\Labs\Checkout;
 
-interface CheckoutStep
+final readonly class CheckoutDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeCheckoutStep implements CheckoutStep
+interface CheckoutPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): CheckoutDecision;
+}
+
+final class SafeCheckoutPolicy implements CheckoutPolicy
+{
+    public function decide(array $context): CheckoutDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new CheckoutDecision(false, 'empty_context');
+        }
+
+        return new CheckoutDecision(true, 'transaction-boundary', [
+            'pattern' => 'Facade/Application Service, Strategy',
+            'feature' => 'checkout',
+        ]);
     }
 }
 
 final class CheckoutDesign
 {
-    /** @param list<CheckoutStep> $steps */
-    public function __construct(private array $steps = [new NormalizeCheckoutStep()]) {}
+    public function __construct(private CheckoutPolicy $policy = new SafeCheckoutPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): CheckoutDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'provider-strategies';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string
