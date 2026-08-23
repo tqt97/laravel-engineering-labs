@@ -3,9 +3,9 @@ index 7826659..c0f59c8 100644
 --- a/app/Labs/Checkout/CheckoutDesign.php
 +++ b/app/Labs/Checkout/CheckoutDesign.php
 @@ -2,17 +2,37 @@
-
+ 
  namespace App\Labs\Checkout;
-
+ 
 +interface CheckoutRule
 +{
 +    public function supports(array $context): bool;
@@ -45,82 +45,8 @@ index 7826659..c0f59c8 100644
 +        }
 +        return $this->rule->apply($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/checkout/CHANGELOG.md b/docs/checkout/CHANGELOG.md
-index 82d1926..aeb94e0 100644
---- a/docs/checkout/CHANGELOG.md
-+++ b/docs/checkout/CHANGELOG.md
-@@ -13,3 +13,17 @@ Orchestration nằm trong controller.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 2 — `checkout/application-service`
-+
-+### Requirement
-+
-+Tạo checkout use-case boundary.
-+
-+### Decision
-+
-+Áp dụng **Application Service** để xử lý pressure của phase này mà vẫn giữ invariant: Một checkout chỉ tạo một order; tổng order phải dựa trên cart snapshot đã xác nhận.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/checkout/phases/02-application-service.md b/docs/checkout/phases/02-application-service.md
-new file mode 100644
-index 0000000..85e48a7
---- /dev/null
-+++ b/docs/checkout/phases/02-application-service.md
-@@ -0,0 +1,46 @@
-+# Phase 2 — Application Service
-+
-+## Requirement
-+
-+Tạo checkout use-case boundary.
-+
-+## Context
-+
-+Bài toán: **Shopping Cart Checkout**.
-+
-+Invariant xuyên suốt:
-+
-+> Một checkout chỉ tạo một order; tổng order phải dựa trên cart snapshot đã xác nhận.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Application Service**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Application Service]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
 diff --git a/tests/Unit/Labs/Checkout/CheckoutDesignTest.php b/tests/Unit/Labs/Checkout/CheckoutDesignTest.php
 index cedc16d..e8bf9ec 100644
 --- a/tests/Unit/Labs/Checkout/CheckoutDesignTest.php

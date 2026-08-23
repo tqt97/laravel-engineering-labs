@@ -3,9 +3,9 @@ index 542aaf5..0e8d6d4 100644
 --- a/app/Labs/Checkout/CheckoutDesign.php
 +++ b/app/Labs/Checkout/CheckoutDesign.php
 @@ -2,34 +2,42 @@
-
+ 
  namespace App\Labs\Checkout;
-
+ 
 -interface CheckoutStep
 +final readonly class CheckoutDecision
  {
@@ -17,7 +17,7 @@ index 542aaf5..0e8d6d4 100644
 +        public array $metadata = [],
 +    ) {}
  }
-
+ 
 -final class NormalizeCheckoutStep implements CheckoutStep
 +interface CheckoutPolicy
  {
@@ -42,13 +42,13 @@ index 542aaf5..0e8d6d4 100644
 +        ]);
      }
  }
-
+ 
  final class CheckoutDesign
  {
 -    /** @param list<CheckoutStep> $steps */
 -    public function __construct(private array $steps = [new NormalizeCheckoutStep()]) {}
 +    public function __construct(private CheckoutPolicy $policy = new SafeCheckoutPolicy()) {}
-
+ 
 -    public function execute(array $input): array
 +    public function execute(array $input): CheckoutDecision
      {
@@ -59,82 +59,20 @@ index 542aaf5..0e8d6d4 100644
 -        return $input;
 +        return $this->policy->decide($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/checkout/CHANGELOG.md b/docs/checkout/CHANGELOG.md
-index 24bb9ec..f041739 100644
---- a/docs/checkout/CHANGELOG.md
-+++ b/docs/checkout/CHANGELOG.md
-@@ -41,3 +41,17 @@ Payment/shipping qua abstractions.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 4 — `checkout/transaction-boundary`
-+
-+### Requirement
-+
-+Chốt local atomicity + explicit external side effects.
-+
-+### Decision
-+
-+Áp dụng **Transaction Boundary** để xử lý pressure của phase này mà vẫn giữ invariant: Một checkout chỉ tạo một order; tổng order phải dựa trên cart snapshot đã xác nhận.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/checkout/phases/04-transaction-boundary.md b/docs/checkout/phases/04-transaction-boundary.md
+diff --git a/app/Labs/Checkout/DomainExample.php b/app/Labs/Checkout/DomainExample.php
 new file mode 100644
-index 0000000..ef79764
+index 0000000..9ccea1b
 --- /dev/null
-+++ b/docs/checkout/phases/04-transaction-boundary.md
-@@ -0,0 +1,46 @@
-+# Phase 4 — Transaction Boundary
-+
-+## Requirement
-+
-+Chốt local atomicity + explicit external side effects.
-+
-+## Context
-+
-+Bài toán: **Shopping Cart Checkout**.
-+
-+Invariant xuyên suốt:
-+
-+> Một checkout chỉ tạo một order; tổng order phải dựa trên cart snapshot đã xác nhận.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Transaction Boundary**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Transaction Boundary]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
++++ b/app/Labs/Checkout/DomainExample.php
+@@ -0,0 +1,6 @@
++<?php
++namespace App\Labs\Checkout;
++final readonly class CartSnapshot { public function __construct(public string $cartId,public int $total,public array $items) {} }
++final readonly class CheckoutResult { public function __construct(public string $orderId,public int $chargedAmount) {} }
++interface PaymentPort { public function charge(string $orderId,int $amount): void; }
++final class CheckoutService { private array $orders=[]; public function __construct(private PaymentPort $payment) {} public function checkout(CartSnapshot $cart): CheckoutResult { if(isset($this->orders[$cart->cartId]))return $this->orders[$cart->cartId]; $orderId='ord-'.$cart->cartId; $result=new CheckoutResult($orderId,$cart->total); $this->orders[$cart->cartId]=$result; $this->payment->charge($orderId,$cart->total); return $result; } }
 diff --git a/tests/Unit/Labs/Checkout/CheckoutDesignTest.php b/tests/Unit/Labs/Checkout/CheckoutDesignTest.php
 index d681273..e943e1e 100644
 --- a/tests/Unit/Labs/Checkout/CheckoutDesignTest.php
@@ -151,3 +89,19 @@ index d681273..e943e1e 100644
          $this->assertNotSame('', $design->invariant());
      }
  }
+diff --git a/tests/Unit/Labs/Checkout/DomainExampleTest.php b/tests/Unit/Labs/Checkout/DomainExampleTest.php
+new file mode 100644
+index 0000000..c4f986f
+--- /dev/null
++++ b/tests/Unit/Labs/Checkout/DomainExampleTest.php
+@@ -0,0 +1,10 @@
++<?php
++namespace Tests\Unit\Labs\Checkout;
++use App\Labs\Checkout\CartSnapshot;
++use App\Labs\Checkout\CheckoutResult;
++use App\Labs\Checkout\PaymentPort;
++use App\Labs\Checkout\CheckoutService;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $p=new class implements PaymentPort { public int $calls=0; public function charge(string $orderId,int $amount): void{$this->calls++;}}; $s=new CheckoutService($p); $c=new CartSnapshot('c1',1000,[]); $s->checkout($c); $s->checkout($c); $this->assertSame(1,$p->calls); }
++}
