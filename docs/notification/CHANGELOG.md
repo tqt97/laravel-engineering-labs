@@ -1,4 +1,4 @@
 # Changelog — Notification
 
-## `feat/notification/slack-baseline`
-- Hoàn thiện runtime/docs/database fixture contract cho phase `slack-baseline`.
+## `feat/notification/chatwork-naive`
+- Hoàn thiện runtime/docs/database fixture contract cho phase `chatwork-naive`.

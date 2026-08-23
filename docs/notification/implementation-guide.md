@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/notification/slack-baseline`
-- Phase: `slack-baseline`
+- Branch: `feat/notification/chatwork-naive`
+- Phase: `chatwork-naive`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

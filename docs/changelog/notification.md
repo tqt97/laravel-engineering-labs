@@ -20,3 +20,20 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
 ### Training checkpoint
 - Hỏi người học: "Nếu hệ thống chỉ có Slack, Strategy/Factory mang lại giá trị gì ngay lúc này?"
 - Kỳ vọng: chưa có pressure đủ lớn; code đơn giản là lựa chọn phù hợp.
+
+## feat/notification/chatwork-naive
+
+### Requirement
+- Team có thể chọn Slack hoặc Chatwork.
+
+### Pressure
+- `NotificationService` bắt đầu biết authentication, endpoint và payload của nhiều provider.
+- Conditional branching tăng theo số channel.
+
+### Design
+- Cố ý giữ implementation `if` theo provider để tạo một code smell có thật trước khi refactor.
+- Đây là branch dùng để hỏi: "Nếu thêm Teams, Email thì class nào tiếp tục phình?"
+
+### Added
+- Chatwork delivery và feature test.
+- Slack test cập nhật theo runtime channel selection.
