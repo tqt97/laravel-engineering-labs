@@ -1,0 +1,15 @@
+# Changelog — Search + Filter sản phẩm
+
+## Phase 1 — `product-search/query-baseline`
+
+### Requirement
+
+Controller ghép điều kiện filter trực tiếp.
+
+### Decision
+
+Áp dụng **Query baseline** để xử lý pressure của phase này mà vẫn giữ invariant: Filter nào không được yêu cầu thì không được làm thay đổi tập kết quả; các filter kết hợp theo semantics xác định.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
