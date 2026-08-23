@@ -9,6 +9,6 @@ final class FormDraftBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('form-draft.index', ['title' => 'Form Draft', 'branch' => 'feat/form-draft/autosave-baseline', 'phase' => 'autosave-baseline', 'feature' => config('form-draft')]);
+        return view('form-draft.index', ['title' => 'Form Draft', 'branch' => 'feat/form-draft/version-column', 'phase' => 'version-column', 'feature' => config('form-draft')]);
     }
 }

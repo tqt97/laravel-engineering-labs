@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/form-draft/autosave-baseline`
-- Phase: `autosave-baseline`
+- Branch: `feat/form-draft/version-column`
+- Phase: `version-column`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

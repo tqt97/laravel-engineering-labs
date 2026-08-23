@@ -1,6 +1,6 @@
 # Autosave Form Draft & Optimistic Concurrency
 
-> **Curriculum:** `form-draft` · **Phase:** `Autosave baseline` · **Branch:** `feat/form-draft/autosave-baseline`
+> **Curriculum:** `form-draft` · **Phase:** `Version column` · **Branch:** `feat/form-draft/version-column`
 
 README này chỉ mô tả bài toán **Autosave Form Draft & Optimistic Concurrency**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Hai tab autosave cùng form có thể ghi đè dữ liệu mới bằng payload 
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/form-draft/version-column`.
+- Phase trước: `feat/form-draft/autosave-baseline`.
+- Phase tiếp theo: `feat/form-draft/optimistic-lock`.
 
 ## Tài liệu
 
@@ -42,7 +42,7 @@ php artisan test --filter=FormDraft
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/form-draft/autosave-baseline
+git checkout feat/form-draft/version-column
 composer install
 npm install
 cp .env.example .env
