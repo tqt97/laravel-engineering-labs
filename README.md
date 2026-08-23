@@ -1,6 +1,6 @@
-# Abandoned cart reminder — invariant-safe
+# Abandoned cart reminder — final
 
-> **Level 2** · branch `feat/abandoned-cart-reminder/invariant-safe`
+> **Level 2** · branch `feat/abandoned-cart-reminder/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ scheduler, idempotency, notification
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/abandoned-cart-reminder/baseline`
-- Next: `feat/abandoned-cart-reminder/final`
+- Previous: `feat/abandoned-cart-reminder/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
