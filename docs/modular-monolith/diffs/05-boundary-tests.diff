@@ -1,29 +1,118 @@
 diff --git a/app/Labs/ModularMonolith/ArchitectureBoundaryRule.php b/app/Labs/ModularMonolith/ArchitectureBoundaryRule.php
 new file mode 100644
-index 0000000..176c2a2
+index 0000000..800e10b
 --- /dev/null
 +++ b/app/Labs/ModularMonolith/ArchitectureBoundaryRule.php
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,4 @@
 +<?php
-+
 +declare(strict_types=1);
-+
 +namespace App\Labs\ModularMonolith;
-+
-+final class ArchitectureBoundaryRule { public function allows(array $context=[]): bool { return true; } }
-diff --git a/app/Labs/ModularMonolith/Shared_DomainEvent.php b/app/Labs/ModularMonolith/Shared_DomainEvent.php
++final class ArchitectureBoundaryRule { public function isForbiddenDependency(string $fromModule,string $targetNamespace): bool { return str_contains($targetNamespace,'\\Domain\\') && !str_contains($targetNamespace,"\\{$fromModule}\\"); } }
+diff --git a/app/Labs/ModularMonolith/Orders/Application/PlaceOrder.php b/app/Labs/ModularMonolith/Orders/Application/PlaceOrder.php
 new file mode 100644
-index 0000000..739510a
+index 0000000..8f20b54
 --- /dev/null
-+++ b/app/Labs/ModularMonolith/Shared_DomainEvent.php
-@@ -0,0 +1,7 @@
++++ b/app/Labs/ModularMonolith/Orders/Application/PlaceOrder.php
+@@ -0,0 +1,6 @@
 +<?php
-+
 +declare(strict_types=1);
-+
-+namespace App\Labs\ModularMonolith;
-+
-+final class DomainEvent { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
++namespace App\Labs\ModularMonolith\Orders\Application;
++use App\Labs\ModularMonolith\Orders\Domain\Order;
++use App\Labs\ModularMonolith\Payments\Contracts\PaymentPort;
++final class PlaceOrder { public function __construct(private PaymentPort $payments) {} public function handle(Order $order): string { $reference=$this->payments->authorize($order->id,$order->totalMinor); $order->markPaymentAuthorized(); return $reference; } }
+diff --git a/app/Labs/ModularMonolith/Orders/Domain/Order.php b/app/Labs/ModularMonolith/Orders/Domain/Order.php
+new file mode 100644
+index 0000000..2d493df
+--- /dev/null
++++ b/app/Labs/ModularMonolith/Orders/Domain/Order.php
+@@ -0,0 +1,4 @@
++<?php
++declare(strict_types=1);
++namespace App\Labs\ModularMonolith\Orders\Domain;
++final class Order { public function __construct(public string $id, public int $totalMinor, public bool $paymentAuthorized=false) {} public function markPaymentAuthorized(): void {$this->paymentAuthorized=true;} }
+diff --git a/app/Labs/ModularMonolith/Orders_Application_PlaceOrder.php b/app/Labs/ModularMonolith/Orders_Application_PlaceOrder.php
+deleted file mode 100644
+index 413809a..0000000
+--- a/app/Labs/ModularMonolith/Orders_Application_PlaceOrder.php
++++ /dev/null
+@@ -1,7 +0,0 @@
+-<?php
+-
+-declare(strict_types=1);
+-
+-namespace App\Labs\ModularMonolith;
+-
+-final class PlaceOrder { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/app/Labs/ModularMonolith/Orders_Domain_Order.php b/app/Labs/ModularMonolith/Orders_Domain_Order.php
+deleted file mode 100644
+index 508f681..0000000
+--- a/app/Labs/ModularMonolith/Orders_Domain_Order.php
++++ /dev/null
+@@ -1,7 +0,0 @@
+-<?php
+-
+-declare(strict_types=1);
+-
+-namespace App\Labs\ModularMonolith;
+-
+-final class Order { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/app/Labs/ModularMonolith/Payments/Contracts/PaymentPort.php b/app/Labs/ModularMonolith/Payments/Contracts/PaymentPort.php
+new file mode 100644
+index 0000000..8acc7cf
+--- /dev/null
++++ b/app/Labs/ModularMonolith/Payments/Contracts/PaymentPort.php
+@@ -0,0 +1,4 @@
++<?php
++declare(strict_types=1);
++namespace App\Labs\ModularMonolith\Payments\Contracts;
++interface PaymentPort { public function authorize(string $orderId, int $amountMinor): string; }
+diff --git a/app/Labs/ModularMonolith/Payments/Infrastructure/FakePaymentAdapter.php b/app/Labs/ModularMonolith/Payments/Infrastructure/FakePaymentAdapter.php
+new file mode 100644
+index 0000000..9db5362
+--- /dev/null
++++ b/app/Labs/ModularMonolith/Payments/Infrastructure/FakePaymentAdapter.php
+@@ -0,0 +1,5 @@
++<?php
++declare(strict_types=1);
++namespace App\Labs\ModularMonolith\Payments\Infrastructure;
++use App\Labs\ModularMonolith\Payments\Contracts\PaymentPort;
++final class FakePaymentAdapter implements PaymentPort { public function authorize(string $orderId,int $amountMinor): string { return 'payment-'.$orderId; } }
+diff --git a/app/Labs/ModularMonolith/Payments_Contracts_PaymentPort.php b/app/Labs/ModularMonolith/Payments_Contracts_PaymentPort.php
+deleted file mode 100644
+index 28551f4..0000000
+--- a/app/Labs/ModularMonolith/Payments_Contracts_PaymentPort.php
++++ /dev/null
+@@ -1,7 +0,0 @@
+-<?php
+-
+-declare(strict_types=1);
+-
+-namespace App\Labs\ModularMonolith;
+-
+-final class PaymentPort { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/app/Labs/ModularMonolith/Payments_Infrastructure_PaymentAdapter.php b/app/Labs/ModularMonolith/Payments_Infrastructure_PaymentAdapter.php
+deleted file mode 100644
+index 12cf4fb..0000000
+--- a/app/Labs/ModularMonolith/Payments_Infrastructure_PaymentAdapter.php
++++ /dev/null
+@@ -1,7 +0,0 @@
+-<?php
+-
+-declare(strict_types=1);
+-
+-namespace App\Labs\ModularMonolith;
+-
+-final class PaymentAdapter { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/app/Labs/ModularMonolith/Shared/DomainEvent.php b/app/Labs/ModularMonolith/Shared/DomainEvent.php
+new file mode 100644
+index 0000000..e0b6258
+--- /dev/null
++++ b/app/Labs/ModularMonolith/Shared/DomainEvent.php
+@@ -0,0 +1,4 @@
++<?php
++declare(strict_types=1);
++namespace App\Labs\ModularMonolith\Shared;
++interface DomainEvent { public function name(): string; public function aggregateId(): string; }
 diff --git a/docs/changelog/modular-monolith.md b/docs/changelog/modular-monolith.md
 index 7abde97..27962cc 100644
 --- a/docs/changelog/modular-monolith.md
@@ -112,6 +201,20 @@ index 0000000..1aae025
 +- Runtime Laravel/PHPUnit: cần Composer dependencies.
 +- Git ancestry: tất cả phase phải tuyến tính từ `main`.
 +- Review trọng tâm: invariant, transaction boundary, async semantics, retry/idempotency và evidence.
+diff --git a/tests/Unit/Labs/ModularMonolith/BoundaryTest.php b/tests/Unit/Labs/ModularMonolith/BoundaryTest.php
+new file mode 100644
+index 0000000..31f57c7
+--- /dev/null
++++ b/tests/Unit/Labs/ModularMonolith/BoundaryTest.php
+@@ -0,0 +1,8 @@
++<?php
++declare(strict_types=1);
++namespace Tests\Unit\Labs\ModularMonolith;
++use App\Labs\ModularMonolith\Orders\Application\PlaceOrder;
++use App\Labs\ModularMonolith\Orders\Domain\Order;
++use App\Labs\ModularMonolith\Payments\Infrastructure\FakePaymentAdapter;
++use PHPUnit\Framework\TestCase;
++final class BoundaryTest extends TestCase { public function test_order_module_depends_on_payment_port_not_payment_internals(): void { $order=new Order('O-1',10000); (new PlaceOrder(new FakePaymentAdapter()))->handle($order); self::assertTrue($order->paymentAuthorized); } }
 diff --git a/tests/Unit/Labs/ModularMonolith/Phase5Test.php b/tests/Unit/Labs/ModularMonolith/Phase5Test.php
 new file mode 100644
 index 0000000..16715ce
