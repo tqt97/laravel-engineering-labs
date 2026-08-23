@@ -1,6 +1,6 @@
 # Product Variant Stock
 
-> **Domain:** Ecommerce · **Mức độ:** Level 1 · **Phase:** `baseline` · **Lab key:** `product-variant-stock`
+> **Domain:** Ecommerce · **Mức độ:** Level 1 · **Phase:** `invariant-safe` · **Lab key:** `product-variant-stock`
 
 ## Bài toán thực tế
 
