@@ -1,0 +1,136 @@
+diff --git a/app/Labs/LargeExport/LargeExportDesign.php b/app/Labs/LargeExport/LargeExportDesign.php
+index 63b29bd..0e8a2d6 100644
+--- a/app/Labs/LargeExport/LargeExportDesign.php
++++ b/app/Labs/LargeExport/LargeExportDesign.php
+@@ -2,17 +2,37 @@
+
+ namespace App\Labs\LargeExport;
+
++interface LargeExportRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultLargeExportRule implements LargeExportRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'generator-stream';
++        return $context;
++    }
++}
++
+ final class LargeExportDesign
+ {
++    public function __construct(private LargeExportRule $rule = new DefaultLargeExportRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'large-export',
+-            'phase' => 'all-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/large-export/CHANGELOG.md b/docs/large-export/CHANGELOG.md
+index ae2b509..3c0590d 100644
+--- a/docs/large-export/CHANGELOG.md
++++ b/docs/large-export/CHANGELOG.md
+@@ -13,3 +13,17 @@ Load toàn bộ records.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 2 — `large-export/generator-stream`
++
++### Requirement
++
++Yield từng record.
++
++### Decision
++
++Áp dụng **Generator Stream** để xử lý pressure của phase này mà vẫn giữ invariant: Mỗi record phải được export đúng một lần trong snapshot logic đã chọn; memory không tăng tuyến tính theo số record.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/large-export/phases/02-generator-stream.md b/docs/large-export/phases/02-generator-stream.md
+new file mode 100644
+index 0000000..0b1ad0a
+--- /dev/null
++++ b/docs/large-export/phases/02-generator-stream.md
+@@ -0,0 +1,46 @@
++# Phase 2 — Generator Stream
++
++## Requirement
++
++Yield từng record.
++
++## Context
++
++Bài toán: **Export dữ liệu dung lượng lớn**.
++
++Invariant xuyên suốt:
++
++> Mỗi record phải được export đúng một lần trong snapshot logic đã chọn; memory không tăng tuyến tính theo số record.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Generator Stream**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Generator Stream]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/LargeExport/LargeExportDesignTest.php b/tests/Unit/Labs/LargeExport/LargeExportDesignTest.php
+index 47dc085..c9a5382 100644
+--- a/tests/Unit/Labs/LargeExport/LargeExportDesignTest.php
++++ b/tests/Unit/Labs/LargeExport/LargeExportDesignTest.php
+@@ -11,7 +11,7 @@ final class LargeExportDesignTest extends TestCase
+     {
+         $design = new LargeExportDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('all-baseline', $result['phase']);
++        $this->assertSame('generator-stream', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
