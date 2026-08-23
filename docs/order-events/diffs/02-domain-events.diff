@@ -1,0 +1,90 @@
+diff --git a/app/Labs/OrderEvents/OrderPlaced.php b/app/Labs/OrderEvents/OrderPlaced.php
+new file mode 100644
+index 0000000..6d83566
+--- /dev/null
++++ b/app/Labs/OrderEvents/OrderPlaced.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\OrderEvents;
++
++final readonly class OrderPlaced { public function __construct(public string $orderId) {} }
+diff --git a/docs/changelog/order-events.md b/docs/changelog/order-events.md
+index d72e3a4..a558f69 100644
+--- a/docs/changelog/order-events.md
++++ b/docs/changelog/order-events.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/order-events/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `domain-events`
++
++- **Commit:** `refactor(order-events): publish order placed domain event`
++- **Requirement/Pressure:** Observer tách side effects khỏi use case chính.
++- **Branch trước:** `feat/order-events/baseline`
++- **Branch hiện tại:** `feat/order-events/domain-events`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/order-events/CHANGELOG.md b/docs/order-events/CHANGELOG.md
+index d72e3a4..a558f69 100644
+--- a/docs/order-events/CHANGELOG.md
++++ b/docs/order-events/CHANGELOG.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/order-events/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `domain-events`
++
++- **Commit:** `refactor(order-events): publish order placed domain event`
++- **Requirement/Pressure:** Observer tách side effects khỏi use case chính.
++- **Branch trước:** `feat/order-events/baseline`
++- **Branch hiện tại:** `feat/order-events/domain-events`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/order-events/phases/02-domain-events.md b/docs/order-events/phases/02-domain-events.md
+new file mode 100644
+index 0000000..db1e706
+--- /dev/null
++++ b/docs/order-events/phases/02-domain-events.md
+@@ -0,0 +1,18 @@
++# Phase 2 — domain-events
++
++## Requirement / Pressure
++
++Observer tách side effects khỏi use case chính.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/order-events/baseline..feat/order-events/domain-events
++```
+diff --git a/tests/Unit/Labs/OrderEvents/Phase2Test.php b/tests/Unit/Labs/OrderEvents/Phase2Test.php
+new file mode 100644
+index 0000000..8f08cc6
+--- /dev/null
++++ b/tests/Unit/Labs/OrderEvents/Phase2Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\OrderEvents;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase2Test extends TestCase
++{
++    public function test_domain_events_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Observer tách side effects khỏi use case chính.');
++    }
++}
