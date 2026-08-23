@@ -1,6 +1,6 @@
 # Inventory transfer giữa kho
 
-> Curriculum trung cấp · `feat/inventory-transfer/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/inventory-transfer/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/inventory-transfer`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/inventory-transfer/invariant-safe`
-- Branch trước: `feat/inventory-transfer/baseline`
-- Branch sau: `feat/inventory-transfer/final`
+- Branch hiện tại: `feat/inventory-transfer/final`
+- Branch trước: `feat/inventory-transfer/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/inventory-transfer/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/inventory-transfer`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/inventory-transfer/invariant-safe
+git checkout feat/inventory-transfer/final
 composer install
 npm install
 cp .env.example .env
