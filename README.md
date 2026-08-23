@@ -1,6 +1,6 @@
 # Subscription Renewal & Dunning
 
-> **Curriculum:** `subscription-renewal` · **Phase:** `Cron baseline` · **Branch:** `feat/subscription-renewal/cron-baseline`
+> **Curriculum:** `subscription-renewal` · **Phase:** `Renewal state` · **Branch:** `feat/subscription-renewal/renewal-state`
 
 README này chỉ mô tả bài toán **Subscription Renewal & Dunning**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Recurring billing có retry, card fail, grace period và duplicate scheduler exe
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/subscription-renewal/renewal-state`.
+- Phase trước: `feat/subscription-renewal/cron-baseline`.
+- Phase tiếp theo: `feat/subscription-renewal/idempotent-charge`.
 
 ## Tài liệu
 

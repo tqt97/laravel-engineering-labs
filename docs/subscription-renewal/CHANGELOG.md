@@ -7,3 +7,10 @@
 - Code: `app/Labs/SubscriptionRenewal`.
 - Test: `tests/Unit/Labs/SubscriptionRenewal`.
 
+## Phase 2 — `feat/subscription-renewal/renewal-state`
+
+- Requirement: Renewal state.
+- Invariant: Một billing period chỉ được charge thành công tối đa một lần; state transition phải monotonic theo renewal attempt.
+- Code: `app/Labs/SubscriptionRenewal`.
+- Test: `tests/Unit/Labs/SubscriptionRenewal`.
+
