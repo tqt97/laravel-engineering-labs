@@ -1,7 +1,7 @@
 # Job Progress
 
-Branch: `feat/job-progress/baseline`  
-Phase: `baseline`
+Branch: `feat/job-progress/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
