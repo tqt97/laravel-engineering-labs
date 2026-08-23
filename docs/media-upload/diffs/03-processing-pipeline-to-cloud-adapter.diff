@@ -1,0 +1,153 @@
+diff --git a/app/Labs/MediaUpload/MediaUploadDesign.php b/app/Labs/MediaUpload/MediaUploadDesign.php
+index 99a2b58..d86ad18 100644
+--- a/app/Labs/MediaUpload/MediaUploadDesign.php
++++ b/app/Labs/MediaUpload/MediaUploadDesign.php
+@@ -2,34 +2,42 @@
+
+ namespace App\Labs\MediaUpload;
+
+-interface MediaUploadStep
++final readonly class MediaUploadDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+
+-final class NormalizeMediaUploadStep implements MediaUploadStep
++interface MediaUploadPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): MediaUploadDecision;
++}
++
++final class SafeMediaUploadPolicy implements MediaUploadPolicy
++{
++    public function decide(array $context): MediaUploadDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new MediaUploadDecision(false, 'empty_context');
++        }
++
++        return new MediaUploadDecision(true, 'cloud-adapter', [
++            'pattern' => 'Strategy, Pipeline, Adapter',
++            'feature' => 'media-upload',
++        ]);
+     }
+ }
+
+ final class MediaUploadDesign
+ {
+-    /** @param list<MediaUploadStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeMediaUploadStep()]) {}
++    public function __construct(private MediaUploadPolicy $policy = new SafeMediaUploadPolicy()) {}
+
+-    public function execute(array $input): array
++    public function execute(array $input): MediaUploadDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'processing-pipeline';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/media-upload/CHANGELOG.md b/docs/media-upload/CHANGELOG.md
+index 104decd..20e7e3b 100644
+--- a/docs/media-upload/CHANGELOG.md
++++ b/docs/media-upload/CHANGELOG.md
+@@ -41,3 +41,17 @@ Tách validate, normalize, thumbnail thành các bước độc lập.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 4 — `media-upload/cloud-adapter`
++
++### Requirement
++
++Chuẩn hóa API cloud storage qua adapter.
++
++### Decision
++
++Áp dụng **Cloud Adapter** để xử lý pressure của phase này mà vẫn giữ invariant: File chỉ được publish sau khi validation và processing bắt buộc hoàn tất; metadata phải tương ứng đúng object đã lưu.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/media-upload/phases/04-cloud-adapter.md b/docs/media-upload/phases/04-cloud-adapter.md
+new file mode 100644
+index 0000000..cb17248
+--- /dev/null
++++ b/docs/media-upload/phases/04-cloud-adapter.md
+@@ -0,0 +1,46 @@
++# Phase 4 — Cloud Adapter
++
++## Requirement
++
++Chuẩn hóa API cloud storage qua adapter.
++
++## Context
++
++Bài toán: **Upload & xử lý ảnh / file**.
++
++Invariant xuyên suốt:
++
++> File chỉ được publish sau khi validation và processing bắt buộc hoàn tất; metadata phải tương ứng đúng object đã lưu.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Cloud Adapter**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Cloud Adapter]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/MediaUpload/MediaUploadDesignTest.php b/tests/Unit/Labs/MediaUpload/MediaUploadDesignTest.php
+index 1eb269d..5cd2702 100644
+--- a/tests/Unit/Labs/MediaUpload/MediaUploadDesignTest.php
++++ b/tests/Unit/Labs/MediaUpload/MediaUploadDesignTest.php
+@@ -10,8 +10,9 @@ final class MediaUploadDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new MediaUploadDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('processing-pipeline', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('cloud-adapter', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
