@@ -48,3 +48,24 @@ Mở `http://localhost:8000/labs/intermediate/read-replica-lag`.
 - Nếu cần persistence, database constraint là lớp bảo vệ cuối.
 - Queue/retry phải giả định at-least-once.
 - Mọi failure quan trọng phải trả evidence có thể quan sát trên UI.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/read-replica-lag/baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/read-replica-lag`
+- Docs: `docs/intermediate/read-replica-lag/README.md`
+- Implementation: `docs/intermediate/read-replica-lag/implementation-guide.md`
+- Database: `docs/intermediate/read-replica-lag/database.md`
+- Deployment: `docs/intermediate/read-replica-lag/deployment-guide.md`
+- Review: `docs/intermediate/read-replica-lag/review-checklist.md`
