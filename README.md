@@ -37,3 +37,24 @@ git diff feat/session-device/session-baseline..feat/session-device/device-regist
 ```bash
 php artisan test --filter=SessionDevice
 ```
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/session-device/session-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/session-device`
+- Docs: `docs/session-device/README.md`
+- Implementation: `docs/session-device/implementation-guide.md`
+- Database: `docs/session-device/database.md`
+- Deployment: `docs/session-device/deployment-guide.md`
+- Review: `docs/session-device/review-checklist.md`
