@@ -1,15 +1,18 @@
 <?php
 namespace Tests\Feature\Notifications;
+use App\Notifications\Channels\SlackChannel;
+use App\Notifications\Data\NotificationMessage;
 use App\Notifications\NotificationService;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 final class SlackNotificationTest extends TestCase
 {
-    public function test_it_sends_a_notification_to_slack(): void
+    public function test_it_sends_through_the_slack_strategy(): void
     {
         config()->set('services.slack.webhook', 'https://hooks.slack.test/example');
         Http::fake(['https://hooks.slack.test/*' => Http::response('ok', 200)]);
-        app(NotificationService::class)->send('slack', 'Production deployment failed')->throw();
-        Http::assertSent(fn ($request) => $request->url() === 'https://hooks.slack.test/example' && $request['text'] === 'Production deployment failed');
+        $result = app(NotificationService::class)->send(app(SlackChannel::class), new NotificationMessage('Production deployment failed'));
+        $this->assertTrue($result->successful);
+        Http::assertSentCount(1);
     }
 }

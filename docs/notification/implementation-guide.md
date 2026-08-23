@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/notification/chatwork-naive`
-- Phase: `chatwork-naive`
+- Branch: `feat/notification/strategy`
+- Phase: `strategy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
