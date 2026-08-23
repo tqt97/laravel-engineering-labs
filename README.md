@@ -186,3 +186,24 @@ Mục tiêu của **Password Reset / OTP** không phải thuộc lòng **Strateg
 
 - Thiết kế persistence: [`docs/password-otp/database.md`](docs/password-otp/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/password-otp`.
+
+- Controller: `app/Http/Controllers/Labs/PasswordOtpDemoController.php`
+- View: `resources/views/password-otp/index.blade.php`
+- CSS: `resources/css/features/password-otp.css`
+- JavaScript: `resources/js/features/password-otp.js`
+- Config: `config/password-otp.php`
+- ENV prefix: `LAB_PASSWORD_OTP_*`
+- Database: `docs/password-otp/database.md`
+- Hướng dẫn triển khai: `docs/password-otp/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
