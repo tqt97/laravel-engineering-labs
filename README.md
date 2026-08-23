@@ -1,6 +1,6 @@
 # Pagination ổn định cho dữ liệu lớn
 
-> **Curriculum:** `pagination` · **Phase:** `Offset baseline` · **Branch:** `feat/pagination/offset-baseline`
+> **Curriculum:** `pagination` · **Phase:** `Cursor pagination` · **Branch:** `feat/pagination/cursor-pagination`
 
 README này chỉ mô tả bài toán **Pagination ổn định cho dữ liệu lớn**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ OFFSET lớn chậm và dữ liệu thay đổi làm duplicate/missing item gi�
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/pagination/cursor-pagination`.
+- Phase trước: `feat/pagination/offset-baseline`.
+- Phase tiếp theo: `feat/pagination/stable-order`.
 
 ## Tài liệu
 
