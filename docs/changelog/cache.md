@@ -33,3 +33,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/cache/cache-aside`
 - **Branch hiện tại:** `feat/cache/stampede-lock`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 5. `stale-while-revalidate`
+
+- **Commit:** `feat(cache): serve stale data while refreshing asynchronously`
+- **Requirement/Pressure:** Trade latency/consistency được model rõ.
+- **Branch trước:** `feat/cache/stampede-lock`
+- **Branch hiện tại:** `feat/cache/stale-while-revalidate`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.

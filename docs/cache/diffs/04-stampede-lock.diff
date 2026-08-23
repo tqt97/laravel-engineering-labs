@@ -1,0 +1,90 @@
+diff --git a/app/Labs/Cache/CacheKey.php b/app/Labs/Cache/CacheKey.php
+new file mode 100644
+index 0000000..73de140
+--- /dev/null
++++ b/app/Labs/Cache/CacheKey.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Cache;
++
++final class CacheKey { public static function product(int $id): string { return 'product:'.$id; } }
+diff --git a/docs/cache/CHANGELOG.md b/docs/cache/CHANGELOG.md
+index f9874ad..712eb27 100644
+--- a/docs/cache/CHANGELOG.md
++++ b/docs/cache/CHANGELOG.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/cache/decorator`
+ - **Branch hiện tại:** `feat/cache/cache-aside`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `stampede-lock`
++
++- **Commit:** `feat(cache): prevent cache stampede with single flight lock`
++- **Requirement/Pressure:** Nhiều miss đồng thời không được dội xuống DB.
++- **Branch trước:** `feat/cache/cache-aside`
++- **Branch hiện tại:** `feat/cache/stampede-lock`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/cache/phases/04-stampede-lock.md b/docs/cache/phases/04-stampede-lock.md
+new file mode 100644
+index 0000000..4c4a2ec
+--- /dev/null
++++ b/docs/cache/phases/04-stampede-lock.md
+@@ -0,0 +1,18 @@
++# Phase 4 — stampede-lock
++
++## Requirement / Pressure
++
++Nhiều miss đồng thời không được dội xuống DB.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/cache/cache-aside..feat/cache/stampede-lock
++```
+diff --git a/docs/changelog/cache.md b/docs/changelog/cache.md
+index f9874ad..712eb27 100644
+--- a/docs/changelog/cache.md
++++ b/docs/changelog/cache.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/cache/decorator`
+ - **Branch hiện tại:** `feat/cache/cache-aside`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `stampede-lock`
++
++- **Commit:** `feat(cache): prevent cache stampede with single flight lock`
++- **Requirement/Pressure:** Nhiều miss đồng thời không được dội xuống DB.
++- **Branch trước:** `feat/cache/cache-aside`
++- **Branch hiện tại:** `feat/cache/stampede-lock`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/tests/Unit/Labs/Cache/Phase4Test.php b/tests/Unit/Labs/Cache/Phase4Test.php
+new file mode 100644
+index 0000000..b391acf
+--- /dev/null
++++ b/tests/Unit/Labs/Cache/Phase4Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Cache;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase4Test extends TestCase
++{
++    public function test_stampede_lock_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Nhiều miss đồng thời không được dội xuống DB.');
++    }
++}

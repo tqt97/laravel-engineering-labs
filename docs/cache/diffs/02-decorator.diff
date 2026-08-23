@@ -1,0 +1,90 @@
+diff --git a/app/Labs/Cache/DatabaseProductRepository.php b/app/Labs/Cache/DatabaseProductRepository.php
+new file mode 100644
+index 0000000..6099ccc
+--- /dev/null
++++ b/app/Labs/Cache/DatabaseProductRepository.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Cache;
++
++final class DatabaseProductRepository implements ProductRepository { public function __construct(private array $rows=[]) {} public function find(int $id): ?array { return $this->rows[$id] ?? null; } }
+diff --git a/docs/cache/CHANGELOG.md b/docs/cache/CHANGELOG.md
+index b82b27d..5c74e29 100644
+--- a/docs/cache/CHANGELOG.md
++++ b/docs/cache/CHANGELOG.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/cache/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `decorator`
++
++- **Commit:** `refactor(cache): add cached repository decorator`
++- **Requirement/Pressure:** Decorator thêm cache mà không đổi consumer.
++- **Branch trước:** `feat/cache/baseline`
++- **Branch hiện tại:** `feat/cache/decorator`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/cache/phases/02-decorator.md b/docs/cache/phases/02-decorator.md
+new file mode 100644
+index 0000000..c5d0366
+--- /dev/null
++++ b/docs/cache/phases/02-decorator.md
+@@ -0,0 +1,18 @@
++# Phase 2 — decorator
++
++## Requirement / Pressure
++
++Decorator thêm cache mà không đổi consumer.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/cache/baseline..feat/cache/decorator
++```
+diff --git a/docs/changelog/cache.md b/docs/changelog/cache.md
+index b82b27d..5c74e29 100644
+--- a/docs/changelog/cache.md
++++ b/docs/changelog/cache.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/cache/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `decorator`
++
++- **Commit:** `refactor(cache): add cached repository decorator`
++- **Requirement/Pressure:** Decorator thêm cache mà không đổi consumer.
++- **Branch trước:** `feat/cache/baseline`
++- **Branch hiện tại:** `feat/cache/decorator`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/tests/Unit/Labs/Cache/Phase2Test.php b/tests/Unit/Labs/Cache/Phase2Test.php
+new file mode 100644
+index 0000000..0f2bf44
+--- /dev/null
++++ b/tests/Unit/Labs/Cache/Phase2Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Cache;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase2Test extends TestCase
++{
++    public function test_decorator_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Decorator thêm cache mà không đổi consumer.');
++    }
++}

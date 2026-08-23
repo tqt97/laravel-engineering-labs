@@ -1,16 +1,16 @@
 # README — Cache & Stampede
 
-> **Curriculum:** `cache` · **Phase hiện tại:** `stampede-lock` · **Branch:** `feat/cache/stampede-lock`
+> **Curriculum:** `cache` · **Phase hiện tại:** `stale-while-revalidate` · **Branch:** `feat/cache/stale-while-revalidate`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/cache/cache-aside`.
-- Phase tiếp theo: `feat/cache/stale-while-revalidate`.
+- Phase trước: `feat/cache/stampede-lock`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/cache/cache-aside..feat/cache/stampede-lock -- app tests database
+git diff feat/cache/stampede-lock..feat/cache/stale-while-revalidate -- app tests database
 ```
 
 ---
@@ -271,11 +271,37 @@ php artisan test
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/cache/database.md`](docs/cache/database.md).
+- Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/cache`.
+
+- Controller: `app/Http/Controllers/Labs/CacheDemoController.php`
+- View: `resources/views/cache/index.blade.php`
+- CSS: `resources/css/features/cache.css`
+- JavaScript: `resources/js/features/cache.js`
+- Config: `config/cache.php`
+- ENV prefix: `LAB_CACHE_*`
+- Database: `docs/cache/database.md`
+- Hướng dẫn triển khai: `docs/cache/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/cache/stampede-lock
+git checkout feat/cache/stale-while-revalidate
 composer install
 npm install
 cp .env.example .env

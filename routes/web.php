@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\CacheDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/cache', \App\Http\Controllers\Labs\CacheBranchDemoController::class)->name('labs.cache.index');
+Route::redirect('/', '/labs/cache');
+Route::get('/labs/cache', CacheDemoController::class)->name('labs.cache.index');
