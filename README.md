@@ -43,3 +43,24 @@ php artisan test --filter=UniqueSlug
 
 - `SlugCandidates`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/UniqueSlug/SlugCandidatesTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/unique-slug`.
+
+- Controller: `app/Http/Controllers/Labs/UniqueSlugDemoController.php`
+- View: `resources/views/unique-slug/index.blade.php`
+- CSS: `resources/css/features/unique-slug.css`
+- JavaScript: `resources/js/features/unique-slug.js`
+- Config: `config/unique-slug.php`
+- ENV prefix: `LAB_UNIQUE_SLUG_*`
+- Database: `docs/unique-slug/database.md`
+- Hướng dẫn triển khai: `docs/unique-slug/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
