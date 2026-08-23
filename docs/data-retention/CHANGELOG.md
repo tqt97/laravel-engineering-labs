@@ -1,0 +1,9 @@
+# Changelog — Data Retention & Purge
+
+## Phase 1 — `feat/data-retention/hard-delete-baseline`
+
+- Requirement: Hard delete baseline.
+- Invariant: Chỉ record vượt retention window và không có legal hold mới được purge.
+- Code: `app/Labs/DataRetention`.
+- Test: `tests/Unit/Labs/DataRetention`.
+
