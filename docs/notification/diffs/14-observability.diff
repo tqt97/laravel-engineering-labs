@@ -1,0 +1,94 @@
+diff --git a/app/Jobs/SendNotificationDeliveryJob.php b/app/Jobs/SendNotificationDeliveryJob.php
+index bfdfd46..865a883 100644
+--- a/app/Jobs/SendNotificationDeliveryJob.php
++++ b/app/Jobs/SendNotificationDeliveryJob.php
+@@ -7,6 +7,7 @@ use App\Notifications\NotificationChannelFactory;
+ use Illuminate\Contracts\Queue\ShouldQueue;
+ use Illuminate\Foundation\Queue\Queueable;
+ use Illuminate\Support\Facades\Cache;
++use Illuminate\Support\Facades\Log;
+ use Throwable;
+ final class SendNotificationDeliveryJob implements ShouldQueue
+ {
+@@ -20,16 +21,29 @@ final class SendNotificationDeliveryJob implements ShouldQueue
+         $delivery = NotificationDelivery::query()->findOrFail($this->deliveryId);
+         Cache::lock('notification-delivery:'.$delivery->idempotency_key, 30)->block(5, function () use ($factory): void {
+             $delivery = NotificationDelivery::query()->with('notification')->findOrFail($this->deliveryId);
+-            if ($delivery->status === DeliveryStatus::SENT) return;
++            Log::info('notification.delivery.started', $this->context($delivery));
++            if ($delivery->status === DeliveryStatus::SENT) { Log::info('notification.delivery.skipped_already_sent', $this->context($delivery)); return; }
+             $delivery->update(['status' => DeliveryStatus::PROCESSING, 'attempts' => $delivery->attempts + 1]);
++            $startedAt = hrtime(true);
+             try {
+                 $result = $factory->make($delivery->channel)->send(new NotificationMessage((string) data_get($delivery->notification->payload, 'body')));
+                 $delivery->update(['status' => DeliveryStatus::SENT, 'external_id' => $result->externalId, 'sent_at' => now(), 'last_error' => null]);
++                Log::info('notification.delivery.sent', $this->context($delivery) + ['duration_ms' => (hrtime(true) - $startedAt) / 1_000_000]);
+             } catch (Throwable $e) {
+                 $delivery->update(['status' => DeliveryStatus::RETRYING, 'last_error' => $e->getMessage()]);
++                Log::warning('notification.delivery.attempt_failed', $this->context($delivery) + ['error_class' => $e::class, 'error' => $e->getMessage()]);
+                 throw $e;
+             }
+         });
+     }
+-    public function failed(?Throwable $exception): void { NotificationDelivery::query()->whereKey($this->deliveryId)->update(['status' => DeliveryStatus::FAILED, 'last_error' => $exception?->getMessage()]); }
++    public function failed(?Throwable $exception): void
++    {
++        $delivery = NotificationDelivery::query()->find($this->deliveryId);
++        $delivery?->update(['status' => DeliveryStatus::FAILED, 'last_error' => $exception?->getMessage()]);
++        if ($delivery) Log::error('notification.delivery.failed', $this->context($delivery) + ['error' => $exception?->getMessage()]);
++    }
++    private function context(NotificationDelivery $delivery): array
++    {
++        return ['notification_id' => $delivery->notification_id, 'delivery_id' => $delivery->id, 'channel' => $delivery->channel->value, 'attempt' => $delivery->attempts, 'idempotency_key' => $delivery->idempotency_key];
++    }
+ }
+diff --git a/docs/changelog/notification.md b/docs/changelog/notification.md
+index bf945bd..0fe1b17 100644
+--- a/docs/changelog/notification.md
++++ b/docs/changelog/notification.md
+@@ -182,3 +182,15 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
+ - Shared cache lock serialize các worker cùng xử lý một `idempotency_key` trong local system.
+ - Row status được đọc lại bên trong lock và `SENT` sẽ short-circuit.
+ - Nếu process chết **sau khi provider đã tạo side effect nhưng trước khi local DB ghi `SENT`**, local lock không thể chứng minh exactly-once. Provider-side idempotency key hoặc reconciliation vẫn cần nếu domain yêu cầu guarantee mạnh hơn.
++
++## feat/notification/observability
++
++### Requirement
++- Khi user báo "không nhận được notification", team phải truy được lifecycle thay vì đoán.
++
++### Decision
++- Structured logs theo `notification_id`, `delivery_id`, `channel`, `attempt`, `idempotency_key`.
++- Ghi các event `started`, `sent`, `attempt_failed`, `failed`, `skipped_already_sent` và duration.
++
++### Benefit
++- Runtime evidence trở thành một phần của architecture, không phải logging bổ sung sau cùng.
+diff --git a/tests/Feature/Notifications/NotificationObservabilityTest.php b/tests/Feature/Notifications/NotificationObservabilityTest.php
+new file mode 100644
+index 0000000..4796838
+--- /dev/null
++++ b/tests/Feature/Notifications/NotificationObservabilityTest.php
+@@ -0,0 +1,24 @@
++<?php
++namespace Tests\Feature\Notifications;
++use App\Jobs\SendNotificationDeliveryJob;
++use App\Models\Notification;
++use App\Notifications\Enums\ChannelType;
++use App\Notifications\Enums\DeliveryStatus;
++use App\Notifications\Enums\NotificationStatus;
++use App\Notifications\NotificationChannelFactory;
++use Illuminate\Foundation\Testing\RefreshDatabase;
++use Illuminate\Support\Facades\Log;
++use Mockery;
++use Tests\TestCase;
++final class NotificationObservabilityTest extends TestCase
++{
++    use RefreshDatabase;
++    public function test_already_sent_delivery_emits_traceable_structured_log_context(): void
++    {
++        $notification = Notification::query()->create(['event_type' => 'deployment_failed', 'payload' => ['body' => 'failed'], 'status' => NotificationStatus::SUCCESS]);
++        $delivery = $notification->deliveries()->create(['channel' => ChannelType::SLACK, 'status' => DeliveryStatus::SENT, 'attempts' => 1, 'idempotency_key' => '22222222-2222-4222-8222-222222222222']);
++        Log::spy();
++        (new SendNotificationDeliveryJob($delivery->id))->handle(app(NotificationChannelFactory::class));
++        Log::shouldHaveReceived('info')->with('notification.delivery.skipped_already_sent', Mockery::on(fn (array $context) => $context['delivery_id'] === $delivery->id && $context['channel'] === 'slack'));
++    }
++}

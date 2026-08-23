@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\NotificationDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/notification', \App\Http\Controllers\Labs\NotificationBranchDemoController::class)->name('labs.notification.index');
+Route::redirect('/', '/labs/notification');
+Route::get('/labs/notification', NotificationDemoController::class)->name('labs.notification.index');

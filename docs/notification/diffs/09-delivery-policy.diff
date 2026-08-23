@@ -1,0 +1,154 @@
+diff --git a/app/Notifications/Contracts/DeliveryStrategy.php b/app/Notifications/Contracts/DeliveryStrategy.php
+new file mode 100644
+index 0000000..fe38c21
+--- /dev/null
++++ b/app/Notifications/Contracts/DeliveryStrategy.php
+@@ -0,0 +1,9 @@
++<?php
++namespace App\Notifications\Contracts;
++use App\Notifications\Data\MultiChannelSendResult;
++use App\Notifications\Data\NotificationMessage;
++interface DeliveryStrategy
++{
++    /** @param list<NotificationChannel> $channels */
++    public function deliver(array $channels, NotificationMessage $message): MultiChannelSendResult;
++}
+diff --git a/app/Notifications/Data/MultiChannelSendResult.php b/app/Notifications/Data/MultiChannelSendResult.php
+new file mode 100644
+index 0000000..e5bcefa
+--- /dev/null
++++ b/app/Notifications/Data/MultiChannelSendResult.php
+@@ -0,0 +1,9 @@
++<?php
++namespace App\Notifications\Data;
++final readonly class MultiChannelSendResult
++{
++    /** @param list<SendResult> $results */
++    public function __construct(public array $results) {}
++    public function allSuccessful(): bool { return $this->results !== [] && array_reduce($this->results, fn (bool $ok, SendResult $r) => $ok && $r->successful, true); }
++    public function anySuccessful(): bool { return array_reduce($this->results, fn (bool $ok, SendResult $r) => $ok || $r->successful, false); }
++}
+diff --git a/app/Notifications/Delivery/BroadcastDeliveryStrategy.php b/app/Notifications/Delivery/BroadcastDeliveryStrategy.php
+new file mode 100644
+index 0000000..e92eebf
+--- /dev/null
++++ b/app/Notifications/Delivery/BroadcastDeliveryStrategy.php
+@@ -0,0 +1,10 @@
++<?php
++namespace App\Notifications\Delivery;
++use App\Notifications\Contracts\DeliveryStrategy;
++use App\Notifications\Data\MultiChannelSendResult;
++use App\Notifications\Data\NotificationMessage;
++final class BroadcastDeliveryStrategy implements DeliveryStrategy
++{
++    public function deliver(array $channels, NotificationMessage $message): MultiChannelSendResult
++    { return new MultiChannelSendResult(array_map(fn ($channel) => $channel->send($message), $channels)); }
++}
+diff --git a/app/Notifications/Delivery/FallbackDeliveryStrategy.php b/app/Notifications/Delivery/FallbackDeliveryStrategy.php
+new file mode 100644
+index 0000000..f28c7f9
+--- /dev/null
++++ b/app/Notifications/Delivery/FallbackDeliveryStrategy.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Notifications\Delivery;
++final class FallbackDeliveryStrategy extends FirstSuccessDeliveryStrategy {}
+diff --git a/app/Notifications/Delivery/FirstSuccessDeliveryStrategy.php b/app/Notifications/Delivery/FirstSuccessDeliveryStrategy.php
+new file mode 100644
+index 0000000..2da90ed
+--- /dev/null
++++ b/app/Notifications/Delivery/FirstSuccessDeliveryStrategy.php
+@@ -0,0 +1,14 @@
++<?php
++namespace App\Notifications\Delivery;
++use App\Notifications\Contracts\DeliveryStrategy;
++use App\Notifications\Data\MultiChannelSendResult;
++use App\Notifications\Data\NotificationMessage;
++class FirstSuccessDeliveryStrategy implements DeliveryStrategy
++{
++    public function deliver(array $channels, NotificationMessage $message): MultiChannelSendResult
++    {
++        $results = [];
++        foreach ($channels as $channel) { $result = $channel->send($message); $results[] = $result; if ($result->successful) break; }
++        return new MultiChannelSendResult($results);
++    }
++}
+diff --git a/app/Notifications/Enums/DeliveryPolicy.php b/app/Notifications/Enums/DeliveryPolicy.php
+new file mode 100644
+index 0000000..886f938
+--- /dev/null
++++ b/app/Notifications/Enums/DeliveryPolicy.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Notifications\Enums;
++enum DeliveryPolicy: string { case ALL = 'all'; case ANY = 'any'; case FALLBACK = 'fallback'; }
+diff --git a/app/Notifications/Factories/DeliveryStrategyFactory.php b/app/Notifications/Factories/DeliveryStrategyFactory.php
+new file mode 100644
+index 0000000..cbbcfa2
+--- /dev/null
++++ b/app/Notifications/Factories/DeliveryStrategyFactory.php
+@@ -0,0 +1,18 @@
++<?php
++namespace App\Notifications\Factories;
++use App\Notifications\Contracts\DeliveryStrategy;
++use App\Notifications\Delivery\BroadcastDeliveryStrategy;
++use App\Notifications\Delivery\FallbackDeliveryStrategy;
++use App\Notifications\Delivery\FirstSuccessDeliveryStrategy;
++use App\Notifications\Enums\DeliveryPolicy;
++final class DeliveryStrategyFactory
++{
++    public function make(DeliveryPolicy $policy): DeliveryStrategy
++    {
++        return match ($policy) {
++            DeliveryPolicy::ALL => new BroadcastDeliveryStrategy(),
++            DeliveryPolicy::ANY => new FirstSuccessDeliveryStrategy(),
++            DeliveryPolicy::FALLBACK => new FallbackDeliveryStrategy(),
++        };
++    }
++}
+diff --git a/docs/changelog/notification.md b/docs/changelog/notification.md
+index 98d9463..0cd6331 100644
+--- a/docs/changelog/notification.md
++++ b/docs/changelog/notification.md
+@@ -113,3 +113,17 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
+ 
+ ### Guardrail
+ - Không cho Factory đọc DB/user preference/severity; business routing không thuộc object construction.
++
++## feat/notification/delivery-policy
++
++### Requirement
++- Multi-channel có ba semantics khác nhau: `ALL`, `ANY`, `FALLBACK`.
++
++### Decision
++- Model `DeliveryPolicy` riêng thay vì suy luận từ danh sách channels.
++- Mỗi semantics là một `DeliveryStrategy`.
++
++### Learning point
++- Provider Strategy = **HOW provider sends**.
++- Routing Strategy = **WHERE notification goes**.
++- Delivery Strategy = **HOW multiple destinations are coordinated**.
+diff --git a/tests/Unit/DeliveryStrategyFactoryTest.php b/tests/Unit/DeliveryStrategyFactoryTest.php
+new file mode 100644
+index 0000000..7b06643
+--- /dev/null
++++ b/tests/Unit/DeliveryStrategyFactoryTest.php
+@@ -0,0 +1,18 @@
++<?php
++namespace Tests\Unit;
++use App\Notifications\Delivery\BroadcastDeliveryStrategy;
++use App\Notifications\Delivery\FallbackDeliveryStrategy;
++use App\Notifications\Delivery\FirstSuccessDeliveryStrategy;
++use App\Notifications\Enums\DeliveryPolicy;
++use App\Notifications\Factories\DeliveryStrategyFactory;
++use PHPUnit\Framework\TestCase;
++final class DeliveryStrategyFactoryTest extends TestCase
++{
++    public function test_each_delivery_policy_resolves_to_its_own_coordination_strategy(): void
++    {
++        $factory = new DeliveryStrategyFactory();
++        self::assertInstanceOf(BroadcastDeliveryStrategy::class, $factory->make(DeliveryPolicy::ALL));
++        self::assertInstanceOf(FirstSuccessDeliveryStrategy::class, $factory->make(DeliveryPolicy::ANY));
++        self::assertInstanceOf(FallbackDeliveryStrategy::class, $factory->make(DeliveryPolicy::FALLBACK));
++    }
++}

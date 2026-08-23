@@ -1,0 +1,83 @@
+diff --git a/app/Notifications/Contracts/NotificationRoutingStrategy.php b/app/Notifications/Contracts/NotificationRoutingStrategy.php
+new file mode 100644
+index 0000000..ff86c88
+--- /dev/null
++++ b/app/Notifications/Contracts/NotificationRoutingStrategy.php
+@@ -0,0 +1,9 @@
++<?php
++namespace App\Notifications\Contracts;
++use App\Notifications\Data\NotificationContext;
++use App\Notifications\Enums\ChannelType;
++interface NotificationRoutingStrategy
++{
++    /** @return list<ChannelType> */
++    public function channelsFor(NotificationContext $context): array;
++}
+diff --git a/app/Notifications/Data/NotificationContext.php b/app/Notifications/Data/NotificationContext.php
+new file mode 100644
+index 0000000..923ae25
+--- /dev/null
++++ b/app/Notifications/Data/NotificationContext.php
+@@ -0,0 +1,8 @@
++<?php
++namespace App\Notifications\Data;
++use App\Notifications\Enums\ChannelType;
++final readonly class NotificationContext
++{
++    /** @param list<ChannelType> $preferredChannels */
++    public function __construct(public string $eventType, public array $preferredChannels) {}
++}
+diff --git a/app/Notifications/Routing/UserPreferenceRoutingStrategy.php b/app/Notifications/Routing/UserPreferenceRoutingStrategy.php
+new file mode 100644
+index 0000000..a237698
+--- /dev/null
++++ b/app/Notifications/Routing/UserPreferenceRoutingStrategy.php
+@@ -0,0 +1,8 @@
++<?php
++namespace App\Notifications\Routing;
++use App\Notifications\Contracts\NotificationRoutingStrategy;
++use App\Notifications\Data\NotificationContext;
++final class UserPreferenceRoutingStrategy implements NotificationRoutingStrategy
++{
++    public function channelsFor(NotificationContext $context): array { return array_values(array_unique($context->preferredChannels, SORT_REGULAR)); }
++}
+diff --git a/docs/changelog/notification.md b/docs/changelog/notification.md
+index fc0958a..98d9463 100644
+--- a/docs/changelog/notification.md
++++ b/docs/changelog/notification.md
+@@ -101,3 +101,15 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
+ 
+ ### Trade-off
+ - Nếu orchestration chỉ có một `foreach` đơn giản và không phải domain concept, Composite có thể là over-engineering. Branch này tồn tại để minh họa khi multi-channel trở thành behavior cần đóng gói.
++
++## feat/notification/routing
++
++### Requirement
++- Channel không còn do controller hard-code; recipient/event preference quyết định destination.
++
++### Decision
++- Tách `NotificationRoutingStrategy` khỏi Factory.
++- Router trả lời **WHERE TO SEND**; Factory vẫn chỉ trả lời **HOW TO RESOLVE IMPLEMENTATION**.
++
++### Guardrail
++- Không cho Factory đọc DB/user preference/severity; business routing không thuộc object construction.
+diff --git a/tests/Unit/UserPreferenceRoutingStrategyTest.php b/tests/Unit/UserPreferenceRoutingStrategyTest.php
+new file mode 100644
+index 0000000..5996696
+--- /dev/null
++++ b/tests/Unit/UserPreferenceRoutingStrategyTest.php
+@@ -0,0 +1,14 @@
++<?php
++namespace Tests\Unit;
++use App\Notifications\Data\NotificationContext;
++use App\Notifications\Enums\ChannelType;
++use App\Notifications\Routing\UserPreferenceRoutingStrategy;
++use PHPUnit\Framework\TestCase;
++final class UserPreferenceRoutingStrategyTest extends TestCase
++{
++    public function test_it_routes_using_user_preferences_without_involving_the_factory(): void
++    {
++        $channels = (new UserPreferenceRoutingStrategy())->channelsFor(new NotificationContext('deployment_failed', [ChannelType::SLACK, ChannelType::CHATWORK]));
++        self::assertSame([ChannelType::SLACK, ChannelType::CHATWORK], $channels);
++    }
++}

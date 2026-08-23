@@ -1,0 +1,92 @@
+diff --git a/app/Notifications/Channels/BroadcastChannel.php b/app/Notifications/Channels/BroadcastChannel.php
+new file mode 100644
+index 0000000..13e794d
+--- /dev/null
++++ b/app/Notifications/Channels/BroadcastChannel.php
+@@ -0,0 +1,18 @@
++<?php
++namespace App\Notifications\Channels;
++use App\Notifications\Contracts\NotificationChannel;
++use App\Notifications\Data\NotificationMessage;
++use App\Notifications\Data\SendResult;
++final readonly class BroadcastChannel implements NotificationChannel
++{
++    /** @param list<NotificationChannel> $channels */
++    public function __construct(private array $channels) {}
++    public function send(NotificationMessage $message): SendResult
++    {
++        $successful = true;
++        foreach ($this->channels as $channel) {
++            $successful = $channel->send($message)->successful && $successful;
++        }
++        return new SendResult($successful);
++    }
++}
+diff --git a/app/Notifications/NotificationChannelFactory.php b/app/Notifications/NotificationChannelFactory.php
+index 9f29527..5089b43 100644
+--- a/app/Notifications/NotificationChannelFactory.php
++++ b/app/Notifications/NotificationChannelFactory.php
+@@ -1,9 +1,15 @@
+ <?php
+ namespace App\Notifications;
++use App\Notifications\Channels\BroadcastChannel;
+ use App\Notifications\Contracts\NotificationChannel;
+ use App\Notifications\Enums\ChannelType;
+ final readonly class NotificationChannelFactory
+ {
+     public function __construct(private ChannelRegistry $registry) {}
+     public function make(ChannelType $type): NotificationChannel { return $this->registry->get($type); }
++    /** @param list<ChannelType> $types */
++    public function makeMany(array $types): NotificationChannel
++    {
++        return new BroadcastChannel(array_map(fn (ChannelType $type) => $this->make($type), $types));
++    }
+ }
+diff --git a/docs/changelog/notification.md b/docs/changelog/notification.md
+index 0e70600..fc0958a 100644
+--- a/docs/changelog/notification.md
++++ b/docs/changelog/notification.md
+@@ -89,3 +89,15 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
+ 
+ ### Boundary
+ - Registry là lựa chọn có chủ đích, không phải replacement mặc định cho `match`. Với ít provider cố định, `match` vẫn đơn giản và dễ đọc hơn.
++
++## feat/notification/multi-channel
++
++### Requirement
++- Một notification có thể gửi đồng thời Slack + Chatwork.
++
++### Decision
++- Introduce `BroadcastChannel` theo Composite: một channel đơn và một nhóm channel cùng implement `NotificationChannel`.
++- Factory có `makeMany()` tạo object graph broadcast.
++
++### Trade-off
++- Nếu orchestration chỉ có một `foreach` đơn giản và không phải domain concept, Composite có thể là over-engineering. Branch này tồn tại để minh họa khi multi-channel trở thành behavior cần đóng gói.
+diff --git a/tests/Feature/Notifications/MultiChannelNotificationTest.php b/tests/Feature/Notifications/MultiChannelNotificationTest.php
+new file mode 100644
+index 0000000..c562c00
+--- /dev/null
++++ b/tests/Feature/Notifications/MultiChannelNotificationTest.php
+@@ -0,0 +1,22 @@
++<?php
++namespace Tests\Feature\Notifications;
++use App\Notifications\Data\NotificationMessage;
++use App\Notifications\Enums\ChannelType;
++use App\Notifications\NotificationChannelFactory;
++use Illuminate\Support\Facades\Http;
++use Tests\TestCase;
++final class MultiChannelNotificationTest extends TestCase
++{
++    public function test_it_treats_multiple_channels_as_one_broadcast_destination(): void
++    {
++        config()->set('services.slack.webhook', 'https://hooks.slack.test/example');
++        config()->set('services.chatwork.token', 'secret'); config()->set('services.chatwork.room_id', '42'); config()->set('services.chatwork.base_url', 'https://api.chatwork.test/v2');
++        Http::fake([
++            'https://hooks.slack.test/*' => Http::response('ok', 200),
++            'https://api.chatwork.test/*' => Http::response(['message_id' => 'm-1'], 200),
++        ]);
++        $channel = app(NotificationChannelFactory::class)->makeMany([ChannelType::SLACK, ChannelType::CHATWORK]);
++        $result = $channel->send(new NotificationMessage('Critical alert'));
++        $this->assertTrue($result->successful); Http::assertSentCount(2);
++    }
++}

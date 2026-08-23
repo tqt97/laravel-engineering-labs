@@ -1,0 +1,194 @@
+diff --git a/app/Notifications/Channels/ChatworkChannel.php b/app/Notifications/Channels/ChatworkChannel.php
+new file mode 100644
+index 0000000..1a4aadd
+--- /dev/null
++++ b/app/Notifications/Channels/ChatworkChannel.php
+@@ -0,0 +1,17 @@
++<?php
++namespace App\Notifications\Channels;
++use App\Notifications\Contracts\NotificationChannel;
++use App\Notifications\Data\NotificationMessage;
++use App\Notifications\Data\SendResult;
++use Illuminate\Support\Facades\Http;
++final class ChatworkChannel implements NotificationChannel
++{
++    public function send(NotificationMessage $message): SendResult
++    {
++        $roomId = (string) config('services.chatwork.room_id');
++        $response = Http::withToken((string) config('services.chatwork.token'))
++            ->post(rtrim((string) config('services.chatwork.base_url'), '/')."/rooms/{$roomId}/messages", ['body' => $message->body])
++            ->throw();
++        return SendResult::success((string) $response->json('message_id'));
++    }
++}
+diff --git a/app/Notifications/Channels/SlackChannel.php b/app/Notifications/Channels/SlackChannel.php
+new file mode 100644
+index 0000000..2216025
+--- /dev/null
++++ b/app/Notifications/Channels/SlackChannel.php
+@@ -0,0 +1,14 @@
++<?php
++namespace App\Notifications\Channels;
++use App\Notifications\Contracts\NotificationChannel;
++use App\Notifications\Data\NotificationMessage;
++use App\Notifications\Data\SendResult;
++use Illuminate\Support\Facades\Http;
++final class SlackChannel implements NotificationChannel
++{
++    public function send(NotificationMessage $message): SendResult
++    {
++        Http::post((string) config('services.slack.webhook'), ['text' => $message->body])->throw();
++        return SendResult::success();
++    }
++}
+diff --git a/app/Notifications/Contracts/NotificationChannel.php b/app/Notifications/Contracts/NotificationChannel.php
+new file mode 100644
+index 0000000..d7021a3
+--- /dev/null
++++ b/app/Notifications/Contracts/NotificationChannel.php
+@@ -0,0 +1,5 @@
++<?php
++namespace App\Notifications\Contracts;
++use App\Notifications\Data\NotificationMessage;
++use App\Notifications\Data\SendResult;
++interface NotificationChannel { public function send(NotificationMessage $message): SendResult; }
+diff --git a/app/Notifications/Data/NotificationMessage.php b/app/Notifications/Data/NotificationMessage.php
+new file mode 100644
+index 0000000..da5d604
+--- /dev/null
++++ b/app/Notifications/Data/NotificationMessage.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Notifications\Data;
++final readonly class NotificationMessage { public function __construct(public string $body) {} }
+diff --git a/app/Notifications/Data/SendResult.php b/app/Notifications/Data/SendResult.php
+new file mode 100644
+index 0000000..c9ca788
+--- /dev/null
++++ b/app/Notifications/Data/SendResult.php
+@@ -0,0 +1,7 @@
++<?php
++namespace App\Notifications\Data;
++final readonly class SendResult
++{
++    public function __construct(public bool $successful, public ?string $externalId = null) {}
++    public static function success(?string $externalId = null): self { return new self(true, $externalId); }
++}
+diff --git a/app/Notifications/NotificationService.php b/app/Notifications/NotificationService.php
+index c1f4bba..c147361 100644
+--- a/app/Notifications/NotificationService.php
++++ b/app/Notifications/NotificationService.php
+@@ -1,30 +1,12 @@
+ <?php
+-
+ namespace App\Notifications;
+-
+-use InvalidArgumentException;
+-use Illuminate\Http\Client\Response;
+-use Illuminate\Support\Facades\Http;
+-
++use App\Notifications\Contracts\NotificationChannel;
++use App\Notifications\Data\NotificationMessage;
++use App\Notifications\Data\SendResult;
+ final class NotificationService
+ {
+-    public function send(string $channel, string $message): Response
++    public function send(NotificationChannel $channel, NotificationMessage $message): SendResult
+     {
+-        if ($channel === 'slack') {
+-            return Http::post((string) config('services.slack.webhook'), [
+-                'text' => $message,
+-            ]);
+-        }
+-
+-        if ($channel === 'chatwork') {
+-            $roomId = (string) config('services.chatwork.room_id');
+-
+-            return Http::withToken((string) config('services.chatwork.token'))
+-                ->post(rtrim((string) config('services.chatwork.base_url'), '/')."/rooms/{$roomId}/messages", [
+-                    'body' => $message,
+-                ]);
+-        }
+-
+-        throw new InvalidArgumentException("Unsupported notification channel [{$channel}].");
++        return $channel->send($message);
+     }
+ }
+diff --git a/docs/changelog/notification.md b/docs/changelog/notification.md
+index df2e393..bdb87d4 100644
+--- a/docs/changelog/notification.md
++++ b/docs/changelog/notification.md
+@@ -37,3 +37,19 @@ Changelog này đi cùng chuỗi branch `feat/notification/*`. Mỗi mốc ghi l
+ ### Added
+ - Chatwork delivery và feature test.
+ - Slack test cập nhật theo runtime channel selection.
++
++## feat/notification/strategy
++
++### Requirement
++- Provider behavior phải mở rộng mà `NotificationService` không chứa provider-specific code.
++
++### Design pressure
++- Change axis là **HOW TO SEND**.
++
++### Decision
++- Introduce `NotificationChannel` Strategy contract.
++- Slack và Chatwork encapsulate behavior riêng; service chỉ phụ thuộc abstraction.
++
++### Benefit
++- Provider-specific auth/payload/error boundary không còn nằm trong orchestration service.
++- Test từng behavior độc lập hơn.
+diff --git a/tests/Feature/Notifications/ChatworkNotificationTest.php b/tests/Feature/Notifications/ChatworkNotificationTest.php
+index 02c227d..db0be3d 100644
+--- a/tests/Feature/Notifications/ChatworkNotificationTest.php
++++ b/tests/Feature/Notifications/ChatworkNotificationTest.php
+@@ -1,17 +1,17 @@
+ <?php
+ namespace Tests\Feature\Notifications;
++use App\Notifications\Channels\ChatworkChannel;
++use App\Notifications\Data\NotificationMessage;
+ use App\Notifications\NotificationService;
+ use Illuminate\Support\Facades\Http;
+ use Tests\TestCase;
+ final class ChatworkNotificationTest extends TestCase
+ {
+-    public function test_it_sends_a_notification_to_chatwork(): void
++    public function test_it_sends_through_the_chatwork_strategy(): void
+     {
+-        config()->set('services.chatwork.token', 'secret');
+-        config()->set('services.chatwork.room_id', '42');
+-        config()->set('services.chatwork.base_url', 'https://api.chatwork.test/v2');
++        config()->set('services.chatwork.token', 'secret'); config()->set('services.chatwork.room_id', '42'); config()->set('services.chatwork.base_url', 'https://api.chatwork.test/v2');
+         Http::fake(['https://api.chatwork.test/*' => Http::response(['message_id' => 'm-1'], 200)]);
+-        app(NotificationService::class)->send('chatwork', 'Database latency is high')->throw();
+-        Http::assertSent(fn ($request) => str_ends_with($request->url(), '/rooms/42/messages') && $request['body'] === 'Database latency is high');
++        $result = app(NotificationService::class)->send(app(ChatworkChannel::class), new NotificationMessage('Database latency is high'));
++        $this->assertTrue($result->successful); $this->assertSame('m-1', $result->externalId);
+     }
+ }
+diff --git a/tests/Feature/Notifications/SlackNotificationTest.php b/tests/Feature/Notifications/SlackNotificationTest.php
+index 19d7a8b..8f1948a 100644
+--- a/tests/Feature/Notifications/SlackNotificationTest.php
++++ b/tests/Feature/Notifications/SlackNotificationTest.php
+@@ -1,15 +1,18 @@
+ <?php
+ namespace Tests\Feature\Notifications;
++use App\Notifications\Channels\SlackChannel;
++use App\Notifications\Data\NotificationMessage;
+ use App\Notifications\NotificationService;
+ use Illuminate\Support\Facades\Http;
+ use Tests\TestCase;
+ final class SlackNotificationTest extends TestCase
+ {
+-    public function test_it_sends_a_notification_to_slack(): void
++    public function test_it_sends_through_the_slack_strategy(): void
+     {
+         config()->set('services.slack.webhook', 'https://hooks.slack.test/example');
+         Http::fake(['https://hooks.slack.test/*' => Http::response('ok', 200)]);
+-        app(NotificationService::class)->send('slack', 'Production deployment failed')->throw();
+-        Http::assertSent(fn ($request) => $request->url() === 'https://hooks.slack.test/example' && $request['text'] === 'Production deployment failed');
++        $result = app(NotificationService::class)->send(app(SlackChannel::class), new NotificationMessage('Production deployment failed'));
++        $this->assertTrue($result->successful);
++        Http::assertSentCount(1);
+     }
+ }

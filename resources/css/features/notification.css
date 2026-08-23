@@ -1,1 +1,1 @@
-.feature-notification{--feature-accent:#0f766e}.feature-notification .feature-panel{border-top:3px solid var(--feature-accent)}
+:root{--feature-accent:hsl(318 80% 65%)} .notification-hero{border-bottom:1px solid hsl(318 35% 28%);padding-bottom:24px} .notification-demo{box-shadow:0 0 0 1px hsl(318 35% 24%) inset} code{overflow-wrap:anywhere}
