@@ -1,6 +1,6 @@
-# Retry storm — invariant-safe
+# Retry storm — final
 
-> **Level 3** · branch `feat/retry-storm/invariant-safe`
+> **Level 3** · branch `feat/retry-storm/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ jitter, backoff, circuit breaker
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/retry-storm/baseline`
-- Next: `feat/retry-storm/final`
+- Previous: `feat/retry-storm/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
