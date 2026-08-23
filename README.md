@@ -186,3 +186,24 @@ Mục tiêu của **Generate Invoice** không phải thuộc lòng **Builder, St
 
 - Thiết kế persistence: [`docs/invoice/database.md`](docs/invoice/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/invoice`.
+
+- Controller: `app/Http/Controllers/Labs/InvoiceDemoController.php`
+- View: `resources/views/invoice/index.blade.php`
+- CSS: `resources/css/features/invoice.css`
+- JavaScript: `resources/js/features/invoice.js`
+- Config: `config/invoice.php`
+- ENV prefix: `LAB_INVOICE_*`
+- Database: `docs/invoice/database.md`
+- Hướng dẫn triển khai: `docs/invoice/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
