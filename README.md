@@ -1,6 +1,6 @@
-# Loyalty points — invariant-safe
+# Loyalty points — final
 
-> **Level 2** · branch `feat/loyalty-points/invariant-safe`
+> **Level 2** · branch `feat/loyalty-points/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ ledger, expiry policy
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/loyalty-points/baseline`
-- Next: `feat/loyalty-points/final`
+- Previous: `feat/loyalty-points/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
