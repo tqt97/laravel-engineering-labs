@@ -1,0 +1,9 @@
+# Changelog — Quản lý Session & Thiết bị đăng nhập
+
+## Phase 1 — `feat/session-device/session-baseline`
+
+- Requirement: Session baseline.
+- Invariant: Revoke session phải có scope user/device rõ và không vô tình logout session hiện tại khi policy không yêu cầu.
+- Code: `app/Labs/SessionDevice`.
+- Test: `tests/Unit/Labs/SessionDevice`.
+
