@@ -1,6 +1,6 @@
-# Lock timeout — invariant-safe
+# Lock timeout — final
 
-> **Level 3** · branch `feat/lock-timeout/invariant-safe`
+> **Level 3** · branch `feat/lock-timeout/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ timeout budget, rollback
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/lock-timeout/baseline`
-- Next: `feat/lock-timeout/final`
+- Previous: `feat/lock-timeout/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
