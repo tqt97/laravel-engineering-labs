@@ -1,6 +1,6 @@
-# Data partitioning — invariant-safe
+# Data partitioning — final
 
-> **Level 4** · branch `feat/data-partitioning/invariant-safe`
+> **Level 4** · branch `feat/data-partitioning/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ partition key, hot partition
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/data-partitioning/baseline`
-- Next: `feat/data-partitioning/final`
+- Previous: `feat/data-partitioning/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
