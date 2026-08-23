@@ -1,6 +1,6 @@
 # Timezone booking & DST
 
-> Curriculum trung cấp · `feat/timezone-booking/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/timezone-booking/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/timezone-booking`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/timezone-booking/invariant-safe`
-- Branch trước: `feat/timezone-booking/baseline`
-- Branch sau: `feat/timezone-booking/final`
+- Branch hiện tại: `feat/timezone-booking/final`
+- Branch trước: `feat/timezone-booking/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/timezone-booking/README.md` trên final branch.
 
