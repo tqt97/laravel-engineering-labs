@@ -1,16 +1,16 @@
 # README — External API Resilience
 
-> **Curriculum:** `external-api` · **Phase hiện tại:** `circuit-breaker` · **Branch:** `feat/external-api/circuit-breaker`
+> **Curriculum:** `external-api` · **Phase hiện tại:** `rate-limit-observability` · **Branch:** `feat/external-api/rate-limit-observability`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/external-api/retry-backoff`.
-- Phase tiếp theo: `feat/external-api/rate-limit-observability`.
+- Phase trước: `feat/external-api/circuit-breaker`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/external-api/retry-backoff..feat/external-api/circuit-breaker -- app tests database
+git diff feat/external-api/circuit-breaker..feat/external-api/rate-limit-observability -- app tests database
 ```
 
 ---
