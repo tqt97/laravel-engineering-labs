@@ -1,0 +1,2 @@
+[data-feature-extension="medical-record-access-audit"] { border-inline-start: 3px solid var(--lab-accent, currentColor); }
+[data-feature-extension="medical-record-access-audit"] b { font-weight: 650; }
