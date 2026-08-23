@@ -1,6 +1,6 @@
 # Route Stop Sequencing
 
-> **Domain:** Logistics · **Mức độ:** Level 3 · **Phase:** `baseline` · **Lab key:** `route-stop-sequencing`
+> **Domain:** Logistics · **Mức độ:** Level 3 · **Phase:** `invariant-safe` · **Lab key:** `route-stop-sequencing`
 
 ## Bài toán thực tế
 
