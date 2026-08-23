@@ -1,7 +1,7 @@
 # Appointment Conflict
 
-Branch: `feat/appointment-conflict/baseline`  
-Phase: `baseline`
+Branch: `feat/appointment-conflict/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
