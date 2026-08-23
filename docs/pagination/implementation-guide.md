@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/pagination/offset-baseline`
-- Phase: `offset-baseline`
+- Branch: `feat/pagination/cursor-pagination`
+- Phase: `cursor-pagination`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

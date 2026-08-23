@@ -7,3 +7,10 @@
 - Code: `app/Labs/Pagination`.
 - Test: `tests/Unit/Labs/Pagination`.
 
+## Phase 2 — `feat/pagination/cursor-pagination`
+
+- Requirement: Cursor pagination.
+- Invariant: Pagination phải có ordering deterministic; cursor không được dựa trên cột không ổn định.
+- Code: `app/Labs/Pagination`.
+- Test: `tests/Unit/Labs/Pagination`.
+
