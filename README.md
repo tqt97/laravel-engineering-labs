@@ -1,16 +1,16 @@
 # README — High-scale Architecture
 
-> **Curriculum:** `high-scale` · **Phase hiện tại:** `measurement` · **Branch:** `feat/high-scale/measurement`
+> **Curriculum:** `high-scale` · **Phase hiện tại:** `partitioning` · **Branch:** `feat/high-scale/partitioning`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/high-scale/baseline`.
-- Phase tiếp theo: `feat/high-scale/partitioning`.
+- Phase trước: `feat/high-scale/measurement`.
+- Phase tiếp theo: `feat/high-scale/failure-isolation`.
 
 ```bash
-git diff feat/high-scale/baseline..feat/high-scale/measurement -- app tests database
+git diff feat/high-scale/measurement..feat/high-scale/partitioning -- app tests database
 ```
 
 ---
