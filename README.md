@@ -181,3 +181,24 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Phân quyền tài liệu** không phải thuộc lòng **Policy, Specification, Chain of Responsibility**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/document-access/role-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/document-access`
+- Docs: `docs/document-access/README.md`
+- Implementation: `docs/document-access/implementation-guide.md`
+- Database: `docs/document-access/database.md`
+- Deployment: `docs/document-access/deployment-guide.md`
+- Review: `docs/document-access/review-checklist.md`
