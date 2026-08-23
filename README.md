@@ -1,6 +1,6 @@
 # Soft Delete, Restore & Retention
 
-> **Curriculum:** `soft-delete-lifecycle` · **Phase:** `Delete baseline` · **Branch:** `feat/soft-delete-lifecycle/delete-baseline`
+> **Curriculum:** `soft-delete-lifecycle` · **Phase:** `Soft delete state` · **Branch:** `feat/soft-delete-lifecycle/soft-delete-state`
 
 README này chỉ mô tả bài toán **Soft Delete, Restore & Retention**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Soft delete tưởng đơn giản nhưng restore có thể đụng unique key v�
 
 ## Điều hướng
 
-- Đây là baseline.
-- Phase tiếp theo: `feat/soft-delete-lifecycle/soft-delete-state`.
+- Phase trước: `feat/soft-delete-lifecycle/delete-baseline`.
+- Phase tiếp theo: `feat/soft-delete-lifecycle/restore-conflict`.
 
 ## Tài liệu
 
