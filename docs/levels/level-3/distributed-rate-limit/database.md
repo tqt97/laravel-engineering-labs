@@ -1,12 +1,19 @@
 # Database — Distributed rate limit
 
-## Ownership
+## Quyết định storage
 
-Feature này không sở hữu relational state trong core demo. Trạng thái nếu có thuộc cache/external policy; không tạo table chỉ để thỏa checklist.
+Core demo **không sở hữu relational table**. Bài này tập trung `Redis atomic algorithm` và state chính nằm ở policy/cache/external boundary hoặc được tính từ source of truth khác.
 
-## Nguyên tắc
+Không tạo table giả chỉ để đạt checklist vì điều đó làm người học hiểu sai ownership. Nếu production cần audit/config bền vững, thêm schema ở boundary sở hữu state chứ không đặt ngẫu nhiên trong lab.
 
-- Database guarantee không được thay bằng `exists()` application-only nếu invariant cần atomicity.
-- Index phải phục vụ query/access pattern.
-- Money dùng integer minor units.
-- Concurrency lab phải test trên PostgreSQL/multi-worker khi behavior phụ thuộc lock/isolation.
+## Khi nào mới cần DB?
+
+- Khi có business state phải tồn tại qua request/process restart.
+- Khi invariant cần unique/FK/check/transaction guarantee.
+- Khi audit/reconciliation cần durable evidence.
+
+## Review
+
+- Không dùng DB làm cache nếu cache/store khác phù hợp hơn.
+- Không persist derived state nếu có thể rebuild an toàn.
+- Nếu thêm DB sau này, cập nhật migration + model/factory/seeder + query/index test.
