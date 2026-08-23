@@ -38,3 +38,31 @@ Bản đồ đầy đủ các curriculum trong Laravel Engineering Lab. Mỗi d�
 | Nâng cao | **Modular Monolith** | `feat/modular-monolith/boundary-tests` | `docs/modular-monolith/README.md` |
 | Nâng cao | **Distributed Order / Saga** | `feat/distributed-order/idempotent-messages` | `docs/distributed-order/README.md` |
 | Nâng cao | **High-scale Architecture** | `feat/high-scale/architecture-decision` | `docs/high-scale/README.md` |
+
+## Practical Laravel Cases mở rộng
+
+Các bài dưới đây tập trung những lỗi production rất gần với công việc hằng ngày. Checkout branch cuối để đọc README riêng, hoặc bắt đầu từ baseline để follow Git evolution.
+
+| Priority | Curriculum | Final branch | README sau khi checkout |
+|---|---|---|---|
+| P0 | **Money & Rounding an toàn** | `feat/money-value-object/currency-invariant` | `docs/money-value-object/README.md` |
+| P0 | **Pagination ổn định cho dữ liệu lớn** | `feat/pagination/index-aware-query` | `docs/pagination/README.md` |
+| P0 | **Soft Delete, Restore & Retention** | `feat/soft-delete-lifecycle/retention-purge` | `docs/soft-delete-lifecycle/README.md` |
+| P0 | **Webhook Ingestion an toàn** | `feat/webhook-ingestion/async-processing` | `docs/webhook-ingestion/README.md` |
+| P0 | **Scheduler Coordination & Distributed Lock** | `feat/scheduler-coordination/failure-recovery` | `docs/scheduler-coordination/README.md` |
+| P0 | **File Deduplication & Content Addressing** | `feat/file-deduplication/reference-counting` | `docs/file-deduplication/README.md` |
+| P0 | **API Versioning & Backward Compatibility** | `feat/api-versioning/deprecation-policy` | `docs/api-versioning/README.md` |
+| P1 | **Zero-downtime Database Migration** | `feat/zero-downtime-migration/contract-schema` | `docs/zero-downtime-migration/README.md` |
+| P0 | **Sinh Slug duy nhất dưới concurrency** | `feat/unique-slug/deterministic-suffix` | `docs/unique-slug/README.md` |
+| P1 | **Multi-tenant Data Isolation** | `feat/multi-tenant/boundary-test` | `docs/multi-tenant/README.md` |
+| P1 | **Bulk Action có Partial Result** | `feat/bulk-action/partial-result` | `docs/bulk-action/README.md` |
+| P0 | **Email Verification Token Lifecycle** | `feat/email-verification/single-consume` | `docs/email-verification/README.md` |
+| P1 | **Quản lý Session & Thiết bị đăng nhập** | `feat/session-device/security-rotation` | `docs/session-device/README.md` |
+| P1 | **Data Retention & Purge** | `feat/data-retention/audited-purge` | `docs/data-retention/README.md` |
+| P0 | **Sinh mã đơn hàng an toàn** | `feat/order-number/format-strategy` | `docs/order-number/README.md` |
+| P1 | **Notification Digest & Batching** | `feat/notification-digest/idempotent-batch` | `docs/notification-digest/README.md` |
+| P1 | **Autosave Form Draft & Optimistic Concurrency** | `feat/form-draft/conflict-policy` | `docs/form-draft/README.md` |
+| P1 | **Low-stock Alert chống spam** | `feat/stock-alert/recovery-reset` | `docs/stock-alert/README.md` |
+| P2 | **Subscription Renewal & Dunning** | `feat/subscription-renewal/dunning-policy` | `docs/subscription-renewal/README.md` |
+| P2 | **Outbound Webhook Delivery** | `feat/outbound-webhook/retry-policy` | `docs/outbound-webhook/README.md` |
+

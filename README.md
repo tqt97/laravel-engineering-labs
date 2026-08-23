@@ -133,6 +133,13 @@ Cuối cùng học Modular Monolith, Saga và High-scale Architecture để hi�
 
 Các case này ưu tiên lỗi vận hành và invariant rất thường gặp trong dự án Laravel thực tế: race condition, duplicate side effect, token lifecycle, data isolation, pagination drift, zero-downtime schema change và scheduled-job coordination.
 
+## Quy mô curriculum hiện tại
+
+- **54 bài toán/curriculum** độc lập.
+- Mỗi feature branch có root `README.md` riêng theo đúng domain và phase hiện tại.
+- Branch cuối của mỗi curriculum có `docs/<feature>/database.md`; nếu có relational state thì kèm migration minh họa, nếu không có thì giải thích rõ storage boundary.
+- Các bài ưu tiên invariant, failure semantics và trade-off trước pattern name.
+
 ## Branch Strategy
 
 `main` là **documentation/index branch**. Mỗi bài toán có namespace riêng và chuỗi branch tuyến tính:
