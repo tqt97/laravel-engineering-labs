@@ -1,6 +1,6 @@
 # Notification preference inheritance
 
-> Curriculum trung cấp · `feat/notification-preference/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/notification-preference/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/notification-preference`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/notification-preference/invariant-safe`
-- Branch trước: `feat/notification-preference/baseline`
-- Branch sau: `feat/notification-preference/final`
+- Branch hiện tại: `feat/notification-preference/final`
+- Branch trước: `feat/notification-preference/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/notification-preference/README.md` trên final branch.
 
