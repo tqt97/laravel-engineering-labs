@@ -1,6 +1,6 @@
-# Refund idempotency — invariant-safe
+# Refund idempotency — final
 
-> **Level 2** · branch `feat/refund-idempotency/invariant-safe`
+> **Level 2** · branch `feat/refund-idempotency/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ idempotency key, reconciliation
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/refund-idempotency/baseline`
-- Next: `feat/refund-idempotency/final`
+- Previous: `feat/refund-idempotency/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
