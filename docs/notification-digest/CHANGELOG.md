@@ -1,0 +1,9 @@
+# Changelog — Notification Digest & Batching
+
+## Phase 1 — `feat/notification-digest/immediate-baseline`
+
+- Requirement: Immediate baseline.
+- Invariant: Một item thuộc tối đa một digest delivery cho cùng policy/window.
+- Code: `app/Labs/NotificationDigest`.
+- Test: `tests/Unit/Labs/NotificationDigest`.
+
