@@ -1,11 +1,22 @@
+diff --git a/app/Labs/Invoice/DomainExample.php b/app/Labs/Invoice/DomainExample.php
+new file mode 100644
+index 0000000..8bbd5ca
+--- /dev/null
++++ b/app/Labs/Invoice/DomainExample.php
+@@ -0,0 +1,5 @@
++<?php
++namespace App\Labs\Invoice;
++final readonly class InvoiceLine { public function __construct(public string $name,public int $unitPrice,public int $qty) {} public function total(): int{return $this->unitPrice*$this->qty;} }
++final readonly class IssuedInvoice { public function __construct(public string $number,public array $lines,public int $subtotal,public int $tax,public int $total) {} }
++final class InvoiceBuilder { private array $lines=[]; public function add(string $name,int $unitPrice,int $qty): self{$c=clone $this;$c->lines[]=new InvoiceLine($name,$unitPrice,$qty);return $c;} public function issue(string $number,int $taxPercent): IssuedInvoice{$subtotal=array_sum(array_map(fn($l)=>$l->total(),$this->lines));$tax=intdiv($subtotal*$taxPercent,100);return new IssuedInvoice($number,$this->lines,$subtotal,$tax,$subtotal+$tax);} }
 diff --git a/app/Labs/Invoice/InvoiceDesign.php b/app/Labs/Invoice/InvoiceDesign.php
 index 0d9b5cc..205100a 100644
 --- a/app/Labs/Invoice/InvoiceDesign.php
 +++ b/app/Labs/Invoice/InvoiceDesign.php
 @@ -2,34 +2,42 @@
-
+ 
  namespace App\Labs\Invoice;
-
+ 
 -interface InvoiceStep
 +final readonly class InvoiceDecision
  {
@@ -17,7 +28,7 @@ index 0d9b5cc..205100a 100644
 +        public array $metadata = [],
 +    ) {}
  }
-
+ 
 -final class NormalizeInvoiceStep implements InvoiceStep
 +interface InvoicePolicy
  {
@@ -42,13 +53,13 @@ index 0d9b5cc..205100a 100644
 +        ]);
      }
  }
-
+ 
  final class InvoiceDesign
  {
 -    /** @param list<InvoiceStep> $steps */
 -    public function __construct(private array $steps = [new NormalizeInvoiceStep()]) {}
 +    public function __construct(private InvoicePolicy $policy = new SafeInvoicePolicy()) {}
-
+ 
 -    public function execute(array $input): array
 +    public function execute(array $input): InvoiceDecision
      {
@@ -59,82 +70,23 @@ index 0d9b5cc..205100a 100644
 -        return $input;
 +        return $this->policy->decide($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/invoice/CHANGELOG.md b/docs/invoice/CHANGELOG.md
-index 065254b..3c20da1 100644
---- a/docs/invoice/CHANGELOG.md
-+++ b/docs/invoice/CHANGELOG.md
-@@ -41,3 +41,17 @@ Tách tax/rounding strategy.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 4 — `invoice/issued-snapshot`
-+
-+### Requirement
-+
-+Freeze invoice + audit calculation breakdown.
-+
-+### Decision
-+
-+Áp dụng **Issued Snapshot** để xử lý pressure của phase này mà vẫn giữ invariant: Invoice issued phải là immutable snapshot; tổng = subtotal + tax - discount và dùng integer minor units.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/invoice/phases/04-issued-snapshot.md b/docs/invoice/phases/04-issued-snapshot.md
+diff --git a/tests/Unit/Labs/Invoice/DomainExampleTest.php b/tests/Unit/Labs/Invoice/DomainExampleTest.php
 new file mode 100644
-index 0000000..943d4c3
+index 0000000..787f638
 --- /dev/null
-+++ b/docs/invoice/phases/04-issued-snapshot.md
-@@ -0,0 +1,46 @@
-+# Phase 4 — Issued Snapshot
-+
-+## Requirement
-+
-+Freeze invoice + audit calculation breakdown.
-+
-+## Context
-+
-+Bài toán: **Generate Invoice**.
-+
-+Invariant xuyên suốt:
-+
-+> Invoice issued phải là immutable snapshot; tổng = subtotal + tax - discount và dùng integer minor units.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Issued Snapshot**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Issued Snapshot]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
++++ b/tests/Unit/Labs/Invoice/DomainExampleTest.php
+@@ -0,0 +1,9 @@
++<?php
++namespace Tests\Unit\Labs\Invoice;
++use App\Labs\Invoice\InvoiceLine;
++use App\Labs\Invoice\IssuedInvoice;
++use App\Labs\Invoice\InvoiceBuilder;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $i=(new InvoiceBuilder())->add('A',1000,2)->issue('INV-1',10); $this->assertSame(2000,$i->subtotal); $this->assertSame(2200,$i->total); }
++}
 diff --git a/tests/Unit/Labs/Invoice/InvoiceDesignTest.php b/tests/Unit/Labs/Invoice/InvoiceDesignTest.php
 index 1d6a8ac..aed4aed 100644
 --- a/tests/Unit/Labs/Invoice/InvoiceDesignTest.php

@@ -3,9 +3,9 @@ index b7b0560..f3fe411 100644
 --- a/app/Labs/Invoice/InvoiceDesign.php
 +++ b/app/Labs/Invoice/InvoiceDesign.php
 @@ -2,17 +2,37 @@
-
+ 
  namespace App\Labs\Invoice;
-
+ 
 +interface InvoiceRule
 +{
 +    public function supports(array $context): bool;
@@ -45,82 +45,8 @@ index b7b0560..f3fe411 100644
 +        }
 +        return $this->rule->apply($input);
      }
-
+ 
      public function invariant(): string
-diff --git a/docs/invoice/CHANGELOG.md b/docs/invoice/CHANGELOG.md
-index a80e94e..077d60b 100644
---- a/docs/invoice/CHANGELOG.md
-+++ b/docs/invoice/CHANGELOG.md
-@@ -13,3 +13,17 @@ Tạo invoice bằng array.
- ### Training value
-
- Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-+
-+## Phase 2 — `invoice/invoice-builder`
-+
-+### Requirement
-+
-+Builder đảm bảo required parts.
-+
-+### Decision
-+
-+Áp dụng **Invoice Builder** để xử lý pressure của phase này mà vẫn giữ invariant: Invoice issued phải là immutable snapshot; tổng = subtotal + tax - discount và dùng integer minor units.
-+
-+### Training value
-+
-+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
-diff --git a/docs/invoice/phases/02-invoice-builder.md b/docs/invoice/phases/02-invoice-builder.md
-new file mode 100644
-index 0000000..d3ffedf
---- /dev/null
-+++ b/docs/invoice/phases/02-invoice-builder.md
-@@ -0,0 +1,46 @@
-+# Phase 2 — Invoice Builder
-+
-+## Requirement
-+
-+Builder đảm bảo required parts.
-+
-+## Context
-+
-+Bài toán: **Generate Invoice**.
-+
-+Invariant xuyên suốt:
-+
-+> Invoice issued phải là immutable snapshot; tổng = subtotal + tax - discount và dùng integer minor units.
-+
-+## Pressure
-+
-+Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
-+
-+## Design decision
-+
-+Phase này chọn **Invoice Builder**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
-+
-+## Flow
-+
-+```mermaid
-+flowchart LR
-+    A[Input / Requirement] --> B[Invoice Builder]
-+    B --> C[Invariant check]
-+    C --> D[Canonical result]
-+    C -->|violation| E[Explicit failure]
-+```
-+
-+## Điều cần nhìn trong diff
-+
-+- Responsibility nào được di chuyển?
-+- Conditional/coupling nào giảm đi?
-+- Contract nào trở nên ổn định hơn?
-+- Test mới đang chứng minh invariant nào?
-+
-+## Trade-off
-+
-+Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
-+
-+## Training checkpoint
-+
-+Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
 diff --git a/tests/Unit/Labs/Invoice/InvoiceDesignTest.php b/tests/Unit/Labs/Invoice/InvoiceDesignTest.php
 index 385ba83..c4d78f5 100644
 --- a/tests/Unit/Labs/Invoice/InvoiceDesignTest.php
