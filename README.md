@@ -1,6 +1,6 @@
 # Bulk delete có undo window
 
-> Curriculum trung cấp · `feat/bulk-delete-undo/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/bulk-delete-undo/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/bulk-delete-undo`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/bulk-delete-undo/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/bulk-delete-undo/invariant-safe`
+- Branch hiện tại: `feat/bulk-delete-undo/invariant-safe`
+- Branch trước: `feat/bulk-delete-undo/baseline`
+- Branch sau: `feat/bulk-delete-undo/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/bulk-delete-undo/README.md` trên final branch.
 
