@@ -1,6 +1,6 @@
 # Unread counter nhiều thiết bị
 
-> Curriculum trung cấp · `feat/unread-counter/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/unread-counter/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/unread-counter`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/unread-counter/invariant-safe`
-- Branch trước: `feat/unread-counter/baseline`
-- Branch sau: `feat/unread-counter/final`
+- Branch hiện tại: `feat/unread-counter/final`
+- Branch trước: `feat/unread-counter/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/unread-counter/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/unread-counter`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/unread-counter/invariant-safe
+git checkout feat/unread-counter/final
 composer install
 npm install
 cp .env.example .env

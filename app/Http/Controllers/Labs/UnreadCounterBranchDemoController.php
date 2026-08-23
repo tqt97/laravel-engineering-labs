@@ -9,6 +9,6 @@ final class UnreadCounterBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('unread-counter.index', ['title' => 'Unread Counter', 'branch' => 'feat/unread-counter/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-unread-counter')]);
+        return view('unread-counter.index', ['title' => 'Unread Counter', 'branch' => 'feat/unread-counter/final', 'phase' => 'final', 'feature' => config('lab-unread-counter')]);
     }
 }
