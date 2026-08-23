@@ -21,3 +21,16 @@
 - Code: `app/Labs/WebhookIngestion`.
 - Test: `tests/Unit/Labs/WebhookIngestion`.
 
+## Phase 4 — `feat/webhook-ingestion/async-processing`
+
+- Requirement: Async processing.
+- Invariant: Một provider event chỉ tạo side effect business một lần; signature phải được verify trước processing.
+- Code: `app/Labs/WebhookIngestion`.
+- Test: `tests/Unit/Labs/WebhookIngestion`.
+
+
+
+## Unreleased — Full-stack demo surface
+
+- Bổ sung Blade view, CSS/JS riêng, controller/route, config/env và feature page test.
+- Bổ sung implementation guide từ cấu trúc đến lưu ý production.

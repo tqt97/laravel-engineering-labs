@@ -87,3 +87,14 @@ git diff feat/webhook-ingestion/endpoint-baseline..feat/webhook-ingestion/signat
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/webhook-ingestion`
+- Blade: `resources/views/webhook-ingestion/index.blade.php`
+- CSS: `resources/css/features/webhook-ingestion.css`
+- JavaScript: `resources/js/features/webhook-ingestion.js`
+- Config: `config/webhook-ingestion.php`
+- ENV prefix: `LAB_WEBHOOK_INGESTION_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`

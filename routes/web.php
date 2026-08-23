@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\WebhookIngestionDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/webhook-ingestion', \App\Http\Controllers\Labs\WebhookIngestionBranchDemoController::class)->name('labs.webhook-ingestion.index');
+Route::redirect('/', '/labs/webhook-ingestion');
+Route::get('/labs/webhook-ingestion', WebhookIngestionDemoController::class)->name('labs.webhook-ingestion.index');
