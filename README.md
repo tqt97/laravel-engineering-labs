@@ -1,6 +1,6 @@
-# Guest cart → user cart — invariant-safe
+# Guest cart → user cart — final
 
-> **Level 2** · branch `feat/guest-cart-user-cart/invariant-safe`
+> **Level 2** · branch `feat/guest-cart-user-cart/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ merge policy, conflict resolution
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/guest-cart-user-cart/baseline`
-- Next: `feat/guest-cart-user-cart/final`
+- Previous: `feat/guest-cart-user-cart/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
