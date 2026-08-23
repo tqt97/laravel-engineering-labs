@@ -1,0 +1,54 @@
+diff --git a/app/Labs/SchedulerCoordination/FailureRecoveryExample.php b/app/Labs/SchedulerCoordination/FailureRecoveryExample.php
+new file mode 100644
+index 0000000..5d08bee
+--- /dev/null
++++ b/app/Labs/SchedulerCoordination/FailureRecoveryExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\SchedulerCoordination;
++
++final class FailureRecoveryExample
++{
++    /**
++     * Phase Lease recovery: Tại một thời điểm chỉ một owner giữ lease cho cùng scheduled operation.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function acquire(array $context): array
++    {
++        if (!array_key_exists('lock_key', $context)) {
++            throw new \InvalidArgumentException('Missing required context: lock_key');
++        }
++
++        return [
++            'phase' => 'Lease recovery',
++            'accepted' => true,
++            'evidence' => $context['lock_key'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/SchedulerCoordination/FailureRecoveryExampleTest.php b/tests/Unit/Labs/SchedulerCoordination/FailureRecoveryExampleTest.php
+new file mode 100644
+index 0000000..7e4717e
+--- /dev/null
++++ b/tests/Unit/Labs/SchedulerCoordination/FailureRecoveryExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\SchedulerCoordination;
++
++use App\Labs\SchedulerCoordination\FailureRecoveryExample;
++use PHPUnit\Framework\TestCase;
++
++final class FailureRecoveryExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new FailureRecoveryExample())->acquire(['lock_key' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Lease recovery', $result['phase']);
++    }
++}
