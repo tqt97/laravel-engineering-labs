@@ -1,0 +1,54 @@
+diff --git a/app/Labs/NotificationDigest/DigestCollectorExample.php b/app/Labs/NotificationDigest/DigestCollectorExample.php
+new file mode 100644
+index 0000000..5a0130c
+--- /dev/null
++++ b/app/Labs/NotificationDigest/DigestCollectorExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\NotificationDigest;
++
++final class DigestCollectorExample
++{
++    /**
++     * Phase Digest collector: Một item thuộc tối đa một digest delivery cho cùng policy/window.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function collect(array $context): array
++    {
++        if (!array_key_exists('notification_id', $context)) {
++            throw new \InvalidArgumentException('Missing required context: notification_id');
++        }
++
++        return [
++            'phase' => 'Digest collector',
++            'accepted' => true,
++            'evidence' => $context['notification_id'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/NotificationDigest/DigestCollectorExampleTest.php b/tests/Unit/Labs/NotificationDigest/DigestCollectorExampleTest.php
+new file mode 100644
+index 0000000..90fd58a
+--- /dev/null
++++ b/tests/Unit/Labs/NotificationDigest/DigestCollectorExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\NotificationDigest;
++
++use App\Labs\NotificationDigest\DigestCollectorExample;
++use PHPUnit\Framework\TestCase;
++
++final class DigestCollectorExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new DigestCollectorExample())->collect(['notification_id' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Digest collector', $result['phase']);
++    }
++}

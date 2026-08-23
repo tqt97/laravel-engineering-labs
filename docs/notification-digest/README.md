@@ -87,3 +87,14 @@ git diff feat/notification-digest/immediate-baseline..feat/notification-digest/d
 ## 11. Testing strategy
 
 Test phải ưu tiên invariant, conflict/failure path và boundary; getter/setter không phải learning evidence.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/notification-digest`
+- Blade: `resources/views/notification-digest/index.blade.php`
+- CSS: `resources/css/features/notification-digest.css`
+- JavaScript: `resources/js/features/notification-digest.js`
+- Config: `config/notification-digest.php`
+- ENV prefix: `LAB_NOTIFICATION_DIGEST_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
