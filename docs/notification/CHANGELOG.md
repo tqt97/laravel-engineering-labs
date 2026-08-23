@@ -1,4 +1,4 @@
 # Changelog — Notification
 
-## `feat/notification/multi-channel`
-- Hoàn thiện runtime/docs/database fixture contract cho phase `multi-channel`.
+## `feat/notification/routing`
+- Hoàn thiện runtime/docs/database fixture contract cho phase `routing`.
