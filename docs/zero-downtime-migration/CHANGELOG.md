@@ -14,3 +14,10 @@
 - Code: `app/Labs/ZeroDowntimeMigration`.
 - Test: `tests/Unit/Labs/ZeroDowntimeMigration`.
 
+## Phase 3 — `feat/zero-downtime-migration/backfill`
+
+- Requirement: Online backfill.
+- Invariant: Trong rollout window, cả old và new application version đều đọc/ghi được dữ liệu hợp lệ.
+- Code: `app/Labs/ZeroDowntimeMigration`.
+- Test: `tests/Unit/Labs/ZeroDowntimeMigration`.
+
