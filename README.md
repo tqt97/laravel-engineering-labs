@@ -181,3 +181,24 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Feature Flag** không phải thuộc lòng **Strategy, Specification**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/feature-flag/boolean-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/feature-flag`
+- Docs: `docs/feature-flag/README.md`
+- Implementation: `docs/feature-flag/implementation-guide.md`
+- Database: `docs/feature-flag/database.md`
+- Deployment: `docs/feature-flag/deployment-guide.md`
+- Review: `docs/feature-flag/review-checklist.md`
