@@ -186,3 +186,24 @@ Mục tiêu của **Shipping Fee Calculator** không phải thuộc lòng **Stra
 
 - Thiết kế persistence: [`docs/shipping-fee/database.md`](docs/shipping-fee/database.md).
 - Core flow không cần relational table riêng; tài liệu giải thích storage boundary và khi nào mới nên thêm persistence.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/shipping-fee`.
+
+- Controller: `app/Http/Controllers/Labs/ShippingFeeDemoController.php`
+- View: `resources/views/shipping-fee/index.blade.php`
+- CSS: `resources/css/features/shipping-fee.css`
+- JavaScript: `resources/js/features/shipping-fee.js`
+- Config: `config/shipping-fee.php`
+- ENV prefix: `LAB_SHIPPING_FEE_*`
+- Database: `docs/shipping-fee/database.md`
+- Hướng dẫn triển khai: `docs/shipping-fee/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
