@@ -21,3 +21,10 @@
 - Code: `app/Labs/SchedulerCoordination`.
 - Test: `tests/Unit/Labs/SchedulerCoordination`.
 
+## Phase 4 — `feat/scheduler-coordination/failure-recovery`
+
+- Requirement: Lease recovery.
+- Invariant: Tại một thời điểm chỉ một owner giữ lease cho cùng scheduled operation.
+- Code: `app/Labs/SchedulerCoordination`.
+- Test: `tests/Unit/Labs/SchedulerCoordination`.
+
