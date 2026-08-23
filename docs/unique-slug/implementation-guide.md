@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/unique-slug/unique-constraint`
-- Phase: `unique-constraint`
+- Branch: `feat/unique-slug/conflict-retry`
+- Phase: `conflict-retry`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

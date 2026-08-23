@@ -14,3 +14,10 @@
 - Code: `app/Labs/UniqueSlug`.
 - Test: `tests/Unit/Labs/UniqueSlug`.
 
+## Phase 3 — `feat/unique-slug/conflict-retry`
+
+- Requirement: Conflict retry.
+- Invariant: Slug active phải unique bằng database constraint; retry chỉ xử lý conflict đã được DB xác nhận.
+- Code: `app/Labs/UniqueSlug`.
+- Test: `tests/Unit/Labs/UniqueSlug`.
+

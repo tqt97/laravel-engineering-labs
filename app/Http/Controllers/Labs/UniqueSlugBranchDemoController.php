@@ -9,6 +9,6 @@ final class UniqueSlugBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('unique-slug.index', ['title' => 'Unique Slug', 'branch' => 'feat/unique-slug/unique-constraint', 'phase' => 'unique-constraint', 'feature' => config('unique-slug')]);
+        return view('unique-slug.index', ['title' => 'Unique Slug', 'branch' => 'feat/unique-slug/conflict-retry', 'phase' => 'conflict-retry', 'feature' => config('unique-slug')]);
     }
 }

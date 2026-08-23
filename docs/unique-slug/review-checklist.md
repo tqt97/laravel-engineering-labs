@@ -1,6 +1,6 @@
 # Review checklist — Unique Slug
 
-- [ ] README đúng phase `unique-constraint`, không leak solution phase sau.
+- [ ] README đúng phase `conflict-retry`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.
