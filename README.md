@@ -1,6 +1,6 @@
-# Event seat reservation — invariant-safe
+# Event seat reservation — final
 
-> **Level 2** · branch `feat/event-seat-reservation/invariant-safe`
+> **Level 2** · branch `feat/event-seat-reservation/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ reservation, unique/expiry
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/event-seat-reservation/baseline`
-- Next: `feat/event-seat-reservation/final`
+- Previous: `feat/event-seat-reservation/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
