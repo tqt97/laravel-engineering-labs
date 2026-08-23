@@ -1,6 +1,6 @@
-# Magic link login — invariant-safe
+# Magic link login — final
 
-> **Level 2** · branch `feat/magic-link-login/invariant-safe`
+> **Level 2** · branch `feat/magic-link-login/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ token, expiry, replay prevention
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/magic-link-login/baseline`
-- Next: `feat/magic-link-login/final`
+- Previous: `feat/magic-link-login/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
