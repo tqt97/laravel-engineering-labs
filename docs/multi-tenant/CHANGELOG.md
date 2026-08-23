@@ -7,3 +7,10 @@
 - Code: `app/Labs/MultiTenant`.
 - Test: `tests/Unit/Labs/MultiTenant`.
 
+## Phase 2 — `feat/multi-tenant/tenant-scope`
+
+- Requirement: Tenant scope.
+- Invariant: Mọi business row thuộc đúng một tenant và business unique key phải scoped theo tenant.
+- Code: `app/Labs/MultiTenant`.
+- Test: `tests/Unit/Labs/MultiTenant`.
+
