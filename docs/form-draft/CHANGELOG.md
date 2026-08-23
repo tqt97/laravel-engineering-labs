@@ -14,3 +14,10 @@
 - Code: `app/Labs/FormDraft`.
 - Test: `tests/Unit/Labs/FormDraft`.
 
+## Phase 3 — `feat/form-draft/optimistic-lock`
+
+- Requirement: Optimistic lock.
+- Invariant: Update chỉ thành công khi version client dựa trên vẫn là version hiện tại.
+- Code: `app/Labs/FormDraft`.
+- Test: `tests/Unit/Labs/FormDraft`.
+

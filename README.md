@@ -1,6 +1,6 @@
 # Autosave Form Draft & Optimistic Concurrency
 
-> **Curriculum:** `form-draft` · **Phase:** `Version column` · **Branch:** `feat/form-draft/version-column`
+> **Curriculum:** `form-draft` · **Phase:** `Optimistic lock` · **Branch:** `feat/form-draft/optimistic-lock`
 
 README này chỉ mô tả bài toán **Autosave Form Draft & Optimistic Concurrency**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Hai tab autosave cùng form có thể ghi đè dữ liệu mới bằng payload 
 
 ## Điều hướng
 
-- Phase trước: `feat/form-draft/autosave-baseline`.
-- Phase tiếp theo: `feat/form-draft/optimistic-lock`.
+- Phase trước: `feat/form-draft/version-column`.
+- Phase tiếp theo: `feat/form-draft/conflict-policy`.
 
 ## Tài liệu
 
@@ -29,7 +29,7 @@ Hai tab autosave cùng form có thể ghi đè dữ liệu mới bằng payload 
 ## Diff
 
 ```bash
-git diff feat/form-draft/autosave-baseline..feat/form-draft/version-column -- app tests database
+git diff feat/form-draft/version-column..feat/form-draft/optimistic-lock -- app tests database
 ```
 
 ## Test
