@@ -1,0 +1,90 @@
+diff --git a/app/Labs/DistributedOrder/ChargePaymentStep.php b/app/Labs/DistributedOrder/ChargePaymentStep.php
+new file mode 100644
+index 0000000..67d7289
+--- /dev/null
++++ b/app/Labs/DistributedOrder/ChargePaymentStep.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\DistributedOrder;
++
++final class ChargePaymentStep implements SagaStep { public function execute(array &$c): void {$c['payment']='captured';} public function compensate(array &$c): void {$c['payment']='refunded';} }
+diff --git a/docs/changelog/distributed-order.md b/docs/changelog/distributed-order.md
+index 5b6a37f..8ac2061 100644
+--- a/docs/changelog/distributed-order.md
++++ b/docs/changelog/distributed-order.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/distributed-order/baseline`
+ - **Branch hiện tại:** `feat/distributed-order/saga-steps`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `compensation`
++
++- **Commit:** `feat(saga): add compensation path for failed checkout`
++- **Requirement/Pressure:** Failure sau một phần thành công cần semantic undo.
++- **Branch trước:** `feat/distributed-order/saga-steps`
++- **Branch hiện tại:** `feat/distributed-order/compensation`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/distributed-order/CHANGELOG.md b/docs/distributed-order/CHANGELOG.md
+index 5b6a37f..8ac2061 100644
+--- a/docs/distributed-order/CHANGELOG.md
++++ b/docs/distributed-order/CHANGELOG.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/distributed-order/baseline`
+ - **Branch hiện tại:** `feat/distributed-order/saga-steps`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `compensation`
++
++- **Commit:** `feat(saga): add compensation path for failed checkout`
++- **Requirement/Pressure:** Failure sau một phần thành công cần semantic undo.
++- **Branch trước:** `feat/distributed-order/saga-steps`
++- **Branch hiện tại:** `feat/distributed-order/compensation`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/distributed-order/phases/03-compensation.md b/docs/distributed-order/phases/03-compensation.md
+new file mode 100644
+index 0000000..97d93de
+--- /dev/null
++++ b/docs/distributed-order/phases/03-compensation.md
+@@ -0,0 +1,18 @@
++# Phase 3 — compensation
++
++## Requirement / Pressure
++
++Failure sau một phần thành công cần semantic undo.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/distributed-order/saga-steps..feat/distributed-order/compensation
++```
+diff --git a/tests/Unit/Labs/DistributedOrder/Phase3Test.php b/tests/Unit/Labs/DistributedOrder/Phase3Test.php
+new file mode 100644
+index 0000000..45834a2
+--- /dev/null
++++ b/tests/Unit/Labs/DistributedOrder/Phase3Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\DistributedOrder;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase3Test extends TestCase
++{
++    public function test_compensation_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Failure sau một phần thành công cần semantic undo.');
++    }
++}
