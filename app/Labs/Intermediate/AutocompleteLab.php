@@ -25,9 +25,6 @@ final class AutocompleteLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $keys=$this->int($input,'keystrokes',8,1,100);$debounce=$this->int($input,'debounce_ms',300,0,5000);$interval=$this->int($input,'typing_interval_ms',80,1,5000);$naive=$keys;$debounced=$interval<$debounce?1:$keys;$ev=[LabEvidence::row('typing','warning','Naive implementation query mỗi keystroke.',['requests'=>$naive]),LabEvidence::row('debounce','success','Debounce giảm request burst và request id chống stale response.',['requests'=>$debounced])];return LabEvidence::result('optimized',['naive requests'=>$naive,'debounced requests'=>$debounced,'saved'=>$naive-$debounced],$ev);
     }
 }

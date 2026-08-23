@@ -1,6 +1,6 @@
 # Search autocomplete hiệu quả
 
-> Curriculum trung cấp · `feat/autocomplete/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/autocomplete/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/autocomplete`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/autocomplete/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/autocomplete/invariant-safe`
+- Branch hiện tại: `feat/autocomplete/invariant-safe`
+- Branch trước: `feat/autocomplete/baseline`
+- Branch sau: `feat/autocomplete/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/autocomplete/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/autocomplete`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/autocomplete/baseline
+git checkout feat/autocomplete/invariant-safe
 composer install
 npm install
 cp .env.example .env

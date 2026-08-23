@@ -1,7 +1,7 @@
 # Autocomplete
 
-Branch: `feat/autocomplete/baseline`  
-Phase: `baseline`
+Branch: `feat/autocomplete/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
