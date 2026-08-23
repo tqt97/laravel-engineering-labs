@@ -1,16 +1,16 @@
 # README — Cache & Stampede
 
-> **Curriculum:** `cache` · **Phase hiện tại:** `decorator` · **Branch:** `feat/cache/decorator`
+> **Curriculum:** `cache` · **Phase hiện tại:** `cache-aside` · **Branch:** `feat/cache/cache-aside`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/cache/baseline`.
-- Phase tiếp theo: `feat/cache/cache-aside`.
+- Phase trước: `feat/cache/decorator`.
+- Phase tiếp theo: `feat/cache/stampede-lock`.
 
 ```bash
-git diff feat/cache/baseline..feat/cache/decorator -- app tests database
+git diff feat/cache/decorator..feat/cache/cache-aside -- app tests database
 ```
 
 ---
