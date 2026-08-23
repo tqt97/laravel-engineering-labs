@@ -1,13 +1,13 @@
 # Search nhiều nguồn
 
-> **Curriculum:** `federated-search` · **Phase hiện tại:** `single-source` · **Branch:** `feat/federated-search/single-source`
+> **Curriculum:** `federated-search` · **Phase hiện tại:** `source-adapters` · **Branch:** `feat/federated-search/source-adapters`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/federated-search/source-adapters`.
+- Phase trước: `feat/federated-search/single-source`.
+- Phase tiếp theo: `feat/federated-search/composite-search`.
 
 ```bash
 git diff feat/federated-search/single-source..feat/federated-search/source-adapters -- app tests database
