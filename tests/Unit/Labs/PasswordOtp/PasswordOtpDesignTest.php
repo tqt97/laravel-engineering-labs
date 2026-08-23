@@ -11,7 +11,7 @@ final class PasswordOtpDesignTest extends TestCase
     {
         $design = new PasswordOtpDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('delivery-strategy', $result['phase']);
+        $this->assertSame('otp-state', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }

@@ -2,37 +2,34 @@
 
 namespace App\Labs\PasswordOtp;
 
-interface PasswordOtpRule
+interface PasswordOtpStep
 {
-    public function supports(array $context): bool;
-    public function apply(array $context): array;
+    public function name(): string;
+    public function process(array $context): array;
 }
 
-final class DefaultPasswordOtpRule implements PasswordOtpRule
+final class NormalizePasswordOtpStep implements PasswordOtpStep
 {
-    public function supports(array $context): bool
+    public function name(): string { return 'normalize'; }
+    public function process(array $context): array
     {
-        return true;
-    }
-
-    public function apply(array $context): array
-    {
-        $context['handled_by'] = self::class;
-        $context['phase'] = 'delivery-strategy';
+        $context['normalized'] = true;
         return $context;
     }
 }
 
 final class PasswordOtpDesign
 {
-    public function __construct(private PasswordOtpRule $rule = new DefaultPasswordOtpRule()) {}
+    /** @param list<PasswordOtpStep> $steps */
+    public function __construct(private array $steps = [new NormalizePasswordOtpStep()]) {}
 
     public function execute(array $input): array
     {
-        if (!$this->rule->supports($input)) {
-            throw new \DomainException('Context is not supported by the selected rule.');
+        foreach ($this->steps as $step) {
+            $input = $step->process($input);
         }
-        return $this->rule->apply($input);
+        $input['phase'] = 'otp-state';
+        return $input;
     }
 
     public function invariant(): string
