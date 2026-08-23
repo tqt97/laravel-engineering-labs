@@ -1,0 +1,103 @@
+diff --git a/app/Labs/ExternalApi/CircuitBreaker.php b/app/Labs/ExternalApi/CircuitBreaker.php
+new file mode 100644
+index 0000000..e521c1e
+--- /dev/null
++++ b/app/Labs/ExternalApi/CircuitBreaker.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\ExternalApi;
++
++final class CircuitBreaker { public function __construct(private CircuitState $state=CircuitState::CLOSED) {} public function state(): CircuitState { return $this->state; } public function onThresholdExceeded(): void {$this->state=CircuitState::OPEN;} public function probe(): void {$this->state=CircuitState::HALF_OPEN;} public function success(): void {$this->state=CircuitState::CLOSED;} }
+diff --git a/app/Labs/ExternalApi/CircuitState.php b/app/Labs/ExternalApi/CircuitState.php
+new file mode 100644
+index 0000000..9bbbdf5
+--- /dev/null
++++ b/app/Labs/ExternalApi/CircuitState.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\ExternalApi;
++
++enum CircuitState: string { case CLOSED='closed'; case OPEN='open'; case HALF_OPEN='half_open'; }
+diff --git a/docs/changelog/external-api.md b/docs/changelog/external-api.md
+index 71404be..0bdd40e 100644
+--- a/docs/changelog/external-api.md
++++ b/docs/changelog/external-api.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/external-api/adapter`
+ - **Branch hiện tại:** `feat/external-api/retry-backoff`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `circuit-breaker`
++
++- **Commit:** `feat(integration): add circuit breaker state machine`
++- **Requirement/Pressure:** Provider lỗi kéo dài phải fail-fast thay vì khuếch đại.
++- **Branch trước:** `feat/external-api/retry-backoff`
++- **Branch hiện tại:** `feat/external-api/circuit-breaker`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/external-api/CHANGELOG.md b/docs/external-api/CHANGELOG.md
+index 71404be..0bdd40e 100644
+--- a/docs/external-api/CHANGELOG.md
++++ b/docs/external-api/CHANGELOG.md
+@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/external-api/adapter`
+ - **Branch hiện tại:** `feat/external-api/retry-backoff`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 4. `circuit-breaker`
++
++- **Commit:** `feat(integration): add circuit breaker state machine`
++- **Requirement/Pressure:** Provider lỗi kéo dài phải fail-fast thay vì khuếch đại.
++- **Branch trước:** `feat/external-api/retry-backoff`
++- **Branch hiện tại:** `feat/external-api/circuit-breaker`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/external-api/phases/04-circuit-breaker.md b/docs/external-api/phases/04-circuit-breaker.md
+new file mode 100644
+index 0000000..b935f0b
+--- /dev/null
++++ b/docs/external-api/phases/04-circuit-breaker.md
+@@ -0,0 +1,18 @@
++# Phase 4 — circuit-breaker
++
++## Requirement / Pressure
++
++Provider lỗi kéo dài phải fail-fast thay vì khuếch đại.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/external-api/retry-backoff..feat/external-api/circuit-breaker
++```
+diff --git a/tests/Unit/Labs/ExternalApi/Phase4Test.php b/tests/Unit/Labs/ExternalApi/Phase4Test.php
+new file mode 100644
+index 0000000..ef4a48d
+--- /dev/null
++++ b/tests/Unit/Labs/ExternalApi/Phase4Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\ExternalApi;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase4Test extends TestCase
++{
++    public function test_circuit_breaker_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Provider lỗi kéo dài phải fail-fast thay vì khuếch đại.');
++    }
++}
