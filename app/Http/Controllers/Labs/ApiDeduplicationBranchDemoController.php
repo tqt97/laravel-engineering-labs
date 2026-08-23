@@ -9,6 +9,6 @@ final class ApiDeduplicationBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('api-deduplication.index', ['title' => 'API Deduplication', 'branch' => 'feat/api-deduplication/invariant-safe', 'phase' => 'invariant-safe', 'feature' => config('lab-api-deduplication')]);
+        return view('api-deduplication.index', ['title' => 'API Deduplication', 'branch' => 'feat/api-deduplication/final', 'phase' => 'final', 'feature' => config('lab-api-deduplication')]);
     }
 }

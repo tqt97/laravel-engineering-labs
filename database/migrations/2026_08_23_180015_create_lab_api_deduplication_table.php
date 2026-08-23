@@ -7,19 +7,21 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_api_deduplication', function (Blueprint $table): void {
+        Schema::create('lab_idempotency_records', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
+            $table->string('scope')->index();
+            $table->string('idempotency_key');
+            $table->string('request_hash',64);
             $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->unsignedSmallInteger('response_code')->nullable();
+            $table->json('response_body')->nullable();
+            $table->unique(['scope','idempotency_key']);
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_api_deduplication');
+        Schema::dropIfExists('lab_idempotency_records');
     }
 };
