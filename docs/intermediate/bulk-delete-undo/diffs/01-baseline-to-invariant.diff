@@ -1,0 +1,59 @@
+diff --git a/app/Labs/Intermediate/BulkDeleteUndoLab.php b/app/Labs/Intermediate/BulkDeleteUndoLab.php
+index 16db6c6..f4dd782 100644
+--- a/app/Labs/Intermediate/BulkDeleteUndoLab.php
++++ b/app/Labs/Intermediate/BulkDeleteUndoLab.php
+@@ -25,9 +25,6 @@ final class BulkDeleteUndoLab extends AbstractIntermediateLab
+ 
+     public function run(array $input): array
+     {
+-
+-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
+-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
+-
++        $count=$this->int($input,'count',120,1,100000);$after=$this->int($input,'undo_after_minutes',8,0,10000);$window=$this->int($input,'undo_window',10,1,10000);$allowed=$after<=$window;$ev=[LabEvidence::row('delete','success','Batch được soft-delete và gắn undo token.',['count'=>$count]),LabEvidence::row('undo',$allowed?'success':'expired',$allowed?'Undo token còn hiệu lực; restore batch với conflict check.':'Undo window đã hết; chuyển sang retention/purge policy.',['after'=>$after,'window'=>$window])];return LabEvidence::result($allowed?'restored':'expired',['deleted'=>$count,'restored'=>$allowed?$count:0],$ev);
+     }
+ }
+diff --git a/database/migrations/2026_08_23_180025_create_lab_bulk_delete_undo_table.php b/database/migrations/2026_08_23_180025_create_lab_bulk_delete_undo_table.php
+new file mode 100644
+index 0000000..000b010
+--- /dev/null
++++ b/database/migrations/2026_08_23_180025_create_lab_bulk_delete_undo_table.php
+@@ -0,0 +1,25 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('lab_bulk_delete_undo', function (Blueprint $table): void {
++            $table->id();
++            $table->string('business_key')->unique();
++            $table->string('status')->index();
++            $table->unsignedBigInteger('version')->default(0);
++            $table->json('payload')->nullable();
++            $table->timestamp('expires_at')->nullable()->index();
++            $table->timestamps();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('lab_bulk_delete_undo');
++    }
++};
+diff --git a/tests/Feature/Intermediate/BulkDeleteUndoLabTest.php b/tests/Feature/Intermediate/BulkDeleteUndoLabTest.php
+index 852be59..0babf8f 100644
+--- a/tests/Feature/Intermediate/BulkDeleteUndoLabTest.php
++++ b/tests/Feature/Intermediate/BulkDeleteUndoLabTest.php
+@@ -10,7 +10,7 @@ final class BulkDeleteUndoLabTest extends TestCase
+     public function test_lab_returns_structured_evidence(): void
+     {
+         $result = $this->app->make(BulkDeleteUndoLab::class)->run([]);
+-        $this->assertSame('baseline', $result['outcome']);
++        $this->assertNotSame('baseline', $result['outcome']);
+         $this->assertArrayHasKey('metrics', $result);
+         $this->assertArrayHasKey('evidence', $result);
+     }
