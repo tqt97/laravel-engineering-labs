@@ -1,6 +1,6 @@
-# Sổ địa chỉ — invariant-safe
+# Sổ địa chỉ — final
 
-> **Level 1** · branch `feat/so-ia-chi/invariant-safe`
+> **Level 1** · branch `feat/so-ia-chi/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ aggregate rule, unique/default invariant
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/so-ia-chi/baseline`
-- Next: `feat/so-ia-chi/final`
+- Previous: `feat/so-ia-chi/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
