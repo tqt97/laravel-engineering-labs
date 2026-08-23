@@ -1,0 +1,59 @@
+diff --git a/app/Labs/Intermediate/JobProgressLab.php b/app/Labs/Intermediate/JobProgressLab.php
+index 7105253..ef45f46 100644
+--- a/app/Labs/Intermediate/JobProgressLab.php
++++ b/app/Labs/Intermediate/JobProgressLab.php
+@@ -24,9 +24,6 @@ final class JobProgressLab extends AbstractIntermediateLab
+ 
+     public function run(array $input): array
+     {
+-
+-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
+-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
+-
++        $total=$this->int($input,'total',1000,1,10000000);$done=$this->int($input,'processed',430,0,$total);$pct=min(100,round($done/$total*100,1));$ev=[LabEvidence::row('checkpoint','success','Chỉ tăng progress sau khi chunk đã commit.',['processed'=>$done]),LabEvidence::row('publish','info','UI poll/SSE đọc materialized progress, không tự đoán từ queue length.')];return LabEvidence::result($done===$total?'complete':'running',['processed'=>$done,'total'=>$total,'progress'=>$pct.'%'],$ev);
+     }
+ }
+diff --git a/database/migrations/2026_08_23_180010_create_lab_job_progress_table.php b/database/migrations/2026_08_23_180010_create_lab_job_progress_table.php
+new file mode 100644
+index 0000000..9e21c3b
+--- /dev/null
++++ b/database/migrations/2026_08_23_180010_create_lab_job_progress_table.php
+@@ -0,0 +1,25 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('lab_job_progress', function (Blueprint $table): void {
++            $table->id();
++            $table->string('business_key')->unique();
++            $table->string('status')->index();
++            $table->unsignedBigInteger('version')->default(0);
++            $table->json('payload')->nullable();
++            $table->timestamp('expires_at')->nullable()->index();
++            $table->timestamps();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('lab_job_progress');
++    }
++};
+diff --git a/tests/Feature/Intermediate/JobProgressLabTest.php b/tests/Feature/Intermediate/JobProgressLabTest.php
+index 633b99c..650cf10 100644
+--- a/tests/Feature/Intermediate/JobProgressLabTest.php
++++ b/tests/Feature/Intermediate/JobProgressLabTest.php
+@@ -10,7 +10,7 @@ final class JobProgressLabTest extends TestCase
+     public function test_lab_returns_structured_evidence(): void
+     {
+         $result = $this->app->make(JobProgressLab::class)->run([]);
+-        $this->assertSame('baseline', $result['outcome']);
++        $this->assertNotSame('baseline', $result['outcome']);
+         $this->assertArrayHasKey('metrics', $result);
+         $this->assertArrayHasKey('evidence', $result);
+     }
