@@ -1,6 +1,6 @@
-# Recently viewed — invariant-safe
+# Recently viewed — final
 
-> **Level 1** · branch `feat/recently-viewed/invariant-safe`
+> **Level 1** · branch `feat/recently-viewed/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ ordered set, retention
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/recently-viewed/baseline`
-- Next: `feat/recently-viewed/final`
+- Previous: `feat/recently-viewed/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
