@@ -270,3 +270,24 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/high-scale/baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/high-scale`
+- Docs: `docs/high-scale/README.md`
+- Implementation: `docs/high-scale/implementation-guide.md`
+- Database: `docs/high-scale/database.md`
+- Deployment: `docs/high-scale/deployment-guide.md`
+- Review: `docs/high-scale/review-checklist.md`
