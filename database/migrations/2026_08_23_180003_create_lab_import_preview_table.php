@@ -7,19 +7,20 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('lab_import_preview', function (Blueprint $table): void {
+        Schema::create('lab_import_rows', function (Blueprint $table): void {
             $table->id();
-            $table->string('business_key')->unique();
-            $table->string('status')->index();
-            $table->unsignedBigInteger('version')->default(0);
-            $table->json('payload')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
+            $table->uuid('batch_id')->index();
+            $table->unsignedInteger('row_number');
+            $table->string('validation_status')->index();
+            $table->json('normalized_payload')->nullable();
+            $table->json('errors')->nullable();
+            $table->unique(['batch_id','row_number']);
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('lab_import_preview');
+        Schema::dropIfExists('lab_import_rows');
     }
 };
