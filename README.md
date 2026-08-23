@@ -1,16 +1,16 @@
 # Giỏ hàng
 
-> **Curriculum:** `shopping-cart` · **Phase hiện tại:** `cart-state` · **Branch:** `feat/shopping-cart/cart-state`
+> **Curriculum:** `shopping-cart` · **Phase hiện tại:** `pricing-rules` · **Branch:** `feat/shopping-cart/pricing-rules`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/shopping-cart/pricing-strategy`.
-- Phase tiếp theo: `feat/shopping-cart/pricing-rules`.
+- Phase trước: `feat/shopping-cart/cart-state`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/shopping-cart/pricing-strategy..feat/shopping-cart/cart-state -- app tests database
+git diff feat/shopping-cart/cart-state..feat/shopping-cart/pricing-rules -- app tests database
 ```
 
 ---
