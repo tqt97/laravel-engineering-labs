@@ -1,6 +1,6 @@
-# Canary config rollout — invariant-safe
+# Canary config rollout — final
 
-> **Level 4** · branch `feat/canary-config-rollout/invariant-safe`
+> **Level 4** · branch `feat/canary-config-rollout/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ feature flag, observability
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/canary-config-rollout/baseline`
-- Next: `feat/canary-config-rollout/final`
+- Previous: `feat/canary-config-rollout/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
