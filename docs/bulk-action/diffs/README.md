@@ -1,4 +1,4 @@
-# Diff guide — Bulk Action có Partial Result
+# Diff guide — bulk-action
 
 - `01-loop-baseline-to-batch-command.diff`: `feat/bulk-action/loop-baseline` → `feat/bulk-action/batch-command`.
 - `02-batch-command-to-chunked-jobs.diff`: `feat/bulk-action/batch-command` → `feat/bulk-action/chunked-jobs`.

@@ -1,3 +1,12 @@
+diff --git a/app/Labs/BulkAction/BulkResult.php b/app/Labs/BulkAction/BulkResult.php
+new file mode 100644
+index 0000000..cabcfa2
+--- /dev/null
++++ b/app/Labs/BulkAction/BulkResult.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Labs\BulkAction;
++final class BulkResult { private array $items=[]; public function record(string $id,bool $ok,?string $error=null): void { $this->items[$id]=['ok'=>$ok,'error'=>$error]; } public function summary(): array { $success=count(array_filter($this->items,fn($i)=>$i['ok'])); return ['total'=>count($this->items),'success'=>$success,'failed'=>count($this->items)-$success]; } }
 diff --git a/app/Labs/BulkAction/PartialResultExample.php b/app/Labs/BulkAction/PartialResultExample.php
 new file mode 100644
 index 0000000..66a6f01
@@ -70,6 +79,15 @@ index 0000000..371b92f
 +        Schema::dropIfExists('bulk_jobs');
 +    }
 +};
+diff --git a/tests/Unit/Labs/BulkAction/BulkResultTest.php b/tests/Unit/Labs/BulkAction/BulkResultTest.php
+new file mode 100644
+index 0000000..c21a9b6
+--- /dev/null
++++ b/tests/Unit/Labs/BulkAction/BulkResultTest.php
+@@ -0,0 +1,3 @@
++<?php
++namespace Tests\Unit\Labs\BulkAction; use App\Labs\BulkAction\BulkResult; use PHPUnit\Framework\TestCase;
++final class BulkResultTest extends TestCase { public function test_partial_failure_is_preserved(): void { $r=new BulkResult(); $r->record('1',true); $r->record('2',false,'invalid'); self::assertSame(['total'=>2,'success'=>1,'failed'=>1],$r->summary()); } }
 diff --git a/tests/Unit/Labs/BulkAction/PartialResultExampleTest.php b/tests/Unit/Labs/BulkAction/PartialResultExampleTest.php
 new file mode 100644
 index 0000000..79504d0
