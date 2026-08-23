@@ -1,0 +1,15 @@
+# Changelog — Phân quyền tài liệu
+
+## Phase 1 — `document-access/role-baseline`
+
+### Requirement
+
+Kiểm tra role trực tiếp.
+
+### Decision
+
+Áp dụng **Role baseline** để xử lý pressure của phase này mà vẫn giữ invariant: Mọi truy cập tài liệu phải qua cùng authorization boundary; deny rule bắt buộc không được bị rule sau ghi đè.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
