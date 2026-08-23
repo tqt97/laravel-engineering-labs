@@ -1,6 +1,6 @@
-# Zero-downtime index — invariant-safe
+# Zero-downtime index — final
 
-> **Level 4** · branch `feat/zero-downtime-index/invariant-safe`
+> **Level 4** · branch `feat/zero-downtime-index/final`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ concurrent index/build strategy
 
 ## Phase hiện tại
 
-`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`final` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `feat/zero-downtime-index/baseline`
-- Next: `feat/zero-downtime-index/final`
+- Previous: `feat/zero-downtime-index/invariant-safe`
+- Next: `main portal integration`
 
 ## Chạy
 
