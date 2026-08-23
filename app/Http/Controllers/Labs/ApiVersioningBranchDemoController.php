@@ -9,6 +9,6 @@ final class ApiVersioningBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('api-versioning.index', ['title' => 'API Versioning', 'branch' => 'feat/api-versioning/response-contract', 'phase' => 'response-contract', 'feature' => config('api-versioning')]);
+        return view('api-versioning.index', ['title' => 'API Versioning', 'branch' => 'feat/api-versioning/v2-adapter', 'phase' => 'v2-adapter', 'feature' => config('api-versioning')]);
     }
 }
