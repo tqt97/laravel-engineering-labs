@@ -1,6 +1,6 @@
-# GDPR erase vs legal hold — baseline
+# GDPR erase vs legal hold — invariant-safe
 
-> **Level 3** · branch `feat/gdpr-erase-vs-legal-hold/baseline`
+> **Level 3** · branch `feat/gdpr-erase-vs-legal-hold/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ retention policy, anonymization
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/gdpr-erase-vs-legal-hold/invariant-safe`
+- Previous: `feat/gdpr-erase-vs-legal-hold/baseline`
+- Next: `feat/gdpr-erase-vs-legal-hold/final`
 
 ## Chạy
 
