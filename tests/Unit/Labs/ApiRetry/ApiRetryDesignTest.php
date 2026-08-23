@@ -11,7 +11,7 @@ final class ApiRetryDesignTest extends TestCase
     {
         $design = new ApiRetryDesign();
         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
-        $this->assertSame('client-decorator', $result['phase']);
+        $this->assertSame('retry-backoff', $result['phase']);
         $this->assertNotSame('', $design->invariant());
     }
 }

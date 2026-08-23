@@ -27,3 +27,17 @@ Bao transport mà không đổi contract.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 3 — `api-retry/retry-backoff`
+
+### Requirement
+
+Phân loại transient + bounded backoff.
+
+### Decision
+
+Áp dụng **Retry & Backoff** để xử lý pressure của phase này mà vẫn giữ invariant: Chỉ retry failure được phân loại là transient; retry phải bounded và không nhân đôi side effect không idempotent.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
