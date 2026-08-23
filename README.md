@@ -1,16 +1,16 @@
 # README — Multi-channel Notification
 
-> **Curriculum:** `notification` · **Phase hiện tại:** `strategy` · **Branch:** `feat/notification/strategy`
+> **Curriculum:** `notification` · **Phase hiện tại:** `factory` · **Branch:** `feat/notification/factory`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/notification/chatwork-naive`.
-- Phase tiếp theo: `feat/notification/factory`.
+- Phase trước: `feat/notification/strategy`.
+- Phase tiếp theo: `feat/notification/container`.
 
 ```bash
-git diff feat/notification/chatwork-naive..feat/notification/strategy -- app tests database
+git diff feat/notification/strategy..feat/notification/factory -- app tests database
 ```
 
 ---
@@ -1248,7 +1248,7 @@ Production Evidence
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/notification/strategy
+git checkout feat/notification/factory
 composer install
 npm install
 cp .env.example .env

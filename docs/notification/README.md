@@ -1,7 +1,7 @@
 # Notification
 
-Branch: `feat/notification/strategy`  
-Phase: `strategy`
+Branch: `feat/notification/factory`  
+Phase: `factory`
 
 ## Bài toán
 

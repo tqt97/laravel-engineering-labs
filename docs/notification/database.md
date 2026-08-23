@@ -1,9 +1,9 @@
 # Database — Notification
 
-Phase `strategy` hiện không sở hữu relational state. Đây là storage boundary có chủ ý; không tạo table/factory giả. Persistence chỉ được thêm khi requirement cần durable invariant.
+Phase `factory` hiện không sở hữu relational state. Đây là storage boundary có chủ ý; không tạo table/factory giả. Persistence chỉ được thêm khi requirement cần durable invariant.
 
 
-## Ownership của phase `strategy`
+## Ownership của phase `factory`
 
 Phase này **không có migration business-state thuộc riêng feature `notification`**. Nếu branch chứa `create_failure_lab_tables.php`, đó là hạ tầng dùng chung của Integrated Lab Portal (stock/idempotency failure demo), không được xem là schema của feature này.
 
