@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `main`
 - **Branch hiện tại:** `feat/inventory/baseline`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 2. `repository-boundary`
+
+- **Commit:** `refactor(inventory): introduce inventory persistence boundary`
+- **Requirement/Pressure:** Repository chỉ xuất hiện khi persistence boundary thực sự cần thay thế/test.
+- **Branch trước:** `feat/inventory/baseline`
+- **Branch hiện tại:** `feat/inventory/repository-boundary`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
