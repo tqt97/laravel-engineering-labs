@@ -1,16 +1,16 @@
 # Đồng bộ dữ liệu API bên thứ ba
 
-> **Curriculum:** `third-party-sync` · **Phase hiện tại:** `domain-mapper` · **Branch:** `feat/third-party-sync/domain-mapper`
+> **Curriculum:** `third-party-sync` · **Phase hiện tại:** `anti-corruption-layer` · **Branch:** `feat/third-party-sync/anti-corruption-layer`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/third-party-sync/vendor-adapter`.
-- Phase tiếp theo: `feat/third-party-sync/anti-corruption-layer`.
+- Phase trước: `feat/third-party-sync/domain-mapper`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/third-party-sync/vendor-adapter..feat/third-party-sync/domain-mapper -- app tests database
+git diff feat/third-party-sync/domain-mapper..feat/third-party-sync/anti-corruption-layer -- app tests database
 ```
 
 ---
