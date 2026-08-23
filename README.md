@@ -1,16 +1,16 @@
 # Coupon / Promotion
 
-> **Curriculum:** `promotion` · **Phase hiện tại:** `eligibility-spec` · **Branch:** `feat/promotion/eligibility-spec`
+> **Curriculum:** `promotion` · **Phase hiện tại:** `promotion-chain` · **Branch:** `feat/promotion/promotion-chain`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/promotion/discount-strategy`.
-- Phase tiếp theo: `feat/promotion/promotion-chain`.
+- Phase trước: `feat/promotion/eligibility-spec`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/promotion/discount-strategy..feat/promotion/eligibility-spec -- app tests database
+git diff feat/promotion/eligibility-spec..feat/promotion/promotion-chain -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Coupon / Promotion** không phải thuộc lòng **Strategy, Specification, Chain of Responsibility**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/promotion/database.md`](docs/promotion/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/promotion`.
+
+- Controller: `app/Http/Controllers/Labs/PromotionDemoController.php`
+- View: `resources/views/promotion/index.blade.php`
+- CSS: `resources/css/features/promotion.css`
+- JavaScript: `resources/js/features/promotion.js`
+- Config: `config/promotion.php`
+- ENV prefix: `LAB_PROMOTION_*`
+- Database: `docs/promotion/database.md`
+- Hướng dẫn triển khai: `docs/promotion/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/promotion/eligibility-spec
+git checkout feat/promotion/promotion-chain
 composer install
 npm install
 cp .env.example .env

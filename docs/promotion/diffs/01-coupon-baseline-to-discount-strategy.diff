@@ -1,0 +1,62 @@
+diff --git a/app/Labs/Promotion/PromotionDesign.php b/app/Labs/Promotion/PromotionDesign.php
+index 45a21b4..813fe9b 100644
+--- a/app/Labs/Promotion/PromotionDesign.php
++++ b/app/Labs/Promotion/PromotionDesign.php
+@@ -2,17 +2,37 @@
+ 
+ namespace App\Labs\Promotion;
+ 
++interface PromotionRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultPromotionRule implements PromotionRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'discount-strategy';
++        return $context;
++    }
++}
++
+ final class PromotionDesign
+ {
++    public function __construct(private PromotionRule $rule = new DefaultPromotionRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'promotion',
+-            'phase' => 'coupon-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/Promotion/PromotionDesignTest.php b/tests/Unit/Labs/Promotion/PromotionDesignTest.php
+index e3eeb57..22caf40 100644
+--- a/tests/Unit/Labs/Promotion/PromotionDesignTest.php
++++ b/tests/Unit/Labs/Promotion/PromotionDesignTest.php
+@@ -11,7 +11,7 @@ final class PromotionDesignTest extends TestCase
+     {
+         $design = new PromotionDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('coupon-baseline', $result['phase']);
++        $this->assertSame('discount-strategy', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

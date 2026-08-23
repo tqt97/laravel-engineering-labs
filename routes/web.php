@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\PromotionDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/promotion', \App\Http\Controllers\Labs\PromotionBranchDemoController::class)->name('labs.promotion.index');
+Route::redirect('/', '/labs/promotion');
+Route::get('/labs/promotion', PromotionDemoController::class)->name('labs.promotion.index');
