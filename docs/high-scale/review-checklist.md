@@ -1,6 +1,6 @@
 # Review checklist — High Scale
 
-- [ ] README đúng phase `measurement`, không leak solution phase sau.
+- [ ] README đúng phase `partitioning`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

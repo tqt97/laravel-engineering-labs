@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/high-scale/measurement`
-- Phase: `measurement`
+- Branch: `feat/high-scale/partitioning`
+- Phase: `partitioning`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

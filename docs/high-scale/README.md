@@ -1,7 +1,7 @@
 # High Scale
 
-Branch: `feat/high-scale/measurement`  
-Phase: `measurement`
+Branch: `feat/high-scale/partitioning`  
+Phase: `partitioning`
 
 ## Bài toán
 
