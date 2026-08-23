@@ -9,6 +9,6 @@ final class WebhookIngestionBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('webhook-ingestion.index', ['title' => 'Webhook Ingestion', 'branch' => 'feat/webhook-ingestion/signature-verification', 'phase' => 'signature-verification', 'feature' => config('webhook-ingestion')]);
+        return view('webhook-ingestion.index', ['title' => 'Webhook Ingestion', 'branch' => 'feat/webhook-ingestion/idempotent-inbox', 'phase' => 'idempotent-inbox', 'feature' => config('webhook-ingestion')]);
     }
 }

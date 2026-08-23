@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/webhook-ingestion/signature-verification`
-- Phase: `signature-verification`
+- Branch: `feat/webhook-ingestion/idempotent-inbox`
+- Phase: `idempotent-inbox`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

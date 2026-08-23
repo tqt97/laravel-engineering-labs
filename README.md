@@ -1,6 +1,6 @@
 # Webhook Ingestion an toàn
 
-> **Curriculum:** `webhook-ingestion` · **Phase:** `Signature verification` · **Branch:** `feat/webhook-ingestion/signature-verification`
+> **Curriculum:** `webhook-ingestion` · **Phase:** `Idempotent inbox` · **Branch:** `feat/webhook-ingestion/idempotent-inbox`
 
 README này chỉ mô tả bài toán **Webhook Ingestion an toàn**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,8 +18,8 @@ Webhook có thể duplicate, forged, out-of-order và provider retry bất kỳ 
 
 ## Điều hướng
 
-- Phase trước: `feat/webhook-ingestion/endpoint-baseline`.
-- Phase tiếp theo: `feat/webhook-ingestion/idempotent-inbox`.
+- Phase trước: `feat/webhook-ingestion/signature-verification`.
+- Phase tiếp theo: `feat/webhook-ingestion/async-processing`.
 
 ## Tài liệu
 
@@ -29,7 +29,7 @@ Webhook có thể duplicate, forged, out-of-order và provider retry bất kỳ 
 ## Diff
 
 ```bash
-git diff feat/webhook-ingestion/endpoint-baseline..feat/webhook-ingestion/signature-verification -- app tests database
+git diff feat/webhook-ingestion/signature-verification..feat/webhook-ingestion/idempotent-inbox -- app tests database
 ```
 
 ## Test
@@ -42,7 +42,7 @@ php artisan test --filter=WebhookIngestion
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/webhook-ingestion/signature-verification
+git checkout feat/webhook-ingestion/idempotent-inbox
 composer install
 npm install
 cp .env.example .env
