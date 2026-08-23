@@ -1,8 +1,9 @@
 # Database — Stock Reservation
 
-Phase `baseline` có relational state.
+Phase `invariant-safe` có relational state.
 
 ## Tables
+- `lab_stock_reservation` — fixture model `LabStockReservationRecord`.
 - `lab_stock_items` — fixture model `LabStockItemsRecord`.
 - `lab_idempotency_receipts` — fixture model `LabIdempotencyReceiptsRecord`.
 

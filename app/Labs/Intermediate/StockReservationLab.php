@@ -25,9 +25,11 @@ final class StockReservationLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $mode=$this->str($input,'mode','reserve'); $qty=$this->int($input,'qty',1,1,100); $ttl=$this->int($input,'ttl',5,1,3600);
+        $s=$this->state->get($this->key,['stock'=>5,'reserved'=>0,'expires_at'=>null]); $ev=[];
+        if($mode==='reserve'){ $available=$s['stock']-$s['reserved']; $accepted=min($qty,max(0,$available)); $s['reserved']+=$accepted; $s['expires_at']=time()+$ttl; $ev[]=LabEvidence::row('reserve',$accepted===$qty?'accepted':'warning','Giữ chỗ theo stock khả dụng.',['requested'=>$qty,'accepted'=>$accepted]); }
+        elseif($mode==='expire'){ $expired=$s['expires_at']!==null && $s['expires_at']<=time()+$ttl; if($expired){$released=$s['reserved'];$s['reserved']=0;$s['expires_at']=null;$ev[]=LabEvidence::row('expire','expired','Reservation hết hạn được trả về stock.',['released'=>$released]);}else{$ev[]=LabEvidence::row('expire','info','Reservation chưa hết TTL.');}}
+        else{$released=$s['reserved'];$s['reserved']=0;$s['expires_at']=null;$ev[]=LabEvidence::row('release','success','User chủ động release reservation.',['released'=>$released]);}
+        $this->state->put($this->key,$s); return LabEvidence::result('ok',['stock'=>$s['stock'],'reserved'=>$s['reserved'],'available'=>$s['stock']-$s['reserved']],$ev,$s);
     }
 }

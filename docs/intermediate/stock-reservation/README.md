@@ -1,7 +1,7 @@
 # Stock Reservation
 
-Branch: `feat/stock-reservation/baseline`  
-Phase: `baseline`
+Branch: `feat/stock-reservation/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 
