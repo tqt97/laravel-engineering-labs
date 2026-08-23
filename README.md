@@ -1,13 +1,13 @@
 # Password Reset / OTP
 
-> **Curriculum:** `password-otp` · **Phase hiện tại:** `email-baseline` · **Branch:** `feat/password-otp/email-baseline`
+> **Curriculum:** `password-otp` · **Phase hiện tại:** `delivery-strategy` · **Branch:** `feat/password-otp/delivery-strategy`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/password-otp/delivery-strategy`.
+- Phase trước: `feat/password-otp/email-baseline`.
+- Phase tiếp theo: `feat/password-otp/otp-state`.
 
 ```bash
 git diff feat/password-otp/email-baseline..feat/password-otp/delivery-strategy -- app tests database
@@ -186,7 +186,7 @@ Mục tiêu của **Password Reset / OTP** không phải thuộc lòng **Strateg
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/password-otp/email-baseline
+git checkout feat/password-otp/delivery-strategy
 composer install
 npm install
 cp .env.example .env

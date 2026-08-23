@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/password-otp/email-baseline`
-- Phase: `email-baseline`
+- Branch: `feat/password-otp/delivery-strategy`
+- Phase: `delivery-strategy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

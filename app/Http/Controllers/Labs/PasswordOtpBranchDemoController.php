@@ -9,6 +9,6 @@ final class PasswordOtpBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('password-otp.index', ['title' => 'Password OTP', 'branch' => 'feat/password-otp/email-baseline', 'phase' => 'email-baseline', 'feature' => config('password-otp')]);
+        return view('password-otp.index', ['title' => 'Password OTP', 'branch' => 'feat/password-otp/delivery-strategy', 'phase' => 'delivery-strategy', 'feature' => config('password-otp')]);
     }
 }
