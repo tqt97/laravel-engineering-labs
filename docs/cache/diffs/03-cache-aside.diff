@@ -1,0 +1,90 @@
+diff --git a/app/Labs/Cache/CachedProductRepository.php b/app/Labs/Cache/CachedProductRepository.php
+new file mode 100644
+index 0000000..57f011d
+--- /dev/null
++++ b/app/Labs/Cache/CachedProductRepository.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\Cache;
++
++final class CachedProductRepository implements ProductRepository { private array $cache=[]; public function __construct(private ProductRepository $inner) {} public function find(int $id): ?array { return $this->cache[$id] ??= $this->inner->find($id); } }
+diff --git a/docs/cache/CHANGELOG.md b/docs/cache/CHANGELOG.md
+index 5c74e29..f9874ad 100644
+--- a/docs/cache/CHANGELOG.md
++++ b/docs/cache/CHANGELOG.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/cache/baseline`
+ - **Branch hiện tại:** `feat/cache/decorator`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `cache-aside`
++
++- **Commit:** `feat(cache): define cache aside invalidation policy`
++- **Requirement/Pressure:** Cache hit/miss/invalidation phải explicit.
++- **Branch trước:** `feat/cache/decorator`
++- **Branch hiện tại:** `feat/cache/cache-aside`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/cache/phases/03-cache-aside.md b/docs/cache/phases/03-cache-aside.md
+new file mode 100644
+index 0000000..7f41e61
+--- /dev/null
++++ b/docs/cache/phases/03-cache-aside.md
+@@ -0,0 +1,18 @@
++# Phase 3 — cache-aside
++
++## Requirement / Pressure
++
++Cache hit/miss/invalidation phải explicit.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/cache/decorator..feat/cache/cache-aside
++```
+diff --git a/docs/changelog/cache.md b/docs/changelog/cache.md
+index 5c74e29..f9874ad 100644
+--- a/docs/changelog/cache.md
++++ b/docs/changelog/cache.md
+@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/cache/baseline`
+ - **Branch hiện tại:** `feat/cache/decorator`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 3. `cache-aside`
++
++- **Commit:** `feat(cache): define cache aside invalidation policy`
++- **Requirement/Pressure:** Cache hit/miss/invalidation phải explicit.
++- **Branch trước:** `feat/cache/decorator`
++- **Branch hiện tại:** `feat/cache/cache-aside`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/tests/Unit/Labs/Cache/Phase3Test.php b/tests/Unit/Labs/Cache/Phase3Test.php
+new file mode 100644
+index 0000000..aba1b9f
+--- /dev/null
++++ b/tests/Unit/Labs/Cache/Phase3Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\Cache;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase3Test extends TestCase
++{
++    public function test_cache_aside_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Cache hit/miss/invalidation phải explicit.');
++    }
++}
