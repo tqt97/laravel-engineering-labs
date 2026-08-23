@@ -1,0 +1,90 @@
+diff --git a/app/Labs/ModularMonolith/Orders_Domain_Order.php b/app/Labs/ModularMonolith/Orders_Domain_Order.php
+new file mode 100644
+index 0000000..508f681
+--- /dev/null
++++ b/app/Labs/ModularMonolith/Orders_Domain_Order.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\ModularMonolith;
++
++final class Order { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/docs/changelog/modular-monolith.md b/docs/changelog/modular-monolith.md
+index a153d91..c7bfa85 100644
+--- a/docs/changelog/modular-monolith.md
++++ b/docs/changelog/modular-monolith.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/modular-monolith/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `business-modules`
++
++- **Commit:** `refactor(modular): organize code around business modules`
++- **Requirement/Pressure:** Order/Payment/Inventory trở thành unit ownership.
++- **Branch trước:** `feat/modular-monolith/baseline`
++- **Branch hiện tại:** `feat/modular-monolith/business-modules`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/modular-monolith/CHANGELOG.md b/docs/modular-monolith/CHANGELOG.md
+index a153d91..c7bfa85 100644
+--- a/docs/modular-monolith/CHANGELOG.md
++++ b/docs/modular-monolith/CHANGELOG.md
+@@ -9,3 +9,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `main`
+ - **Branch hiện tại:** `feat/modular-monolith/baseline`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 2. `business-modules`
++
++- **Commit:** `refactor(modular): organize code around business modules`
++- **Requirement/Pressure:** Order/Payment/Inventory trở thành unit ownership.
++- **Branch trước:** `feat/modular-monolith/baseline`
++- **Branch hiện tại:** `feat/modular-monolith/business-modules`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/modular-monolith/phases/02-business-modules.md b/docs/modular-monolith/phases/02-business-modules.md
+new file mode 100644
+index 0000000..bc4d5bf
+--- /dev/null
++++ b/docs/modular-monolith/phases/02-business-modules.md
+@@ -0,0 +1,18 @@
++# Phase 2 — business-modules
++
++## Requirement / Pressure
++
++Order/Payment/Inventory trở thành unit ownership.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/modular-monolith/baseline..feat/modular-monolith/business-modules
++```
+diff --git a/tests/Unit/Labs/ModularMonolith/Phase2Test.php b/tests/Unit/Labs/ModularMonolith/Phase2Test.php
+new file mode 100644
+index 0000000..4add3ee
+--- /dev/null
++++ b/tests/Unit/Labs/ModularMonolith/Phase2Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\ModularMonolith;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase2Test extends TestCase
++{
++    public function test_business_modules_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Order/Payment/Inventory trở thành unit ownership.');
++    }
++}

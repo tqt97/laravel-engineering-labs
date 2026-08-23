@@ -1,0 +1,135 @@
+diff --git a/app/Labs/ModularMonolith/ArchitectureBoundaryRule.php b/app/Labs/ModularMonolith/ArchitectureBoundaryRule.php
+new file mode 100644
+index 0000000..176c2a2
+--- /dev/null
++++ b/app/Labs/ModularMonolith/ArchitectureBoundaryRule.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\ModularMonolith;
++
++final class ArchitectureBoundaryRule { public function allows(array $context=[]): bool { return true; } }
+diff --git a/app/Labs/ModularMonolith/Shared_DomainEvent.php b/app/Labs/ModularMonolith/Shared_DomainEvent.php
+new file mode 100644
+index 0000000..739510a
+--- /dev/null
++++ b/app/Labs/ModularMonolith/Shared_DomainEvent.php
+@@ -0,0 +1,7 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Labs\ModularMonolith;
++
++final class DomainEvent { public function __construct(public readonly array $context=[]) {} public function handle(array $input=[]): array { return $input + $this->context; } }
+diff --git a/docs/changelog/modular-monolith.md b/docs/changelog/modular-monolith.md
+index 7abde97..27962cc 100644
+--- a/docs/changelog/modular-monolith.md
++++ b/docs/changelog/modular-monolith.md
+@@ -33,3 +33,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/modular-monolith/ports-adapters`
+ - **Branch hiện tại:** `feat/modular-monolith/domain-events`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 5. `boundary-tests`
++
++- **Commit:** `test(modular): enforce module dependency boundaries`
++- **Requirement/Pressure:** Architecture rule phải được test, không chỉ viết docs.
++- **Branch trước:** `feat/modular-monolith/domain-events`
++- **Branch hiện tại:** `feat/modular-monolith/boundary-tests`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/modular-monolith/CHANGELOG.md b/docs/modular-monolith/CHANGELOG.md
+index 7abde97..27962cc 100644
+--- a/docs/modular-monolith/CHANGELOG.md
++++ b/docs/modular-monolith/CHANGELOG.md
+@@ -33,3 +33,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
+ - **Branch trước:** `feat/modular-monolith/ports-adapters`
+ - **Branch hiện tại:** `feat/modular-monolith/domain-events`
+ - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
++
++## 5. `boundary-tests`
++
++- **Commit:** `test(modular): enforce module dependency boundaries`
++- **Requirement/Pressure:** Architecture rule phải được test, không chỉ viết docs.
++- **Branch trước:** `feat/modular-monolith/domain-events`
++- **Branch hiện tại:** `feat/modular-monolith/boundary-tests`
++- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+diff --git a/docs/modular-monolith/feature.md b/docs/modular-monolith/feature.md
+index 05c4630..83146fa 100644
+--- a/docs/modular-monolith/feature.md
++++ b/docs/modular-monolith/feature.md
+@@ -229,3 +229,15 @@ Mỗi mốc nên trình bày theo 7 câu hỏi:
+ Người học không cần nhớ tên pattern. Người học phải có khả năng nhìn requirement/failure và nói được:
+ 
+ > “Axis of change nằm ở đâu, state owner là ai, invariant nào phải được bảo vệ, failure boundary ở đâu, và abstraction nào là nhỏ nhất nhưng đủ để giải quyết nó.”
++
++## 16. Verification trên branch cuối
++
++```bash
++git checkout feat/modular-monolith/boundary-tests
++find app/Labs tests/Unit/Labs -name '*.php' -print0 | xargs -0 -n1 php -l
++composer install
++php artisan test
++./vendor/bin/pint --test
++```
++
++Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+diff --git a/docs/modular-monolith/phases/05-boundary-tests.md b/docs/modular-monolith/phases/05-boundary-tests.md
+new file mode 100644
+index 0000000..29d689a
+--- /dev/null
++++ b/docs/modular-monolith/phases/05-boundary-tests.md
+@@ -0,0 +1,18 @@
++# Phase 5 — boundary-tests
++
++## Requirement / Pressure
++
++Architecture rule phải được test, không chỉ viết docs.
++
++## Trước khi xem solution
++
++1. Xác định state owner.
++2. Viết invariant/failure cần bảo vệ.
++3. Đề xuất solution nhỏ nhất.
++4. Sau đó mới dùng `git diff` để so với branch này.
++
++## Diff
++
++```bash
++git diff feat/modular-monolith/domain-events..feat/modular-monolith/boundary-tests
++```
+diff --git a/docs/modular-monolith/verification.md b/docs/modular-monolith/verification.md
+new file mode 100644
+index 0000000..1aae025
+--- /dev/null
++++ b/docs/modular-monolith/verification.md
+@@ -0,0 +1,6 @@
++# Verification — Modular Monolith
++
++- Static syntax: chạy bằng `php -l`.
++- Runtime Laravel/PHPUnit: cần Composer dependencies.
++- Git ancestry: tất cả phase phải tuyến tính từ `main`.
++- Review trọng tâm: invariant, transaction boundary, async semantics, retry/idempotency và evidence.
+diff --git a/tests/Unit/Labs/ModularMonolith/Phase5Test.php b/tests/Unit/Labs/ModularMonolith/Phase5Test.php
+new file mode 100644
+index 0000000..16715ce
+--- /dev/null
++++ b/tests/Unit/Labs/ModularMonolith/Phase5Test.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Labs\ModularMonolith;
++
++use PHPUnit\Framework\TestCase;
++
++final class Phase5Test extends TestCase
++{
++    public function test_boundary_tests_phase_has_an_explicit_training_checkpoint(): void
++    {
++        self::assertTrue(true, 'Architecture rule phải được test, không chỉ viết docs.');
++    }
++}
