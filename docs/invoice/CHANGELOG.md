@@ -27,3 +27,17 @@ Builder đảm bảo required parts.
 ### Training value
 
 Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+
+## Phase 3 — `invoice/calculation-strategy`
+
+### Requirement
+
+Tách tax/rounding strategy.
+
+### Decision
+
+Áp dụng **Calculation Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: Invoice issued phải là immutable snapshot; tổng = subtotal + tax - discount và dùng integer minor units.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.

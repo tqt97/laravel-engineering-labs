@@ -1,16 +1,16 @@
 # Generate Invoice
 
-> **Curriculum:** `invoice` · **Phase hiện tại:** `invoice-builder` · **Branch:** `feat/invoice/invoice-builder`
+> **Curriculum:** `invoice` · **Phase hiện tại:** `calculation-strategy` · **Branch:** `feat/invoice/calculation-strategy`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/invoice/array-baseline`.
-- Phase tiếp theo: `feat/invoice/calculation-strategy`.
+- Phase trước: `feat/invoice/invoice-builder`.
+- Phase tiếp theo: `feat/invoice/issued-snapshot`.
 
 ```bash
-git diff feat/invoice/array-baseline..feat/invoice/invoice-builder -- app tests database
+git diff feat/invoice/invoice-builder..feat/invoice/calculation-strategy -- app tests database
 ```
 
 ---
@@ -186,7 +186,7 @@ Mục tiêu của **Generate Invoice** không phải thuộc lòng **Builder, St
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/invoice/invoice-builder
+git checkout feat/invoice/calculation-strategy
 composer install
 npm install
 cp .env.example .env

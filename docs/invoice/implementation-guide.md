@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/invoice/invoice-builder`
-- Phase: `invoice-builder`
+- Branch: `feat/invoice/calculation-strategy`
+- Phase: `calculation-strategy`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

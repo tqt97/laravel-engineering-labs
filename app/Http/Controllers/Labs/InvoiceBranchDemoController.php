@@ -9,6 +9,6 @@ final class InvoiceBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('invoice.index', ['title' => 'Invoice', 'branch' => 'feat/invoice/invoice-builder', 'phase' => 'invoice-builder', 'feature' => config('invoice')]);
+        return view('invoice.index', ['title' => 'Invoice', 'branch' => 'feat/invoice/calculation-strategy', 'phase' => 'calculation-strategy', 'feature' => config('invoice')]);
     }
 }
