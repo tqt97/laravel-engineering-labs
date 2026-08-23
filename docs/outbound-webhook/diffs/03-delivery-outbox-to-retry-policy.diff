@@ -29,6 +29,15 @@ index 0000000..652660d
 +        ];
 +    }
 +}
+diff --git a/app/Labs/OutboundWebhook/WebhookDeliveryPolicy.php b/app/Labs/OutboundWebhook/WebhookDeliveryPolicy.php
+new file mode 100644
+index 0000000..e667688
+--- /dev/null
++++ b/app/Labs/OutboundWebhook/WebhookDeliveryPolicy.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Labs\OutboundWebhook;
++final class WebhookDeliveryPolicy { public function signature(string $payload,string $secret): string { return hash_hmac('sha256',$payload,$secret); } public function nextDelaySeconds(int $attempt): ?int { return [1=>10,2=>60,3=>300,4=>1800][$attempt] ?? null; } public function retryable(int $status): bool { return $status===429 || $status>=500; } }
 diff --git a/database/migrations/2026_08_23_100000_create_outbound_webhook_training_tables.php b/database/migrations/2026_08_23_100000_create_outbound_webhook_training_tables.php
 new file mode 100644
 index 0000000..7cb5926
@@ -85,3 +94,12 @@ index 0000000..6c2d1a8
 +        self::assertSame('Retry policy', $result['phase']);
 +    }
 +}
+diff --git a/tests/Unit/Labs/OutboundWebhook/WebhookDeliveryPolicyTest.php b/tests/Unit/Labs/OutboundWebhook/WebhookDeliveryPolicyTest.php
+new file mode 100644
+index 0000000..9806102
+--- /dev/null
++++ b/tests/Unit/Labs/OutboundWebhook/WebhookDeliveryPolicyTest.php
+@@ -0,0 +1,3 @@
++<?php
++namespace Tests\Unit\Labs\OutboundWebhook; use App\Labs\OutboundWebhook\WebhookDeliveryPolicy; use PHPUnit\Framework\TestCase;
++final class WebhookDeliveryPolicyTest extends TestCase { public function test_4xx_business_error_is_not_retried_except_429(): void { $p=new WebhookDeliveryPolicy(); self::assertFalse($p->retryable(422)); self::assertTrue($p->retryable(429)); } }
