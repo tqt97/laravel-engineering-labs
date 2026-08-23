@@ -167,3 +167,14 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **User Onboarding nhiều bước** không phải thuộc lòng **State, Chain of Responsibility**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/user-onboarding`
+- Blade: `resources/views/user-onboarding/index.blade.php`
+- CSS: `resources/css/features/user-onboarding.css`
+- JavaScript: `resources/js/features/user-onboarding.js`
+- Config: `config/user-onboarding.php`
+- ENV prefix: `LAB_USER_ONBOARDING_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`

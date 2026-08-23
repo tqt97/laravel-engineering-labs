@@ -1,16 +1,16 @@
 # User Onboarding nhiều bước
 
-> **Curriculum:** `user-onboarding` · **Phase hiện tại:** `step-chain` · **Branch:** `feat/user-onboarding/step-chain`
+> **Curriculum:** `user-onboarding` · **Phase hiện tại:** `resume-checkpoint` · **Branch:** `feat/user-onboarding/resume-checkpoint`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/user-onboarding/onboarding-state`.
-- Phase tiếp theo: `feat/user-onboarding/resume-checkpoint`.
+- Phase trước: `feat/user-onboarding/step-chain`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/user-onboarding/onboarding-state..feat/user-onboarding/step-chain -- app tests database
+git diff feat/user-onboarding/step-chain..feat/user-onboarding/resume-checkpoint -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **User Onboarding nhiều bước** không phải thuộc lòng **State, Chain of Responsibility**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/user-onboarding/database.md`](docs/user-onboarding/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/user-onboarding`.
+
+- Controller: `app/Http/Controllers/Labs/UserOnboardingDemoController.php`
+- View: `resources/views/user-onboarding/index.blade.php`
+- CSS: `resources/css/features/user-onboarding.css`
+- JavaScript: `resources/js/features/user-onboarding.js`
+- Config: `config/user-onboarding.php`
+- ENV prefix: `LAB_USER_ONBOARDING_*`
+- Database: `docs/user-onboarding/database.md`
+- Hướng dẫn triển khai: `docs/user-onboarding/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/user-onboarding/step-chain
+git checkout feat/user-onboarding/resume-checkpoint
 composer install
 npm install
 cp .env.example .env

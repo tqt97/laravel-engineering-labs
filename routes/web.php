@@ -1,10 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\UserOnboardingDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-Route::get('/labs/user-onboarding', \App\Http\Controllers\Labs\UserOnboardingBranchDemoController::class)->name('labs.user-onboarding.index');
+Route::redirect('/', '/labs/user-onboarding');
+Route::get('/labs/user-onboarding', UserOnboardingDemoController::class)->name('labs.user-onboarding.index');

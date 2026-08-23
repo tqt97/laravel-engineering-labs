@@ -2,34 +2,42 @@
 
 namespace App\Labs\UserOnboarding;
 
-interface UserOnboardingStep
+final readonly class UserOnboardingDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeUserOnboardingStep implements UserOnboardingStep
+interface UserOnboardingPolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): UserOnboardingDecision;
+}
+
+final class SafeUserOnboardingPolicy implements UserOnboardingPolicy
+{
+    public function decide(array $context): UserOnboardingDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new UserOnboardingDecision(false, 'empty_context');
+        }
+
+        return new UserOnboardingDecision(true, 'resume-checkpoint', [
+            'pattern' => 'State, Chain of Responsibility',
+            'feature' => 'user-onboarding',
+        ]);
     }
 }
 
 final class UserOnboardingDesign
 {
-    /** @param list<UserOnboardingStep> $steps */
-    public function __construct(private array $steps = [new NormalizeUserOnboardingStep()]) {}
+    public function __construct(private UserOnboardingPolicy $policy = new SafeUserOnboardingPolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): UserOnboardingDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'step-chain';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string

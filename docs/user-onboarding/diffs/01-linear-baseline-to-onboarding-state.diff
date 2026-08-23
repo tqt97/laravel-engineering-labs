@@ -1,0 +1,62 @@
+diff --git a/app/Labs/UserOnboarding/UserOnboardingDesign.php b/app/Labs/UserOnboarding/UserOnboardingDesign.php
+index baa9eec..90e3a48 100644
+--- a/app/Labs/UserOnboarding/UserOnboardingDesign.php
++++ b/app/Labs/UserOnboarding/UserOnboardingDesign.php
+@@ -2,17 +2,37 @@
+ 
+ namespace App\Labs\UserOnboarding;
+ 
++interface UserOnboardingRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultUserOnboardingRule implements UserOnboardingRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'onboarding-state';
++        return $context;
++    }
++}
++
+ final class UserOnboardingDesign
+ {
++    public function __construct(private UserOnboardingRule $rule = new DefaultUserOnboardingRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'user-onboarding',
+-            'phase' => 'linear-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php b/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php
+index 0b064a8..5c026fc 100644
+--- a/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php
++++ b/tests/Unit/Labs/UserOnboarding/UserOnboardingDesignTest.php
+@@ -11,7 +11,7 @@ final class UserOnboardingDesignTest extends TestCase
+     {
+         $design = new UserOnboardingDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('linear-baseline', $result['phase']);
++        $this->assertSame('onboarding-state', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
