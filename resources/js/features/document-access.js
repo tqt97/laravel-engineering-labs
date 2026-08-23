@@ -1,2 +1,3 @@
-const root=document.querySelector('[data-feature="document-access"]');
-if(root){root.querySelector('[data-feature-run]')?.addEventListener('click',()=>{const out=root.querySelector('[data-feature-result]');if(out)out.textContent=JSON.stringify({feature:'document-access',phase:'access-specifications',note:'UI chỉ xác minh wiring; invariant được chứng minh bằng backend tests và database/runtime evidence.'},null,2);});}
+const button=document.querySelector('[data-feature-run]');
+const result=document.querySelector('[data-feature-result]');
+if(button&&result){button.addEventListener('click',()=>{const steps=['Nhận input cho Phân quyền tài liệu','Áp dụng: Policy, Specification, Chain of Responsibility','Kiểm tra invariant','Trả canonical result + evidence'];result.textContent=steps.map((s,i)=>`${i+1}. ${s}`).join('\n');});}

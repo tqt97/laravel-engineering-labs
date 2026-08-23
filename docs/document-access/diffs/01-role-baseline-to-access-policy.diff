@@ -1,0 +1,62 @@
+diff --git a/app/Labs/DocumentAccess/DocumentAccessDesign.php b/app/Labs/DocumentAccess/DocumentAccessDesign.php
+index cdce4a5..6eea6a9 100644
+--- a/app/Labs/DocumentAccess/DocumentAccessDesign.php
++++ b/app/Labs/DocumentAccess/DocumentAccessDesign.php
+@@ -2,17 +2,37 @@
+ 
+ namespace App\Labs\DocumentAccess;
+ 
++interface DocumentAccessRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultDocumentAccessRule implements DocumentAccessRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'access-policy';
++        return $context;
++    }
++}
++
+ final class DocumentAccessDesign
+ {
++    public function __construct(private DocumentAccessRule $rule = new DefaultDocumentAccessRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'document-access',
+-            'phase' => 'role-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/tests/Unit/Labs/DocumentAccess/DocumentAccessDesignTest.php b/tests/Unit/Labs/DocumentAccess/DocumentAccessDesignTest.php
+index 80bfe5c..4df1eb2 100644
+--- a/tests/Unit/Labs/DocumentAccess/DocumentAccessDesignTest.php
++++ b/tests/Unit/Labs/DocumentAccess/DocumentAccessDesignTest.php
+@@ -11,7 +11,7 @@ final class DocumentAccessDesignTest extends TestCase
+     {
+         $design = new DocumentAccessDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('role-baseline', $result['phase']);
++        $this->assertSame('access-policy', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

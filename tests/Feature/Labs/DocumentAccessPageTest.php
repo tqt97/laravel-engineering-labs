@@ -1,0 +1,16 @@
+<?php
+
+namespace Tests\Feature\Labs;
+
+use Tests\TestCase;
+
+final class DocumentAccessPageTest extends TestCase
+{
+    public function test_feature_lab_page_is_available(): void
+    {
+        $this->get('/labs/document-access')
+            ->assertOk()
+            ->assertSee('Phân quyền tài liệu')
+            ->assertSee('feat/document-access/decision-chain');
+    }
+}

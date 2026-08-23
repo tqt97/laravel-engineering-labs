@@ -1,0 +1,111 @@
+diff --git a/app/Labs/DocumentAccess/DocumentAccessDesign.php b/app/Labs/DocumentAccess/DocumentAccessDesign.php
+index d045f47..4e3bb9a 100644
+--- a/app/Labs/DocumentAccess/DocumentAccessDesign.php
++++ b/app/Labs/DocumentAccess/DocumentAccessDesign.php
+@@ -2,34 +2,42 @@
+ 
+ namespace App\Labs\DocumentAccess;
+ 
+-interface DocumentAccessStep
++final readonly class DocumentAccessDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+ 
+-final class NormalizeDocumentAccessStep implements DocumentAccessStep
++interface DocumentAccessPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): DocumentAccessDecision;
++}
++
++final class SafeDocumentAccessPolicy implements DocumentAccessPolicy
++{
++    public function decide(array $context): DocumentAccessDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new DocumentAccessDecision(false, 'empty_context');
++        }
++
++        return new DocumentAccessDecision(true, 'decision-chain', [
++            'pattern' => 'Policy, Specification, Chain of Responsibility',
++            'feature' => 'document-access',
++        ]);
+     }
+ }
+ 
+ final class DocumentAccessDesign
+ {
+-    /** @param list<DocumentAccessStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeDocumentAccessStep()]) {}
++    public function __construct(private DocumentAccessPolicy $policy = new SafeDocumentAccessPolicy()) {}
+ 
+-    public function execute(array $input): array
++    public function execute(array $input): DocumentAccessDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'access-specifications';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+ 
+     public function invariant(): string
+diff --git a/app/Labs/DocumentAccess/DomainExample.php b/app/Labs/DocumentAccess/DomainExample.php
+new file mode 100644
+index 0000000..25c0857
+--- /dev/null
++++ b/app/Labs/DocumentAccess/DomainExample.php
+@@ -0,0 +1,8 @@
++<?php
++namespace App\Labs\DocumentAccess;
++final readonly class AccessContext { public function __construct(public int $userId,public int $ownerId,public bool $teamMember,public string $classification) {} }
++final readonly class AccessDecision { public function __construct(public bool $allowed,public string $reason) {} }
++interface AccessRule { public function decide(AccessContext $c): ?AccessDecision; }
++final class RestrictedClassificationRule implements AccessRule { public function decide(AccessContext $c): ?AccessDecision { return $c->classification==='restricted' && $c->userId!==$c->ownerId ? new AccessDecision(false,'restricted_owner_only') : null; } }
++final class OwnerOrTeamRule implements AccessRule { public function decide(AccessContext $c): ?AccessDecision { return ($c->userId===$c->ownerId||$c->teamMember) ? new AccessDecision(true,'owner_or_team') : new AccessDecision(false,'not_authorized'); } }
++final class DocumentAccessPolicy { public function __construct(private array $rules) {} public function decide(AccessContext $c): AccessDecision { foreach($this->rules as $r){$d=$r->decide($c);if($d) return $d;} return new AccessDecision(false,'default_deny'); } }
+diff --git a/tests/Unit/Labs/DocumentAccess/DocumentAccessDesignTest.php b/tests/Unit/Labs/DocumentAccess/DocumentAccessDesignTest.php
+index 763142b..fa4a796 100644
+--- a/tests/Unit/Labs/DocumentAccess/DocumentAccessDesignTest.php
++++ b/tests/Unit/Labs/DocumentAccess/DocumentAccessDesignTest.php
+@@ -10,8 +10,9 @@ final class DocumentAccessDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new DocumentAccessDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('access-specifications', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('decision-chain', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
+diff --git a/tests/Unit/Labs/DocumentAccess/DomainExampleTest.php b/tests/Unit/Labs/DocumentAccess/DomainExampleTest.php
+new file mode 100644
+index 0000000..de4d2f9
+--- /dev/null
++++ b/tests/Unit/Labs/DocumentAccess/DomainExampleTest.php
+@@ -0,0 +1,12 @@
++<?php
++namespace Tests\Unit\Labs\DocumentAccess;
++use App\Labs\DocumentAccess\AccessContext;
++use App\Labs\DocumentAccess\AccessDecision;
++use App\Labs\DocumentAccess\AccessRule;
++use App\Labs\DocumentAccess\RestrictedClassificationRule;
++use App\Labs\DocumentAccess\OwnerOrTeamRule;
++use App\Labs\DocumentAccess\DocumentAccessPolicy;
++use PHPUnit\Framework\TestCase;
++final class DomainExampleTest extends TestCase {
++ public function test_domain_invariant(): void { $p=new DocumentAccessPolicy([new RestrictedClassificationRule(),new OwnerOrTeamRule()]); $d=$p->decide(new AccessContext(2,1,true,'restricted')); $this->assertFalse($d->allowed); $this->assertSame('restricted_owner_only',$d->reason); }
++}

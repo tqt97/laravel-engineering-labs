@@ -1,4 +1,9 @@
 <?php
 namespace Database\Seeders;
+use Database\Seeders\TrainingFixtures\DocumentsRecordSeeder;
+use Database\Seeders\TrainingFixtures\DocumentAccessGrantsRecordSeeder;
 use Illuminate\Database\Seeder;
-final class DatabaseSeeder extends Seeder { public function run(): void { /* Phase này không sở hữu relational fixture. */ } }
+final class DatabaseSeeder extends Seeder { public function run(): void { $this->call([
+            DocumentsRecordSeeder::class,
+            DocumentAccessGrantsRecordSeeder::class,
+        ]); } }

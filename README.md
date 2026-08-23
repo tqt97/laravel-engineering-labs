@@ -1,16 +1,16 @@
 # Phân quyền tài liệu
 
-> **Curriculum:** `document-access` · **Phase hiện tại:** `access-specifications` · **Branch:** `feat/document-access/access-specifications`
+> **Curriculum:** `document-access` · **Phase hiện tại:** `decision-chain` · **Branch:** `feat/document-access/decision-chain`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/document-access/access-policy`.
-- Phase tiếp theo: `feat/document-access/decision-chain`.
+- Phase trước: `feat/document-access/access-specifications`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/document-access/access-policy..feat/document-access/access-specifications -- app tests database
+git diff feat/document-access/access-specifications..feat/document-access/decision-chain -- app tests database
 ```
 
 ---
@@ -182,11 +182,37 @@ Nên bổ sung test theo ba lớp:
 
 Mục tiêu của **Phân quyền tài liệu** không phải thuộc lòng **Policy, Specification, Chain of Responsibility**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
 
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/document-access/database.md`](docs/document-access/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/document-access`.
+
+- Controller: `app/Http/Controllers/Labs/DocumentAccessDemoController.php`
+- View: `resources/views/document-access/index.blade.php`
+- CSS: `resources/css/features/document-access.css`
+- JavaScript: `resources/js/features/document-access.js`
+- Config: `config/document-access.php`
+- ENV prefix: `LAB_DOCUMENT_ACCESS_*`
+- Database: `docs/document-access/database.md`
+- Hướng dẫn triển khai: `docs/document-access/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/document-access/access-specifications
+git checkout feat/document-access/decision-chain
 composer install
 npm install
 cp .env.example .env
