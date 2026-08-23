@@ -1,7 +1,7 @@
 # Cache Invalidation
 
-Branch: `feat/cache-invalidation/baseline`  
-Phase: `baseline`
+Branch: `feat/cache-invalidation/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 

@@ -1,4 +1,4 @@
 # Changelog — Cache Invalidation
 
-## `feat/cache-invalidation/baseline`
-- Hoàn thiện runtime/docs/database fixture contract cho phase `baseline`.
+## `feat/cache-invalidation/invariant-safe`
+- Hoàn thiện runtime/docs/database fixture contract cho phase `invariant-safe`.

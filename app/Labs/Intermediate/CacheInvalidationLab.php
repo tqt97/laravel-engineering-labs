@@ -25,9 +25,6 @@ final class CacheInvalidationLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $entity=$this->int($input,'entity_version',9,0,999);$cache=$this->int($input,'cache_version',8,0,999);$strategy=$this->str($input,'strategy','versioned');$stale=$entity!==$cache;$after=$strategy==='versioned'?$entity:$cache;$ev=[LabEvidence::row('detect',$stale?'warning':'success','Compare dependency version.',['entity'=>$entity,'cache'=>$cache]),LabEvidence::row('strategy',$strategy==='versioned'?'success':'warning',$strategy==='versioned'?'Versioned key chuyển reader sang cache generation mới.':'TTL-only chấp nhận stale window.',['after'=>$after])];return LabEvidence::result($after===$entity?'fresh':'stale',['before'=>$cache,'entity'=>$entity,'after'=>$after],$ev);
     }
 }
