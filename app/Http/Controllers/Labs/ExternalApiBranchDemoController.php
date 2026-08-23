@@ -9,6 +9,6 @@ final class ExternalApiBranchDemoController extends Controller
 {
     public function __invoke(): View
     {
-        return view('external-api.index', ['title' => 'External API', 'branch' => 'feat/external-api/adapter', 'phase' => 'adapter', 'feature' => config('external-api')]);
+        return view('external-api.index', ['title' => 'External API', 'branch' => 'feat/external-api/retry-backoff', 'phase' => 'retry-backoff', 'feature' => config('external-api')]);
     }
 }

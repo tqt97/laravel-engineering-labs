@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/external-api/adapter`
-- Phase: `adapter`
+- Branch: `feat/external-api/retry-backoff`
+- Phase: `retry-backoff`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup

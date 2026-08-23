@@ -1,16 +1,16 @@
 # README — External API Resilience
 
-> **Curriculum:** `external-api` · **Phase hiện tại:** `adapter` · **Branch:** `feat/external-api/adapter`
+> **Curriculum:** `external-api` · **Phase hiện tại:** `retry-backoff` · **Branch:** `feat/external-api/retry-backoff`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/external-api/baseline`.
-- Phase tiếp theo: `feat/external-api/retry-backoff`.
+- Phase trước: `feat/external-api/adapter`.
+- Phase tiếp theo: `feat/external-api/circuit-breaker`.
 
 ```bash
-git diff feat/external-api/baseline..feat/external-api/adapter -- app tests database
+git diff feat/external-api/adapter..feat/external-api/retry-backoff -- app tests database
 ```
 
 ---
@@ -278,7 +278,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/external-api/adapter
+git checkout feat/external-api/retry-backoff
 composer install
 npm install
 cp .env.example .env

@@ -1,7 +1,7 @@
 # External API
 
-Branch: `feat/external-api/adapter`  
-Phase: `adapter`
+Branch: `feat/external-api/retry-backoff`  
+Phase: `retry-backoff`
 
 ## Bài toán
 

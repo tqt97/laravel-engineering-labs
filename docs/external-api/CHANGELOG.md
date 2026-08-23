@@ -17,3 +17,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/external-api/baseline`
 - **Branch hiện tại:** `feat/external-api/adapter`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 3. `retry-backoff`
+
+- **Commit:** `feat(integration): add bounded retry and backoff policy`
+- **Requirement/Pressure:** Chỉ retry transient failure, luôn bounded.
+- **Branch trước:** `feat/external-api/adapter`
+- **Branch hiện tại:** `feat/external-api/retry-backoff`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
