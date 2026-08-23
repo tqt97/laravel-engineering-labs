@@ -181,3 +181,8 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Upload & xử lý ảnh / file** không phải thuộc lòng **Strategy, Pipeline, Adapter**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+## Database của curriculum
+
+- Thiết kế persistence: [`docs/media-upload/database.md`](docs/media-upload/database.md).
+- Branch cuối có migration minh họa trong `database/migrations/`.
