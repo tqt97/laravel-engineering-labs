@@ -258,3 +258,14 @@ php artisan test
 ```
 
 Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime test là **BLOCKED**, không được ghi PASS.
+
+
+## Full-stack demo surface
+
+- Route: `/labs/payment`
+- Blade: `resources/views/payment/index.blade.php`
+- CSS: `resources/css/features/payment.css`
+- JavaScript: `resources/js/features/payment.js`
+- Config: `config/payment.php`
+- ENV prefix: `LAB_PAYMENT_*`
+- Hướng dẫn triển khai đầy đủ: `implementation-guide.md`
