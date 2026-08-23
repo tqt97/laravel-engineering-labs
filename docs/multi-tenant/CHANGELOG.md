@@ -1,0 +1,9 @@
+# Changelog — Multi-tenant Data Isolation
+
+## Phase 1 — `feat/multi-tenant/manual-filter`
+
+- Requirement: Manual filter.
+- Invariant: Mọi business row thuộc đúng một tenant và business unique key phải scoped theo tenant.
+- Code: `app/Labs/MultiTenant`.
+- Test: `tests/Unit/Labs/MultiTenant`.
+
