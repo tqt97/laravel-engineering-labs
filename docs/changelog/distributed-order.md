@@ -25,3 +25,11 @@ Changelog này mô tả **lý do kiến trúc** chứ không chỉ liệt kê fi
 - **Branch trước:** `feat/distributed-order/saga-steps`
 - **Branch hiện tại:** `feat/distributed-order/compensation`
 - **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.
+
+## 4. `process-manager`
+
+- **Commit:** `feat(saga): persist saga process manager state`
+- **Requirement/Pressure:** Workflow dài cần durable state và correlation id.
+- **Branch trước:** `feat/distributed-order/compensation`
+- **Branch hiện tại:** `feat/distributed-order/process-manager`
+- **Mục đích training:** yêu cầu người học giải thích vì sao diff này cần tồn tại trước khi nói tên pattern.

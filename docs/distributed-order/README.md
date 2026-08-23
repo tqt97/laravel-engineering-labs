@@ -1,7 +1,7 @@
 # Distributed Order
 
-Branch: `feat/distributed-order/compensation`  
-Phase: `compensation`
+Branch: `feat/distributed-order/process-manager`  
+Phase: `process-manager`
 
 ## Bài toán
 

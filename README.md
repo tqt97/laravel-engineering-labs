@@ -1,16 +1,16 @@
 # README — Distributed Order / Saga
 
-> **Curriculum:** `distributed-order` · **Phase hiện tại:** `compensation` · **Branch:** `feat/distributed-order/compensation`
+> **Curriculum:** `distributed-order` · **Phase hiện tại:** `process-manager` · **Branch:** `feat/distributed-order/process-manager`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/distributed-order/saga-steps`.
-- Phase tiếp theo: `feat/distributed-order/process-manager`.
+- Phase trước: `feat/distributed-order/compensation`.
+- Phase tiếp theo: `feat/distributed-order/idempotent-messages`.
 
 ```bash
-git diff feat/distributed-order/saga-steps..feat/distributed-order/compensation -- app tests database
+git diff feat/distributed-order/compensation..feat/distributed-order/process-manager -- app tests database
 ```
 
 ---
@@ -277,7 +277,7 @@ Nếu môi trường không có `vendor/`, chỉ được đánh dấu runtime t
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/distributed-order/compensation
+git checkout feat/distributed-order/process-manager
 composer install
 npm install
 cp .env.example .env

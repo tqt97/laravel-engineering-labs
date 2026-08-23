@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/distributed-order/compensation`
-- Phase: `compensation`
+- Branch: `feat/distributed-order/process-manager`
+- Phase: `process-manager`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
