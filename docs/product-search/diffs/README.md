@@ -1,6 +1,6 @@
-# Patch artifacts — Search + Filter sản phẩm
+# Patch artifacts — product-search
 
-Các file `.diff` được generate trực tiếp bằng `git diff` giữa hai branch liên tiếp.
+Patch chỉ chứa thay đổi **code + test** (`app/`, `tests/`) giữa hai branch liên tiếp để tránh self-reference từ chính file tài liệu.
 
 - `01-query-baseline-to-specifications.diff`: `feat/product-search/query-baseline` → `feat/product-search/specifications`
 - `02-specifications-to-query-builder.diff`: `feat/product-search/specifications` → `feat/product-search/query-builder`
