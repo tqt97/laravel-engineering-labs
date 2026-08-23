@@ -38,3 +38,8 @@ git diff feat/notification-digest/window-policy..feat/notification-digest/idempo
 ```bash
 php artisan test --filter=NotificationDigest
 ```
+
+## Ví dụ domain ở final phase
+
+- `DigestWindow`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/NotificationDigest/DigestWindowTest.php`.
