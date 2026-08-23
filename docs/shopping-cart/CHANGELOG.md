@@ -1,0 +1,15 @@
+# Changelog — Giỏ hàng
+
+## Phase 1 — `shopping-cart/cart-baseline`
+
+### Requirement
+
+Cộng subtotal trực tiếp.
+
+### Decision
+
+Áp dụng **Cart baseline** để xử lý pressure của phase này mà vẫn giữ invariant: Tổng tiền bằng tổng line item sau rule hợp lệ; cart đã checked-out không được mutate. Tiền dùng integer minor units.
+
+### Training value
+
+Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
