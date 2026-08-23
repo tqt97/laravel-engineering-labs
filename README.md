@@ -1,6 +1,6 @@
-# Queue priority — baseline
+# Queue priority — invariant-safe
 
-> **Level 2** · branch `feat/queue-priority/baseline`
+> **Level 2** · branch `feat/queue-priority/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ queue partitioning, fairness
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/queue-priority/invariant-safe`
+- Previous: `feat/queue-priority/baseline`
+- Next: `feat/queue-priority/final`
 
 ## Chạy
 
