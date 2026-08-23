@@ -181,3 +181,24 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Shopping Cart Checkout** không phải thuộc lòng **Facade/Application Service, Strategy**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/checkout/controller-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/checkout`
+- Docs: `docs/checkout/README.md`
+- Implementation: `docs/checkout/implementation-guide.md`
+- Database: `docs/checkout/database.md`
+- Deployment: `docs/checkout/deployment-guide.md`
+- Review: `docs/checkout/review-checklist.md`
