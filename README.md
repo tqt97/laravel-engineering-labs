@@ -186,3 +186,24 @@ Mục tiêu của **User Onboarding nhiều bước** không phải thuộc lòn
 
 - Thiết kế persistence: [`docs/user-onboarding/database.md`](docs/user-onboarding/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/user-onboarding`.
+
+- Controller: `app/Http/Controllers/Labs/UserOnboardingDemoController.php`
+- View: `resources/views/user-onboarding/index.blade.php`
+- CSS: `resources/css/features/user-onboarding.css`
+- JavaScript: `resources/js/features/user-onboarding.js`
+- Config: `config/user-onboarding.php`
+- ENV prefix: `LAB_USER_ONBOARDING_*`
+- Database: `docs/user-onboarding/database.md`
+- Hướng dẫn triển khai: `docs/user-onboarding/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
