@@ -1,16 +1,16 @@
 # README — Pricing Engine
 
-> **Curriculum:** `pricing` · **Phase hiện tại:** `rule-chain` · **Branch:** `feat/pricing/rule-chain`
+> **Curriculum:** `pricing` · **Phase hiện tại:** `audit-breakdown` · **Branch:** `feat/pricing/audit-breakdown`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Phase trước: `feat/pricing/specification`.
-- Phase tiếp theo: `feat/pricing/audit-breakdown`.
+- Phase trước: `feat/pricing/rule-chain`.
+- Đây là phase cuối hiện tại của curriculum.
 
 ```bash
-git diff feat/pricing/specification..feat/pricing/rule-chain -- app tests database
+git diff feat/pricing/rule-chain..feat/pricing/audit-breakdown -- app tests database
 ```
 
 ---
