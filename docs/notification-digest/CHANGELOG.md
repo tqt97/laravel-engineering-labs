@@ -28,3 +28,9 @@
 - Code: `app/Labs/NotificationDigest`.
 - Test: `tests/Unit/Labs/NotificationDigest`.
 
+
+
+## Unreleased — Full-stack demo surface
+
+- Bổ sung Blade view, CSS/JS riêng, controller/route, config/env và feature page test.
+- Bổ sung implementation guide từ cấu trúc đến lưu ý production.
