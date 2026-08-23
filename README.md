@@ -43,3 +43,24 @@ php artisan test --filter=SoftDeleteLifecycle
 
 - `RestorePolicy`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/SoftDeleteLifecycle/RestorePolicyTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/soft-delete-lifecycle`.
+
+- Controller: `app/Http/Controllers/Labs/SoftDeleteLifecycleDemoController.php`
+- View: `resources/views/soft-delete-lifecycle/index.blade.php`
+- CSS: `resources/css/features/soft-delete-lifecycle.css`
+- JavaScript: `resources/js/features/soft-delete-lifecycle.js`
+- Config: `config/soft-delete-lifecycle.php`
+- ENV prefix: `LAB_SOFT_DELETE_LIFECYCLE_*`
+- Database: `docs/soft-delete-lifecycle/database.md`
+- Hướng dẫn triển khai: `docs/soft-delete-lifecycle/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
