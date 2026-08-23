@@ -1,7 +1,7 @@
 # Permission Inheritance
 
-Branch: `feat/permission-inheritance/baseline`  
-Phase: `baseline`
+Branch: `feat/permission-inheritance/invariant-safe`  
+Phase: `invariant-safe`
 
 ## Bài toán
 

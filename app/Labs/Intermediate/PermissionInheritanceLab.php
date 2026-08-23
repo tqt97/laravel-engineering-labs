@@ -25,9 +25,6 @@ final class PermissionInheritanceLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $levels=['org'=>$this->str($input,'org','inherit'),'team'=>$this->str($input,'team','inherit'),'user'=>$this->str($input,'user','inherit')];$ev=[];$decision='deny';$source='default';foreach($levels as $level=>$value){$ev[]=LabEvidence::row($level,'info','Evaluate permission layer.',['value'=>$value]);if($value==='deny'){$decision='deny';$source=$level;break;}if($value==='allow'){$decision='allow';$source=$level;}}$ev[]=LabEvidence::row('decision',$decision==='allow'?'success':'rejected','Explicit deny ưu tiên; decision có provenance.',['source'=>$source]);return LabEvidence::result($decision,['decision'=>$decision,'source'=>$source],$ev);
     }
 }
