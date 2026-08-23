@@ -1,4 +1,4 @@
-# Diff guide — Soft Delete, Restore & Retention
+# Diff guide — soft-delete-lifecycle
 
 - `01-delete-baseline-to-soft-delete-state.diff`: `feat/soft-delete-lifecycle/delete-baseline` → `feat/soft-delete-lifecycle/soft-delete-state`.
 - `02-soft-delete-state-to-restore-conflict.diff`: `feat/soft-delete-lifecycle/soft-delete-state` → `feat/soft-delete-lifecycle/restore-conflict`.

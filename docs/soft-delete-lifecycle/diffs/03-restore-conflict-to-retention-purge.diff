@@ -1,3 +1,12 @@
+diff --git a/app/Labs/SoftDeleteLifecycle/RestorePolicy.php b/app/Labs/SoftDeleteLifecycle/RestorePolicy.php
+new file mode 100644
+index 0000000..53ab90e
+--- /dev/null
++++ b/app/Labs/SoftDeleteLifecycle/RestorePolicy.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Labs\SoftDeleteLifecycle;
++final class RestorePolicy { public function assertCanRestore(bool $activeSlugExists, bool $legalHold): void { if ($legalHold) throw new \DomainException('Record is under legal hold.'); if ($activeSlugExists) throw new \DomainException('Active slug conflict.'); } public function canPurge(\DateTimeImmutable $deletedAt, \DateTimeImmutable $now, int $days, bool $legalHold): bool { return !$legalHold && $deletedAt->modify("+$days days") <= $now; } }
 diff --git a/app/Labs/SoftDeleteLifecycle/RetentionPurgeExample.php b/app/Labs/SoftDeleteLifecycle/RetentionPurgeExample.php
 new file mode 100644
 index 0000000..b05a2c8
@@ -60,6 +69,15 @@ index 0000000..3850e76
 +        Schema::dropIfExists('soft_delete_documents');
 +    }
 +};
+diff --git a/tests/Unit/Labs/SoftDeleteLifecycle/RestorePolicyTest.php b/tests/Unit/Labs/SoftDeleteLifecycle/RestorePolicyTest.php
+new file mode 100644
+index 0000000..10caa40
+--- /dev/null
++++ b/tests/Unit/Labs/SoftDeleteLifecycle/RestorePolicyTest.php
+@@ -0,0 +1,3 @@
++<?php
++namespace Tests\Unit\Labs\SoftDeleteLifecycle; use App\Labs\SoftDeleteLifecycle\RestorePolicy; use PHPUnit\Framework\TestCase;
++final class RestorePolicyTest extends TestCase { public function test_restore_rejects_active_unique_conflict(): void { $this->expectException(\DomainException::class); (new RestorePolicy())->assertCanRestore(true,false); } }
 diff --git a/tests/Unit/Labs/SoftDeleteLifecycle/RetentionPurgeExampleTest.php b/tests/Unit/Labs/SoftDeleteLifecycle/RetentionPurgeExampleTest.php
 new file mode 100644
 index 0000000..308e853
