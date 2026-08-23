@@ -2,34 +2,42 @@
 
 namespace App\Labs\ValidationPipeline;
 
-interface ValidationPipelineStep
+final readonly class ValidationPipelineDecision
 {
-    public function name(): string;
-    public function process(array $context): array;
+    public function __construct(
+        public bool $allowed,
+        public string $reason,
+        public array $metadata = [],
+    ) {}
 }
 
-final class NormalizeValidationPipelineStep implements ValidationPipelineStep
+interface ValidationPipelinePolicy
 {
-    public function name(): string { return 'normalize'; }
-    public function process(array $context): array
+    public function decide(array $context): ValidationPipelineDecision;
+}
+
+final class SafeValidationPipelinePolicy implements ValidationPipelinePolicy
+{
+    public function decide(array $context): ValidationPipelineDecision
     {
-        $context['normalized'] = true;
-        return $context;
+        if ($context === []) {
+            return new ValidationPipelineDecision(false, 'empty_context');
+        }
+
+        return new ValidationPipelineDecision(true, 'error-aggregation', [
+            'pattern' => 'Chain of Responsibility, Specification',
+            'feature' => 'validation-pipeline',
+        ]);
     }
 }
 
 final class ValidationPipelineDesign
 {
-    /** @param list<ValidationPipelineStep> $steps */
-    public function __construct(private array $steps = [new NormalizeValidationPipelineStep()]) {}
+    public function __construct(private ValidationPipelinePolicy $policy = new SafeValidationPipelinePolicy()) {}
 
-    public function execute(array $input): array
+    public function execute(array $input): ValidationPipelineDecision
     {
-        foreach ($this->steps as $step) {
-            $input = $step->process($input);
-        }
-        $input['phase'] = 'validation-chain';
-        return $input;
+        return $this->policy->decide($input);
     }
 
     public function invariant(): string
