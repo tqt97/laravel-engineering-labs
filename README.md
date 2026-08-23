@@ -507,3 +507,7 @@ Production Solution
 Người học không chỉ checkout code để copy.
 
 Họ checkout một **quá trình tư duy kỹ thuật**.
+
+## Curriculum mở rộng
+
+Danh mục tất cả case study và branch cuối được duy trì tại `docs/curriculum-index.md`. Mỗi case phải độc lập từ `main`, có feature docs, changelog và diff guide riêng.
