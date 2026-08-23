@@ -1,6 +1,6 @@
 # Social Feed Fanout
 
-> **Domain:** Social · **Mức độ:** Level 3 · **Phase:** `baseline` · **Lab key:** `feed-fanout`
+> **Domain:** Social · **Mức độ:** Level 3 · **Phase:** `invariant-safe` · **Lab key:** `feed-fanout`
 
 ## Bài toán thực tế
 
