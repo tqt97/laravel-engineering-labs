@@ -1,6 +1,6 @@
 # Marketplace Commission
 
-> **Domain:** Marketplace · **Mức độ:** Level 2 · **Phase:** `baseline` · **Lab key:** `commission-calculation`
+> **Domain:** Marketplace · **Mức độ:** Level 2 · **Phase:** `invariant-safe` · **Lab key:** `commission-calculation`
 
 ## Bài toán thực tế
 
