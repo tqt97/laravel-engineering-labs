@@ -43,3 +43,24 @@ php artisan test --filter=StockAlert
 
 - `LowStockState`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/StockAlert/LowStockStateTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/stock-alert`.
+
+- Controller: `app/Http/Controllers/Labs/StockAlertDemoController.php`
+- View: `resources/views/stock-alert/index.blade.php`
+- CSS: `resources/css/features/stock-alert.css`
+- JavaScript: `resources/js/features/stock-alert.js`
+- Config: `config/stock-alert.php`
+- ENV prefix: `LAB_STOCK_ALERT_*`
+- Database: `docs/stock-alert/database.md`
+- Hướng dẫn triển khai: `docs/stock-alert/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
