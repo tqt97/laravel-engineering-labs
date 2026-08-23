@@ -43,3 +43,24 @@ php artisan test --filter=MultiTenant
 
 - `TenantBoundary`: implementation tập trung vào invariant thực tế của bài.
 - Test tương ứng nằm trong `tests/Unit/Labs/MultiTenant/TenantBoundaryTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/multi-tenant`.
+
+- Controller: `app/Http/Controllers/Labs/MultiTenantDemoController.php`
+- View: `resources/views/multi-tenant/index.blade.php`
+- CSS: `resources/css/features/multi-tenant.css`
+- JavaScript: `resources/js/features/multi-tenant.js`
+- Config: `config/multi-tenant.php`
+- ENV prefix: `LAB_MULTI_TENANT_*`
+- Database: `docs/multi-tenant/database.md`
+- Hướng dẫn triển khai: `docs/multi-tenant/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
