@@ -1,6 +1,6 @@
 # Review checklist — Third Party Sync
 
-- [ ] README đúng phase `vendor-adapter`, không leak solution phase sau.
+- [ ] README đúng phase `domain-mapper`, không leak solution phase sau.
 - [ ] Config/env namespaced, không hard-code secret.
 - [ ] Controller mỏng; invariant nằm domain/database.
 - [ ] Blade/JS không là source of truth.

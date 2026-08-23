@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/third-party-sync/vendor-adapter`
-- Phase: `vendor-adapter`
+- Branch: `feat/third-party-sync/domain-mapper`
+- Phase: `domain-mapper`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
