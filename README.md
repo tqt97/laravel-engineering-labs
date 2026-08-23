@@ -181,3 +181,24 @@ Nên bổ sung test theo ba lớp:
 ## 15. Kết luận
 
 Mục tiêu của **Search + Filter sản phẩm** không phải thuộc lòng **Specification, Builder**. Mục tiêu là nhìn thấy pressure, chọn boundary hợp lý, bảo vệ invariant và giải thích được trade-off trước team.
+
+
+## Chạy branch hiện tại
+
+```bash
+git checkout feat/product-search/query-baseline
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+npm run dev
+php artisan serve
+```
+
+- UI: `http://localhost:8000/labs/product-search`
+- Docs: `docs/product-search/README.md`
+- Implementation: `docs/product-search/implementation-guide.md`
+- Database: `docs/product-search/database.md`
+- Deployment: `docs/product-search/deployment-guide.md`
+- Review: `docs/product-search/review-checklist.md`
