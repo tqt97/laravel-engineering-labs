@@ -186,3 +186,24 @@ Mục tiêu của **Feature Flag** không phải thuộc lòng **Strategy, Speci
 
 - Thiết kế persistence: [`docs/feature-flag/database.md`](docs/feature-flag/database.md).
 - Branch cuối có migration minh họa trong `database/migrations/`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/feature-flag`.
+
+- Controller: `app/Http/Controllers/Labs/FeatureFlagDemoController.php`
+- View: `resources/views/feature-flag/index.blade.php`
+- CSS: `resources/css/features/feature-flag.css`
+- JavaScript: `resources/js/features/feature-flag.js`
+- Config: `config/feature-flag.php`
+- ENV prefix: `LAB_FEATURE_FLAG_*`
+- Database: `docs/feature-flag/database.md`
+- Hướng dẫn triển khai: `docs/feature-flag/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```

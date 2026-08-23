@@ -1,11 +1,7 @@
 <?php
 
+use App\Http\Controllers\Labs\FeatureFlagDemoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => response()->json([
-    'project' => 'Laravel Engineering Lab',
-    'case_study' => 'notification',
-]));
-
-use App\Http\Controllers\Labs\FeatureFlagDemoController;
+Route::redirect('/', '/labs/feature-flag');
 Route::get('/labs/feature-flag', FeatureFlagDemoController::class)->name('labs.feature-flag.index');
