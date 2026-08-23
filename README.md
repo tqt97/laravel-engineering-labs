@@ -1,13 +1,13 @@
 # Feature Flag
 
-> **Curriculum:** `feature-flag` · **Phase hiện tại:** `boolean-baseline` · **Branch:** `feat/feature-flag/boolean-baseline`
+> **Curriculum:** `feature-flag` · **Phase hiện tại:** `evaluation-strategy` · **Branch:** `feat/feature-flag/evaluation-strategy`
 
 README này thuộc riêng bài toán hiện tại. README tổng quan toàn repository chỉ nằm ở branch `main`.
 
 ## Điều hướng Git của phase hiện tại
 
-- Đây là phase baseline của curriculum.
-- Phase tiếp theo: `feat/feature-flag/evaluation-strategy`.
+- Phase trước: `feat/feature-flag/boolean-baseline`.
+- Phase tiếp theo: `feat/feature-flag/target-specifications`.
 
 ```bash
 git diff feat/feature-flag/boolean-baseline..feat/feature-flag/evaluation-strategy -- app tests database
