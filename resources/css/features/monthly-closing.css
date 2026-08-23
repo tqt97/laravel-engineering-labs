@@ -1,0 +1,2 @@
+[data-feature-extension="monthly-closing"] { border-inline-start: 3px solid var(--lab-accent, currentColor); }
+[data-feature-extension="monthly-closing"] b { font-weight: 650; }
