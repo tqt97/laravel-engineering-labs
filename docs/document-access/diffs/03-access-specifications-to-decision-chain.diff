@@ -1,0 +1,153 @@
+diff --git a/app/Labs/DocumentAccess/DocumentAccessDesign.php b/app/Labs/DocumentAccess/DocumentAccessDesign.php
+index d045f47..4e3bb9a 100644
+--- a/app/Labs/DocumentAccess/DocumentAccessDesign.php
++++ b/app/Labs/DocumentAccess/DocumentAccessDesign.php
+@@ -2,34 +2,42 @@
+
+ namespace App\Labs\DocumentAccess;
+
+-interface DocumentAccessStep
++final readonly class DocumentAccessDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+
+-final class NormalizeDocumentAccessStep implements DocumentAccessStep
++interface DocumentAccessPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): DocumentAccessDecision;
++}
++
++final class SafeDocumentAccessPolicy implements DocumentAccessPolicy
++{
++    public function decide(array $context): DocumentAccessDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new DocumentAccessDecision(false, 'empty_context');
++        }
++
++        return new DocumentAccessDecision(true, 'decision-chain', [
++            'pattern' => 'Policy, Specification, Chain of Responsibility',
++            'feature' => 'document-access',
++        ]);
+     }
+ }
+
+ final class DocumentAccessDesign
+ {
+-    /** @param list<DocumentAccessStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeDocumentAccessStep()]) {}
++    public function __construct(private DocumentAccessPolicy $policy = new SafeDocumentAccessPolicy()) {}
+
+-    public function execute(array $input): array
++    public function execute(array $input): DocumentAccessDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'access-specifications';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/document-access/CHANGELOG.md b/docs/document-access/CHANGELOG.md
+index c293795..edbcd0a 100644
+--- a/docs/document-access/CHANGELOG.md
++++ b/docs/document-access/CHANGELOG.md
+@@ -41,3 +41,17 @@ Mô hình hóa owner/team/classification rules.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 4 — `document-access/decision-chain`
++
++### Requirement
++
++Chuỗi rule trả về decision + reason code.
++
++### Decision
++
++Áp dụng **Decision Chain** để xử lý pressure của phase này mà vẫn giữ invariant: Mọi truy cập tài liệu phải qua cùng authorization boundary; deny rule bắt buộc không được bị rule sau ghi đè.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/document-access/phases/04-decision-chain.md b/docs/document-access/phases/04-decision-chain.md
+new file mode 100644
+index 0000000..15f5f59
+--- /dev/null
++++ b/docs/document-access/phases/04-decision-chain.md
+@@ -0,0 +1,46 @@
++# Phase 4 — Decision Chain
++
++## Requirement
++
++Chuỗi rule trả về decision + reason code.
++
++## Context
++
++Bài toán: **Phân quyền tài liệu**.
++
++Invariant xuyên suốt:
++
++> Mọi truy cập tài liệu phải qua cùng authorization boundary; deny rule bắt buộc không được bị rule sau ghi đè.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Decision Chain**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Decision Chain]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/DocumentAccess/DocumentAccessDesignTest.php b/tests/Unit/Labs/DocumentAccess/DocumentAccessDesignTest.php
+index 763142b..fa4a796 100644
+--- a/tests/Unit/Labs/DocumentAccess/DocumentAccessDesignTest.php
++++ b/tests/Unit/Labs/DocumentAccess/DocumentAccessDesignTest.php
+@@ -10,8 +10,9 @@ final class DocumentAccessDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new DocumentAccessDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('access-specifications', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('decision-chain', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
