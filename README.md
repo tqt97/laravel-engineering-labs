@@ -1,6 +1,6 @@
-# Cross-module transaction — baseline
+# Cross-module transaction — invariant-safe
 
-> **Level 4** · branch `feat/cross-module-transaction/baseline`
+> **Level 4** · branch `feat/cross-module-transaction/invariant-safe`
 
 ## Bài toán
 
@@ -12,10 +12,10 @@ module API, transaction ownership
 
 ## Phase hiện tại
 
-`baseline` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
+`invariant-safe` — tài liệu và code trong branch phản ánh đúng mức tiến hóa này; không backport solution của phase sau.
 
-- Previous: `main shared runtime`
-- Next: `feat/cross-module-transaction/invariant-safe`
+- Previous: `feat/cross-module-transaction/baseline`
+- Next: `feat/cross-module-transaction/final`
 
 ## Chạy
 
