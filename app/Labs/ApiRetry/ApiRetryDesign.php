@@ -2,37 +2,34 @@
 
 namespace App\Labs\ApiRetry;
 
-interface ApiRetryRule
+interface ApiRetryStep
 {
-    public function supports(array $context): bool;
-    public function apply(array $context): array;
+    public function name(): string;
+    public function process(array $context): array;
 }
 
-final class DefaultApiRetryRule implements ApiRetryRule
+final class NormalizeApiRetryStep implements ApiRetryStep
 {
-    public function supports(array $context): bool
+    public function name(): string { return 'normalize'; }
+    public function process(array $context): array
     {
-        return true;
-    }
-
-    public function apply(array $context): array
-    {
-        $context['handled_by'] = self::class;
-        $context['phase'] = 'client-decorator';
+        $context['normalized'] = true;
         return $context;
     }
 }
 
 final class ApiRetryDesign
 {
-    public function __construct(private ApiRetryRule $rule = new DefaultApiRetryRule()) {}
+    /** @param list<ApiRetryStep> $steps */
+    public function __construct(private array $steps = [new NormalizeApiRetryStep()]) {}
 
     public function execute(array $input): array
     {
-        if (!$this->rule->supports($input)) {
-            throw new \DomainException('Context is not supported by the selected rule.');
+        foreach ($this->steps as $step) {
+            $input = $step->process($input);
         }
-        return $this->rule->apply($input);
+        $input['phase'] = 'retry-backoff';
+        return $input;
     }
 
     public function invariant(): string
