@@ -1,0 +1,136 @@
+diff --git a/app/Labs/FeatureFlag/FeatureFlagDesign.php b/app/Labs/FeatureFlag/FeatureFlagDesign.php
+index 0fe74d9..712279b 100644
+--- a/app/Labs/FeatureFlag/FeatureFlagDesign.php
++++ b/app/Labs/FeatureFlag/FeatureFlagDesign.php
+@@ -2,17 +2,37 @@
+
+ namespace App\Labs\FeatureFlag;
+
++interface FeatureFlagRule
++{
++    public function supports(array $context): bool;
++    public function apply(array $context): array;
++}
++
++final class DefaultFeatureFlagRule implements FeatureFlagRule
++{
++    public function supports(array $context): bool
++    {
++        return true;
++    }
++
++    public function apply(array $context): array
++    {
++        $context['handled_by'] = self::class;
++        $context['phase'] = 'evaluation-strategy';
++        return $context;
++    }
++}
++
+ final class FeatureFlagDesign
+ {
++    public function __construct(private FeatureFlagRule $rule = new DefaultFeatureFlagRule()) {}
++
+     public function execute(array $input): array
+     {
+-        // Baseline intentionally keeps the first requirement explicit and small.
+-        return [
+-            'feature' => 'feature-flag',
+-            'phase' => 'boolean-baseline',
+-            'accepted' => $input !== [],
+-            'value' => $input['value'] ?? $input['amount'] ?? $input['query'] ?? null,
+-        ];
++        if (!$this->rule->supports($input)) {
++            throw new \DomainException('Context is not supported by the selected rule.');
++        }
++        return $this->rule->apply($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/feature-flag/CHANGELOG.md b/docs/feature-flag/CHANGELOG.md
+index 45b943a..362a74a 100644
+--- a/docs/feature-flag/CHANGELOG.md
++++ b/docs/feature-flag/CHANGELOG.md
+@@ -13,3 +13,17 @@ Flag boolean toàn hệ thống.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 2 — `feature-flag/evaluation-strategy`
++
++### Requirement
++
++Tách cách evaluate.
++
++### Decision
++
++Áp dụng **Evaluation Strategy** để xử lý pressure của phase này mà vẫn giữ invariant: Cùng flag + actor + configuration phải cho quyết định deterministic trong cùng version cấu hình.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/feature-flag/phases/02-evaluation-strategy.md b/docs/feature-flag/phases/02-evaluation-strategy.md
+new file mode 100644
+index 0000000..321edb0
+--- /dev/null
++++ b/docs/feature-flag/phases/02-evaluation-strategy.md
+@@ -0,0 +1,46 @@
++# Phase 2 — Evaluation Strategy
++
++## Requirement
++
++Tách cách evaluate.
++
++## Context
++
++Bài toán: **Feature Flag**.
++
++Invariant xuyên suốt:
++
++> Cùng flag + actor + configuration phải cho quyết định deterministic trong cùng version cấu hình.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Evaluation Strategy**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Evaluation Strategy]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/FeatureFlag/FeatureFlagDesignTest.php b/tests/Unit/Labs/FeatureFlag/FeatureFlagDesignTest.php
+index 1611f61..50d7fc9 100644
+--- a/tests/Unit/Labs/FeatureFlag/FeatureFlagDesignTest.php
++++ b/tests/Unit/Labs/FeatureFlag/FeatureFlagDesignTest.php
+@@ -11,7 +11,7 @@ final class FeatureFlagDesignTest extends TestCase
+     {
+         $design = new FeatureFlagDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('boolean-baseline', $result['phase']);
++        $this->assertSame('evaluation-strategy', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

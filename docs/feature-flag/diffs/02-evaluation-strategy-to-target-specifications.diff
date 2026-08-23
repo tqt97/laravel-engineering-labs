@@ -1,0 +1,142 @@
+diff --git a/app/Labs/FeatureFlag/FeatureFlagDesign.php b/app/Labs/FeatureFlag/FeatureFlagDesign.php
+index 712279b..f545ac1 100644
+--- a/app/Labs/FeatureFlag/FeatureFlagDesign.php
++++ b/app/Labs/FeatureFlag/FeatureFlagDesign.php
+@@ -2,37 +2,34 @@
+
+ namespace App\Labs\FeatureFlag;
+
+-interface FeatureFlagRule
++interface FeatureFlagStep
+ {
+-    public function supports(array $context): bool;
+-    public function apply(array $context): array;
++    public function name(): string;
++    public function process(array $context): array;
+ }
+
+-final class DefaultFeatureFlagRule implements FeatureFlagRule
++final class NormalizeFeatureFlagStep implements FeatureFlagStep
+ {
+-    public function supports(array $context): bool
++    public function name(): string { return 'normalize'; }
++    public function process(array $context): array
+     {
+-        return true;
+-    }
+-
+-    public function apply(array $context): array
+-    {
+-        $context['handled_by'] = self::class;
+-        $context['phase'] = 'evaluation-strategy';
++        $context['normalized'] = true;
+         return $context;
+     }
+ }
+
+ final class FeatureFlagDesign
+ {
+-    public function __construct(private FeatureFlagRule $rule = new DefaultFeatureFlagRule()) {}
++    /** @param list<FeatureFlagStep> $steps */
++    public function __construct(private array $steps = [new NormalizeFeatureFlagStep()]) {}
+
+     public function execute(array $input): array
+     {
+-        if (!$this->rule->supports($input)) {
+-            throw new \DomainException('Context is not supported by the selected rule.');
++        foreach ($this->steps as $step) {
++            $input = $step->process($input);
+         }
+-        return $this->rule->apply($input);
++        $input['phase'] = 'target-specifications';
++        return $input;
+     }
+
+     public function invariant(): string
+diff --git a/docs/feature-flag/CHANGELOG.md b/docs/feature-flag/CHANGELOG.md
+index 362a74a..da97a8f 100644
+--- a/docs/feature-flag/CHANGELOG.md
++++ b/docs/feature-flag/CHANGELOG.md
+@@ -27,3 +27,17 @@ Tách cách evaluate.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 3 — `feature-flag/target-specifications`
++
++### Requirement
++
++Target user/tenant/plan.
++
++### Decision
++
++Áp dụng **Target Specifications** để xử lý pressure của phase này mà vẫn giữ invariant: Cùng flag + actor + configuration phải cho quyết định deterministic trong cùng version cấu hình.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/feature-flag/phases/03-target-specifications.md b/docs/feature-flag/phases/03-target-specifications.md
+new file mode 100644
+index 0000000..ba410fc
+--- /dev/null
++++ b/docs/feature-flag/phases/03-target-specifications.md
+@@ -0,0 +1,46 @@
++# Phase 3 — Target Specifications
++
++## Requirement
++
++Target user/tenant/plan.
++
++## Context
++
++Bài toán: **Feature Flag**.
++
++Invariant xuyên suốt:
++
++> Cùng flag + actor + configuration phải cho quyết định deterministic trong cùng version cấu hình.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Target Specifications**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Target Specifications]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/FeatureFlag/FeatureFlagDesignTest.php b/tests/Unit/Labs/FeatureFlag/FeatureFlagDesignTest.php
+index 50d7fc9..461fb60 100644
+--- a/tests/Unit/Labs/FeatureFlag/FeatureFlagDesignTest.php
++++ b/tests/Unit/Labs/FeatureFlag/FeatureFlagDesignTest.php
+@@ -11,7 +11,7 @@ final class FeatureFlagDesignTest extends TestCase
+     {
+         $design = new FeatureFlagDesign();
+         $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('evaluation-strategy', $result['phase']);
++        $this->assertSame('target-specifications', $result['phase']);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }

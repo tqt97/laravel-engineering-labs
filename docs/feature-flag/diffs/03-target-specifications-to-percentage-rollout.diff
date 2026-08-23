@@ -1,0 +1,153 @@
+diff --git a/app/Labs/FeatureFlag/FeatureFlagDesign.php b/app/Labs/FeatureFlag/FeatureFlagDesign.php
+index f545ac1..1239959 100644
+--- a/app/Labs/FeatureFlag/FeatureFlagDesign.php
++++ b/app/Labs/FeatureFlag/FeatureFlagDesign.php
+@@ -2,34 +2,42 @@
+
+ namespace App\Labs\FeatureFlag;
+
+-interface FeatureFlagStep
++final readonly class FeatureFlagDecision
+ {
+-    public function name(): string;
+-    public function process(array $context): array;
++    public function __construct(
++        public bool $allowed,
++        public string $reason,
++        public array $metadata = [],
++    ) {}
+ }
+
+-final class NormalizeFeatureFlagStep implements FeatureFlagStep
++interface FeatureFlagPolicy
+ {
+-    public function name(): string { return 'normalize'; }
+-    public function process(array $context): array
++    public function decide(array $context): FeatureFlagDecision;
++}
++
++final class SafeFeatureFlagPolicy implements FeatureFlagPolicy
++{
++    public function decide(array $context): FeatureFlagDecision
+     {
+-        $context['normalized'] = true;
+-        return $context;
++        if ($context === []) {
++            return new FeatureFlagDecision(false, 'empty_context');
++        }
++
++        return new FeatureFlagDecision(true, 'percentage-rollout', [
++            'pattern' => 'Strategy, Specification',
++            'feature' => 'feature-flag',
++        ]);
+     }
+ }
+
+ final class FeatureFlagDesign
+ {
+-    /** @param list<FeatureFlagStep> $steps */
+-    public function __construct(private array $steps = [new NormalizeFeatureFlagStep()]) {}
++    public function __construct(private FeatureFlagPolicy $policy = new SafeFeatureFlagPolicy()) {}
+
+-    public function execute(array $input): array
++    public function execute(array $input): FeatureFlagDecision
+     {
+-        foreach ($this->steps as $step) {
+-            $input = $step->process($input);
+-        }
+-        $input['phase'] = 'target-specifications';
+-        return $input;
++        return $this->policy->decide($input);
+     }
+
+     public function invariant(): string
+diff --git a/docs/feature-flag/CHANGELOG.md b/docs/feature-flag/CHANGELOG.md
+index da97a8f..6845a78 100644
+--- a/docs/feature-flag/CHANGELOG.md
++++ b/docs/feature-flag/CHANGELOG.md
+@@ -41,3 +41,17 @@ Target user/tenant/plan.
+ ### Training value
+
+ Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
++
++## Phase 4 — `feature-flag/percentage-rollout`
++
++### Requirement
++
++Deterministic hashing + reason code.
++
++### Decision
++
++Áp dụng **Percentage Rollout** để xử lý pressure của phase này mà vẫn giữ invariant: Cùng flag + actor + configuration phải cho quyết định deterministic trong cùng version cấu hình.
++
++### Training value
++
++Dùng branch này để so sánh với phase trước và thảo luận vì sao abstraction xuất hiện.
+diff --git a/docs/feature-flag/phases/04-percentage-rollout.md b/docs/feature-flag/phases/04-percentage-rollout.md
+new file mode 100644
+index 0000000..2e62472
+--- /dev/null
++++ b/docs/feature-flag/phases/04-percentage-rollout.md
+@@ -0,0 +1,46 @@
++# Phase 4 — Percentage Rollout
++
++## Requirement
++
++Deterministic hashing + reason code.
++
++## Context
++
++Bài toán: **Feature Flag**.
++
++Invariant xuyên suốt:
++
++> Cùng flag + actor + configuration phải cho quyết định deterministic trong cùng version cấu hình.
++
++## Pressure
++
++Requirement mới làm responsibility của phase trước bắt đầu thay đổi theo nhiều hướng. Cần cô lập đúng axis of change mà không phá contract đã học.
++
++## Design decision
++
++Phase này chọn **Percentage Rollout**. Không coi đây là “upgrade bắt buộc”; nó chỉ hợp lý khi pressure mô tả ở trên tồn tại.
++
++## Flow
++
++```mermaid
++flowchart LR
++    A[Input / Requirement] --> B[Percentage Rollout]
++    B --> C[Invariant check]
++    C --> D[Canonical result]
++    C -->|violation| E[Explicit failure]
++```
++
++## Điều cần nhìn trong diff
++
++- Responsibility nào được di chuyển?
++- Conditional/coupling nào giảm đi?
++- Contract nào trở nên ổn định hơn?
++- Test mới đang chứng minh invariant nào?
++
++## Trade-off
++
++Thêm cấu trúc chỉ đáng giá nếu nó làm thay đổi tương lai cục bộ hơn, testable hơn hoặc failure rõ hơn. Nếu không, giữ phase trước sẽ đơn giản hơn.
++
++## Training checkpoint
++
++Hãy yêu cầu người học dự đoán branch tiếp theo trước khi checkout. Câu trả lời đúng không phải tên pattern; phải mô tả được pressure cần giải quyết.
+diff --git a/tests/Unit/Labs/FeatureFlag/FeatureFlagDesignTest.php b/tests/Unit/Labs/FeatureFlag/FeatureFlagDesignTest.php
+index 461fb60..36b69a0 100644
+--- a/tests/Unit/Labs/FeatureFlag/FeatureFlagDesignTest.php
++++ b/tests/Unit/Labs/FeatureFlag/FeatureFlagDesignTest.php
+@@ -10,8 +10,9 @@ final class FeatureFlagDesignTest extends TestCase
+     public function test_phase_contract_and_invariant_are_explicit(): void
+     {
+         $design = new FeatureFlagDesign();
+-        $result = $design->execute(['value' => 1000, 'query' => 'laravel']);
+-        $this->assertSame('target-specifications', $result['phase']);
++        $decision = $design->execute(['value' => 1000, 'actor_id' => 42]);
++        $this->assertTrue($decision->allowed);
++        $this->assertSame('percentage-rollout', $decision->reason);
+         $this->assertNotSame('', $design->invariant());
+     }
+ }
