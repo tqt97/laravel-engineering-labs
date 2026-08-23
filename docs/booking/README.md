@@ -1,7 +1,7 @@
 # Booking
 
-Branch: `feat/booking/pessimistic-lock`  
-Phase: `pessimistic-lock`
+Branch: `feat/booking/optimistic-constraint`  
+Phase: `optimistic-constraint`
 
 ## Bài toán
 

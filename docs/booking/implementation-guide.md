@@ -2,8 +2,8 @@
 
 ## Scope
 
-- Branch: `feat/booking/pessimistic-lock`
-- Phase: `pessimistic-lock`
+- Branch: `feat/booking/optimistic-constraint`
+- Phase: `optimistic-constraint`
 - Laravel `^13.8`, PHP `^8.3`.
 
 ## Setup
