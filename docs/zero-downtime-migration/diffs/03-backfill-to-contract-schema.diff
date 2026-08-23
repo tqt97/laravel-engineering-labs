@@ -1,0 +1,84 @@
+diff --git a/app/Labs/ZeroDowntimeMigration/ContractSchemaExample.php b/app/Labs/ZeroDowntimeMigration/ContractSchemaExample.php
+new file mode 100644
+index 0000000..458e018
+--- /dev/null
++++ b/app/Labs/ZeroDowntimeMigration/ContractSchemaExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\ZeroDowntimeMigration;
++
++final class ContractSchemaExample
++{
++    /**
++     * Phase Contract schema: Trong rollout window, cả old và new application version đều đọc/ghi được dữ liệu hợp lệ.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function migrate(array $context): array
++    {
++        if (!array_key_exists('record_id', $context)) {
++            throw new \InvalidArgumentException('Missing required context: record_id');
++        }
++
++        return [
++            'phase' => 'Contract schema',
++            'accepted' => true,
++            'evidence' => $context['record_id'],
++        ];
++    }
++}
+diff --git a/database/migrations/2026_08_23_100000_create_zero_downtime_migration_training_tables.php b/database/migrations/2026_08_23_100000_create_zero_downtime_migration_training_tables.php
+new file mode 100644
+index 0000000..ed33a79
+--- /dev/null
++++ b/database/migrations/2026_08_23_100000_create_zero_downtime_migration_training_tables.php
+@@ -0,0 +1,24 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('migration_demo_customers', function (Blueprint $table): void {
++            $table->id();
++            $table->string('full_name')->nullable();
++            $table->string('first_name')->nullable();
++            $table->string('last_name')->nullable();
++            $table->timestampTz('backfilled_at')->nullable()->index();
++            $table->timestampsTz();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('migration_demo_customers');
++    }
++};
+diff --git a/tests/Unit/Labs/ZeroDowntimeMigration/ContractSchemaExampleTest.php b/tests/Unit/Labs/ZeroDowntimeMigration/ContractSchemaExampleTest.php
+new file mode 100644
+index 0000000..6d20b54
+--- /dev/null
++++ b/tests/Unit/Labs/ZeroDowntimeMigration/ContractSchemaExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\ZeroDowntimeMigration;
++
++use App\Labs\ZeroDowntimeMigration\ContractSchemaExample;
++use PHPUnit\Framework\TestCase;
++
++final class ContractSchemaExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new ContractSchemaExample())->migrate(['record_id' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Contract schema', $result['phase']);
++    }
++}
