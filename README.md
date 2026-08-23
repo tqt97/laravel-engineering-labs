@@ -1,6 +1,6 @@
 # Đặt lịch tránh trùng slot
 
-> Curriculum trung cấp · `feat/appointment-conflict/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/appointment-conflict/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/appointment-conflict`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/appointment-conflict/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/appointment-conflict/invariant-safe`
+- Branch hiện tại: `feat/appointment-conflict/invariant-safe`
+- Branch trước: `feat/appointment-conflict/baseline`
+- Branch sau: `feat/appointment-conflict/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/appointment-conflict/README.md` trên final branch.
 
