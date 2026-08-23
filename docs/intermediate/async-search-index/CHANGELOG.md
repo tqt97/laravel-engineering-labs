@@ -1,4 +1,4 @@
 # Changelog — Async Search Index
 
-## `feat/async-search-index/baseline`
-- Hoàn thiện runtime/docs/database fixture contract cho phase `baseline`.
+## `feat/async-search-index/invariant-safe`
+- Hoàn thiện runtime/docs/database fixture contract cho phase `invariant-safe`.

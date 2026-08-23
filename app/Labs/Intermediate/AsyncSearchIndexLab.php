@@ -25,9 +25,6 @@ final class AsyncSearchIndexLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $db=$this->int($input,'db_version',8,0,999);$idx=$this->int($input,'index_version',6,0,999);$dup=$this->str($input,'duplicate_event','no')==='yes';$ev=[LabEvidence::row('compare',$idx<$db?'warning':'success','So sánh aggregate version giữa DB và search index.',['db'=>$db,'index'=>$idx])];if($dup&&$idx>=$db){$ev[]=LabEvidence::row('event','replayed','Duplicate/outdated event không ghi rollback index.');$after=$idx;}else{$after=max($idx,$db);$ev[]=LabEvidence::row('reindex','success','Apply version monotonic từ outbox/reindex worker.',['after'=>$after]);}return LabEvidence::result('converged',['db_version'=>$db,'index_before'=>$idx,'index_after'=>$after],$ev);
     }
 }
