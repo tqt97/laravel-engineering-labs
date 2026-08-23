@@ -1,6 +1,6 @@
 # Job progress theo phần trăm
 
-> Curriculum trung cấp · `feat/job-progress/baseline` · Phase **Baseline**
+> Curriculum trung cấp · `feat/job-progress/invariant-safe` · Phase **Invariant-safe**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/job-progress`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/job-progress/baseline`
-- Branch trước: `main shared portal base`
-- Branch sau: `feat/job-progress/invariant-safe`
+- Branch hiện tại: `feat/job-progress/invariant-safe`
+- Branch trước: `feat/job-progress/baseline`
+- Branch sau: `feat/job-progress/final`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/job-progress/README.md` trên final branch.
 
