@@ -29,6 +29,15 @@ index 0000000..5d08bee
 +        ];
 +    }
 +}
+diff --git a/app/Labs/SchedulerCoordination/Lease.php b/app/Labs/SchedulerCoordination/Lease.php
+new file mode 100644
+index 0000000..63c34fc
+--- /dev/null
++++ b/app/Labs/SchedulerCoordination/Lease.php
+@@ -0,0 +1,3 @@
++<?php
++namespace App\Labs\SchedulerCoordination;
++final readonly class Lease { public function __construct(public string $owner, public \DateTimeImmutable $expiresAt) {} public function canBeTakenBy(string $owner, \DateTimeImmutable $now): bool { return $owner===$this->owner || $now >= $this->expiresAt; } }
 diff --git a/tests/Unit/Labs/SchedulerCoordination/FailureRecoveryExampleTest.php b/tests/Unit/Labs/SchedulerCoordination/FailureRecoveryExampleTest.php
 new file mode 100644
 index 0000000..7e4717e
@@ -52,3 +61,12 @@ index 0000000..7e4717e
 +        self::assertSame('Lease recovery', $result['phase']);
 +    }
 +}
+diff --git a/tests/Unit/Labs/SchedulerCoordination/LeaseTest.php b/tests/Unit/Labs/SchedulerCoordination/LeaseTest.php
+new file mode 100644
+index 0000000..ead2ee9
+--- /dev/null
++++ b/tests/Unit/Labs/SchedulerCoordination/LeaseTest.php
+@@ -0,0 +1,3 @@
++<?php
++namespace Tests\Unit\Labs\SchedulerCoordination; use App\Labs\SchedulerCoordination\Lease; use PHPUnit\Framework\TestCase;
++final class LeaseTest extends TestCase { public function test_other_worker_cannot_take_live_lease(): void { $now=new \DateTimeImmutable('2026-08-23 10:00:00'); self::assertFalse((new Lease('a',$now->modify('+1 minute')))->canBeTakenBy('b',$now)); } }

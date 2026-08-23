@@ -1,4 +1,4 @@
-# Diff guide — Scheduler Coordination & Distributed Lock
+# Diff guide — scheduler-coordination
 
 - `01-single-node-baseline-to-without-overlap.diff`: `feat/scheduler-coordination/single-node-baseline` → `feat/scheduler-coordination/without-overlap`.
 - `02-without-overlap-to-distributed-lease.diff`: `feat/scheduler-coordination/without-overlap` → `feat/scheduler-coordination/distributed-lease`.
