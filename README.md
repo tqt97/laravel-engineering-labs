@@ -1,6 +1,6 @@
 # Đặt lịch tránh trùng slot
 
-> Curriculum trung cấp · `feat/appointment-conflict/invariant-safe` · Phase **Invariant-safe**
+> Curriculum trung cấp · `feat/appointment-conflict/final` · Phase **Final executable**
 
 ## Bài toán
 
@@ -36,9 +36,9 @@ Mở `http://localhost:8000/labs/intermediate/appointment-conflict`.
 
 ## Theo dõi evolution
 
-- Branch hiện tại: `feat/appointment-conflict/invariant-safe`
-- Branch trước: `feat/appointment-conflict/baseline`
-- Branch sau: `feat/appointment-conflict/final`
+- Branch hiện tại: `feat/appointment-conflict/final`
+- Branch trước: `feat/appointment-conflict/invariant-safe`
+- Branch sau: `đây là final branch`
 
 Đọc tài liệu đầy đủ tại `docs/intermediate/appointment-conflict/README.md` trên final branch.
 
@@ -53,7 +53,7 @@ Mở `http://localhost:8000/labs/intermediate/appointment-conflict`.
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/appointment-conflict/invariant-safe
+git checkout feat/appointment-conflict/final
 composer install
 npm install
 cp .env.example .env

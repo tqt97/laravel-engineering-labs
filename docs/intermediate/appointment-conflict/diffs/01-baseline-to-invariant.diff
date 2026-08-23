@@ -1,0 +1,63 @@
+diff --git a/app/Labs/Intermediate/AppointmentConflictLab.php b/app/Labs/Intermediate/AppointmentConflictLab.php
+index 80b2069..59ff164 100644
+--- a/app/Labs/Intermediate/AppointmentConflictLab.php
++++ b/app/Labs/Intermediate/AppointmentConflictLab.php
+@@ -24,9 +24,10 @@ final class AppointmentConflictLab extends AbstractIntermediateLab
+ 
+     public function run(array $input): array
+     {
+-
+-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
+-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
+-
++        $mode=$this->str($input,'mode','safe');$slot=$this->str($input,'slot','2026-08-24T09:00');$s=$this->state->get($this->key,['slots'=>[]]);$exists=in_array($slot,$s['slots'],true);$ev=[];
++        if($mode==='naive'){ $s['slots'][]=$slot;$ev[]=LabEvidence::row('check-then-insert',$exists?'warning':'accepted','Naive flow không có DB guarantee; concurrent request có thể cùng pass check.',['already_existed'=>$exists]); }
++        elseif($exists){$ev[]=LabEvidence::row('constraint','conflict','Slot đã được giữ; unique/exclusion constraint từ chối booking thứ hai.',['slot'=>$slot]);}
++        else{$s['slots'][]=$slot;$ev[]=LabEvidence::row('constraint','success','Booking được ghi dưới constraint bảo vệ slot.',['slot'=>$slot]);}
++        $this->state->put($this->key,$s);return LabEvidence::result($exists&&$mode==='safe'?'conflict':'booked',['bookings'=>count($s['slots']),'duplicates'=>count($s['slots'])-count(array_unique($s['slots']))],$ev,$s);
+     }
+ }
+diff --git a/database/migrations/2026_08_23_180001_create_lab_appointment_conflict_table.php b/database/migrations/2026_08_23_180001_create_lab_appointment_conflict_table.php
+new file mode 100644
+index 0000000..9ce5cc6
+--- /dev/null
++++ b/database/migrations/2026_08_23_180001_create_lab_appointment_conflict_table.php
+@@ -0,0 +1,25 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::create('lab_appointment_conflict', function (Blueprint $table): void {
++            $table->id();
++            $table->string('business_key')->unique();
++            $table->string('status')->index();
++            $table->unsignedBigInteger('version')->default(0);
++            $table->json('payload')->nullable();
++            $table->timestamp('expires_at')->nullable()->index();
++            $table->timestamps();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('lab_appointment_conflict');
++    }
++};
+diff --git a/tests/Feature/Intermediate/AppointmentConflictLabTest.php b/tests/Feature/Intermediate/AppointmentConflictLabTest.php
+index 94e289c..32499e8 100644
+--- a/tests/Feature/Intermediate/AppointmentConflictLabTest.php
++++ b/tests/Feature/Intermediate/AppointmentConflictLabTest.php
+@@ -10,7 +10,7 @@ final class AppointmentConflictLabTest extends TestCase
+     public function test_lab_returns_structured_evidence(): void
+     {
+         $result = $this->app->make(AppointmentConflictLab::class)->run([]);
+-        $this->assertSame('baseline', $result['outcome']);
++        $this->assertNotSame('baseline', $result['outcome']);
+         $this->assertArrayHasKey('metrics', $result);
+         $this->assertArrayHasKey('evidence', $result);
+     }
