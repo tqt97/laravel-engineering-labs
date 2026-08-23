@@ -24,9 +24,6 @@ final class ActivityTimelineLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $size=$this->int($input,'page_size',5,1,100);$same=$this->int($input,'same_timestamp',3,1,100);$ev=[LabEvidence::row('ordering','warning','Timestamp đơn lẻ không tạo total order khi nhiều event cùng thời điểm.',['same_timestamp'=>$same]),LabEvidence::row('cursor','success','Cursor dùng (occurred_at,id) nên page boundary ổn định.',['page_size'=>$size])];return LabEvidence::result('stable_cursor',['page_size'=>$size,'cursor_fields'=>2],$ev);
     }
 }
