@@ -25,9 +25,6 @@ final class TemporaryDownloadLab extends AbstractIntermediateLab
 
     public function run(array $input): array
     {
-
-                $evidence = [LabEvidence::row('baseline', 'warning', 'Baseline cố tình đơn giản để thấy pressure trước khi thêm invariant-safe design.', ['input' => $input])];
-                return LabEvidence::result('baseline', ['mode' => 'naive'], $evidence);
-
+        $auth=$this->str($input,'authorized','yes')==='yes';$expires=$this->int($input,'expires_in',60,1,86400);$after=$this->int($input,'after_seconds',90,0,864000);$ev=[];if(!$auth){$ev[]=LabEvidence::row('authorize','rejected','User không có quyền với file dù URL còn signature.');$out='denied';}elseif($after>$expires){$ev[]=LabEvidence::row('expiry','expired','Signed URL đã hết hạn.',['expires_in'=>$expires,'requested_after'=>$after]);$out='expired';}else{$ev[]=LabEvidence::row('signature','success','Authorization + signature + expiry đều hợp lệ.');$out='allowed';}return LabEvidence::result($out,['authorized'=>$auth?'yes':'no','expires_in'=>$expires,'after'=>$after],$ev);
     }
 }
