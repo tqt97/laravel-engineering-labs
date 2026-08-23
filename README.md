@@ -1,6 +1,6 @@
 # Scheduler Coordination & Distributed Lock
 
-> **Curriculum:** `scheduler-coordination` · **Phase:** `Distributed lease` · **Branch:** `feat/scheduler-coordination/distributed-lease`
+> **Curriculum:** `scheduler-coordination` · **Phase:** `Lease recovery` · **Branch:** `feat/scheduler-coordination/failure-recovery`
 
 README này chỉ mô tả bài toán **Scheduler Coordination & Distributed Lock**. README tổng quan toàn repository nằm trên branch `main`.
 
@@ -18,18 +18,19 @@ Nhiều scheduler instance chạy cùng command gây gửi mail, billing hoặc 
 
 ## Điều hướng
 
-- Phase trước: `feat/scheduler-coordination/without-overlap`.
-- Phase tiếp theo: `feat/scheduler-coordination/failure-recovery`.
+- Phase trước: `feat/scheduler-coordination/distributed-lease`.
+- Đây là phase cuối hiện tại.
 
 ## Tài liệu
 
 - Full feature guide: [`docs/scheduler-coordination/README.md`](docs/scheduler-coordination/README.md).
 - Changelog: [`docs/scheduler-coordination/CHANGELOG.md`](docs/scheduler-coordination/CHANGELOG.md).
+- Database: [`docs/scheduler-coordination/database.md`](docs/scheduler-coordination/database.md)
 
 ## Diff
 
 ```bash
-git diff feat/scheduler-coordination/without-overlap..feat/scheduler-coordination/distributed-lease -- app tests database
+git diff feat/scheduler-coordination/distributed-lease..feat/scheduler-coordination/failure-recovery -- app tests database
 ```
 
 ## Test
@@ -38,11 +39,37 @@ git diff feat/scheduler-coordination/without-overlap..feat/scheduler-coordinatio
 php artisan test --filter=SchedulerCoordination
 ```
 
+## Ví dụ domain ở final phase
+
+- `Lease`: implementation tập trung vào invariant thực tế của bài.
+- Test tương ứng nằm trong `tests/Unit/Labs/SchedulerCoordination/LeaseTest.php`.
+
+
+## Runtime UI của feature
+
+Final branch có demo Blade chạy tại `GET /labs/scheduler-coordination`.
+
+- Controller: `app/Http/Controllers/Labs/SchedulerCoordinationDemoController.php`
+- View: `resources/views/scheduler-coordination/index.blade.php`
+- CSS: `resources/css/features/scheduler-coordination.css`
+- JavaScript: `resources/js/features/scheduler-coordination.js`
+- Config: `config/scheduler-coordination.php`
+- ENV prefix: `LAB_SCHEDULER_COORDINATION_*`
+- Database: `docs/scheduler-coordination/database.md`
+- Hướng dẫn triển khai: `docs/scheduler-coordination/implementation-guide.md`
+
+Chạy frontend:
+
+```bash
+npm install
+npm run dev
+```
+
 
 ## Chạy branch hiện tại
 
 ```bash
-git checkout feat/scheduler-coordination/distributed-lease
+git checkout feat/scheduler-coordination/failure-recovery
 composer install
 npm install
 cp .env.example .env

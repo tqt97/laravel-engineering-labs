@@ -1,0 +1,54 @@
+diff --git a/app/Labs/SchedulerCoordination/WithoutOverlapExample.php b/app/Labs/SchedulerCoordination/WithoutOverlapExample.php
+new file mode 100644
+index 0000000..eded0fe
+--- /dev/null
++++ b/app/Labs/SchedulerCoordination/WithoutOverlapExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\SchedulerCoordination;
++
++final class WithoutOverlapExample
++{
++    /**
++     * Phase Without overlap: Tại một thời điểm chỉ một owner giữ lease cho cùng scheduled operation.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function acquire(array $context): array
++    {
++        if (!array_key_exists('lock_key', $context)) {
++            throw new \InvalidArgumentException('Missing required context: lock_key');
++        }
++
++        return [
++            'phase' => 'Without overlap',
++            'accepted' => true,
++            'evidence' => $context['lock_key'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/SchedulerCoordination/WithoutOverlapExampleTest.php b/tests/Unit/Labs/SchedulerCoordination/WithoutOverlapExampleTest.php
+new file mode 100644
+index 0000000..ebbb581
+--- /dev/null
++++ b/tests/Unit/Labs/SchedulerCoordination/WithoutOverlapExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\SchedulerCoordination;
++
++use App\Labs\SchedulerCoordination\WithoutOverlapExample;
++use PHPUnit\Framework\TestCase;
++
++final class WithoutOverlapExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new WithoutOverlapExample())->acquire(['lock_key' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Without overlap', $result['phase']);
++    }
++}

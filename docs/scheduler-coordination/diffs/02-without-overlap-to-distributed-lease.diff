@@ -1,0 +1,54 @@
+diff --git a/app/Labs/SchedulerCoordination/DistributedLeaseExample.php b/app/Labs/SchedulerCoordination/DistributedLeaseExample.php
+new file mode 100644
+index 0000000..557f093
+--- /dev/null
++++ b/app/Labs/SchedulerCoordination/DistributedLeaseExample.php
+@@ -0,0 +1,25 @@
++<?php
++
++namespace App\Labs\SchedulerCoordination;
++
++final class DistributedLeaseExample
++{
++    /**
++     * Phase Distributed lease: Tại một thời điểm chỉ một owner giữ lease cho cùng scheduled operation.
++     *
++     * @param array<string, mixed> $context
++     * @return array<string, mixed>
++     */
++    public function acquire(array $context): array
++    {
++        if (!array_key_exists('lock_key', $context)) {
++            throw new \InvalidArgumentException('Missing required context: lock_key');
++        }
++
++        return [
++            'phase' => 'Distributed lease',
++            'accepted' => true,
++            'evidence' => $context['lock_key'],
++        ];
++    }
++}
+diff --git a/tests/Unit/Labs/SchedulerCoordination/DistributedLeaseExampleTest.php b/tests/Unit/Labs/SchedulerCoordination/DistributedLeaseExampleTest.php
+new file mode 100644
+index 0000000..b531f9a
+--- /dev/null
++++ b/tests/Unit/Labs/SchedulerCoordination/DistributedLeaseExampleTest.php
+@@ -0,0 +1,17 @@
++<?php
++
++namespace Tests\Unit\Labs\SchedulerCoordination;
++
++use App\Labs\SchedulerCoordination\DistributedLeaseExample;
++use PHPUnit\Framework\TestCase;
++
++final class DistributedLeaseExampleTest extends TestCase
++{
++    public function test_phase_contract_requires_domain_evidence(): void
++    {
++        $result = (new DistributedLeaseExample())->acquire(['lock_key' => 'evidence']);
++
++        self::assertTrue($result['accepted']);
++        self::assertSame('Distributed lease', $result['phase']);
++    }
++}
